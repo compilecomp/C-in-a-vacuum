@@ -8,7 +8,7 @@ Permanently closes the capability named by a handle. After revocation the same h
 
 ## Tier 2: Silicon Reality
 
-O(1) after the three fail-closed checks: generation advance (wrapping), rights and object scrub, occupancy clear. The generation advance is what keeps outstanding copies of the handle closed after slot reuse; the u32 wrap residual after 2^32 revocations of one slot is recorded in threat model TM-3 rather than silently assumed.
+O(1) after the three fail-closed checks: generation advance (wrapping), rights, object, and parent scrub, occupancy clear, and one free-list push (head link load, head store) returning the slot to the pool in LIFO order (ticket CEP-13 closed). The generation advance is what keeps outstanding copies of the handle closed after slot reuse; the u32 wrap residual after 2^32 revocations of one slot is recorded in threat model TM-3 rather than silently assumed. Cascading revocation of a whole derivation tree is the separate revoke_subtree operation (CS-b04).
 
 ## Silent Failure Checklist
 

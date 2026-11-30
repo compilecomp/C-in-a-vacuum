@@ -441,12 +441,12 @@
       "tool": "Kani",
       "tool_version": "UNVERIFIED (recorded at proof time in verification/evidence/toolchain.json)",
       "tool_config": "cargo kani -p civ-capability --harness proof_operations_are_transactional; unwind 16",
-      "assumptions": "4-slot table; one live capability; three symbolic operations",
-      "property": "every failed capability operation leaves all slot entries and the accounting counter bit-for-bit unchanged",
+      "assumptions": "4-slot table; one live capability; three symbolic operations over the four-operation space (alloc, derive, revoke, revoke_subtree)",
+      "property": "every failed capability operation leaves all slot entries (rights, object, generation, parent, free-list link, occupancy), the accounting counter, and the free-list head bit-for-bit unchanged",
       "result": "UNVERIFIED (awaiting recorded cargo kani run)",
       "scope": "bounded model per assumptions",
       "implementation_revision": "commit introducing the transactionality harness in source/kernel/civ-capability/src/proofs.rs (see git history)",
-      "reviewer": "10-agent vote round 1 (voters 1-10); round-2 delta review; registry entry added at the dispatch-repair increment (recorded ledger correction: the report existed without a registry row)",
+      "reviewer": "10-agent vote round 1 (voters 1-10); round-2 delta review; extended at the cascade increment (free-head and revoke_subtree coverage added)",
       "reproduction": "cargo kani -p civ-capability --harness proof_operations_are_transactional",
       "dependencies": [],
       "artifact_hash": "UNVERIFIED (source sha256 recorded in verification/evidence/toolchain.json at evidence capture; re-associated per commit by CI)",
@@ -460,6 +460,64 @@
       },
       "evidence_class": "E2 (expected): all modeled paths within bounds satisfy the property",
       "property_id": "P-CS-TRANSACTIONAL"
+    },
+    {
+      "proof_id": "CS-b05",
+      "requirement_id": "CIV-REQ-003 (design.md 9.1 cascading revocation; design.md 21 capability integrity; ticket CIV-5)",
+      "spec_version": "design.md rev 1.1",
+      "tool": "Kani",
+      "tool_version": "UNVERIFIED (recorded at proof time in verification/evidence/toolchain.json)",
+      "tool_config": "cargo kani -p civ-capability --harness proof_cascade_closes_descendants; unwind 16",
+      "assumptions": "4-slot table; three-level derivation chain with full rights; capacity-sized worklist; symbolic root object",
+      "property": "after revoke_subtree(root) succeeds, every subtree member fails closed, exactly the subtree is revoked, and slot reuse cannot revive any member",
+      "result": "UNVERIFIED (awaiting recorded cargo kani run)",
+      "scope": "bounded model per assumptions",
+      "implementation_revision": "commit introducing revoke_subtree in source/kernel/civ-capability/src/table.rs (see git history)",
+      "reviewer": "single-reviewer discipline at the cascade increment; adversarial unit matrix test_cascade_invalidates_descendants is the mechanical complement",
+      "reproduction": "cargo kani -p civ-capability --harness proof_cascade_closes_descendants",
+      "dependencies": [
+        "CS-a10"
+      ],
+      "artifact_hash": "UNVERIFIED (source sha256 recorded in verification/evidence/toolchain.json at evidence capture; re-associated per commit by CI)",
+      "smt_profile": "OWNERSHIP + CONTROL_FLOW",
+      "search_budget": {
+        "max_steps": 50,
+        "max_path_conditions": 50,
+        "max_loop_iterations": 10,
+        "solver_timeout_s": 30,
+        "memory_limit": "512 MiB"
+      },
+      "evidence_class": "E2 (expected): all modeled paths within bounds satisfy the property",
+      "property_id": "P-CS-CASCADE"
+    },
+    {
+      "proof_id": "CS-b06",
+      "requirement_id": "CIV-REQ-003 (design.md 9.1 capability allocation; crate invariant 5 free-list integrity; ticket CEP-13)",
+      "spec_version": "design.md rev 1.1",
+      "tool": "Kani",
+      "tool_version": "UNVERIFIED (recorded at proof time in verification/evidence/toolchain.json)",
+      "tool_config": "cargo kani -p civ-capability --harness proof_free_list_covers_free_slots; unwind 16",
+      "assumptions": "4-slot table; four nondeterministically chosen operations (alloc, revoke, chain walk)",
+      "property": "the intrusive free list covers exactly the unallocated slots once each, contains no allocated slot, and its length equals capacity minus the allocated counter, after every operation in the sequence",
+      "result": "UNVERIFIED (awaiting recorded cargo kani run)",
+      "scope": "bounded model per assumptions",
+      "implementation_revision": "commit introducing the free list in source/kernel/civ-capability/src/table.rs (see git history)",
+      "reviewer": "single-reviewer discipline at the cascade increment; LIFO reuse and exhaustion pinned by test_free_list_lifo_reuse",
+      "reproduction": "cargo kani -p civ-capability --harness proof_free_list_covers_free_slots",
+      "dependencies": [
+        "CS-a12"
+      ],
+      "artifact_hash": "UNVERIFIED (source sha256 recorded in verification/evidence/toolchain.json at evidence capture; re-associated per commit by CI)",
+      "smt_profile": "OWNERSHIP + ACCOUNTING",
+      "search_budget": {
+        "max_steps": 50,
+        "max_path_conditions": 50,
+        "max_loop_iterations": 10,
+        "solver_timeout_s": 30,
+        "memory_limit": "512 MiB"
+      },
+      "evidence_class": "E2 (expected): all modeled paths within bounds satisfy the property",
+      "property_id": "P-CS-FREELIST"
     }
   ]
 }

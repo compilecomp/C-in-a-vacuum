@@ -334,22 +334,23 @@ fn proof_invariant_slots_consistent() {
     );
 }
 
-/// Harness: transactionality of every fallible capability operation
-/// (CEP-SMT-01 PROFILE: TRANSACTIONALITY).
+/// Harness: transactionality of every fallible capability operation,
+/// including cascading revocation (CEP-SMT-01 PROFILE: TRANSACTIONALITY).
 ///
 /// Property (CEP-SMT-01 2.1): for every fallible operation,
 /// `R = Err => S1 == S0` where the state comparison covers every mutable
-/// field: all slot entries (rights, object, generation, occupancy) and the
-/// accounting counter.
+/// field: all slot entries (rights, object, generation, parent, free-list
+/// link, occupancy), the accounting counter, and the free-list head.
 ///
-/// Model bound: 4-slot table, symbolic operation sequence over symbolic
-/// handles and rights.
+/// Model bound: 4-slot table, symbolic operation sequence over the
+/// four-operation space (alloc, derive, revoke, revoke_subtree) with
+/// symbolic handles and rights.
 // CEP:ID: CS-a15
-// CEP:WHAT: Kani harness proving transactionality of every fallible capability operation per the CEP-SMT-01 transactionality profile.
-// CEP:WHY: The state comparison covers all slot entries and the accounting counter; symbolic alloc, derive, and revoke over symbolic handles discharge the failed-operation-preserves-state obligation for the authority boundary.
+// CEP:WHAT: Kani harness proving transactionality of every fallible capability operation, including cascading revocation, per the CEP-SMT-01 transactionality profile.
+// CEP:WHY: The state comparison covers all slot entries (parent and free-list link included), the accounting counter, and the free-list head; symbolic alloc, derive, revoke, and revoke_subtree over symbolic handles and rights discharge the failed-operation-preserves-state obligation for the authority boundary.
 // CEP:STATUS: complete
 // CEP:FAILURE: A violated property aborts cargo kani with a counterexample; a broken harness precondition panics the harness.
-// CEP:ASSUMES: Bounded model: 4-slot table, one live capability, three symbolic operations (see verification/smt/ reports).
+// CEP:ASSUMES: Bounded model: 4-slot table, one live capability, three symbolic operations over the four-operation space (see verification/smt/ reports).
 // CEP:COST: proof-time only; cfg(kani) excludes harnesses from all non-Kani builds.
 // CEP:EVIDENCE: cargo kani -p civ-capability; results UNVERIFIED until a recorded run exists (status in verification/evidence/toolchain.json); report in verification/smt/CS-a15.report.md.
 #[kani::proof]
@@ -363,14 +364,19 @@ fn proof_operations_are_transactional() {
     while step < 3 {
         let snapshot_slots = *table.slots;
         let snapshot_allocated = table.allocated;
+        let snapshot_free_head = table.free_head;
 
         let operation: u8 = kani::any();
         let handle = Handle::pack(kani::any(), kani::any());
         let rights = Rights::from_raw(kani::any());
-        let result = match operation % 3 {
+        let mut worklist = [0u64; CAPACITY];
+        let result = match operation % 4 {
             0 => table.alloc(kani::any(), rights).map(|h| h.as_raw()),
             1 => table.derive(handle, rights).map(|h| h.as_raw()),
-            _ => table.revoke(handle).map(|_| ()),
+            2 => table.revoke(handle).map(|_| ()),
+            _ => table
+                .revoke_subtree(handle, &mut worklist)
+                .map(|count| count as u64),
         };
         if result.is_err() {
             // CEP-SMT-01 transactionality predicate over the complete state.
@@ -378,6 +384,10 @@ fn proof_operations_are_transactional() {
             assert_eq!(
                 table.allocated, snapshot_allocated,
                 "counter mutated on Err"
+            );
+            assert_eq!(
+                table.free_head, snapshot_free_head,
+                "free list mutated on Err"
             );
         }
         let _ = live;

@@ -5,8 +5,8 @@
 // CEP:STATUS: complete
 // CEP:FAILURE: The type itself represents failures; constructing a value has no failure path. Display never panics and never allocates.
 // CEP:ASSUMES: none; the enum is total over its variants.
-// CEP:COST: O(1) construction; Display is O(message length), longest message 45 bytes (StaleHandle); no allocation.
-// CEP:EVIDENCE: unit test test_capability_error_display in source/kernel/civ-capability/tests/capability_tests.rs.
+// CEP:COST: O(1) construction; Display is O(message length), longest message 47 bytes (WorklistTooSmall); no allocation.
+// CEP:EVIDENCE: unit test test_capability_error_display in source/kernel/civ-capability/tests/capability_tests.rs and tests/cascade_tests.rs.
 // CEP:SECURITY: Error variants leak no slot contents, generations, or object identifiers beyond the failing handle itself (design.md CIV-REQ-009); messages are fixed strings.
 
 //! Failure modes of the capability subsystem.
@@ -23,7 +23,7 @@ use core::fmt;
 // CEP:STATUS: complete
 // CEP:FAILURE: none; the type represents failures and has no failure path of its own.
 // CEP:ASSUMES: none; the variant set is total over the declared failure modes.
-// CEP:COST: O(1) construction; Display is O(longest message 45 bytes); no allocation.
+// CEP:COST: O(1) construction; Display is O(longest message 47 bytes); no allocation.
 // CEP:EVIDENCE: unit test test_capability_error_display in tests/capability_tests.rs.
 // CEP:SECURITY: Variants leak no slot contents, generations, or object identifiers beyond the failing handle (design.md CIV-REQ-009).
 #[derive(Copy, Clone, Debug, PartialEq, Eq, Hash)]
@@ -44,6 +44,8 @@ pub enum CapabilityError {
     ParentInvalid,
     /// A derive request asked for rights the parent is not allowed to delegate (no RIGHT_GRANT).
     GrantDenied,
+    /// The caller-provided cascade worklist is smaller than the slot capacity.
+    WorklistTooSmall,
 }
 
 impl fmt::Display for CapabilityError {
@@ -52,7 +54,7 @@ impl fmt::Display for CapabilityError {
     // CEP:STATUS: complete
     // CEP:FAILURE: none; Display::fmt is total over all variants and writes into the caller-provided formatter.
     // CEP:ASSUMES: The formatter backend does not panic; guaranteed by core::fmt contract for core formatters.
-    // CEP:COST: O(length of one fixed message); longest message 45 bytes (StaleHandle); no allocation, no locks.
+    // CEP:COST: O(length of one fixed message); longest message 47 bytes (WorklistTooSmall); no allocation, no locks.
     // CEP:EVIDENCE: unit test test_capability_error_display in source/kernel/civ-capability/tests/capability_tests.rs.
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let message = match self {
@@ -64,6 +66,7 @@ impl fmt::Display for CapabilityError {
             CapabilityError::Escalation => "derive request exceeds parent rights",
             CapabilityError::ParentInvalid => "parent capability handle did not resolve",
             CapabilityError::GrantDenied => "parent lacks the grant right for derivation",
+            CapabilityError::WorklistTooSmall => "cascade worklist smaller than the slot capacity",
         };
         f.write_str(message)
     }

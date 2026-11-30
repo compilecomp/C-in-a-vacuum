@@ -1,7 +1,7 @@
 CEP-SMT VERIFICATION REPORT
 
 Target: civ-capability::operations_are_transactional (harness proof_operations_are_transactional)
-Property: P-CS-TRANSACTIONALITY: for every fallible operation R = Err implies S1 == S0 over all slot entries and the accounting counter (CEP-SMT-01 transactionality profile)
+Property: P-CS-TRANSACTIONALITY: for every fallible operation R = Err implies S1 == S0 over all slot entries (rights, object, generation, parent, free-list link, occupancy), the accounting counter, and the free-list head (CEP-SMT-01 transactionality profile)
 Profile: TRANSACTIONALITY
 
 Solver: Kani bounded model checking (UNVERIFIED: awaiting recorded run)
@@ -23,10 +23,10 @@ Pruned Paths: input-domain restriction per the assumptions below; pruning preser
 Unexplored Paths: Operation sequence bounded at 3 within the model
 
 Counterexample: none recorded (no run has been executed; any SAT result will be retained and minimized per CEP-SMT-01 section 8)
-Minimized Counterexample: n/a until a SAT result exists none recorded (no run has been executed; any SAT result will be retained and minimized per CEP-SMT-01 section 8)
+Minimized Counterexample: n/a until a SAT result exists
 
-Assumptions: 4-slot table; one live capability; three symbolic operations
-Limitations: Evidence class: E2 (expected): all modeled paths within bounds satisfy the property. Operation sequence bounded at 3 within the model
+Assumptions: 4-slot table; one live capability; three symbolic operations over the four-operation space (alloc, derive, revoke, revoke_subtree)
+Limitations: Evidence class: E2 (expected): all modeled paths within bounds satisfy the property. Bounded model per the assumptions; capacities and operation counts bounded as declared
 
 Reproduction Command: cargo kani -p civ-capability --harness proof_operations_are_transactional
 

@@ -405,6 +405,46 @@
       "id": "CS-b03",
       "domain": "CS",
       "summary": "cep_lint run_doc_sync"
+    },
+    {
+      "id": "CS-b04",
+      "domain": "CS",
+      "summary": "CapabilityTable::revoke_subtree"
+    },
+    {
+      "id": "CS-b05",
+      "domain": "CS",
+      "summary": "proof_cascade_closes_descendants"
+    },
+    {
+      "id": "CS-b06",
+      "domain": "CS",
+      "summary": "proof_free_list_covers_free_slots"
+    },
+    {
+      "id": "CS-b07",
+      "domain": "CS",
+      "summary": "test_free_list_lifo_reuse"
+    },
+    {
+      "id": "CS-b08",
+      "domain": "CS",
+      "summary": "test_cascade_invalidates_descendants"
+    },
+    {
+      "id": "CS-b09",
+      "domain": "CS",
+      "summary": "test_cascade_siblings_survive"
+    },
+    {
+      "id": "CS-b10",
+      "domain": "CS",
+      "summary": "test_subtree_rejects_small_worklist"
+    },
+    {
+      "id": "CS-b11",
+      "domain": "CS",
+      "summary": "test_subtree_state_unchanged_on_error"
     }
   ]
 }
