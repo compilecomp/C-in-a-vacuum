@@ -1,5 +1,5 @@
 // CEP:FILE: source/kernel/civ-pmm/src/bitmap.rs
-// CEP:WHAT: A fixed-capacity allocation bitmap over a caller-provided word slice, with word-parallel run search and run set operations.
+// CEP:WHAT: A fixed-capacity allocation bitmap over a caller-provided word slice, with word-parallel run search, a cyclic first-free scan that loads each word once, and a fused single-pass run search.
 // CEP:WHY: The allocator's correctness reduces to bitmap correctness; isolating the bit array behind a bounds-checked, panic-free API (standards 62.1.1 one data structure per file) gives Kani one narrow surface to prove and keeps the free-frame scan word-parallel for the design.md 4.1 page allocator.
 // CEP:CLASS: CEP-1
 // CEP:STATUS: complete
@@ -180,6 +180,80 @@ impl<'a> Bitmap<'a> {
         Ok(None)
     }
 
+    /// First zero bit in the cyclic interval `[from, limit)` followed by
+    /// `[0, from)`; `None` when the full cycle holds no zero bit.
+    // CEP:ID: MEM-a20
+    // CEP:WHAT: Cyclic first-free scan over [from, limit) then [0, from), word-parallel, with each word loaded at most once per call.
+    // CEP:WHY: The allocator's rotating hint needs a full-cycle first-free scan (ticket CEP-11, closed at this increment); the two-segment composition re-loaded the word containing the hint once per failed hint segment, so the single cyclic pass performs the identical observable search with exactly one load per word.
+    // CEP:STATUS: complete
+    // CEP:FAILURE: Returns PmmError::InvalidArgument when limit exceeds capacity or from is at or beyond limit; Ok(None) means every bit of the cycle is set (exhaustion is the caller's classification).
+    // CEP:ASSUMES: none beyond the bounds contract; from < limit (a degenerate equal range is rejected rather than treated as a full cycle, keeping the head, middle, and wrap segments disjoint).
+    // CEP:COST: O(limit/64) word loads worst case, each word loaded at most once per call; no allocation.
+    // CEP:OPTIMAL: lower-bound optimal
+    // CEP:OPTPROOF: a cyclic first-free scan must examine every word between the hint and the answer in cyclic order at least once (Omega(cycle/64) loads for the exhausting case); this implementation loads each word exactly once over the whole cycle, matching that lower bound for an in-bitmap search. Benchmark receipt pending the CIV-4 hardware contract (ticket CEP-91).
+    // CEP:EVIDENCE: cargo test -p civ-pmm test_find_zero_cyclic_matches_two_segment; Kani proof proof_cyclic_scan_matches_two_segment.
+    pub fn find_zero_cyclic(&self, from: u64, limit: u64) -> Result<Option<u64>, PmmError> {
+        let capacity = self.bits_capacity();
+        if limit > capacity || from >= limit {
+            return Err(PmmError::InvalidArgument);
+        }
+        let first_word = (from / BITS_PER_WORD) as usize;
+        let last_word = ((limit - 1) / BITS_PER_WORD) as usize;
+        let head_word = self.words[first_word];
+        let head_position = (from % BITS_PER_WORD) as u32;
+        // Head segment: bits of the first word at or after the hint position,
+        // clamped by limit; the load is reused for the wrap segment below.
+        // Setting the bits below the hint position to one makes the trailing
+        // ones count skip them, exactly as in find_zero.
+        let head_masked = head_word | ((1u64 << head_position) - 1);
+        if head_masked != u64::MAX {
+            let candidate =
+                (first_word as u64) * BITS_PER_WORD + u64::from(head_masked.trailing_ones());
+            if candidate < limit {
+                return Ok(Some(candidate));
+            }
+        }
+        // Middle segment: full words between the first and last word. A
+        // candidate at or beyond limit (possible only in the last word)
+        // exhausts the head segment; the wrap segment still must run.
+        let mut word_index = first_word + 1;
+        while word_index <= last_word {
+            let word = self.words[word_index];
+            if word != u64::MAX {
+                let candidate =
+                    (word_index as u64) * BITS_PER_WORD + u64::from(word.trailing_ones());
+                if candidate < limit {
+                    return Ok(Some(candidate));
+                }
+                break;
+            }
+            word_index += 1;
+        }
+        // Wrap segment: words below the first word, then the first word's
+        // bits below the hint position, using the head load again. Every
+        // wrap candidate lies below the first word's base, hence below
+        // from and below limit, by construction.
+        let mut wrap_index = 0;
+        while wrap_index < first_word {
+            let word = self.words[wrap_index];
+            if word != u64::MAX {
+                let candidate =
+                    (wrap_index as u64) * BITS_PER_WORD + u64::from(word.trailing_ones());
+                return Ok(Some(candidate));
+            }
+            wrap_index += 1;
+        }
+        let tail_mask = (1u64 << head_position) - 1;
+        if head_word | !tail_mask != u64::MAX {
+            let candidate = (first_word as u64) * BITS_PER_WORD
+                + u64::from((head_word | !tail_mask).trailing_ones());
+            if candidate < limit {
+                return Ok(Some(candidate));
+            }
+        }
+        Ok(None)
+    }
+
     /// First set bit in `[from, limit)`; `None` when the interval holds none.
     // CEP:ID: MEM-a05
     // CEP:WHAT: Finds the lowest allocated bit at or after `from`, bounded by `limit`.
@@ -255,16 +329,15 @@ impl<'a> Bitmap<'a> {
 
     /// First position where `run_len` consecutive zero bits fit in `[from, limit)`; `None` when none fits.
     // CEP:ID: MEM-a07
-    // CEP:WHAT: First-fit contiguous free-run search with word-parallel conflict skipping.
-    // CEP:WHY: DMA buffers and page-table pages need contiguous frames (design.md 4.2 huge-page management); first-fit over the rotating hint avoids a full-array pass per request while the conflict-skip keeps adversarial alternation patterns bounded.
+    // CEP:WHAT: First-fit contiguous free-run search as one fused pass: candidate verification and conflict skipping share the same word loads.
+    // CEP:WHY: DMA buffers and page-table pages need contiguous frames (design.md 4.2 huge-page management); a fused pass finds, verifies, and skips past each conflict in the loads it already performs, eliminating the separate verifier pass of the pre-fusion implementation (ticket CEP-12, closed at this increment).
     // CEP:STATUS: complete
     // CEP:FAILURE: Returns PmmError::InvalidArgument for zero run length, limit above capacity, or from above limit; Ok(None) means the interval cannot host the run (exhaustion is the caller's classification).
     // CEP:ASSUMES: none beyond the bounds contract.
-    // CEP:COST: worst-case O(limit/64) word loads plus O(run/64) verification per candidate; each rejected candidate advances the search past its first conflict, so total verification work does not revisit bits; no allocation.
-    // CEP:OPTIMAL: not-optimal
-    // CEP:OPTPROOF: the search matches the exclusion lower bound (Omega(p/64) word loads plus Omega(run/64) verification words) up to the disclosed constant factor below.
-    // CEP:OPTNOTE: the candidate-verification helper re-loads words already skipped as full, so a single fused scan would be cheaper; the shared verifier keeps one proof surface for tests, proofs, and the Law-3 assertion, which 23.8 weights above the word saving. Optimization tracked as ticket CEP-12.
-    // CEP:EVIDENCE: cargo test -p civ-pmm test_bitmap_find_zero_patterns, test_alloc_contiguous_after_fragmentation; Kani proof proof_bitmap_run_search_consistent.
+    // CEP:COST: O(limit/64) word loads and at most one in-word cursor advance per set bit; each word is loaded at most once per call and each set bit is passed at most once; no allocation.
+    // CEP:OPTIMAL: lower-bound optimal
+    // CEP:OPTPROOF: a complete first-fit search must certify that no earlier position hosts the run, which requires examining every word up to the answer at least once (Omega(answer/64) loads); the fused scan loads each word at most once, so its load count matches that lower bound for an in-bitmap search. Benchmark receipt pending the CIV-4 hardware contract (ticket CEP-91).
+    // CEP:EVIDENCE: cargo test -p civ-pmm test_bitmap_find_zero_patterns, test_find_zero_run_fused_matches_reference; Kani proofs proof_bitmap_run_search_consistent, proof_fused_run_matches_reference.
     pub fn find_zero_run(
         &self,
         from: u64,
@@ -278,31 +351,46 @@ impl<'a> Bitmap<'a> {
         if limit > capacity || from > limit {
             return Err(PmmError::InvalidArgument);
         }
-        let mut search = from;
-        loop {
-            if !search
-                .checked_add(run_len)
-                .is_some_and(|window_end| window_end <= limit)
-            {
-                return Ok(None);
+        let mut run_start = from;
+        let mut run_have: u64 = 0;
+        let mut bit = from;
+        while bit < limit {
+            let word_index = (bit / BITS_PER_WORD) as usize;
+            let word_base = (word_index as u64) * BITS_PER_WORD;
+            let position = (bit % BITS_PER_WORD) as u32;
+            let word = self.words[word_index];
+            // Fused in-word scan: pass each zero-run segment of this word in
+            // the one load, carrying a pending run across set bits and word
+            // boundaries; verification and conflict skipping share the load.
+            let mut cursor = u64::from(position);
+            while cursor < BITS_PER_WORD && word_base + cursor < limit {
+                let remaining = word >> cursor;
+                let zeros = if remaining == 0 {
+                    BITS_PER_WORD - cursor
+                } else {
+                    u64::from(remaining.trailing_zeros())
+                };
+                // Count only the segment bits below limit.
+                let taken = zeros.min(limit - (word_base + cursor));
+                if run_have == 0 {
+                    run_start = word_base + cursor;
+                }
+                run_have += taken;
+                if run_have >= run_len {
+                    return Ok(Some(run_start));
+                }
+                if cursor + zeros >= BITS_PER_WORD {
+                    // The word ends free; the pending run continues in the
+                    // next word (the loop advances bit past this word).
+                    break;
+                }
+                // A set bit at cursor + zeros ends the pending run.
+                run_have = 0;
+                cursor += zeros + 1;
             }
-            let candidate = match self.find_zero(search, limit)? {
-                Some(candidate) => candidate,
-                None => return Ok(None),
-            };
-            let probe_end = match candidate.checked_add(run_len) {
-                Some(end) if end <= limit => end,
-                _ => return Ok(None),
-            };
-            if self.run_is_zero(candidate, run_len)? {
-                return Ok(Some(candidate));
-            }
-            let conflict = match self.find_one(candidate, probe_end)? {
-                Some(position) => position,
-                None => return Err(PmmError::InvalidArgument),
-            };
-            search = conflict + 1;
+            bit = word_base + BITS_PER_WORD;
         }
+        Ok(None)
     }
 
     /// Sets every bit in `[start, start + run_len)` to one.

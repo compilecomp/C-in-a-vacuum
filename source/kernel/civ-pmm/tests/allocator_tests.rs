@@ -10,7 +10,7 @@
 // CEP:SECURITY: Scenarios model threat-model TM-1/TM-2 adversaries: untrusted indices, double frees, exhaustion, and fragmented windows.
 // CEP:TEST-CLASS: Unit + property (adversarial-dominant)
 // CEP:TEST-TARGET: civ-pmm frame allocator, bitmap, frame identity
-// CEP:TEST-QUOTA: 33 scenarios per change; Kani bounded proofs per proofs.rs (8 harnesses); targeted fuzz harness deferred to the cep_hunt infrastructure (ticket CEP-90), with Kani bounded proofs as the declared substitute within their bounds
+// CEP:TEST-QUOTA: 33 scenarios in this file plus 4 scan-equivalence scenarios in tests/bitmap_scan_tests.rs; Kani bounded proofs per proofs.rs and proofs_consistency.rs (11 harnesses); targeted fuzz harness deferred to the cep_hunt infrastructure (ticket CEP-90), with Kani bounded proofs as the declared substitute within their bounds
 // CEP:TEST-DISTRIBUTION: 24 worst-case/adversarial (73%), 8 middle (24%), 1 happy (3%)
 // CEP:TEST-SCALING: Every new failure mode adds its regression matrix (standards 61.3, 50 tests per confirmed bug)
 // CEP:TEST-EVIDENCE: cargo test -p civ-pmm output recorded in verification/evidence/test-run.log

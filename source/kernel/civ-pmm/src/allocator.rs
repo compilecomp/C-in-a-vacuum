@@ -5,7 +5,7 @@
 // CEP:STATUS: complete
 // CEP:FAILURE: Every operation returns a typed error (PmmError) instead of panicking; failed operations leave state unchanged; no allocation; no I/O.
 // CEP:ASSUMES: Single-owner access (not Sync/Send); frame_count fits the backing store (validated in new); base_frame + frame_count does not overflow (validated in new, then immutable, relied on via debug assertion per Law 3).
-// CEP:COST: alloc O(1) amortized via rotating hint plus O(words) worst-case wrap; alloc_contiguous O(count/64) first-fit; free O(1); reserve O(len/64); all allocation-free.
+// CEP:COST: alloc O(words) worst case via the cyclic cursor with each word loaded at most once per call, O(1) when the hint lands on a free frame; alloc_contiguous O(count/64) fused first-fit; free O(1); reserve O(len/64); all allocation-free.
 // CEP:EVIDENCE: unit tests in source/kernel/civ-pmm/tests/allocator_tests.rs (33 scenarios, adversarial-dominant; free-page accounting authority is design.md 1.3 Algorithms); Kani proofs proof_alloc_exhaustion_and_uniqueness, proof_free_validates_untrusted_input, proof_contiguous_bounds_and_disjoint, proof_reserve_conflict_is_atomic, proof_bitmap_run_search_consistent, proof_bitmap_set_run_bounds, proof_invariant_popcount_matches_allocated.
 // CEP:SECURITY: All inputs untrusted (threat model TM-1, TM-2); free and reserve validate ownership before mutation; bounds checks are retained as required security cost (standards 23.7).
 
@@ -78,28 +78,26 @@ impl<'a> FrameAllocator<'a> {
 
     /// Allocates one free frame; the rotating hint reuses recent holes first.
     // CEP:ID: MEM-a02
-    // CEP:WHAT: Allocates a single physical frame via a rotating first-free scan.
-    // CEP:WHY: Single-frame allocation is the most frequently invoked allocator path in the current design (design.md 4.1; per-CPU caches arrive at hardware bring-up); the rotating hint makes freed holes O(1) to reuse instead of re-scanning from zero every time, and the wrap search keeps correctness when the hint region is full.
+    // CEP:WHAT: Allocates a single physical frame via a cyclic first-free scan anchored at the rotating hint.
+    // CEP:WHY: Single-frame allocation is the most frequently invoked allocator path in the current design (design.md 4.1; per-CPU caches arrive at hardware bring-up); the rotating hint makes freed holes O(1) to reuse instead of re-scanning from zero every time, and the cyclic scan keeps correctness when the hint region is full without re-loading any word (ticket CEP-11, closed at this increment).
     // CEP:STATUS: complete
-    // CEP:FAILURE: Returns Exhausted when no frame is free in either scan segment; the retained checked_add on frame-number reconstruction maps a proven-impossible window overflow to Overflow (23.7 retained security cost); state is unchanged on every error path.
-    // CEP:ASSUMES: base_frame + scan index arithmetic stays within the frame window validated at construction (checked_add retained at the reconstruction point); behavioral proof surface is Kani proof proof_alloc_exhaustion_and_uniqueness.
-    // CEP:COST: O(1) amortized (hint lands on a reusable hole), O(count/64) worst case when the post-hint region is full; no allocation.
-    // CEP:OPTIMAL: not-optimal
-    // CEP:OPTPROOF: within the non-wrap segment the implementation loads exactly the words between the hint and the answer (the per-call lower bound for that segment); one bit set plus one accounting update per success.
-    // CEP:OPTNOTE: after a failed hint segment the wrap re-scan re-loads words the first scan already loaded, so a known cheaper cyclic-cursor implementation exists; the flat bitmap keeps the proof surface small. Optimization tracked as ticket CEP-11. Benchmark receipt pending the CIV-4 hardware contract (ticket CEP-91).
-    // CEP:EVIDENCE: cargo test -p civ-pmm test_alloc_hint_wrap, test_alloc_exhaustion_exact; Kani proof proof_alloc_exhaustion_and_uniqueness.
+    // CEP:FAILURE: Returns Exhausted when no frame is free in the full cycle; the retained checked_add on frame-number reconstruction maps a proven-impossible window overflow to Overflow (23.7 retained security cost); state is unchanged on every error path.
+    // CEP:ASSUMES: base_frame + scan index arithmetic stays within the frame window validated at construction (checked_add retained at the reconstruction point); scan_hint < frame_count is a construction invariant, enforced here by debug assertion per Law 3; behavioral proof surface is Kani proof proof_alloc_exhaustion_and_uniqueness.
+    // CEP:COST: O(count/64) worst case with each word loaded at most once per call, O(1) when the hint lands on a free frame; no allocation.
+    // CEP:OPTIMAL: lower-bound optimal
+    // CEP:OPTPROOF: a hinted search over an in-bitmap structure must load every word between the hint and the answer in cyclic order at least once, and the cyclic scan loads each word at most once, so the per-call load count matches that lower bound; one bit set plus one accounting update per success. Constant-time paths require auxiliary free-list state outside the bitmap (per-CPU page caches, design.md 4.1), a structure change deferred to that increment, not a scan improvement. Benchmark receipt pending the CIV-4 hardware contract (ticket CEP-91).
+    // CEP:EVIDENCE: cargo test -p civ-pmm test_alloc_hint_wrap, test_alloc_exhaustion_exact, test_find_zero_cyclic_matches_two_segment; Kani proofs proof_alloc_exhaustion_and_uniqueness, proof_cyclic_scan_matches_two_segment.
     pub fn alloc(&mut self) -> Result<Frame, PmmError> {
-        let index = match self.bitmap.find_zero(self.scan_hint, self.frame_count)? {
+        debug_assert!(
+            self.scan_hint < self.frame_count,
+            "scan hint outside the frame window; construction invariant violated"
+        );
+        let index = match self
+            .bitmap
+            .find_zero_cyclic(self.scan_hint, self.frame_count)?
+        {
             Some(index) => index,
-            None => {
-                if self.scan_hint == 0 {
-                    return Err(PmmError::Exhausted);
-                }
-                match self.bitmap.find_zero(0, self.scan_hint)? {
-                    Some(index) => index,
-                    None => return Err(PmmError::Exhausted),
-                }
-            }
+            None => return Err(PmmError::Exhausted),
         };
         self.bitmap.set(index)?;
         self.allocated += 1;

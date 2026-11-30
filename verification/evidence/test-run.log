@@ -1,5 +1,5 @@
-   Compiling civ-capability v0.1.0 (/home/z/my-project/C-in-a-vacuum/source/kernel/civ-capability)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.15s
+   Compiling cep_lint v0.1.0 (/home/z/my-project/C-in-a-vacuum/tools/cep_lint)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.10s
      Running unittests src/lib.rs (target/debug/build/cep_lint/248b99d66dc6db99/out/cep_lint_config-248b99d66dc6db99)
 
 running 0 tests
@@ -26,8 +26,8 @@ test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
      Running tests/unit.rs (target/debug/build/cep_lint/4f60d712fc0a0a43/out/unit-4f60d712fc0a0a43)
 
 running 2 tests
-test json_parse_rejects_trailing ... ok
 test regex_subset_patterns_from_config_compile ... ok
+test json_parse_rejects_trailing ... ok
 
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
@@ -40,8 +40,8 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
      Running tests/capability_tests.rs (target/debug/build/civ-capability/2d2e2d6c29328f2d/out/capability_tests-2d2e2d6c29328f2d)
 
 running 26 tests
-test test_alloc_distinct_slots ... ok
 test test_alloc_returns_usable_handle ... ok
+test test_alloc_distinct_slots ... ok
 test test_allocated_count_consistency ... ok
 test test_capability_error_display ... ok
 test test_derive_attenuates ... ok
@@ -78,8 +78,8 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
      Running tests/allocator_tests.rs (target/debug/build/civ-pmm/d3595dc4dcfaa3b4/out/allocator_tests-d3595dc4dcfaa3b4)
 
 running 33 tests
-test test_alloc_contiguous_first_fit_layout ... ok
 test test_alloc_contiguous_after_fragmentation ... ok
+test test_alloc_contiguous_first_fit_layout ... ok
 test test_alloc_contiguous_full_capacity ... ok
 test test_alloc_contiguous_oversized_rejected ... ok
 test test_alloc_contiguous_rejects_after_exhaustion ... ok
@@ -87,8 +87,8 @@ test test_alloc_contiguous_zero_len_rejected ... ok
 test test_alloc_exhaustion_exact ... ok
 test test_alloc_free_roundtrip ... ok
 test test_alloc_hint_wrap ... ok
-test test_alloc_returns_disjoint_frames ... ok
 test test_bitmap_direct_out_of_bounds_rejected ... ok
+test test_alloc_returns_disjoint_frames ... ok
 test test_bitmap_find_zero_patterns ... ok
 test test_bitmap_out_of_bounds_rejected ... ok
 test test_boundary_first_and_last_frame ... ok
@@ -113,6 +113,16 @@ test test_reserve_range_then_alloc_skips ... ok
 test test_stats_consistency ... ok
 
 test result: ok. 33 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/bitmap_scan_tests.rs (target/debug/build/civ-pmm/09627e2f9f99a10b/out/bitmap_scan_tests-09627e2f9f99a10b)
+
+running 4 tests
+test test_alloc_cyclic_hint_reuses_freed_frame ... ok
+test test_find_zero_cyclic_rejects_degenerate_range ... ok
+test test_find_zero_cyclic_matches_two_segment ... ok
+test test_find_zero_run_fused_matches_reference ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
    Doc-tests cep_lint_config
 

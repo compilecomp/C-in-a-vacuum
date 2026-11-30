@@ -365,6 +365,46 @@
       "id": "CS-b02",
       "domain": "CS",
       "summary": "cep_lint run_docs_tree_rules"
+    },
+    {
+      "id": "MEM-a20",
+      "domain": "MEM",
+      "summary": "Bitmap::find_zero_cyclic"
+    },
+    {
+      "id": "MEM-a20h",
+      "domain": "MEM",
+      "summary": "proof_cyclic_scan_matches_two_segment"
+    },
+    {
+      "id": "MEM-a21h",
+      "domain": "MEM",
+      "summary": "proof_fused_run_matches_reference"
+    },
+    {
+      "id": "MEM-a22",
+      "domain": "MEM",
+      "summary": "test_find_zero_cyclic_matches_two_segment"
+    },
+    {
+      "id": "MEM-a23",
+      "domain": "MEM",
+      "summary": "test_find_zero_cyclic_rejects_degenerate_range"
+    },
+    {
+      "id": "MEM-a24",
+      "domain": "MEM",
+      "summary": "test_find_zero_run_fused_matches_reference"
+    },
+    {
+      "id": "MEM-a25",
+      "domain": "MEM",
+      "summary": "test_alloc_cyclic_hint_reuses_freed_frame"
+    },
+    {
+      "id": "CS-b03",
+      "domain": "CS",
+      "summary": "cep_lint run_doc_sync"
     }
   ]
 }

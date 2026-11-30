@@ -1,5 +1,5 @@
 // CEP:FILE: source/kernel/civ-pmm/src/proofs_consistency.rs
-// CEP:WHAT: Kani bounded model-checking harnesses for the bitmap and allocator consistency properties: run-search agreement with the independent run verifier, run-set bounds over symbolic lengths, and the transactionality of every fallible allocator operation.
+// CEP:WHAT: Kani bounded model-checking harnesses for the bitmap and allocator consistency properties: run-search agreement with the independent run verifier, run-set bounds over symbolic lengths, cyclic-scan agreement with the two-segment composition, fused-run agreement with a naive first-fit reference, and the transactionality of every fallible allocator operation.
 // CEP:WHY: design.md 4.5 memory-correctness obligations and CEP-SMT-01 transactionality must be discharged mechanically over symbolic inputs (standards 54.1 FV prime law); these harnesses are the consistency half of the civ-pmm proof surface, split from proofs.rs to honor the 62.5.1 line limits.
 // CEP:CLASS: FV-1
 // CEP:STATUS: complete
@@ -244,4 +244,99 @@ fn proof_operations_are_transactional() {
         let _ = second;
         step += 1;
     }
+}
+
+/// Harness: the cyclic first-free scan returns exactly the two-segment
+/// composition it replaced (find_zero(from, limit) or-else find_zero(0, from))
+/// over symbolic two-word bitmaps.
+///
+/// Property (repair equivalence, ticket CEP-11): for every two-word bitmap
+/// and every from < limit within capacity,
+/// find_zero_cyclic(from, limit) == find_zero(from, limit) | find_zero(0, from).
+///
+/// Model bound: two bitmap words (128 bits); from and limit symbolic within
+/// the two-word window.
+// CEP:ID: MEM-a20h
+// CEP:WHAT: Kani harness proving the cyclic first-free scan is observably equivalent to the two-segment composition over symbolic two-word bitmaps.
+// CEP:WHY: The cyclic scan replaced the allocator's hot allocation path; equivalence over symbolic words, hints, and limits pins the repair to the composition's exact observable contract (standards 61.1 acceptance for a hot-path change).
+// CEP:STATUS: complete
+// CEP:FAILURE: A violated property aborts cargo kani with a counterexample; a broken harness precondition panics the harness.
+// CEP:ASSUMES: Declared model bound (file header FV-REFINEMENT and verification/proof-registry.json).
+// CEP:COST: proof-time only; cfg(kani) excludes harnesses from all non-Kani builds.
+// CEP:EVIDENCE: cargo kani -p civ-pmm; results UNVERIFIED until a recorded run exists (status in verification/evidence/toolchain.json).
+#[kani::proof]
+#[kani::unwind(16)]
+fn proof_cyclic_scan_matches_two_segment() {
+    let word_a: u64 = kani::any();
+    let word_b: u64 = kani::any();
+    let from: u64 = kani::any();
+    let limit: u64 = kani::any();
+    kani::assume(from < limit && limit <= 128);
+    let mut backing = [word_a, word_b];
+    let bitmap = Bitmap::new(&mut backing);
+
+    let reference = bitmap
+        .find_zero(from, limit)
+        .expect("reference bounds are in range")
+        .or(bitmap
+            .find_zero(0, from)
+            .expect("reference bounds are in range"));
+    let cyclic = bitmap
+        .find_zero_cyclic(from, limit)
+        .expect("cyclic bounds are in range");
+    assert_eq!(
+        cyclic, reference,
+        "cyclic scan diverged from the composition"
+    );
+}
+
+/// Harness: the fused run search returns the lowest origin hosting the run,
+/// agreeing with a naive first-fit reference over symbolic single-word
+/// bitmaps.
+///
+/// Property (repair equivalence, ticket CEP-12): for every single-word
+/// bitmap and every from <= limit, run_len in 1..=64, find_zero_run(from,
+/// run_len, limit) equals the lowest origin in [from, limit - run_len] whose
+/// run_is_zero verification passes.
+///
+/// Model bound: one bitmap word (64 bits); run length 1..=64; window within
+/// the word; multi-word windows are covered by the adversarial unit matrix
+/// and the declared single-word Kani bound is the refinement gap.
+// CEP:ID: MEM-a21h
+// CEP:WHAT: Kani harness proving the fused run search agrees with a naive first-fit reference over symbolic single-word bitmaps.
+// CEP:WHY: The fused scan replaced the verify-then-restart composition as the contiguous allocation path; agreement with the naive reference over symbolic words pins the lowest-origin contract (standards 61.1 acceptance for a hot-path change).
+// CEP:STATUS: complete
+// CEP:FAILURE: A violated property aborts cargo kani with a counterexample; a broken harness precondition panics the harness.
+// CEP:ASSUMES: Declared model bound (file header FV-REFINEMENT and verification/proof-registry.json).
+// CEP:COST: proof-time only; cfg(kani) excludes harnesses from all non-Kani builds.
+// CEP:EVIDENCE: cargo kani -p civ-pmm; results UNVERIFIED until a recorded run exists (status in verification/evidence/toolchain.json).
+#[kani::proof]
+#[kani::unwind(72)]
+fn proof_fused_run_matches_reference() {
+    let word: u64 = kani::any();
+    let from: u64 = kani::any();
+    let run_len: u64 = kani::any();
+    let limit: u64 = kani::any();
+    kani::assume(from <= limit && limit <= 64);
+    kani::assume(run_len >= 1 && run_len <= 64);
+    let mut backing = [word];
+    let bitmap = Bitmap::new(&mut backing);
+
+    // Naive first-fit reference using the independent run verifier.
+    let mut reference = None;
+    let mut origin = from;
+    while origin + run_len <= limit {
+        if bitmap
+            .run_is_zero(origin, run_len)
+            .expect("reference bounds are in range")
+        {
+            reference = Some(origin);
+            break;
+        }
+        origin += 1;
+    }
+    let fused = bitmap
+        .find_zero_run(from, run_len, limit)
+        .expect("fused bounds are in range");
+    assert_eq!(fused, reference, "fused scan diverged from the reference");
 }

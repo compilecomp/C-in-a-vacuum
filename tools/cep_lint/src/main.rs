@@ -122,6 +122,7 @@ fn run(args: &[String]) -> Result<ExitCode, LintError> {
     }
 }
 
+// CEP:ID: CS-b03
 // CEP:WHAT: Executes the DOC-SYNC gate only: bidirectional configuration/standards agreement and the version contract.
 // CEP:WHY: The CI DOC-SYNC live gate must check exactly the DOC-SYNC rule; passing a scan target instead would judge first-party files with rules that do not apply to them and hide the gate's own result.
 // CEP:STATUS: complete
