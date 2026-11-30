@@ -1,6 +1,6 @@
 // CEP:FILE: tools/cep_lint/src/checks_doc.rs
-// CEP:WHAT: The document-agreement and security-probe check primitives: DOC-SYNC, file topology, Rosetta registry/tiers/inquisition, secret probing, unsafe documentation, and name validation.
-// CEP:WHY: Standards 50 requires one mechanism per primitive; these checks span multiple files or documents and are split from the per-file comment and token checks to honor the 62.5.1 line limits.
+// CEP:WHAT: The document-agreement and security-probe check primitives: DOC-SYNC, file topology, Rosetta registry/tiers/inquisition over source and the docs tree, secret probing, unsafe documentation, and name validation.
+// CEP:WHY: Standards 50 requires one mechanism per primitive, dispatched on every scan (50.3 dispatch contract); these checks span multiple files or documents and are split from the per-file comment and token checks to honor the 62.5.1 line limits.
 // CEP:CLASS: CEP-2
 // CEP:STATUS: complete
 // CEP:FAILURE: Unreadable documents produce coded bootstrap diagnostics; findings carry severity, rule, file, line, and message.
@@ -16,6 +16,7 @@ use crate::function;
 use crate::regexlite;
 use cep_lint_config::config::Json as ConfigJson;
 use cep_lint_config::config::{Json, LintConfig};
+use cep_lint_config::report::Finding;
 use cep_lint_config::scan::Line;
 
 // Local helpers mirroring the checks.rs option accessors; the config type is
@@ -83,6 +84,92 @@ pub(crate) fn file_class(lines: &[Line]) -> Option<String> {
     None
 }
 
+// CEP:WHAT: Reads the Rosetta docs-tree prefix from the DOC-FILE rule options.
+// CEP:WHY: The tiers and inquisition rules scope themselves to the registered docs tree (68.3, 68.4); reading the prefix from the configuration keeps the tree location data-driven instead of hardcoded in every primitive.
+// CEP:STATUS: complete
+// CEP:FAILURE: none; falls back to the registered default when the rule or option is absent.
+// CEP:ASSUMES: The DOC-FILE rule is configured with a docs_prefix option.
+// CEP:COST: O(1) map lookup.
+// CEP:EVIDENCE: cep_lint --self-test (doc-tiers and doc-inquisition scenarios); the live docs-tree gate on every scan.
+fn docs_prefix(config: &LintConfig) -> String {
+    option_str(config, "CEP-LINT-DOC-FILE", "docs_prefix")
+        .unwrap_or_else(|| "docs/functions".to_string())
+}
+
+// CEP:WHAT: Reports whether one path lies under the Rosetta docs tree (real or mirrored, as in the self-test fixtures).
+// CEP:WHY: The docs-tree rules must scope themselves to the registered tree; mirrored fixture trees under tools/cep_lint/tests keep the same relative shape so the same primitive is testable without writing fixtures into the registered tree.
+// CEP:STATUS: complete
+// CEP:FAILURE: none; total predicate over paths.
+// CEP:ASSUMES: The prefix is a repository-policy path fragment, not attacker data; a mid-path occurrence of the fragment denotes a mirrored docs tree.
+// CEP:COST: O(prefix length) per path.
+// CEP:EVIDENCE: cep_lint --self-test (doc-tiers and doc-inquisition scenarios).
+fn is_docs_path(path: &str, prefix: &str) -> bool {
+    path.starts_with(prefix) || path.contains(&format!("/{prefix}"))
+}
+
+// CEP:ID: CS-b02
+// CEP:WHAT: Runs the Rosetta tiers and inquisition rules over every Markdown file under the configured docs tree.
+// CEP:WHY: 68.3 and 68.4 scope those rules to the docs tree, which is not part of the first-party scan targets; one tree pass per scan dispatches both rules over every documented function (50.3 dispatch contract).
+// CEP:STATUS: complete
+// CEP:FAILURE: An unreadable docs tree yields a severity-1 bootstrap finding rather than aborting the remaining scan.
+// CEP:ASSUMES: Runs from the repository root so the docs prefix resolves; Markdown files are UTF-8.
+// CEP:COST: O(docs-tree files * lines * rules); deterministic sorted traversal.
+// CEP:EVIDENCE: cep_lint --self-test (doc-tiers and doc-inquisition scenarios); the live gate over docs/functions on every scan.
+pub(crate) fn run_docs_tree_rules(config: &LintConfig, findings: &mut Vec<Finding>) {
+    let prefix = docs_prefix(config);
+    let globs = vec!["*.md".to_string()];
+    let files = match cep_lint_config::scan::collect_files(&prefix, &globs) {
+        Ok(files) => files,
+        Err(err) => {
+            findings.push(Finding {
+                severity: 1,
+                rule: "CEP-LINT-BOOT".to_string(),
+                file: prefix.clone(),
+                line: 0,
+                message: err,
+            });
+            return;
+        }
+    };
+    for file in files {
+        let text = match std::fs::read_to_string(&file) {
+            Ok(text) => text,
+            Err(err) => {
+                findings.push(Finding {
+                    severity: 1,
+                    rule: "CEP-LINT-BOOT".to_string(),
+                    file: file.clone(),
+                    line: 0,
+                    message: format!("unreadable doc file: {err}"),
+                });
+                continue;
+            }
+        };
+        let lines = cep_lint_config::scan::lex(&text);
+        for (rule_name, rule) in &config.rules {
+            if rule.check != "rosetta_policy" {
+                continue;
+            }
+            if !matches!(rule.mode.as_str(), "tiers" | "inquisition") {
+                continue;
+            }
+            let severity = rule.severity;
+            let named = rule_name.to_string();
+            let target = file.clone();
+            let mut emit = |line: usize, message: String| {
+                findings.push(Finding {
+                    severity,
+                    rule: named.clone(),
+                    file: target.clone(),
+                    line,
+                    message,
+                });
+            };
+            run_one_doc_rule(config, rule_name, &file, &lines, &mut emit);
+        }
+    }
+}
+
 // CEP:ID: CS-a23
 // CEP:WHAT: Checks bidirectional DOC-SYNC between the configuration and the standards document plus the version contract.
 // CEP:WHY: 50.3 DOC-SYNC and Law 8: configured rules need headings, documented rules need configuration, and the Version line must equal standard.version.
@@ -90,7 +177,7 @@ pub(crate) fn file_class(lines: &[Line]) -> Option<String> {
 // CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
 // CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
 // CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
-// CEP:EVIDENCE: cep_lint --self-test (45 scenarios); self-lint gate over this source tree.
+// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree.
 pub(crate) fn capture_group(regex: &regexlite::Regex, line: &str, group: usize) -> Option<String> {
     // The subset matcher does not expose capture groups; DOC-SYNC needs the
     // rule name after the '### Rule ' prefix, which the heading pattern
@@ -202,7 +289,7 @@ pub(crate) fn check_doc_sync(
 // CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
 // CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
 // CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
-// CEP:EVIDENCE: cep_lint --self-test (45 scenarios); self-lint gate over this source tree.
+// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree.
 fn check_name_validation(
     config: &LintConfig,
     rule_name: &str,
@@ -266,7 +353,7 @@ fn check_name_validation(
 // CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
 // CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
 // CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
-// CEP:EVIDENCE: cep_lint --self-test (45 scenarios); self-lint gate over this source tree.
+// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree.
 // CEP:ID: CS-a37
 // CEP:WHAT: Checks file line limits by declared class and rejects junk-drawer names.
 // CEP:WHY: 62.5 and 50.3 ATOMIC-FILE: class-based line limits and the util/helper/misc/common ban.
@@ -274,7 +361,7 @@ fn check_name_validation(
 // CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
 // CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
 // CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
-// CEP:EVIDENCE: cep_lint --self-test (45 scenarios); self-lint gate over this source tree.
+// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree.
 fn check_file_topology(
     config: &LintConfig,
     rule_name: &str,
@@ -323,7 +410,7 @@ fn check_file_topology(
 // CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
 // CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
 // CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
-// CEP:EVIDENCE: cep_lint --self-test (45 scenarios); self-lint gate over this source tree.
+// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree.
 pub(crate) fn rosetta_ids(config: &LintConfig) -> Vec<(String, String)> {
     let registry_path = option_str(config, "CEP-LINT-DOC-FILE", "registry_path")
         .unwrap_or_else(|| "docs/registry.json".to_string());
@@ -352,7 +439,7 @@ pub(crate) fn rosetta_ids(config: &LintConfig) -> Vec<(String, String)> {
 // CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
 // CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
 // CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
-// CEP:EVIDENCE: cep_lint --self-test (45 scenarios); self-lint gate over this source tree.
+// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree.
 pub(crate) fn check_rosetta_registry(
     config: &LintConfig,
     rule_name: &str,
@@ -392,15 +479,16 @@ pub(crate) fn check_rosetta_registry(
 // CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
 // CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
 // CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
-// CEP:EVIDENCE: cep_lint --self-test (45 scenarios); self-lint gate over this source tree.
+// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree.
 fn check_rosetta_tiers(
     _config: &LintConfig,
     _rule_name: &str,
     lexed: &BTreeMap<String, Vec<Line>>,
     push: &mut dyn FnMut(usize, String),
 ) {
+    let prefix = docs_prefix(_config);
     for (path, lines) in lexed {
-        if !path.starts_with("docs/functions/") {
+        if !is_docs_path(path, &prefix) {
             continue;
         }
         let text_has = |needle: &str| lines.iter().any(|line| line.raw.contains(needle));
@@ -425,15 +513,16 @@ fn check_rosetta_tiers(
 // CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
 // CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
 // CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
-// CEP:EVIDENCE: cep_lint --self-test (45 scenarios); self-lint gate over this source tree.
+// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree.
 fn check_rosetta_inquisition(
     _config: &LintConfig,
     _rule_name: &str,
     lexed: &BTreeMap<String, Vec<Line>>,
     push: &mut dyn FnMut(usize, String),
 ) {
+    let prefix = docs_prefix(_config);
     for (path, lines) in lexed {
-        if !path.starts_with("docs/functions/") {
+        if !is_docs_path(path, &prefix) {
             continue;
         }
         if !lines
@@ -455,7 +544,7 @@ fn check_rosetta_inquisition(
 // CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
 // CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
 // CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
-// CEP:EVIDENCE: cep_lint --self-test (45 scenarios); self-lint gate over this source tree.
+// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree.
 fn check_secret_probe(
     config: &LintConfig,
     rule_name: &str,
@@ -501,7 +590,7 @@ fn check_secret_probe(
 // CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
 // CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
 // CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
-// CEP:EVIDENCE: cep_lint --self-test (45 scenarios); self-lint gate over this source tree.
+// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree.
 fn check_unsafe_doc(
     config: &LintConfig,
     rule_name: &str,
@@ -517,6 +606,10 @@ fn check_unsafe_doc(
         let uses_unsafe = lines
             .iter()
             .skip_while(|line| line.number < function.line)
+            // The definition line itself starts with the fn keyword; the
+            // body scan must begin after it, not on it, or every function
+            // scan terminates at its own declaration.
+            .skip(1)
             .take(40)
             .take_while(|line| {
                 // Until the next function definition.

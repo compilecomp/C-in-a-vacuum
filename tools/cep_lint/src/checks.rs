@@ -1,6 +1,6 @@
 // CEP:FILE: tools/cep_lint/src/checks.rs
-// CEP:WHAT: The check primitives implementing the 25 configured rules: file and function comment schemas, lexical policies, topology limits, Rosetta agreement, DOC-SYNC, secret probing, and unsafe documentation.
-// CEP:WHY: Standards 50 requires the engine to contain mechanism only while every threshold and pattern lives in the configuration; each primitive is the mechanism named in the config's check field.
+// CEP:WHAT: The check primitives implementing the 28 configured rules: file and function comment schemas, lexical policies, constant-return and topology limits, Rosetta agreement over source and the docs tree, DOC-SYNC, secret probing, and unsafe documentation; every primitive is dispatched on every real scan.
+// CEP:WHY: Standards 50 (50.3 dispatch contract) requires the engine to contain mechanism only while every threshold and pattern lives in the configuration, and requires every configured rule to run on every scan; each primitive is the mechanism named in the config's check field.
 // CEP:CLASS: CEP-2
 // CEP:STATUS: complete
 // CEP:FAILURE: A rule whose primitive cannot execute (bad regex, missing doc file) yields a bootstrap diagnostic; findings carry severity, rule, file, line, and message.
@@ -63,6 +63,9 @@ pub fn scan_targets(config: &LintConfig, raw: &Json, targets: &[String]) -> Vec<
     for (path, lines) in &lexed {
         run_file_rules(config, raw, path, lines, &lexed, &mut findings);
     }
+    // Doc-tree rules (Rosetta tiers and inquisition) run over the docs tree
+    // once per scan; the tree is not part of the first-party targets.
+    crate::checks_doc::run_docs_tree_rules(config, &mut findings);
     findings.sort_by(|a, b| {
         (&a.file, a.line, &a.rule, &a.message).cmp(&(&b.file, b.line, &b.rule, &b.message))
     });
@@ -171,7 +174,7 @@ fn option_str_array(config: &LintConfig, rule: &str, key: &str) -> Vec<String> {
 // CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
 // CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
 // CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
-// CEP:EVIDENCE: cep_lint --self-test (45 scenarios); self-lint gate over this source tree.
+// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree.
 fn run_scan_level_rules(config: &LintConfig, _raw: &Json, findings: &mut Vec<Finding>) {
     for (rule_name, rule) in &config.rules {
         let severity = rule.severity;
@@ -208,7 +211,7 @@ fn run_scan_level_rules(config: &LintConfig, _raw: &Json, findings: &mut Vec<Fin
 // CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
 // CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
 // CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
-// CEP:EVIDENCE: cep_lint --self-test (45 scenarios); self-lint gate over this source tree.
+// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree.
 fn run_file_rules(
     config: &LintConfig,
     raw: &Json,
@@ -219,7 +222,58 @@ fn run_file_rules(
 ) {
     for rule_name in config.rules.keys() {
         run_one_rule(config, raw, rule_name, path, lines, lexed, lexed, findings);
+        if let Some(rule) = config.rules.get(rule_name) {
+            if is_doc_scoped(rule) {
+                dispatch_doc_rule(config, rule_name, rule, path, lines, findings);
+            }
+        }
     }
+}
+
+// CEP:WHAT: Dispatches one doc-scoped rule over one file with the rule's severity bound.
+// CEP:WHY: 50.3 dispatch contract: the doc-scoped checks must run in real scans exactly as they run in the self-test path; the bound-severity wrapper is the single per-file dispatch body so run_file_rules stays under the DOC-ID statement threshold.
+// CEP:STATUS: complete
+// CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
+// CEP:ASSUMES: The rule's check is doc-scoped (is_doc_scoped); the caller has verified it.
+// CEP:COST: O(lines * rule) per dispatch.
+// CEP:EVIDENCE: cep_lint --self-test; the kernel and self-lint gates dispatch the doc-scoped rules on every scan.
+fn dispatch_doc_rule(
+    config: &LintConfig,
+    rule_name: &str,
+    rule: &cep_lint_config::config::Rule,
+    path: &str,
+    lines: &[Line],
+    findings: &mut Vec<Finding>,
+) {
+    let severity = rule.severity;
+    let named = rule_name.to_string();
+    let mut push = |line: usize, message: String| {
+        findings.push(Finding {
+            severity,
+            rule: named.clone(),
+            file: path.to_string(),
+            line,
+            message,
+        });
+    };
+    crate::checks_doc::run_one_doc_rule(config, rule_name, path, lines, &mut push);
+}
+
+// CEP:WHAT: Reports whether one configured rule's check is document-scoped (dispatched through the per-file document primitives).
+// CEP:WHY: 50.3 dispatch contract: the doc-scoped checks (file topology, name validation, secret probing, unsafe documentation) must run in real scans exactly as they run in the self-test path; one predicate keeps the two dispatch sites honest.
+// CEP:STATUS: complete
+// CEP:FAILURE: none; total predicate over the configured check names.
+// CEP:ASSUMES: The check names match the mechanisms in checks_doc.rs; a new doc-scoped check extends both sites.
+// CEP:COST: O(1) string comparisons per rule per file.
+// CEP:EVIDENCE: cep_lint --self-test; the kernel and self-lint gates dispatch these rules on every scan.
+fn is_doc_scoped(rule: &cep_lint_config::config::Rule) -> bool {
+    matches!(
+        rule.check.as_str(),
+        "file_topology_policy"
+            | "name_validation_regex"
+            | "secret_probe_policy"
+            | "unsafe_doc_policy"
+    )
 }
 
 // CEP:ID: CS-a18
@@ -229,7 +283,7 @@ fn run_file_rules(
 // CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
 // CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
 // CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
-// CEP:EVIDENCE: cep_lint --self-test (45 scenarios); self-lint gate over this source tree.
+// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree.
 #[allow(clippy::too_many_arguments)]
 fn run_one_rule(
     config: &LintConfig,
@@ -278,6 +332,9 @@ fn run_one_rule(
         ("function_policy", "stub_body") => {
             check_stub_body(config, rule_name, lines, &mut push);
         }
+        ("function_policy", "constant_return") => {
+            check_constant_return(config, rule_name, lines, &mut push);
+        }
         ("comment_regex", _) => {
             check_comment_regex(config, rule_name, lines, &mut push);
         }
@@ -303,6 +360,40 @@ fn run_one_rule(
             check_flat_code_regex(config, rule_name, lines, &mut push);
         }
         _ => {}
+    }
+}
+
+// CEP:WHAT: Flags single-line functions whose body is a bare boolean constant per the configured pattern (standards 14.5).
+// CEP:WHY: A function whose result is not computed from its inputs is a defect class of its own (14.5); the configured pattern is the mechanical form and the rule keeps the pattern in the configuration (Law 7 analog).
+// CEP:STATUS: complete
+// CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
+// CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
+// CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
+// CEP:EVIDENCE: cep_lint --self-test (constant-return scenarios); self-lint gate over this source tree.
+fn check_constant_return(
+    config: &LintConfig,
+    rule_name: &str,
+    lines: &[Line],
+    push: &mut dyn FnMut(usize, String),
+) {
+    let pattern = option_str(config, rule_name, "pattern").unwrap_or_default();
+    let regex = match regexlite::compile(&pattern) {
+        Ok(regex) => regex,
+        Err(err) => {
+            push(
+                0,
+                format!("CEP-LINT-BOOT-8: rule {rule_name} pattern: {err}"),
+            );
+            return;
+        }
+    };
+    for line in lines {
+        if regex.is_match(&line.code) {
+            push(
+                line.number,
+                "constant-return body: the result is not computed from inputs".to_string(),
+            );
+        }
     }
 }
 
@@ -347,7 +438,7 @@ pub(crate) fn file_class(lines: &[Line]) -> Option<String> {
 // CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
 // CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
 // CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
-// CEP:EVIDENCE: cep_lint --self-test (45 scenarios); self-lint gate over this source tree.
+// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree.
 fn check_file_header(
     config: &LintConfig,
     rule_name: &str,
@@ -404,7 +495,7 @@ fn check_file_header(
 // CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
 // CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
 // CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
-// CEP:EVIDENCE: cep_lint --self-test (45 scenarios); self-lint gate over this source tree.
+// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree.
 fn check_status_value(
     config: &LintConfig,
     rule_name: &str,
@@ -431,7 +522,7 @@ fn check_status_value(
 // CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
 // CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
 // CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
-// CEP:EVIDENCE: cep_lint --self-test (45 scenarios); self-lint gate over this source tree.
+// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree.
 fn check_stub_requirements(
     config: &LintConfig,
     rule_name: &str,
@@ -463,7 +554,7 @@ fn check_stub_requirements(
 // CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
 // CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
 // CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
-// CEP:EVIDENCE: cep_lint --self-test (45 scenarios); self-lint gate over this source tree.
+// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree.
 // CEP:ID: CS-a20
 // CEP:WHAT: Checks every nontrivial function for a complete CEP comment block.
 // CEP:WHY: 10.2: functions with at least min_body_statements need the seven-field block.
@@ -471,7 +562,7 @@ fn check_stub_requirements(
 // CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
 // CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
 // CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
-// CEP:EVIDENCE: cep_lint --self-test (45 scenarios); self-lint gate over this source tree.
+// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree.
 fn check_function_block(
     config: &LintConfig,
     rule_name: &str,
@@ -513,7 +604,7 @@ fn check_function_block(
 // CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
 // CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
 // CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
-// CEP:EVIDENCE: cep_lint --self-test (45 scenarios); self-lint gate over this source tree.
+// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree.
 fn check_function_id(
     config: &LintConfig,
     rule_name: &str,
@@ -556,7 +647,7 @@ fn check_function_id(
 // CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
 // CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
 // CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
-// CEP:EVIDENCE: cep_lint --self-test (45 scenarios); self-lint gate over this source tree.
+// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree.
 fn check_function_naming(
     config: &LintConfig,
     rule_name: &str,
@@ -593,7 +684,7 @@ fn check_function_naming(
 // CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
 // CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
 // CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
-// CEP:EVIDENCE: cep_lint --self-test (45 scenarios); self-lint gate over this source tree.
+// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree.
 fn check_stub_body(
     config: &LintConfig,
     rule_name: &str,
@@ -626,7 +717,7 @@ fn check_stub_body(
 // CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
 // CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
 // CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
-// CEP:EVIDENCE: cep_lint --self-test (45 scenarios); self-lint gate over this source tree.
+// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree.
 fn check_comment_regex(
     config: &LintConfig,
     rule_name: &str,
@@ -683,7 +774,7 @@ fn check_comment_regex(
 // CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
 // CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
 // CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
-// CEP:EVIDENCE: cep_lint --self-test (45 scenarios); self-lint gate over this source tree.
+// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree.
 fn check_string_regex(
     config: &LintConfig,
     rule_name: &str,
@@ -756,7 +847,7 @@ fn check_string_regex(
 // CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
 // CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
 // CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
-// CEP:EVIDENCE: cep_lint --self-test (45 scenarios); self-lint gate over this source tree.
+// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree.
 fn check_numeric_literals(
     config: &LintConfig,
     rule_name: &str,
@@ -804,7 +895,7 @@ fn check_numeric_literals(
 // CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
 // CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
 // CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
-// CEP:EVIDENCE: cep_lint --self-test (45 scenarios); self-lint gate over this source tree.
+// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree.
 fn check_macro_prefix(
     config: &LintConfig,
     rule_name: &str,
@@ -843,7 +934,7 @@ fn check_macro_prefix(
 // CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
 // CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
 // CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
-// CEP:EVIDENCE: cep_lint --self-test (45 scenarios); self-lint gate over this source tree.
+// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree.
 fn check_banned_tokens(
     config: &LintConfig,
     rule_name: &str,
@@ -876,7 +967,7 @@ fn check_banned_tokens(
 // CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
 // CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
 // CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
-// CEP:EVIDENCE: cep_lint --self-test (45 scenarios); self-lint gate over this source tree.
+// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree.
 fn check_flat_code_regex(
     config: &LintConfig,
     rule_name: &str,

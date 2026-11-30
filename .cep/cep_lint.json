@@ -1,7 +1,7 @@
 {
   "standard.version": "0.4",
   "tool.name": "cep_lint",
-  "tool.version": "0.4.0",
+  "tool.version": "0.5.0",
   "file_globs": [
     "*.rs"
   ],

@@ -69,7 +69,7 @@ pub fn extract(lines: &[crate::scan::Line]) -> Vec<Function> {
 // CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
 // CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
 // CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
-// CEP:EVIDENCE: cep_lint --self-test (45 scenarios); self-lint gate over this source tree.
+// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree.
 fn parse_fn_name(code: &str) -> Option<String> {
     let trimmed = code.trim_start();
     let rest = trimmed
@@ -99,7 +99,7 @@ fn parse_fn_name(code: &str) -> Option<String> {
 // CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
 // CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
 // CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
-// CEP:EVIDENCE: cep_lint --self-test (45 scenarios); self-lint gate over this source tree.
+// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree.
 fn collect_block(lines: &[crate::scan::Line], fn_index: usize) -> Vec<(usize, String)> {
     let mut j = fn_index;
     if j > 0 {
@@ -135,7 +135,7 @@ fn collect_block(lines: &[crate::scan::Line], fn_index: usize) -> Vec<(usize, St
 // CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
 // CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
 // CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
-// CEP:EVIDENCE: cep_lint --self-test (45 scenarios); self-lint gate over this source tree.
+// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree.
 fn count_body(lines: &[crate::scan::Line], fn_index: usize) -> (usize, bool, usize) {
     // Find the opening brace: same line or a later signature line.
     let mut depth = 0i64;
@@ -180,7 +180,7 @@ fn count_body(lines: &[crate::scan::Line], fn_index: usize) -> (usize, bool, usi
 // CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
 // CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
 // CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
-// CEP:EVIDENCE: cep_lint --self-test (45 scenarios); self-lint gate over this source tree.
+// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree.
 fn skip_body(lines: &[crate::scan::Line], fn_index: usize) -> usize {
     let mut depth = 0i64;
     let mut started = false;

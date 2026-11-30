@@ -19,7 +19,7 @@ use crate::rights::{Rights, RIGHT_GRANT};
 /// One capability slot: rights, target object, generation, and occupancy.
 ///
 /// The backing store is a caller-provided slice of these entries; the
-/// uninitialized value is [`SlotEntry::EMPTY`], and the table overwrites
+/// uninitialized value is [`SlotEntry::empty`], and the table overwrites
 /// every slot with it at construction so caller memory never surfaces as a
 /// phantom capability (crate invariant 4 analog of the frame allocator).
 // CEP:WHAT: One capability slot holding rights, target object, generation, and occupancy.

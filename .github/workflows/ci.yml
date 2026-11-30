@@ -41,7 +41,7 @@ jobs:
       - name: Tests (workspace, 64 scenarios)
         run: cargo test --workspace
 
-      - name: cep_lint self-test (45 scenarios)
+      - name: cep_lint self-test (48 scenarios)
         run: cargo run -p cep_lint -- --self-test
 
       - name: cep_lint self-lint gate
@@ -51,7 +51,7 @@ jobs:
         run: cargo run -p cep_lint -- source/
 
       - name: DOC-SYNC live gate
-        run: cargo run -p cep_lint -- .cep/cep_lint.json
+        run: cargo run -p cep_lint -- --doc-sync
 
       - name: Rustdoc (document-private-items)
         run: cargo doc --workspace --no-deps --document-private-items

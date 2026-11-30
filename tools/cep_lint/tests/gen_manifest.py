@@ -84,7 +84,7 @@ SCENARIOS = {
  "CEP-LINT-CONSTANT-RETURN": (
    HEADER.format(name="cr_violation.rs", rule="CONSTANT-RETURN", cls="CEP-1") + "fn always_true() -> bool { true }\n",
    HEADER.format(name="cr_compliant.rs", rule="CONSTANT-RETURN", cls="CEP-1") + "fn computed(value: bool) -> bool { value }\n",
-   0, 0, "CEP-1"),
+   1, 0, "CEP-1"),
  "CEP-LINT-NAMING-TYPE": (
    HEADER.format(name="nt_violation.rs", rule="NAMING-TYPE", cls="CEP-1") + "struct lower_case_type {\n    field: u64,\n}\n",
    HEADER.format(name="nt_compliant.rs", rule="NAMING-TYPE", cls="CEP-1") + "struct CompliantType {\n    field: u64,\n}\n",
@@ -102,9 +102,9 @@ SCENARIOS = {
    None,
    0, 0, "CEP-2"),
  "CEP-LINT-ATOMIC-FILE": (
-   None,  # file-size/junk-name rules need whole-file fixtures; live gate
+   None,  # junk-name arm handled by the dedicated writer branch (util_drawer fixture)
    None,
-   0, 0, "CEP-2"),
+   1, 0, "CEP-2"),
  "CEP-LINT-DOC-ID": (
    HEADER.format(name="di_violation.rs", rule="DOC-ID", cls="CEP-1") + "// CEP:WHAT: A long function without an ID.\n// CEP:WHY: Exercises the doc-id check.\n// CEP:STATUS: complete\n// CEP:FAILURE: none.\n// CEP:ASSUMES: none.\n// CEP:COST: offline.\n// CEP:EVIDENCE: self-test.\nfn long_function() {\n    let a = 0;\n    let b = 0;\n    let c = 0;\n    let d = 0;\n    let e = 0;\n    let f = 0;\n    let g = 0;\n    let h = 0;\n    let i = 0;\n    let j = 0;\n    let k = 0;\n}\n",
    HEADER.format(name="di_compliant.rs", rule="DOC-ID", cls="CEP-1") + "// CEP:ID: CS-z01\n// CEP:WHAT: A long function with an ID.\n// CEP:WHY: Exercises the doc-id check in its passing form.\n// CEP:STATUS: complete\n// CEP:FAILURE: none.\n// CEP:ASSUMES: none.\n// CEP:COST: offline.\n// CEP:EVIDENCE: self-test.\nfn long_function() {\n    let a = 0;\n    let b = 0;\n    let c = 0;\n    let d = 0;\n    let e = 0;\n    let f = 0;\n    let g = 0;\n    let h = 0;\n    let i = 0;\n    let j = 0;\n    let k = 0;\n}\n",
@@ -114,21 +114,21 @@ SCENARIOS = {
    None,
    0, 0, "CEP-2"),
  "CEP-LINT-DOC-TIERS": (
-   None,  # live doc-tree gate
+   None,  # mirrored docs-tree fixtures handled by the dedicated writer branch
    None,
-   0, 0, "CEP-2"),
+   1, 0, "CEP-2"),
  "CEP-LINT-DOC-INQUISITION": (
-   None,  # live doc-tree gate
+   None,  # mirrored docs-tree fixtures handled by the dedicated writer branch
    None,
-   0, 0, "CEP-2"),
+   1, 0, "CEP-2"),
  "CEP-LINT-SECRET-SCAN": (
    HEADER.format(name="ss_violation.rs", rule="SECRET-SCAN", cls="CEP-1") + "fn config() {\n    let api_key = \"sk-live-1234567890\";\n}\n",
    HEADER.format(name="ss_compliant.rs", rule="SECRET-SCAN", cls="CEP-1") + "fn config() {\n    let setting = \"public-value\";\n}\n",
    1, 0, "CEP-1"),
  "CEP-LINT-UNSAFE-DOC": (
-   HEADER.format(name="ud_violation.rs", rule="UNSAFE-DOC", cls="CEP-1") + "fn wrapper() {\n    let _ = 0;\n}\n",
-   HEADER.format(name="ud_compliant.rs", rule="UNSAFE-DOC", cls="CEP-1") + "fn wrapper() {\n    let _ = 0;\n}\n",
-   0, 0, "CEP-1"),
+   HEADER.format(name="ud_violation.rs", rule="UNSAFE-DOC", cls="CEP-1") + "// CEP:WHAT: An unsafe block without the documenting field.\n// CEP:WHY: Exercises the unsafe-doc check in its violating form.\n// CEP:STATUS: complete\n// CEP:FAILURE: none; fixture only.\n// CEP:ASSUMES: fixture only.\n// CEP:COST: offline; runtime cost irrelevant.\n// CEP:EVIDENCE: cep_lint --self-test scenario UNSAFE-DOC.\nfn masked_write() {\n    unsafe { let register = 1; }\n}\n",
+   HEADER.format(name="ud_compliant.rs", rule="UNSAFE-DOC", cls="CEP-1") + "// CEP:WHAT: An unsafe block with the documenting field.\n// CEP:WHY: Exercises the unsafe-doc check in its passing form.\n// CEP:STATUS: complete\n// CEP:FAILURE: none; fixture only.\n// CEP:ASSUMES: fixture only.\n// CEP:COST: offline; runtime cost irrelevant.\n// CEP:EVIDENCE: cep_lint --self-test scenario UNSAFE-DOC.\n// CEP:UNSAFE: the store writes a fixed MMIO register; the address is a hardware constant.\nfn masked_write() {\n    unsafe { let register = 1; }\n}\n",
+   1, 0, "CEP-1"),
 }
 
 def main():
@@ -138,6 +138,45 @@ def main():
     scenarios = []
     for rule, (violation, compliant, expected_v, expected_c, cls) in SCENARIOS.items():
         short = rule.replace("CEP-LINT-", "").lower()
+        if rule == "CEP-LINT-ATOMIC-FILE":
+            # Junk-drawer arm: the file NAME is the violation, so the fixture
+            # keeps a full compliant header and stays under every class limit.
+            fixtures_dir_rule = os.path.join(fixtures_dir, short)
+            os.makedirs(fixtures_dir_rule, exist_ok=True)
+            vpath = f"tools/cep_lint/tests/fixtures/{short}/util_drawer.rs"
+            cpath = f"tools/cep_lint/tests/fixtures/{short}/compliant.rs"
+            with open(os.path.join(root, vpath), 'w', encoding='utf-8') as handle:
+                handle.write(HEADER.format(name="atomic-file_util_drawer.rs", rule=short, cls="CEP-1") + "\nfn drawer_function() {\n    let value = 0;\n}\n")
+            with open(os.path.join(root, cpath), 'w', encoding='utf-8') as handle:
+                handle.write(HEADER.format(name="atomic-file_compliant.rs", rule=short, cls="CEP-1") + "\nfn scoped_function() {\n    let value = 0;\n}\n")
+            scenarios.append({"rule": rule, "fixture": vpath, "expected_findings": 1, "mode": "violating"})
+            scenarios.append({"rule": rule, "fixture": cpath, "expected_findings": 0, "mode": "compliant"})
+            continue
+        if rule in ("CEP-LINT-DOC-TIERS", "CEP-LINT-DOC-INQUISITION"):
+            # Mirrored docs-tree fixtures: the tiers and inquisition rules
+            # scope to any tree under the configured docs prefix, so the
+            # fixtures mirror it under their own directory.
+            fixtures_dir_rule = os.path.join(fixtures_dir, short, 'docs', 'functions', 'CS')
+            os.makedirs(fixtures_dir_rule, exist_ok=True)
+            tiers = "## Tier 1: Beginner\n\nDoc body.\n\n## Tier 2: Silicon Reality\n\nDoc body.\n"
+            inquisition = "## Silent Failure Checklist\n\n1. Fallbacks: none.\n"
+            # The tiers violation omits the Tier 1 heading while keeping
+            # Tier 2, so exactly one mandated heading is missing.
+            violating = f"# Fixture Function\n\nFunction ID: CS-z02 (domain CS)\n\n## Tier 2: Silicon Reality\n\nDoc body.\n"
+            if rule == "CEP-LINT-DOC-INQUISITION":
+                violating = f"# Fixture Function\n\nFunction ID: CS-z03 (domain CS)\n\n{tiers}\n\n## Omitted Section\n\nDoc body.\n"
+                compliant = f"# Fixture Function\n\nFunction ID: CS-z04 (domain CS)\n\n{tiers}\n\n{inquisition}"
+            else:
+                compliant = f"# Fixture Function\n\nFunction ID: CS-z05 (domain CS)\n\n{tiers}\n\n{inquisition}"
+            vpath = f"tools/cep_lint/tests/fixtures/{short}/docs/functions/CS/violation.md"
+            cpath = f"tools/cep_lint/tests/fixtures/{short}/docs/functions/CS/compliant.md"
+            with open(os.path.join(root, vpath), 'w', encoding='utf-8') as handle:
+                handle.write(violating)
+            with open(os.path.join(root, cpath), 'w', encoding='utf-8') as handle:
+                handle.write(compliant)
+            scenarios.append({"rule": rule, "fixture": vpath, "expected_findings": 1, "mode": "violating"})
+            scenarios.append({"rule": rule, "fixture": cpath, "expected_findings": 0, "mode": "compliant"})
+            continue
         if violation is None:
             # Live-gate rules: manifest carries zero-count smoke scenarios so
             # the gate still executes and passes.

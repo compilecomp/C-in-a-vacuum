@@ -60,7 +60,7 @@ pub fn lex(text: &str) -> Vec<Line> {
 // CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
 // CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
 // CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
-// CEP:EVIDENCE: cep_lint --self-test (45 scenarios); self-lint gate over this source tree.
+// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree.
 fn strip_line(raw: &str, in_block: bool) -> (String, bool, bool, String) {
     let mut code = String::new();
     let mut comment = String::new();
@@ -173,7 +173,7 @@ pub fn collect_files(target: &str, globs: &[String]) -> Result<Vec<String>, Stri
 // CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
 // CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
 // CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
-// CEP:EVIDENCE: cep_lint --self-test (45 scenarios); self-lint gate over this source tree.
+// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree.
 fn collect_dir(
     dir: &std::path::Path,
     globs: &[String],

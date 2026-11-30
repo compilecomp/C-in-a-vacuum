@@ -1,6 +1,6 @@
 // CEP:FILE: tools/cep_lint/src/main.rs
-// CEP:WHAT: CLI entry point for cep_lint: option parsing, exit-code contract, and invocation of the scan-report pipeline.
-// CEP:WHY: Standards 50.1 defines the invocation surface (--config/--self-test/--help/--version) and the exit-code contract (0 clean, 1 findings, 2 bootstrap, 3 usage); the binary is the only place that maps outcomes to process exit codes.
+// CEP:WHAT: CLI entry point for cep_lint: option parsing (scan, --self-test, --doc-sync), exit-code contract, and invocation of the scan-report pipeline.
+// CEP:WHY: Standards 50.1 defines the invocation surface (--config/--self-test/--doc-sync/--help/--version) and the exit-code contract (0 clean, 1 findings, 2 bootstrap, 3 usage); the binary is the only place that maps outcomes to process exit codes.
 // CEP:CLASS: CEP-2
 // CEP:STATUS: complete
 // CEP:FAILURE: Returns exit 3 on usage errors, exit 2 on bootstrap failures (unreadable/invalid configuration or manifest), exit 1 when findings at fail_on severities exist or a self-test scenario fails, exit 0 otherwise.
@@ -17,7 +17,7 @@ use cep_lint_config::{config, function, regexlite, report};
 
 use std::process::ExitCode;
 
-const VERSION_LINE: &str = "cep_lint 0.4.0 (CEP&CC 0.4)";
+const VERSION_LINE: &str = "cep_lint 0.5.0 (CEP&CC 0.4)";
 
 // CEP:WHAT: Parses options, dispatches to help, version, self-test, or the scan pipeline, and maps outcomes to process exit codes.
 // CEP:WHY: 50.1 invocation and exit-code contract.
@@ -25,7 +25,7 @@ const VERSION_LINE: &str = "cep_lint 0.4.0 (CEP&CC 0.4)";
 // CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
 // CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
 // CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
-// CEP:EVIDENCE: cep_lint --self-test (45 scenarios); self-lint gate over this source tree.
+// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree.
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     match run(&args) {
@@ -75,7 +75,7 @@ impl std::fmt::Display for LintError {
 // CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
 // CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
 // CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
-// CEP:EVIDENCE: cep_lint --self-test (45 scenarios); self-lint gate over this source tree.
+// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree.
 fn run(args: &[String]) -> Result<ExitCode, LintError> {
     for arg in args {
         match arg.as_str() {
@@ -91,9 +91,13 @@ fn run(args: &[String]) -> Result<ExitCode, LintError> {
         }
     }
     let self_test = args.iter().any(|arg| arg == "--self-test" || arg == "-t");
+    let doc_sync = args.iter().any(|arg| arg == "--doc-sync");
     let effective_config = config_from_args(args)?;
     if self_test {
         return run_self_test(&effective_config);
+    }
+    if doc_sync {
+        return run_doc_sync(&effective_config);
     }
     let targets: Vec<&String> = args.iter().filter(|arg| !arg.starts_with('-')).collect();
     if targets.is_empty() {
@@ -101,7 +105,10 @@ fn run(args: &[String]) -> Result<ExitCode, LintError> {
             "no files or directories given".to_string(),
         ));
     }
-    let (config, raw) = config::load(&effective_config).map_err(LintError::Bootstrap)?;
+    // Test binaries run from the package root; the gate paths must resolve
+    // identically from both contexts (see resolve_workspace_path).
+    let resolved_config = resolve_workspace_path(&effective_config);
+    let (config, raw) = config::load(&resolved_config).map_err(LintError::Bootstrap)?;
     let target_paths: Vec<String> = targets.iter().map(|target| (*target).clone()).collect();
     let findings = checks::scan_targets(&config, &raw, &target_paths);
     report::print_findings(&findings);
@@ -115,13 +122,49 @@ fn run(args: &[String]) -> Result<ExitCode, LintError> {
     }
 }
 
+// CEP:WHAT: Executes the DOC-SYNC gate only: bidirectional configuration/standards agreement and the version contract.
+// CEP:WHY: The CI DOC-SYNC live gate must check exactly the DOC-SYNC rule; passing a scan target instead would judge first-party files with rules that do not apply to them and hide the gate's own result.
+// CEP:STATUS: complete
+// CEP:FAILURE: Bootstrap failures exit 2; DOC-SYNC drift exits 1 with findings; a synced repository exits 0.
+// CEP:ASSUMES: Runs from the repository root so the configuration and standards document resolve.
+// CEP:COST: O(document lines + rules); deterministic.
+// CEP:EVIDENCE: cargo test -p cep_lint doc_sync_gate_passes; the CI DOC-SYNC live gate.
+fn run_doc_sync(effective_config: &str) -> Result<ExitCode, LintError> {
+    let resolved_config = resolve_workspace_path(effective_config);
+    let (config, _raw) = config::load(&resolved_config).map_err(LintError::Bootstrap)?;
+    let severity = config
+        .rules
+        .get("CEP-LINT-DOC-SYNC")
+        .map(|rule| rule.severity)
+        .unwrap_or(1);
+    let mut findings = Vec::new();
+    checks_doc::check_doc_sync(&config, "CEP-LINT-DOC-SYNC", &mut |line, message| {
+        findings.push(report::Finding {
+            severity,
+            rule: "CEP-LINT-DOC-SYNC".to_string(),
+            file: config.doc_path.clone(),
+            line,
+            message,
+        });
+    });
+    report::print_findings(&findings);
+    if findings
+        .iter()
+        .any(|finding| config.fail_on.contains(&finding.severity))
+    {
+        Ok(ExitCode::from(1))
+    } else {
+        Ok(ExitCode::SUCCESS)
+    }
+}
+
 // CEP:WHAT: Resolves the effective configuration path from flags, environment, or the default.
 // CEP:WHY: 50.1: --config, -c, CEP_LINT_CONFIG, then .cep/cep_lint.json.
 // CEP:STATUS: complete
 // CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
 // CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
 // CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
-// CEP:EVIDENCE: cep_lint --self-test (45 scenarios); self-lint gate over this source tree.
+// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree.
 fn config_from_args(args: &[String]) -> Result<String, LintError> {
     let mut index = 0;
     while index < args.len() {
@@ -151,13 +194,14 @@ fn config_from_args(args: &[String]) -> Result<String, LintError> {
 // CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
 // CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
 // CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
-// CEP:EVIDENCE: cep_lint --self-test (45 scenarios); self-lint gate over this source tree.
+// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree.
 fn print_help() {
     println!(
         "Usage: cep_lint [options] <files or directories>\n\
          Options:\n\
          \x20 --config, -c <path>  lint configuration JSON (default .cep/cep_lint.json, env CEP_LINT_CONFIG)\n\
          \x20 --self-test, -t      run the self-test manifest and exit\n\
+         \x20 --doc-sync           run the DOC-SYNC live gate only and exit\n\
          \x20 --help, -h           show this help\n\
          \x20 --version, -v        print tool and standard versions\n\
          Exit codes: 0 no failing findings; 1 findings or failed self-test;\n\
@@ -172,7 +216,7 @@ fn print_help() {
 // CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
 // CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
 // CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
-// CEP:EVIDENCE: cep_lint --self-test (45 scenarios); self-lint gate over this source tree.
+// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree.
 /// Resolves a workspace-relative path: CWD first, then the package parent.
 // CEP:WHAT: Resolves workspace-relative paths for test and CLI invocations.
 // CEP:WHY: cargo test binaries run from the package root; the gate paths must resolve identically from both contexts.

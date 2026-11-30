@@ -53,6 +53,8 @@ pub mod frame;
 
 #[cfg(kani)]
 mod proofs;
+#[cfg(kani)]
+mod proofs_consistency;
 
 pub use allocator::FrameAllocator;
 pub use bitmap::Bitmap;

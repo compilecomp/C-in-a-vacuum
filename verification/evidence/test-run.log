@@ -1,4 +1,5 @@
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s
+   Compiling civ-capability v0.1.0 (/home/z/my-project/C-in-a-vacuum/source/kernel/civ-capability)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.15s
      Running unittests src/lib.rs (target/debug/build/cep_lint/248b99d66dc6db99/out/cep_lint_config-248b99d66dc6db99)
 
 running 0 tests
@@ -13,18 +14,20 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
      Running tests/integration.rs (target/debug/build/cep_lint/b1de931a966752e6/out/integration-b1de931a966752e6)
 
-running 3 tests
+running 5 tests
 test doc_sync_live_gate_passes ... ok
 test exit_code_contract ... ok
+test doc_sync_mode_exits_clean_on_synced_repository ... ok
+test real_scans_dispatch_the_doc_scoped_rules ... ok
 test self_test_gate_passes ... ok
 
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
 
      Running tests/unit.rs (target/debug/build/cep_lint/4f60d712fc0a0a43/out/unit-4f60d712fc0a0a43)
 
 running 2 tests
-test regex_subset_patterns_from_config_compile ... ok
 test json_parse_rejects_trailing ... ok
+test regex_subset_patterns_from_config_compile ... ok
 
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
@@ -37,10 +40,10 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
      Running tests/capability_tests.rs (target/debug/build/civ-capability/2d2e2d6c29328f2d/out/capability_tests-2d2e2d6c29328f2d)
 
 running 26 tests
-test test_alloc_returns_usable_handle ... ok
 test test_alloc_distinct_slots ... ok
-test test_capability_error_display ... ok
+test test_alloc_returns_usable_handle ... ok
 test test_allocated_count_consistency ... ok
+test test_capability_error_display ... ok
 test test_derive_attenuates ... ok
 test test_derive_empty_rights_legal ... ok
 test test_derive_invalid_parent_fails_closed ... ok
@@ -82,8 +85,8 @@ test test_alloc_contiguous_oversized_rejected ... ok
 test test_alloc_contiguous_rejects_after_exhaustion ... ok
 test test_alloc_contiguous_zero_len_rejected ... ok
 test test_alloc_exhaustion_exact ... ok
-test test_alloc_hint_wrap ... ok
 test test_alloc_free_roundtrip ... ok
+test test_alloc_hint_wrap ... ok
 test test_alloc_returns_disjoint_frames ... ok
 test test_bitmap_direct_out_of_bounds_rejected ... ok
 test test_bitmap_find_zero_patterns ... ok

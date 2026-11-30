@@ -161,7 +161,7 @@
     {
       "rule": "CEP-LINT-CONSTANT-RETURN",
       "fixture": "tools/cep_lint/tests/fixtures/constant-return/violation.rs",
-      "expected_findings": 0,
+      "expected_findings": 1,
       "mode": "violating"
     },
     {
@@ -214,9 +214,15 @@
     },
     {
       "rule": "CEP-LINT-ATOMIC-FILE",
+      "fixture": "tools/cep_lint/tests/fixtures/atomic-file/util_drawer.rs",
+      "expected_findings": 1,
+      "mode": "violating"
+    },
+    {
+      "rule": "CEP-LINT-ATOMIC-FILE",
       "fixture": "tools/cep_lint/tests/fixtures/atomic-file/compliant.rs",
       "expected_findings": 0,
-      "mode": "live-gate-smoke"
+      "mode": "compliant"
     },
     {
       "rule": "CEP-LINT-DOC-ID",
@@ -238,15 +244,27 @@
     },
     {
       "rule": "CEP-LINT-DOC-TIERS",
-      "fixture": "tools/cep_lint/tests/fixtures/doc-tiers/compliant.rs",
+      "fixture": "tools/cep_lint/tests/fixtures/doc-tiers/docs/functions/CS/violation.md",
+      "expected_findings": 1,
+      "mode": "violating"
+    },
+    {
+      "rule": "CEP-LINT-DOC-TIERS",
+      "fixture": "tools/cep_lint/tests/fixtures/doc-tiers/docs/functions/CS/compliant.md",
       "expected_findings": 0,
-      "mode": "live-gate-smoke"
+      "mode": "compliant"
     },
     {
       "rule": "CEP-LINT-DOC-INQUISITION",
-      "fixture": "tools/cep_lint/tests/fixtures/doc-inquisition/compliant.rs",
+      "fixture": "tools/cep_lint/tests/fixtures/doc-inquisition/docs/functions/CS/violation.md",
+      "expected_findings": 1,
+      "mode": "violating"
+    },
+    {
+      "rule": "CEP-LINT-DOC-INQUISITION",
+      "fixture": "tools/cep_lint/tests/fixtures/doc-inquisition/docs/functions/CS/compliant.md",
       "expected_findings": 0,
-      "mode": "live-gate-smoke"
+      "mode": "compliant"
     },
     {
       "rule": "CEP-LINT-SECRET-SCAN",
@@ -263,7 +281,7 @@
     {
       "rule": "CEP-LINT-UNSAFE-DOC",
       "fixture": "tools/cep_lint/tests/fixtures/unsafe-doc/violation.rs",
-      "expected_findings": 0,
+      "expected_findings": 1,
       "mode": "violating"
     },
     {

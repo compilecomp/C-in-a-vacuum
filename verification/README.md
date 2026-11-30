@@ -47,7 +47,13 @@ section 2, critical limitation.
 2. Run proofs: `cargo kani --workspace` (harness list per crate in proof-registry.json).
 3. Run tests: `cargo test --workspace`.
 4. Run clippy: `cargo clippy --workspace --all-targets -- -D warnings`.
-5. Record tool versions into verification/evidence/toolchain.json before regenerating
+5. Run the lint gates: `cargo run -p cep_lint -- --self-test` (48 scenarios),
+   `cargo run -p cep_lint -- --doc-sync` (the DOC-SYNC live gate mode),
+   `cargo run -p cep_lint -- tools/cep_lint/src` (self-lint),
+   `cargo run -p cep_lint -- source/` (kernel scan). All 28 configured rules
+   dispatch on every scan (standards 50.3); the Rosetta tiers and inquisition
+   rules run over the docs tree inside each scan.
+6. Record tool versions into verification/evidence/toolchain.json before regenerating
    evidence; evidence without a tool version is invalid (proof registry contract).
 
 ## CEP-SMT-01 adoption

@@ -1,7 +1,7 @@
-// CEP:FILE: fixtures/doc-inquisition_live.rs
+// CEP:FILE: fixtures/atomic-file_util_drawer.rs
 // CEP:WHAT: Self-test fixture for a configured rule scenario.
 // CEP:WHY: The gate requires one violating and one compliant scenario per rule; this fixture is that scenario.
-// CEP:CLASS: CEP-2
+// CEP:CLASS: CEP-1
 // CEP:STATUS: complete
 // CEP:FAILURE: none; fixture only.
 // CEP:ASSUMES: fixture only.
@@ -9,6 +9,6 @@
 // CEP:EVIDENCE: cep_lint --self-test scenario.
 // CEP:SECURITY: fixture contains no secrets.
 
-fn live_gate_placeholder() {
+fn drawer_function() {
     let value = 0;
 }

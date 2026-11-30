@@ -9,6 +9,14 @@
 // CEP:EVIDENCE: cep_lint --self-test scenario.
 // CEP:SECURITY: fixture contains no secrets.
 
-fn wrapper() {
-    let _ = 0;
+// CEP:WHAT: An unsafe block with the documenting field.
+// CEP:WHY: Exercises the unsafe-doc check in its passing form.
+// CEP:STATUS: complete
+// CEP:FAILURE: none; fixture only.
+// CEP:ASSUMES: fixture only.
+// CEP:COST: offline; runtime cost irrelevant.
+// CEP:EVIDENCE: cep_lint --self-test scenario UNSAFE-DOC.
+// CEP:UNSAFE: the store writes a fixed MMIO register; the address is a hardware constant.
+fn masked_write() {
+    unsafe { let register = 1; }
 }

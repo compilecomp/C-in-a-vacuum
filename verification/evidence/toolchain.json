@@ -1,18 +1,25 @@
 {
   "captured_at_commit": "pre-commit capture (this evidence ships in the same commit it describes)",
+  "recipe": "source_sha256 = sha256 over the sha256sum of every git-tracked file under source/ and tools/ in sorted path order (git ls-files source/ tools/ | sort | xargs sha256sum | sha256sum), computed after staging",
   "toolchain": [
     "rustc 1.100.0 (0ef1bc386 2026-11-09)",
     "cargo 1.100.0 (3acc79c0c 2026-11-05)",
     "clippy 0.1.100 (0ef1bc3860 2026-11-09)",
-    "unavailable-at-capture-time"
+    "rustfmt 1.100.0 (0ef1bc386 2026-11-09)",
+    "cep_lint 0.5.0 (CEP&CC 0.4)"
   ],
   "kani": {
-    "status": "installer in progress at capture time; proofs marked UNVERIFIED until a recorded run exists"
+    "status": "install attempted at this increment; proofs marked UNVERIFIED until a recorded run exists (ticket CIV-1)"
   },
-  "source_sha256": "0015bd8c7dd729da73ff967f4e829e6fcbfcfffbde36ac6fc162be852441b6da",
+  "source_sha256": "2936e852ec673b865825b4e6c2fbf863004d12d991a62be5fc600fae13b5c9ad",
   "commands": [
-    "cargo test -p civ-pmm",
-    "cargo clippy -p civ-pmm --all-targets -- -D warnings",
-    "cargo doc -p civ-pmm --no-deps --document-private-items"
+    "cargo test --workspace",
+    "cargo clippy --workspace --all-targets -- -D warnings",
+    "cargo doc --workspace --no-deps --document-private-items",
+    "cargo fmt --all --check",
+    "cargo run -p cep_lint -- --self-test",
+    "cargo run -p cep_lint -- --doc-sync",
+    "cargo run -p cep_lint -- tools/cep_lint/src",
+    "cargo run -p cep_lint -- source/"
   ]
 }
