@@ -1,4 +1,4 @@
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
      Running unittests src/lib.rs (target/debug/build/cep_lint/248b99d66dc6db99/out/cep_lint_config-248b99d66dc6db99)
 
 running 0 tests
@@ -14,21 +14,21 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
      Running tests/integration.rs (target/debug/build/cep_lint/b1de931a966752e6/out/integration-b1de931a966752e6)
 
 running 5 tests
+test doc_sync_mode_exits_clean_on_synced_repository ... ok
 test doc_sync_live_gate_passes ... ok
 test exit_code_contract ... ok
-test doc_sync_mode_exits_clean_on_synced_repository ... ok
 test real_scans_dispatch_the_doc_scoped_rules ... ok
 test self_test_gate_passes ... ok
 
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
 
      Running tests/unit.rs (target/debug/build/cep_lint/4f60d712fc0a0a43/out/unit-4f60d712fc0a0a43)
 
 running 2 tests
-test regex_subset_patterns_from_config_compile ... ok
 test json_parse_rejects_trailing ... ok
+test regex_subset_patterns_from_config_compile ... ok
 
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 
      Running unittests src/lib.rs (target/debug/build/civ-capability/08a2cea3508debbf/out/civ_capability-08a2cea3508debbf)
 
@@ -42,42 +42,42 @@ running 26 tests
 test test_alloc_distinct_slots ... ok
 test test_alloc_returns_usable_handle ... ok
 test test_allocated_count_consistency ... ok
-test test_derive_attenuates ... ok
 test test_capability_error_display ... ok
 test test_derive_empty_rights_legal ... ok
+test test_derive_attenuates ... ok
+test test_derive_full_space_never_escalates ... ok
 test test_derive_invalid_parent_fails_closed ... ok
 test test_derive_refuses_escalation ... ok
-test test_derive_requires_grant_right ... ok
 test test_derive_state_unchanged_on_error ... ok
-test test_forged_generation_fails ... ok
+test test_derive_requires_grant_right ... ok
 test test_full_lifecycle ... ok
+test test_forged_generation_fails ... ok
 test test_handle_high_bits_forgery ... ok
 test test_handle_roundtrip_encoding ... ok
 test test_lookup_fail_closed ... ok
 test test_revoke_closes_access ... ok
 test test_revoke_state_unchanged_on_error ... ok
-test test_rights_display_names_held_rights ... ok
 test test_rights_from_raw_roundtrip ... ok
+test test_rights_display_names_held_rights ... ok
 test test_rights_named_bits_distinct ... ok
 test test_rights_none_attenuation_legal ... ok
-test test_derive_full_space_never_escalates ... ok
-test test_stale_handle_fails_closed ... ok
 test test_table_exhaustion_exact ... ok
+test test_stale_handle_fails_closed ... ok
 test test_table_initializes_backing ... ok
 test test_table_rejects_empty_backing ... ok
 
-test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
 
      Running tests/cascade_tests.rs (target/debug/build/civ-capability/2e9e856e0ed23010/out/cascade_tests-2e9e856e0ed23010)
 
 running 5 tests
 test test_cascade_siblings_survive ... ok
-test test_cascade_invalidates_descendants ... ok
 test test_free_list_lifo_reuse ... ok
+test test_cascade_invalidates_descendants ... ok
 test test_subtree_rejects_small_worklist ... ok
 test test_subtree_state_unchanged_on_error ... ok
 
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 
      Running unittests src/lib.rs (target/debug/build/civ-pmm/344cd94f9b4ce9e8/out/civ_pmm-344cd94f9b4ce9e8)
 
@@ -88,19 +88,19 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
      Running tests/allocator_tests.rs (target/debug/build/civ-pmm/d3595dc4dcfaa3b4/out/allocator_tests-d3595dc4dcfaa3b4)
 
 running 33 tests
-test test_alloc_contiguous_after_fragmentation ... ok
 test test_alloc_contiguous_first_fit_layout ... ok
+test test_alloc_contiguous_after_fragmentation ... ok
 test test_alloc_contiguous_full_capacity ... ok
 test test_alloc_contiguous_oversized_rejected ... ok
 test test_alloc_contiguous_rejects_after_exhaustion ... ok
 test test_alloc_contiguous_zero_len_rejected ... ok
 test test_alloc_exhaustion_exact ... ok
-test test_alloc_free_roundtrip ... ok
 test test_alloc_hint_wrap ... ok
-test test_bitmap_direct_out_of_bounds_rejected ... ok
+test test_alloc_free_roundtrip ... ok
 test test_alloc_returns_disjoint_frames ... ok
-test test_bitmap_find_zero_patterns ... ok
+test test_bitmap_direct_out_of_bounds_rejected ... ok
 test test_bitmap_out_of_bounds_rejected ... ok
+test test_bitmap_find_zero_patterns ... ok
 test test_boundary_first_and_last_frame ... ok
 test test_double_free_rejected ... ok
 test test_error_display_stable_and_nonempty ... ok
@@ -108,11 +108,11 @@ test test_frame_address_overflow_rejected ... ok
 test test_frame_address_roundtrip ... ok
 test test_frame_range_contains ... ok
 test test_frame_range_inverted_rejected ... ok
-test test_free_never_allocated_rejected ... ok
 test test_free_out_of_range_rejected ... ok
+test test_free_never_allocated_rejected ... ok
 test test_free_then_realloc_returns_same_frame ... ok
-test test_new_accepts_exact_bitmap_fit ... ok
 test test_new_rejects_overflow_base ... ok
+test test_new_accepts_exact_bitmap_fit ... ok
 test test_new_rejects_unaligned_base ... ok
 test test_new_rejects_undersized_bitmap ... ok
 test test_new_rejects_zero_frames ... ok
@@ -122,17 +122,17 @@ test test_reserve_range_out_of_window_rejected ... ok
 test test_reserve_range_then_alloc_skips ... ok
 test test_stats_consistency ... ok
 
-test result: ok. 33 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 33 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
 
      Running tests/bitmap_scan_tests.rs (target/debug/build/civ-pmm/09627e2f9f99a10b/out/bitmap_scan_tests-09627e2f9f99a10b)
 
 running 4 tests
+test test_find_zero_cyclic_matches_two_segment ... ok
 test test_alloc_cyclic_hint_reuses_freed_frame ... ok
 test test_find_zero_cyclic_rejects_degenerate_range ... ok
-test test_find_zero_cyclic_matches_two_segment ... ok
 test test_find_zero_run_fused_matches_reference ... ok
 
-test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
 
      Running unittests src/lib.rs (target/debug/build/civ-proc/75cd36a1b882593e/out/civ_proc-75cd36a1b882593e)
 
@@ -143,10 +143,10 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
      Running tests/process_tests.rs (target/debug/build/civ-proc/5b5f3f3345361056/out/process_tests-5b5f3f3345361056)
 
 running 12 tests
-test test_create_returns_ready_pid ... ok
 test test_destroy_closes_pid ... ok
-test test_export_import_fail_closed ... ok
+test test_create_returns_ready_pid ... ok
 test test_forged_pid_fails_closed ... ok
+test test_export_import_fail_closed ... ok
 test test_free_list_lifo_reuse ... ok
 test test_full_lifecycle_walk ... ok
 test test_pid_roundtrip_encoding ... ok
@@ -156,7 +156,7 @@ test test_stats_consistency ... ok
 test test_table_initializes_backing ... ok
 test test_table_rejects_invalid_backing ... ok
 
-test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 
    Doc-tests cep_lint_config
 

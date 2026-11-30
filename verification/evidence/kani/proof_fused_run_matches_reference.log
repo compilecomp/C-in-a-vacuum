@@ -1,0 +1,5 @@
+Checking harness proofs_consistency::proof_fused_run_matches_reference...
+CBMC failed
+VERIFICATION:- FAILED
+CBMC appears to have run out of memory. You may want to rerun your proof in an environment with additional memory or use stubbing to reduce the size of the code the verifier reasons about.
+Complete - 0 successfully verified harnesses, 1 failures, 1 total.

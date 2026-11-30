@@ -1,0 +1,5 @@
+Checking harness proofs::proof_free_validates_untrusted_input...
+SUMMARY:
+ ** 0 of 516 failed (15 unreachable)
+VERIFICATION:- SUCCESSFUL
+Complete - 1 successfully verified harnesses, 0 failures, 1 total.

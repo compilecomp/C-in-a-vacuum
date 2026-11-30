@@ -212,10 +212,10 @@ fn proof_operations_are_transactional() {
             0 => allocator
                 .free(Frame::new(PROOF_BASE_FRAME + (argument % count.max(1))))
                 .map(|_| ()),
-            1 => allocator.alloc().map(|frame| frame.number()),
+            1 => allocator.alloc().map(|_| ()),
             2 => allocator
                 .alloc_contiguous((argument % count.max(1)).max(1))
-                .map(|range| range.len()),
+                .map(|_| ()),
             _ => allocator
                 .reserve_range(
                     FrameRange::new(

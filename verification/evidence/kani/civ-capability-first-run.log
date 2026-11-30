@@ -1,0 +1,37 @@
+Checking harness proofs::proof_operations_are_transactional...
+SUMMARY:
+ ** 0 of 791 failed (5 unreachable)
+VERIFICATION:- SUCCESSFUL
+Checking harness proofs::proof_invariant_slots_consistent...
+SUMMARY:
+ ** 0 of 487 failed (2 unreachable)
+VERIFICATION:- SUCCESSFUL
+Checking harness proofs::proof_handle_space_no_panic...
+SUMMARY:
+ ** 0 of 462 failed (2 unreachable)
+VERIFICATION:- SUCCESSFUL
+Checking harness proofs::proof_revoke_closes_access...
+SUMMARY:
+ ** 0 of 520 failed (2 unreachable)
+VERIFICATION:- SUCCESSFUL
+Checking harness proofs::proof_lookup_fail_closed...
+SUMMARY:
+ ** 0 of 363 failed (2 unreachable)
+VERIFICATION:- SUCCESSFUL
+Checking harness proofs::proof_derive_never_escalates...
+SUMMARY:
+ ** 1 of 454 failed (1 unreachable)
+Failed Checks: This is a placeholder message; Kani doesn't support message formatted at runtime
+ File: "source/kernel/civ-capability/src/proofs.rs", line 68, in proofs::proof_derive_never_escalates
+VERIFICATION:- FAILED
+Checking harness proofs_cascade::proof_free_list_covers_free_slots...
+SUMMARY:
+ ** 0 of 503 failed (2 unreachable)
+VERIFICATION:- SUCCESSFUL
+Checking harness proofs_cascade::proof_cascade_closes_descendants...
+SUMMARY:
+ ** 1 of 903 failed (2 unreachable)
+Failed Checks: This is a placeholder message; Kani doesn't support message formatted at runtime
+ File: "source/kernel/civ-capability/src/proofs_cascade.rs", line 78, in proofs_cascade::proof_cascade_closes_descendants
+VERIFICATION:- FAILED
+Complete - 6 successfully verified harnesses, 2 failures, 8 total.

@@ -1,0 +1,5 @@
+Checking harness proofs::proof_new_rejects_bad_config_no_panic...
+SUMMARY:
+ ** 0 of 227 failed (1 unreachable)
+VERIFICATION:- SUCCESSFUL
+Complete - 1 successfully verified harnesses, 0 failures, 1 total.

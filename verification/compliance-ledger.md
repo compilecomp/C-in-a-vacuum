@@ -27,6 +27,7 @@
 | (this commit) | civ-pmm scan repairs: cyclic first-free cursor + fused run scan; scan-equivalence harnesses and adversarial matrices | CIV-REQ-005 (design.md 4.1/4.2); tickets CEP-11, CEP-12 |
 | (this commit) | civ-capability: intrusive free-list allocation + parent linkage + cascading revocation (revoke_subtree) | CIV-REQ-003 (design.md 9.1); tickets CEP-13, CIV-5; new ticket CEP-16 |
 | (this commit) | civ-proc: process manager increment (lifecycle state machine, generational identifiers, exit status, credentials, per-process handle-salt isolation) | CIV-REQ-001/003/008 (design.md 3.2, 9.1); ticket CIV-3 narrowed to the hardware RNG scope |
+| (this commit) | Recorded cargo kani run (CIV-1): 14/21 harnesses verified; harness repairs from the first compilation of the cfg(kani) sources | CIV-REQ-014 (design.md 14.3, 21); tickets CIV-1 (narrowed), CEP-11/CEP-12/CEP-13/CIV-5/CIV-3-scope evidence |
 
 ## Gate results at the ledger commit
 
@@ -41,7 +42,7 @@
 | cep_lint self-lint (tools/cep_lint/src) | 0 severity-0/1 findings |
 | cep_lint kernel scan (source/) | 0 severity-0/1 findings |
 | DOC-SYNC live gate (--doc-sync mode) | pass (28 rules <-> standards headings, Version 0.4) |
-| cargo kani (21 harnesses) | UNVERIFIED (pending recorded run; CIV-1) |
+| cargo kani (21 harnesses) | recorded run 2026-12-01 (kani 0.68.0/CBMC 6.11.0): 14 verified, 7 resource-limited on the recording environment (2 vCPU, 4 GiB) and not claimed as passes (CIV-1 narrowed; logs in verification/evidence/kani/) |
 
 ## Registered artifacts
 

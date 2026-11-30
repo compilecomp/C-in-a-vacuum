@@ -1,0 +1,5 @@
+Checking harness proofs::proof_process_state_machine_total...
+SUMMARY:
+ ** 0 of 464 failed (2 unreachable)
+VERIFICATION:- SUCCESSFUL
+Complete - 1 successfully verified harnesses, 0 failures, 1 total.

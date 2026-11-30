@@ -59,9 +59,12 @@ jobs:
       - name: Rustfmt check
         run: cargo fmt --workspace -- --check
 
-  # Kani bounded model checking runs separately (large toolchain download);
-  # all 15 harnesses are registered in verification/proof-registry.json with
-  # reproduction instructions. Enable when the runner budget allows.
+  # Kani bounded model checking runs on a larger runner (the standard
+  # ubuntu-latest runner matches the recording environment's limits): a
+  # recorded run (2026-12-01) verified 14 of the 21 registered harnesses;
+  # the other 7 exceeded that environment's memory and time budget. All
+  # harnesses are registered in verification/proof-registry.json with
+  # reproduction instructions and logs in verification/evidence/kani/.
   # kani:
   #   runs-on: ubuntu-latest
   #   steps:

@@ -9,9 +9,9 @@
     "cep_lint 0.5.0 (CEP&CC 0.4)"
   ],
   "kani": {
-    "status": "install attempted at this increment; proofs marked UNVERIFIED until a recorded run exists (ticket CIV-1)"
+    "status": "recorded run 2026-12-01: kani-verifier 0.68.0 / CBMC 6.11.0; 14 of 21 harnesses verified (UNSAT-class within declared bounds); 7 resource-limited in the recording environment (2 vCPU, 4 GiB; CBMC out of memory or budget exceeded) and NOT claimed as passes; per-harness verdicts and logs in verification/evidence/kani/ and verification/proof-registry.json"
   },
-  "source_sha256": "ba934a3b7e468f6a29803248a95654572ccd7d7234b778f4ca9336e5b0559b7c",
+  "source_sha256": "7ea79d5c7c49b03ce8f3ffdb69b8e1441e78206491f85f8a01cb9fe799c067c2",
   "commands": [
     "cargo test --workspace",
     "cargo clippy --workspace --all-targets -- -D warnings",

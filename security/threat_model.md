@@ -47,21 +47,21 @@ and residual risk. Entries are versioned; a change to any field is a registry up
 
 | Field | Value |
 |---|---|
-| Attacker | Code holding an arbitrary 64-bit value attempting to use it as a capability handle |
-| Capability | Present any bit pattern to `CapabilityTable::lookup` |
+| Attacker | Code holding an arbitrary 64-bit value attempting to use it as a capability handle, or a process presenting a handle exported to another process |
+| Capability | Present any bit pattern to `CapabilityTable::lookup`, or present a foreign process's exported handle |
 | Target | Capability integrity (design.md 21: Capability integrity) |
-| Attack surface | `lookup`, `derive`, `revoke` |
-| Required protection | Handles encode slot index plus generation; stale generation fails closed; derived rights are a subset of parent rights |
-| Assumptions | The generation counter advances only through the table's checked operations within one table instance; it is u32 and wrapping |
-| Verification technique | Kani: attenuation monotonicity, revocation-closes-access, fail-closed lookup over the full handle space (results UNVERIFIED until recorded runs) |
-| Residual risk | (1) Handle guessing across process boundaries is excluded until the process manager exists (design.md 3.2); tracked as CIV-3. (2) Generation wrap: after 2^32 revocations of one slot, the wrapping counter can alias a pre-wrap handle with generation 0 against a reallocated slot; outside the modeled lifetime, recorded here and in the crate invariants. (3) Cascading revocation is unimplemented (ticket CIV-5): revoking a parent does not invalidate capabilities derived from it. (4) Lookup is not constant time with respect to the handle (documented API contract; cache-footprint residual deferred under CIV-3). |
+| Attack surface | `lookup`, `derive`, `revoke`, `revoke_subtree`; `civ-proc` `export_handle`/`import_handle` |
+| Required protection | Handles encode slot index plus generation; stale generation fails closed; derived rights are a subset of parent rights; subtree revocation closes every derivation; a handle exported under one process's salt decodes to a different handle value under any other process's salt |
+| Assumptions | The generation counter advances only through the table's checked operations within one table instance; it is u32 and wrapping; handle salts are nonzero kernel entropy secret to the kernel and the owning process |
+| Verification technique | Kani: attenuation monotonicity, revocation-closes-access, fail-closed lookup over the full handle space, cascade closure, free-list integrity, process-lifecycle totality, and salt isolation by exact XOR cancellation (results UNVERIFIED until recorded runs) |
+| Residual risk | (1) Handle guessing across process boundaries is mitigated at the encoding level by the process manager's per-process handle-salt isolation (civ-proc export/import, exact XOR-cancellation proof CS-c13); the remaining scope is the hardware RNG that seeds salts (design.md 1.1.26, UNDEFINED) and per-process capability slot windows; tracked as CIV-3 (narrowed). (2) Generation wrap: after 2^32 revocations of one slot, the wrapping counter can alias a pre-wrap handle with generation 0 against a reallocated slot; outside the modeled lifetime, recorded here and in the crate invariants. (3) Cascading revocation is implemented (ticket CIV-5 closed): revoke_subtree invalidates the root and every transitive derivation; the batched discovery variant is ticket CEP-16. (4) Lookup is not constant time with respect to the handle (documented API contract; cache-footprint residual deferred under CIV-3). |
 
 ## Residual-risk registry
 
 | ID | Description | Ticket |
 |---|---|---|
 | CIV-1 | Verification tree population in progress: Kani proofs are UNVERIFIED until a recorded cargo kani run exists; tracked as the verification-tree ticket cited by threat-model and README headers | CIV-1 |
-| CIV-5 | Cascading revocation (parent revocation invalidating derived capabilities) is the declared next increment of the capability subsystem | CIV-5 |
-| CIV-2 | Capability handle entropy against cross-process guessing requires the process manager | CIV-3 |
+| CIV-2 (superseded by CIV-3's narrowed scope) | Capability handle entropy: encoding-level isolation landed with civ-proc (exact XOR-cancellation proof); the hardware RNG that seeds salts (design.md 1.1.26) and per-process capability slot windows remain | CIV-3 |
 | CIV-3 | Per-commit Hunt Receipt infrastructure (standards 65) requires a CI runner with a signing key | CEP-90 |
 | CIV-4 | PMC-backed benchmark receipts (standards 69) require isolated, frequency-locked hardware | CEP-91 |
+| CIV-5 (closed) | Cascading revocation implemented as CapabilityTable::revoke_subtree with caller-scratch worklist; closure pinned by Kani harness CS-b05 and the cascade test matrix | CIV-5 |

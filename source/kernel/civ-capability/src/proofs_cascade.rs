@@ -1,5 +1,5 @@
 // CEP:FILE: source/kernel/civ-capability/src/proofs_cascade.rs
-// CEP:WHAT: Kani bounded model-checking harnesses for the cascade increment: subtree closure over the derivation tree, free-list integrity over interleaved operations, and the transactionality of cascading revocation.
+// CEP:WHAT: Kani bounded model-checking harnesses for the cascade and state-integrity increment: subtree closure over the derivation tree, free-list integrity over interleaved operations, and the transactionality of every fallible capability operation including cascading revocation.
 // CEP:WHY: Cascading revocation (ticket CIV-5) and the intrusive free list (ticket CEP-13) change the authority boundary's hot paths; the closure and integrity properties must be discharged mechanically over symbolic inputs (standards 54.1 FV prime law), and the cascade file is split from proofs.rs to honor the 62.5.1 line limits.
 // CEP:CLASS: FV-1
 // CEP:STATUS: complete
@@ -69,16 +69,22 @@ fn proof_cascade_closes_descendants() {
     assert_eq!(table.allocated_count(), 0);
     assert_eq!(table.allocated_popcount(), 0);
 
-    // Reuse cannot revive any member: fresh handles are distinct values and
-    // the old handles are stale or empty-classified forever.
+    // Reuse cannot revive any member: the free list is LIFO, so the most
+    // recently revoked slot (the grandchild's) is reused first; whichever
+    // slot is reused, every member stays closed for good, classified stale
+    // for the reused slot and empty for the rest.
     let fresh = table.alloc(kani::any(), Rights::all()).unwrap();
-    assert_ne!(fresh.as_raw(), root.as_raw());
-    assert_ne!(fresh.as_raw(), child.as_raw());
-    assert_ne!(fresh.as_raw(), grandchild.as_raw());
-    assert!(
-        matches!(table.lookup(root), Err(CapabilityError::StaleHandle)),
-        "the reused root slot must classify the old root handle as stale"
-    );
+    for member in [root, child, grandchild] {
+        let expected = if member.slot_index() == fresh.slot_index() {
+            CapabilityError::StaleHandle
+        } else {
+            CapabilityError::SlotEmpty
+        };
+        assert!(
+            matches!(table.lookup(member), Err(err) if err == expected),
+            "member classification diverged after slot reuse"
+        );
+    }
     assert_eq!(table.allocated_count(), 1);
 }
 
@@ -159,4 +165,67 @@ fn proof_free_list_covers_free_slots() {
         table.allocated_popcount(),
         "final state drifted from slot occupancy"
     );
+}
+
+/// Harness: transactionality of every fallible capability operation,
+/// including cascading revocation (CEP-SMT-01 PROFILE: TRANSACTIONALITY).
+///
+/// Property (CEP-SMT-01 2.1): for every fallible operation,
+/// `R = Err => S1 == S0` where the state comparison covers every mutable
+/// field: all slot entries (rights, object, generation, parent, free-list
+/// link, occupancy), the accounting counter, and the free-list head.
+///
+/// Model bound: 4-slot table, symbolic operation sequence over the
+/// four-operation space (alloc, derive, revoke, revoke_subtree) with
+/// symbolic handles and rights.
+// CEP:ID: CS-a15
+// CEP:WHAT: Kani harness proving transactionality of every fallible capability operation, including cascading revocation, per the CEP-SMT-01 transactionality profile.
+// CEP:WHY: The state comparison covers all slot entries (parent and free-list link included), the accounting counter, and the free-list head; symbolic alloc, derive, revoke, and revoke_subtree over symbolic handles and rights discharge the failed-operation-preserves-state obligation for the authority boundary.
+// CEP:STATUS: complete
+// CEP:FAILURE: A violated property aborts cargo kani with a counterexample; a broken harness precondition panics the harness.
+// CEP:ASSUMES: Bounded model: 4-slot table, one live capability, three symbolic operations over the four-operation space (see verification/smt/ reports).
+// CEP:COST: proof-time only; cfg(kani) excludes harnesses from all non-Kani builds.
+// CEP:EVIDENCE: cargo kani -p civ-capability; results UNVERIFIED until a recorded run exists (status in verification/evidence/toolchain.json); report in verification/smt/CS-a15.report.md.
+#[kani::proof]
+#[kani::unwind(16)]
+fn proof_operations_are_transactional() {
+    let mut backing = [SlotEntry::empty(); CAPACITY];
+    let mut table = CapabilityTable::new(&mut backing).unwrap();
+    let live = table.alloc(0xABCD, Rights::all()).unwrap();
+
+    let mut snapshot_slots = [SlotEntry::empty(); CAPACITY];
+    snapshot_slots.copy_from_slice(table.slots);
+    let mut step = 0;
+    while step < 3 {
+        snapshot_slots.copy_from_slice(table.slots);
+        let snapshot_allocated = table.allocated;
+        let snapshot_free_head = table.free_head;
+
+        let operation: u8 = kani::any();
+        let handle = Handle::pack(kani::any(), kani::any());
+        let rights = Rights::from_raw(kani::any());
+        let mut worklist = [0u64; CAPACITY];
+        let result = match operation % 4 {
+            0 => table.alloc(kani::any(), rights).map(|h| h.as_raw()),
+            1 => table.derive(handle, rights).map(|h| h.as_raw()),
+            2 => table.revoke(handle).map(|_| 0),
+            _ => table
+                .revoke_subtree(handle, &mut worklist)
+                .map(|count| count as u64),
+        };
+        if result.is_err() {
+            // CEP-SMT-01 transactionality predicate over the complete state.
+            assert_eq!(table.slots, &snapshot_slots, "slots mutated on Err");
+            assert_eq!(
+                table.allocated, snapshot_allocated,
+                "counter mutated on Err"
+            );
+            assert_eq!(
+                table.free_head, snapshot_free_head,
+                "free list mutated on Err"
+            );
+        }
+        let _ = live;
+        step += 1;
+    }
 }

@@ -22,7 +22,6 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
 use crate::allocator::FrameAllocator;
-use crate::bitmap::Bitmap;
 use crate::error::PmmError;
 use crate::frame::{Frame, FrameRange, PhysAddr, FRAME_SIZE_BYTES};
 
@@ -58,7 +57,7 @@ fn proof_new_rejects_bad_config_no_panic() {
     // overflow) is exercised by unit test test_new_rejects_overflow_base
     // and is the declared FV-1 refinement gap for this harness.
     kani::assume(address <= u64::MAX - FRAME_SIZE_BYTES * 128);
-    let backing = [0u64; 4];
+    let mut backing = [0u64; 4];
     let use_len: usize = kani::any();
     kani::assume(use_len <= 4);
 
@@ -165,11 +164,13 @@ fn proof_free_validates_untrusted_input() {
     if target == allocated.number() {
         assert!(result.is_ok(), "freeing the allocated frame must succeed");
         assert_eq!(allocator.allocated_count(), before - 1);
-        assert!(matches!(
-            allocator.free(Frame::new(target)),
-            Err(PmmError::NotAllocated),
+        assert!(
+            matches!(
+                allocator.free(Frame::new(target)),
+                Err(PmmError::NotAllocated)
+            ),
             "double free must be rejected"
-        ));
+        );
         assert_eq!(
             allocator.allocated_count(),
             before - 1,

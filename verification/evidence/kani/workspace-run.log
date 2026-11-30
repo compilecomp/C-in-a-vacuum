@@ -1,0 +1,43 @@
+Checking harness proofs::proof_operations_are_transactional...
+SUMMARY:
+ ** 0 of 791 failed (5 unreachable)
+VERIFICATION:- SUCCESSFUL
+Checking harness proofs::proof_invariant_slots_consistent...
+SUMMARY:
+ ** 0 of 487 failed (2 unreachable)
+VERIFICATION:- SUCCESSFUL
+Checking harness proofs::proof_handle_space_no_panic...
+SUMMARY:
+ ** 0 of 462 failed (2 unreachable)
+VERIFICATION:- SUCCESSFUL
+Checking harness proofs::proof_revoke_closes_access...
+SUMMARY:
+ ** 0 of 520 failed (2 unreachable)
+VERIFICATION:- SUCCESSFUL
+Checking harness proofs::proof_lookup_fail_closed...
+SUMMARY:
+ ** 0 of 363 failed (2 unreachable)
+VERIFICATION:- SUCCESSFUL
+Checking harness proofs::proof_derive_never_escalates...
+SUMMARY:
+ ** 0 of 454 failed (2 unreachable)
+VERIFICATION:- SUCCESSFUL
+Checking harness proofs_cascade::proof_free_list_covers_free_slots...
+SUMMARY:
+ ** 0 of 503 failed (2 unreachable)
+VERIFICATION:- SUCCESSFUL
+Checking harness proofs_cascade::proof_cascade_closes_descendants...
+SUMMARY:
+ ** 0 of 876 failed (3 unreachable)
+VERIFICATION:- SUCCESSFUL
+Checking harness proofs::proof_invariant_popcount_matches_allocated...
+SUMMARY:
+ ** 0 of 521 failed (15 unreachable)
+VERIFICATION:- SUCCESSFUL
+Checking harness proofs::proof_reserve_conflict_is_atomic...
+CBMC failed
+VERIFICATION:- FAILED
+CBMC appears to have run out of memory. You may want to rerun your proof in an environment with additional memory or use stubbing to reduce the size of the code the verifier reasons about.
+Checking harness proofs::proof_contiguous_bounds_and_disjoint...
+CBMC failed with status 15
+VERIFICATION:- FAILED

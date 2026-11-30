@@ -13,7 +13,7 @@
 
 | Ticket | Description | Owner | Status | Opened |
 |---|---|---|---|---|
-| CIV-1 | Verification-tree population: record cargo kani runs and evidence artifacts for all registered proofs | civ-maintainer | open | scaffold increment |
+| CIV-1 | Verification-tree population: record cargo kani runs and evidence artifacts for all registered proofs | civ-maintainer | narrowed (recorded run 2026-12-01, kani 0.68.0/CBMC 6.11.0: 14/21 harnesses verified, logs in verification/evidence/kani/; remaining scope: 7 harnesses resource-limited on the 2 vCPU/4 GiB recording environment need a larger runner) | scaffold increment |
 | CIV-2 | Residual-risk bookkeeping entry superseded by CIV-3 (capability handle entropy) | civ-maintainer | merged into CIV-3 | threat model TM-3 |
 | CIV-3 | Capability handle entropy against cross-process guessing requires the process manager | civ-maintainer | narrowed (process-manager increment landed: per-process handle-salt isolation with exact XOR-cancellation proof CS-c13; remaining scope is the hardware RNG that seeds salts, design.md 1.1.26, and process capability slot windows) | threat model TM-3 |
 | CIV-4 | PMC-backed benchmark receipts require isolated, frequency-locked hardware | civ-maintainer | open | threat model TM-3 |
