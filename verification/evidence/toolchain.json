@@ -11,7 +11,7 @@
   "kani": {
     "status": "install attempted at this increment; proofs marked UNVERIFIED until a recorded run exists (ticket CIV-1)"
   },
-  "source_sha256": "07823976236a0406aa52ce9ac60995568205861b9d1ae3ddd86d05051b07b93a",
+  "source_sha256": "ba934a3b7e468f6a29803248a95654572ccd7d7234b778f4ca9336e5b0559b7c",
   "commands": [
     "cargo test --workspace",
     "cargo clippy --workspace --all-targets -- -D warnings",

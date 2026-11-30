@@ -26,6 +26,7 @@
 | (this commit) | cep_lint 0.5.0 dispatch repair: all 28 rules run in real scans, --doc-sync gate mode, registry deduplicated | standards 50.3 dispatch contract; tickets CEP-14, CEP-15; doc standards.md 5.2 broken-link repair |
 | (this commit) | civ-pmm scan repairs: cyclic first-free cursor + fused run scan; scan-equivalence harnesses and adversarial matrices | CIV-REQ-005 (design.md 4.1/4.2); tickets CEP-11, CEP-12 |
 | (this commit) | civ-capability: intrusive free-list allocation + parent linkage + cascading revocation (revoke_subtree) | CIV-REQ-003 (design.md 9.1); tickets CEP-13, CIV-5; new ticket CEP-16 |
+| (this commit) | civ-proc: process manager increment (lifecycle state machine, generational identifiers, exit status, credentials, per-process handle-salt isolation) | CIV-REQ-001/003/008 (design.md 3.2, 9.1); ticket CIV-3 narrowed to the hardware RNG scope |
 
 ## Gate results at the ledger commit
 
@@ -33,29 +34,29 @@
 |---|---|
 | cargo build --workspace | pass |
 | cargo clippy --all-targets -D warnings | pass |
-| cargo test --workspace | 75/75 pass (37 pmm + 31 capability + 7 cep_lint) |
+| cargo test --workspace | 87/87 pass (37 pmm + 31 capability + 12 proc + 7 cep_lint) |
 | cargo doc --document-private-items | pass (0 warnings) |
 | cargo fmt --check | pass |
 | cep_lint --self-test | 48/48 scenarios, 0 failures (25 fixture-testable rules) |
 | cep_lint self-lint (tools/cep_lint/src) | 0 severity-0/1 findings |
 | cep_lint kernel scan (source/) | 0 severity-0/1 findings |
 | DOC-SYNC live gate (--doc-sync mode) | pass (28 rules <-> standards headings, Version 0.4) |
-| cargo kani (19 harnesses) | UNVERIFIED (pending recorded run; CIV-1) |
+| cargo kani (21 harnesses) | UNVERIFIED (pending recorded run; CIV-1) |
 
 ## Registered artifacts
 
-- verification/proof-registry.json: 19 proof entries (MEM-a09..a21h, CS-a08..b06)
+- verification/proof-registry.json: 21 proof entries (MEM-a09..a21h, CS-a08..b06, CS-c12/c13)
   with design.md 14.3 fields, CEP-SMT-01 profiles, budgets, and evidence classes
   (MEM-a19 and CS-a15 reports had existed without registry rows; both were
   registered at the dispatch-repair increment as a recorded ledger correction)
-- verification/smt/: 19 section-8 reports
+- verification/smt/: 21 section-8 reports
 - verification/evidence/: test-run.log, clippy-run.log, toolchain.json
 - verification/evidence/votes/: 10-agent vote records for civ-pmm (2 rounds)
   and civ-capability (1 round + delta)
 - verification/tickets.md: all cited tickets with owners and status
-- docs/registry.json: 89 unique Rosetta function IDs with dual-tier docs
+- docs/registry.json: 112 unique Rosetta function IDs with dual-tier docs
   (deduplicated at the dispatch-repair commit: 28 duplicate CS entries removed)
-- docs/functions/MEM/ (28), docs/functions/CS/ (61 incl. CS-b02..CS-b11)
+- docs/functions/MEM/ (28), docs/functions/CS/ (84 incl. CS-b02..CS-b11, CS-c01..CS-c31)
 
 ## Voting protocol executed
 

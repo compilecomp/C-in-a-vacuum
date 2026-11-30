@@ -13,3 +13,10 @@ version = "0.1.0"
 [[package]]
 name = "civ-pmm"
 version = "0.1.0"
+
+[[package]]
+name = "civ-proc"
+version = "0.1.0"
+dependencies = [
+ "civ-capability",
+]

@@ -3,6 +3,7 @@ resolver = "2"
 members = [
     "source/kernel/civ-pmm",
     "source/kernel/civ-capability",
+    "source/kernel/civ-proc",
     "tools/cep_lint",
 ]
 

@@ -518,6 +518,60 @@
       },
       "evidence_class": "E2 (expected): all modeled paths within bounds satisfy the property",
       "property_id": "P-CS-FREELIST"
+    },
+    {
+      "proof_id": "CS-c12",
+      "requirement_id": "CIV-REQ-001/008 (design.md 3.2 lifecycle semantics; standards Law 6 typed failures)",
+      "spec_version": "design.md rev 1.1",
+      "tool": "Kani",
+      "tool_version": "UNVERIFIED (recorded at proof time in verification/evidence/toolchain.json)",
+      "tool_config": "cargo kani -p civ-proc --harness proof_process_state_machine_total; unwind 16",
+      "assumptions": "4-slot table; one created process (symbolic credentials, symbolic nonzero salt); symbolic target state over all five lifecycle states; symbolic full-u64 identifier",
+      "property": "transition succeeds exactly when the legal-transition predicate allows, every non-live identifier fails closed with a typed classification, and no input panics",
+      "result": "UNVERIFIED (awaiting recorded cargo kani run)",
+      "scope": "bounded model per assumptions",
+      "implementation_revision": "commit introducing source/kernel/civ-proc/src/proofs.rs (see git history)",
+      "reviewer": "single-reviewer discipline at the process-manager increment; the lifecycle walk unit matrix (CS-c23) is the mechanical complement",
+      "reproduction": "cargo kani -p civ-proc --harness proof_process_state_machine_total",
+      "dependencies": [],
+      "artifact_hash": "UNVERIFIED (source sha256 recorded in verification/evidence/toolchain.json at evidence capture; re-associated per commit by CI)",
+      "smt_profile": "CONTROL_FLOW",
+      "search_budget": {
+        "max_steps": 50,
+        "max_path_conditions": 50,
+        "max_loop_iterations": 10,
+        "solver_timeout_s": 30,
+        "memory_limit": "512 MiB"
+      },
+      "evidence_class": "E2 (expected): all modeled paths within bounds satisfy the property",
+      "property_id": "P-PROC-LIFECYCLE"
+    },
+    {
+      "proof_id": "CS-c13",
+      "requirement_id": "CIV-REQ-003/009 (design.md 9.1 capability transfer; threat model TM-3 cross-process guessing; ticket CIV-3 scope)",
+      "spec_version": "design.md rev 1.1",
+      "tool": "Kani",
+      "tool_version": "UNVERIFIED (recorded at proof time in verification/evidence/toolchain.json)",
+      "tool_config": "cargo kani -p civ-proc --harness proof_salt_isolates_handles; unwind 16",
+      "assumptions": "4-slot table; two created processes with symbolic nonzero salts standing in for kernel entropy; symbolic raw handle over the full u64 space",
+      "property": "import_b(export_a(raw)) != raw whenever salt_a != salt_b, and import_a(export_a(raw)) == raw; exact over the full u64 space by XOR cancellation",
+      "result": "UNVERIFIED (awaiting recorded cargo kani run)",
+      "scope": "bounded model per assumptions",
+      "implementation_revision": "commit introducing source/kernel/civ-proc/src/proofs.rs (see git history)",
+      "reviewer": "single-reviewer discipline at the process-manager increment; the salt-isolation unit matrix (CS-c26) is the mechanical complement",
+      "reproduction": "cargo kani -p civ-proc --harness proof_salt_isolates_handles",
+      "dependencies": [],
+      "artifact_hash": "UNVERIFIED (source sha256 recorded in verification/evidence/toolchain.json at evidence capture; re-associated per commit by CI)",
+      "smt_profile": "CONTROL_FLOW + OWNERSHIP",
+      "search_budget": {
+        "max_steps": 50,
+        "max_path_conditions": 50,
+        "max_loop_iterations": 10,
+        "solver_timeout_s": 30,
+        "memory_limit": "512 MiB"
+      },
+      "evidence_class": "E2 (expected): all modeled paths within bounds satisfy the property",
+      "property_id": "P-PROC-SALT"
     }
   ]
 }

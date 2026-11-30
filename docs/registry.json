@@ -445,6 +445,121 @@
       "id": "CS-b11",
       "domain": "CS",
       "summary": "test_subtree_state_unchanged_on_error"
+    },
+    {
+      "id": "CS-c01",
+      "domain": "CS",
+      "summary": "ProcessState::Display"
+    },
+    {
+      "id": "CS-c02",
+      "domain": "CS",
+      "summary": "ProcessTable::new"
+    },
+    {
+      "id": "CS-c03",
+      "domain": "CS",
+      "summary": "ProcessTable::create"
+    },
+    {
+      "id": "CS-c04",
+      "domain": "CS",
+      "summary": "ProcessTable::transition"
+    },
+    {
+      "id": "CS-c05",
+      "domain": "CS",
+      "summary": "ProcessTable::exit"
+    },
+    {
+      "id": "CS-c06",
+      "domain": "CS",
+      "summary": "ProcessTable::destroy"
+    },
+    {
+      "id": "CS-c07",
+      "domain": "CS",
+      "summary": "ProcessTable::export_handle"
+    },
+    {
+      "id": "CS-c08",
+      "domain": "CS",
+      "summary": "ProcessTable::import_handle"
+    },
+    {
+      "id": "CS-c09",
+      "domain": "CS",
+      "summary": "ProcessTable::lookup"
+    },
+    {
+      "id": "CS-c12",
+      "domain": "CS",
+      "summary": "proof_process_state_machine_total"
+    },
+    {
+      "id": "CS-c13",
+      "domain": "CS",
+      "summary": "proof_salt_isolates_handles"
+    },
+    {
+      "id": "CS-c20",
+      "domain": "CS",
+      "summary": "test_table_rejects_invalid_backing"
+    },
+    {
+      "id": "CS-c21",
+      "domain": "CS",
+      "summary": "test_pid_roundtrip_encoding"
+    },
+    {
+      "id": "CS-c22",
+      "domain": "CS",
+      "summary": "test_create_returns_ready_pid"
+    },
+    {
+      "id": "CS-c23",
+      "domain": "CS",
+      "summary": "test_full_lifecycle_walk"
+    },
+    {
+      "id": "CS-c24",
+      "domain": "CS",
+      "summary": "test_destroy_closes_pid"
+    },
+    {
+      "id": "CS-c25",
+      "domain": "CS",
+      "summary": "test_forged_pid_fails_closed"
+    },
+    {
+      "id": "CS-c26",
+      "domain": "CS",
+      "summary": "test_salt_isolates_processes"
+    },
+    {
+      "id": "CS-c27",
+      "domain": "CS",
+      "summary": "test_export_import_fail_closed"
+    },
+    {
+      "id": "CS-c28",
+      "domain": "CS",
+      "summary": "test_free_list_lifo_reuse"
+    },
+    {
+      "id": "CS-c29",
+      "domain": "CS",
+      "summary": "test_stats_consistency"
+    },
+    {
+      "id": "CS-c30",
+      "domain": "CS",
+      "summary": "test_table_initializes_backing"
+    },
+    {
+      "id": "CS-c31",
+      "domain": "CS",
+      "summary": "test_proc_error_display"
     }
   ]
 }

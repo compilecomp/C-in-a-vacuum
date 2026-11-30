@@ -38,7 +38,7 @@ jobs:
       - name: Clippy (all targets, warnings as errors)
         run: cargo clippy --workspace --all-targets -- -D warnings
 
-      - name: Tests (workspace, 75 scenarios)
+      - name: Tests (workspace, 87 scenarios)
         run: cargo test --workspace
 
       - name: cep_lint self-test (48 scenarios)

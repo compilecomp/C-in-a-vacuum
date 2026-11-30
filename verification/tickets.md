@@ -15,7 +15,7 @@
 |---|---|---|---|---|
 | CIV-1 | Verification-tree population: record cargo kani runs and evidence artifacts for all registered proofs | civ-maintainer | open | scaffold increment |
 | CIV-2 | Residual-risk bookkeeping entry superseded by CIV-3 (capability handle entropy) | civ-maintainer | merged into CIV-3 | threat model TM-3 |
-| CIV-3 | Capability handle entropy against cross-process guessing requires the process manager | civ-maintainer | open | threat model TM-3 |
+| CIV-3 | Capability handle entropy against cross-process guessing requires the process manager | civ-maintainer | narrowed (process-manager increment landed: per-process handle-salt isolation with exact XOR-cancellation proof CS-c13; remaining scope is the hardware RNG that seeds salts, design.md 1.1.26, and process capability slot windows) | threat model TM-3 |
 | CIV-4 | PMC-backed benchmark receipts require isolated, frequency-locked hardware | civ-maintainer | open | threat model TM-3 |
 | CIV-5 | Cascading revocation: parent revocation invalidating derived capabilities | civ-maintainer | closed (CapabilityTable::revoke_subtree with caller-scratch worklist; closure pinned by Kani harness CS-b05 and the cascade test matrix) | capability crate docs |
 | CEP-16 | Batched cascade discovery for civ-capability revoke_subtree: per-level single scan (O(capacity * depth)) or intrusive child index (O(capacity) extra state) to remove the per-frontier-entry scan | civ-maintainer | open | revoke_subtree optimality note; process-manager workload data |
