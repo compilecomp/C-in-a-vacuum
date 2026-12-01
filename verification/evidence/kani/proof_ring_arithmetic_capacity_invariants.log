@@ -1,0 +1,2046 @@
+Kani Rust Verifier 0.68.0 (cargo plugin)
+CBMC 6.11.0
+   Compiling civ-sched v0.1.0 (/home/z/my-project/C-in-a-vacuum/source/kernel/civ-sched)
+warning: use of an unstable feature
+ --> <crate attribute>:1:12
+  |
+1 | #![feature(register_tool)]
+  |            ^^^^^^^^^^^^^
+  |
+  = note: requested on the command line with `--force-warn unstable-features`
+
+warning: Found the following unsupported constructs:
+             - caller_location (1)
+             - foreign function (1)
+         
+         Verification will fail if one or more of these constructs is reachable.
+         See https://model-checking.github.io/kani/rust-feature-support.html for more details.
+
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.39s
+Checking harness proofs::proof_ring_arithmetic_capacity_invariants...
+CBMC 6.11.0 (cbmc-6.11.0)
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Reading GOTO program from file /home/z/my-project/C-in-a-vacuum/target/kani/x86_64-unknown-linux-gnu/debug/build/civ-sched/70127699cfe016c3/out/civ_sched-70127699cfe016c3__RNvNtCshWQ8mXMLRmw_9civ_sched6proofs41proof_ring_arithmetic_capacity_invariants.out
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 16 object bits, 48 offset bits (user-specified)
+Starting Bounded Model Checking
+Unwinding loop _RNvXs6_NtNtCs8xvirJzNMvV_4core5slice10specializeSyINtB5_8SpecFillyE9spec_fillCshWQ8mXMLRmw_9civ_sched.0 iteration 1 file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs line 65 column 17 function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill thread 0
+Unwinding loop _RNvXs6_NtNtCs8xvirJzNMvV_4core5slice10specializeSyINtB5_8SpecFillyE9spec_fillCshWQ8mXMLRmw_9civ_sched.0 iteration 2 file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs line 65 column 17 function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill thread 0
+Unwinding loop _RNvXs6_NtNtCs8xvirJzNMvV_4core5slice10specializeSyINtB5_8SpecFillyE9spec_fillCshWQ8mXMLRmw_9civ_sched.0 iteration 3 file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs line 65 column 17 function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill thread 0
+Unwinding loop _RNvXs6_NtNtCs8xvirJzNMvV_4core5slice10specializeSyINtB5_8SpecFillyE9spec_fillCshWQ8mXMLRmw_9civ_sched.0 iteration 4 file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs line 65 column 17 function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill thread 0
+Unwinding loop _RNvXs6_NtNtCs8xvirJzNMvV_4core5slice10specializeSyINtB5_8SpecFillyE9spec_fillCshWQ8mXMLRmw_9civ_sched.0 iteration 5 file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs line 65 column 17 function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill thread 0
+Unwinding loop _RNvXs6_NtNtCs8xvirJzNMvV_4core5slice10specializeSyINtB5_8SpecFillyE9spec_fillCshWQ8mXMLRmw_9civ_sched.0 iteration 6 file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs line 65 column 17 function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill thread 0
+Unwinding loop _RNvXs6_NtNtCs8xvirJzNMvV_4core5slice10specializeSyINtB5_8SpecFillyE9spec_fillCshWQ8mXMLRmw_9civ_sched.0 iteration 7 file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs line 65 column 17 function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill thread 0
+Unwinding loop _RNvXs6_NtNtCs8xvirJzNMvV_4core5slice10specializeSyINtB5_8SpecFillyE9spec_fillCshWQ8mXMLRmw_9civ_sched.0 iteration 8 file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs line 65 column 17 function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill thread 0
+Unwinding loop _RNvXs6_NtNtCs8xvirJzNMvV_4core5slice10specializeSyINtB5_8SpecFillyE9spec_fillCshWQ8mXMLRmw_9civ_sched.0 iteration 9 file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs line 65 column 17 function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill thread 0
+Unwinding loop _RNvXs6_NtNtCs8xvirJzNMvV_4core5slice10specializeSyINtB5_8SpecFillyE9spec_fillCshWQ8mXMLRmw_9civ_sched.0 iteration 10 file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs line 65 column 17 function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill thread 0
+Unwinding loop _RNvXs6_NtNtCs8xvirJzNMvV_4core5slice10specializeSyINtB5_8SpecFillyE9spec_fillCshWQ8mXMLRmw_9civ_sched.0 iteration 11 file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs line 65 column 17 function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill thread 0
+Unwinding loop _RNvXs6_NtNtCs8xvirJzNMvV_4core5slice10specializeSyINtB5_8SpecFillyE9spec_fillCshWQ8mXMLRmw_9civ_sched.0 iteration 12 file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs line 65 column 17 function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill thread 0
+Unwinding loop _RNvXs6_NtNtCs8xvirJzNMvV_4core5slice10specializeSyINtB5_8SpecFillyE9spec_fillCshWQ8mXMLRmw_9civ_sched.0 iteration 13 file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs line 65 column 17 function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill thread 0
+Unwinding loop _RNvXs6_NtNtCs8xvirJzNMvV_4core5slice10specializeSyINtB5_8SpecFillyE9spec_fillCshWQ8mXMLRmw_9civ_sched.0 iteration 14 file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs line 65 column 17 function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill thread 0
+Unwinding loop _RNvXs6_NtNtCs8xvirJzNMvV_4core5slice10specializeSyINtB5_8SpecFillyE9spec_fillCshWQ8mXMLRmw_9civ_sched.0 iteration 15 file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs line 65 column 17 function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill thread 0
+Unwinding loop _RNvXs6_NtNtCs8xvirJzNMvV_4core5slice10specializeSyINtB5_8SpecFillyE9spec_fillCshWQ8mXMLRmw_9civ_sched.0 iteration 16 file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs line 65 column 17 function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill thread 0
+Unwinding loop _RNvXs6_NtNtCs8xvirJzNMvV_4core5slice10specializeSyINtB5_8SpecFillyE9spec_fillCshWQ8mXMLRmw_9civ_sched.0 iteration 17 file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs line 65 column 17 function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill thread 0
+Unwinding loop _RNvXs6_NtNtCs8xvirJzNMvV_4core5slice10specializeSyINtB5_8SpecFillyE9spec_fillCshWQ8mXMLRmw_9civ_sched.0 iteration 18 file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs line 65 column 17 function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill thread 0
+Unwinding loop _RNvXs6_NtNtCs8xvirJzNMvV_4core5slice10specializeSyINtB5_8SpecFillyE9spec_fillCshWQ8mXMLRmw_9civ_sched.0 iteration 19 file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs line 65 column 17 function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill thread 0
+Unwinding loop _RNvXs6_NtNtCs8xvirJzNMvV_4core5slice10specializeSyINtB5_8SpecFillyE9spec_fillCshWQ8mXMLRmw_9civ_sched.0 iteration 20 file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs line 65 column 17 function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill thread 0
+Unwinding loop _RNvXs6_NtNtCs8xvirJzNMvV_4core5slice10specializeSyINtB5_8SpecFillyE9spec_fillCshWQ8mXMLRmw_9civ_sched.0 iteration 21 file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs line 65 column 17 function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill thread 0
+Unwinding loop _RNvXs6_NtNtCs8xvirJzNMvV_4core5slice10specializeSyINtB5_8SpecFillyE9spec_fillCshWQ8mXMLRmw_9civ_sched.0 iteration 22 file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs line 65 column 17 function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill thread 0
+Unwinding loop _RNvXs6_NtNtCs8xvirJzNMvV_4core5slice10specializeSyINtB5_8SpecFillyE9spec_fillCshWQ8mXMLRmw_9civ_sched.0 iteration 23 file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs line 65 column 17 function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill thread 0
+Not unwinding loop _RNvXs6_NtNtCs8xvirJzNMvV_4core5slice10specializeSyINtB5_8SpecFillyE9spec_fillCshWQ8mXMLRmw_9civ_sched.0 iteration 24 file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs line 65 column 17 function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill thread 0
+Runtime Symex: 0.422134s
+size of program expression: 15254 steps
+slicing removed 10784 assignments
+Generated 1161 VCC(s), 50 remaining after simplification
+Runtime Postprocess Equation: 0.00608779s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.0433889s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 7.525e-06s
+Solving with CaDiCaL 3.0.0
+47832 variables, 48558 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.00085148s
+Runtime decision procedure: 0.0452145s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+47833 variables, 48559 clauses
+SAT checker: instance is UNSATISFIABLE
+Runtime Solver: 2.3351e-05s
+Runtime decision procedure: 0.000322517s
+
+RESULTS:
+Check 1: core::fmt::Arguments::<'_>::from_str.assertion.1
+	 - Status: UNDETERMINED
+	 - Description: "attempt to shift left with overflow"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/fmt/mod.rs:820:38 in function core::fmt::Arguments::<'_>::from_str
+
+Check 2: kani::mem::cbmc::same_allocation.unsupported_construct.1
+	 - Status: UNDETERMINED
+	 - Description: "Kani does not support reasoning about pointer to unallocated memory"
+	 - Location: library/kani/src/lib.rs:57:1 in function kani::mem::cbmc::same_allocation
+
+Check 3: run_queue::RunQueue::<'_>::pop_highest.unreachable.1
+	 - Status: UNDETERMINED
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:371:22 in function run_queue::RunQueue::<'_>::pop_highest
+
+Check 4: run_queue::RunQueue::<'_>::pop_highest.assertion.1
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:372:16 in function run_queue::RunQueue::<'_>::pop_highest
+
+Check 5: <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill.assertion.1
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs:57:57 in function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill
+
+Check 6: <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill.assertion.2
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs:60:79 in function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill
+
+Check 7: <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill.safety_check.1
+	 - Status: UNDETERMINED
+	 - Description: "`dst` must be properly aligned"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs:60:29 in function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill
+
+Check 8: <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill.arithmetic_overflow.1
+	 - Status: UNDETERMINED
+	 - Description: "write_bytes: attempt to compute number in bytes which would overflow"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs:60:29 in function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill
+
+Check 9: <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill.unreachable.1
+	 - Status: UNDETERMINED
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs:65:29 in function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill
+
+Check 10: run_queue::RunQueue::<'_>::level_offset.assertion.1
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:348:32 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 11: run_queue::RunQueue::<'_>::level_offset.assertion.2
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:349:31 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 12: run_queue::RunQueue::<'_>::level_offset.assertion.3
+	 - Status: UNDETERMINED
+	 - Description: "attempt to multiply with overflow"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:350:20 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 13: run_queue::RunQueue::<'_>::level_offset.assertion.4
+	 - Status: UNDETERMINED
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:353:34 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 14: run_queue::RunQueue::<'_>::level_offset.assertion.5
+	 - Status: UNDETERMINED
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:353:34 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 15: run_queue::RunQueue::<'_>::level_offset.arithmetic_overflow.1
+	 - Status: UNDETERMINED
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:353:34 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 16: run_queue::RunQueue::<'_>::level_offset.assertion.6
+	 - Status: UNDETERMINED
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:353:27 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 17: run_queue::RunQueue::<'_>::level_offset.assertion.7
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:353:16 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 18: run_queue::RunQueue::<'_>::level_offset.assertion.8
+	 - Status: UNDETERMINED
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:356:13 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 19: run_queue::RunQueue::<'_>::locate.unreachable.1
+	 - Status: UNDETERMINED
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:327:5 in function run_queue::RunQueue::<'_>::locate
+
+Check 20: run_queue::RunQueue::<'_>::locate.assertion.1
+	 - Status: UNDETERMINED
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:333:13 in function run_queue::RunQueue::<'_>::locate
+
+Check 21: core::num::<impl usize>::unchecked_sub.arithmetic_overflow.1
+	 - Status: UNDETERMINED
+	 - Description: "attempt to compute `unchecked_sub` which would overflow"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/uint_macros.rs:1192:17 in function core::num::<impl usize>::unchecked_sub
+
+Check 22: <usize as kani::rustc_intrinsics::ToISize>::to_isize.unreachable.1
+	 - Status: UNDETERMINED
+	 - Description: "unreachable code"
+	 - Location: library/kani_core/src/models.rs:203:17 in function <usize as kani::rustc_intrinsics::ToISize>::to_isize
+
+Check 23: <usize as kani::rustc_intrinsics::ToISize>::to_isize.safety_check.1
+	 - Status: UNDETERMINED
+	 - Description: "Offset value overflows isize"
+	 - Location: library/kani/src/lib.rs:57:1 in function <usize as kani::rustc_intrinsics::ToISize>::to_isize
+
+Check 24: <usize as kani::rustc_intrinsics::ToISize>::to_isize.assertion.1
+	 - Status: UNDETERMINED
+	 - Description: "internal error: entered unreachable code"
+	 - Location: library/kani/src/lib.rs:57:1 in function <usize as kani::rustc_intrinsics::ToISize>::to_isize
+
+Check 25: core::num::<impl usize>::saturating_mul.unreachable.1
+	 - Status: UNDETERMINED
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/uint_macros.rs:2585:19 in function core::num::<impl usize>::saturating_mul
+
+Check 26: run_queue::RunQueue::<'_>::ring_push.assertion.1
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:394:32 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 27: run_queue::RunQueue::<'_>::ring_push.assertion.2
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:395:31 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 28: run_queue::RunQueue::<'_>::ring_push.assertion.3
+	 - Status: UNDETERMINED
+	 - Description: "attempt to multiply with overflow"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:396:21 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 29: run_queue::RunQueue::<'_>::ring_push.assertion.4
+	 - Status: UNDETERMINED
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:396:50 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 30: run_queue::RunQueue::<'_>::ring_push.assertion.5
+	 - Status: UNDETERMINED
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:396:50 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 31: run_queue::RunQueue::<'_>::ring_push.arithmetic_overflow.1
+	 - Status: UNDETERMINED
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:396:50 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 32: run_queue::RunQueue::<'_>::ring_push.assertion.6
+	 - Status: UNDETERMINED
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:396:21 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 33: run_queue::RunQueue::<'_>::ring_push.assertion.7
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:397:9 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 34: run_queue::RunQueue::<'_>::ring_push.assertion.8
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:398:28 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 35: run_queue::RunQueue::<'_>::ring_push.assertion.9
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:398:9 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 36: run_queue::RunQueue::<'_>::enqueue.assertion.1
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:130:24 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 37: core::panicking::assert_failed_inner.unreachable.1
+	 - Status: UNDETERMINED
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-sched/src/lib.rs:0:0 in function core::panicking::assert_failed_inner
+
+Check 38: core::panicking::assert_failed_inner.assertion.1
+	 - Status: UNDETERMINED
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:447:23 in function core::panicking::assert_failed_inner
+
+Check 39: core::panicking::assert_failed_inner.assertion.2
+	 - Status: UNDETERMINED
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:452:17 in function core::panicking::assert_failed_inner
+
+Check 40: run_queue::RunQueue::<'_>::ring_pop.assertion.1
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:411:32 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 41: run_queue::RunQueue::<'_>::ring_pop.assertion.2
+	 - Status: UNDETERMINED
+	 - Description: "attempt to multiply with overflow"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:412:21 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 42: run_queue::RunQueue::<'_>::ring_pop.assertion.3
+	 - Status: UNDETERMINED
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:412:50 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 43: run_queue::RunQueue::<'_>::ring_pop.arithmetic_overflow.1
+	 - Status: UNDETERMINED
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:412:50 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 44: run_queue::RunQueue::<'_>::ring_pop.assertion.4
+	 - Status: UNDETERMINED
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:412:21 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 45: run_queue::RunQueue::<'_>::ring_pop.assertion.5
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:413:19 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 46: run_queue::RunQueue::<'_>::ring_pop.assertion.6
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:414:9 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 47: run_queue::RunQueue::<'_>::ring_pop.assertion.7
+	 - Status: UNDETERMINED
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:415:30 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 48: run_queue::RunQueue::<'_>::ring_pop.assertion.8
+	 - Status: UNDETERMINED
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:415:29 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 49: run_queue::RunQueue::<'_>::ring_pop.arithmetic_overflow.2
+	 - Status: UNDETERMINED
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:415:29 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 50: run_queue::RunQueue::<'_>::ring_pop.assertion.9
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:415:9 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 51: run_queue::RunQueue::<'_>::ring_pop.assertion.10
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:416:28 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 52: run_queue::RunQueue::<'_>::ring_pop.assertion.11
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:416:9 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 53: core::ptr::NonNull::<u64>::as_mut::<'_>.safety_check.1
+	 - Status: UNDETERMINED
+	 - Description: "misaligned pointer to reference cast: address must be a multiple of its type's alignment"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:491:18 in function core::ptr::NonNull::<u64>::as_mut::<'_>
+
+Check 54: core::ptr::NonNull::<u64>::as_mut::<'_>.safety_check.2
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:491:18 in function core::ptr::NonNull::<u64>::as_mut::<'_>
+
+Check 55: core::result::unwrap_failed.assertion.1
+	 - Status: UNDETERMINED
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1871:5 in function core::result::unwrap_failed
+
+Check 56: core::panic::Location::<'_>::caller.unsupported_construct.1
+	 - Status: UNDETERMINED
+	 - Description: "caller_location is not currently supported by Kani. Please post your example at https://github.com/model-checking/kani/issues/374"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panic/location.rs:181:9 in function core::panic::Location::<'_>::caller
+
+Check 57: run_queue::RunQueue::<'_>::level_len.assertion.1
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:286:12 in function run_queue::RunQueue::<'_>::level_len
+
+Check 58: core::num::<impl usize>::unchecked_add.arithmetic_overflow.1
+	 - Status: UNDETERMINED
+	 - Description: "attempt to compute `unchecked_add` which would overflow"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/uint_macros.rs:1013:17 in function core::num::<impl usize>::unchecked_add
+
+Check 59: kani::rustc_intrinsics::offset::<u64, *mut u64, usize>.safety_check.1
+	 - Status: UNDETERMINED
+	 - Description: "Offset in bytes overflows isize"
+	 - Location: library/kani/src/lib.rs:57:1 in function kani::rustc_intrinsics::offset::<u64, *mut u64, usize>
+
+Check 60: kani::rustc_intrinsics::offset::<u64, *mut u64, usize>.safety_check.2
+	 - Status: UNDETERMINED
+	 - Description: "Offset result address must equal original pointer address plus offset"
+	 - Location: library/kani/src/lib.rs:57:1 in function kani::rustc_intrinsics::offset::<u64, *mut u64, usize>
+
+Check 61: kani::rustc_intrinsics::offset::<u64, *mut u64, usize>.safety_check.3
+	 - Status: UNDETERMINED
+	 - Description: "Offset result and original pointer must point to the same allocation"
+	 - Location: library/kani/src/lib.rs:57:1 in function kani::rustc_intrinsics::offset::<u64, *mut u64, usize>
+
+Check 62: core::result::Result::<run_queue::RunQueue<'_>, error::SchedError>::unwrap.unreachable.1
+	 - Status: UNDETERMINED
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1230:15 in function core::result::Result::<run_queue::RunQueue<'_>, error::SchedError>::unwrap
+
+Check 63: proofs::proof_ring_arithmetic_capacity_invariants.assertion.1
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/proofs.rs:327:31 in function proofs::proof_ring_arithmetic_capacity_invariants
+
+Check 64: proofs::proof_ring_arithmetic_capacity_invariants.assertion.2
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/proofs.rs:333:25 in function proofs::proof_ring_arithmetic_capacity_invariants
+
+Check 65: proofs::proof_ring_arithmetic_capacity_invariants.assertion.3
+	 - Status: UNDETERMINED
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sched/src/proofs.rs:336:9 in function proofs::proof_ring_arithmetic_capacity_invariants
+
+Check 66: proofs::proof_ring_arithmetic_capacity_invariants.assertion.4
+	 - Status: UNDETERMINED
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sched/src/proofs.rs:337:9 in function proofs::proof_ring_arithmetic_capacity_invariants
+
+Check 67: proofs::proof_ring_arithmetic_capacity_invariants.assertion.5
+	 - Status: UNDETERMINED
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-sched/src/proofs.rs:332:9 in function proofs::proof_ring_arithmetic_capacity_invariants
+
+Check 68: proofs::proof_ring_arithmetic_capacity_invariants.assertion.6
+	 - Status: UNDETERMINED
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-sched/src/proofs.rs:328:9 in function proofs::proof_ring_arithmetic_capacity_invariants
+
+Check 69: proofs::proof_ring_arithmetic_capacity_invariants.assertion.7
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/proofs.rs:349:5 in function proofs::proof_ring_arithmetic_capacity_invariants
+
+Check 70: proofs::proof_ring_arithmetic_capacity_invariants.assertion.8
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/proofs.rs:350:5 in function proofs::proof_ring_arithmetic_capacity_invariants
+
+Check 71: proofs::proof_ring_arithmetic_capacity_invariants.assertion.9
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/proofs.rs:356:21 in function proofs::proof_ring_arithmetic_capacity_invariants
+
+Check 72: proofs::proof_ring_arithmetic_capacity_invariants.assertion.10
+	 - Status: UNDETERMINED
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-sched/src/proofs.rs:355:5 in function proofs::proof_ring_arithmetic_capacity_invariants
+
+Check 73: core::option::Option::<(usize, usize)>::is_some.unreachable.1
+	 - Status: UNDETERMINED
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:633:5 in function core::option::Option::<(usize, usize)>::is_some
+
+Check 74: core::panicking::panic_nounwind_fmt::runtime.unsupported_construct.1
+	 - Status: UNDETERMINED
+	 - Description: "call to foreign "Rust" function `_RNvCskSgPeDzUGbv_7___rustc17rust_begin_unwind` is not currently supported by Kani. Please post your example at https://github.com/model-checking/kani/issues/new/choose"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:110:17 in function core::panicking::panic_nounwind_fmt::runtime
+
+Check 75: core::option::Option::<(usize, usize)>::is_some.pointer_dereference.1
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:634:18 in function core::option::Option::<(usize, usize)>::is_some
+
+Check 76: core::option::Option::<(usize, usize)>::is_some.pointer_dereference.2
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:634:18 in function core::option::Option::<(usize, usize)>::is_some
+
+Check 77: core::option::Option::<(usize, usize)>::is_some.pointer_dereference.3
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:634:18 in function core::option::Option::<(usize, usize)>::is_some
+
+Check 78: core::option::Option::<(usize, usize)>::is_some.pointer_dereference.4
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:634:18 in function core::option::Option::<(usize, usize)>::is_some
+
+Check 79: core::option::Option::<(usize, usize)>::is_some.pointer_dereference.5
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:634:18 in function core::option::Option::<(usize, usize)>::is_some
+
+Check 80: core::option::Option::<(usize, usize)>::is_some.pointer_dereference.6
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:634:18 in function core::option::Option::<(usize, usize)>::is_some
+
+Check 81: core::result::Result::<run_queue::RunQueue<'_>, error::SchedError>::unwrap.pointer_dereference.1
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1230:15 in function core::result::Result::<run_queue::RunQueue<'_>, error::SchedError>::unwrap
+
+Check 82: run_queue::RunQueue::<'_>::pop_highest.pointer_dereference.1
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:372:16 in function run_queue::RunQueue::<'_>::pop_highest
+
+Check 83: run_queue::RunQueue::<'_>::pop_highest.pointer_dereference.2
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:372:16 in function run_queue::RunQueue::<'_>::pop_highest
+
+Check 84: run_queue::RunQueue::<'_>::pop_highest.pointer_dereference.3
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:372:16 in function run_queue::RunQueue::<'_>::pop_highest
+
+Check 85: run_queue::RunQueue::<'_>::pop_highest.pointer_dereference.4
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:372:16 in function run_queue::RunQueue::<'_>::pop_highest
+
+Check 86: run_queue::RunQueue::<'_>::pop_highest.pointer_dereference.5
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:372:16 in function run_queue::RunQueue::<'_>::pop_highest
+
+Check 87: run_queue::RunQueue::<'_>::pop_highest.pointer_dereference.6
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:372:16 in function run_queue::RunQueue::<'_>::pop_highest
+
+Check 88: run_queue::RunQueue::<'_>::pop_highest.array_bounds.1
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:372:16 in function run_queue::RunQueue::<'_>::pop_highest
+
+Check 89: run_queue::RunQueue::<'_>::pop_highest.pointer_dereference.7
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:374:33 in function run_queue::RunQueue::<'_>::pop_highest
+
+Check 90: run_queue::RunQueue::<'_>::pop_highest.pointer_dereference.8
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:374:33 in function run_queue::RunQueue::<'_>::pop_highest
+
+Check 91: run_queue::RunQueue::<'_>::pop_highest.pointer_dereference.9
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:374:33 in function run_queue::RunQueue::<'_>::pop_highest
+
+Check 92: run_queue::RunQueue::<'_>::pop_highest.pointer_dereference.10
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:374:33 in function run_queue::RunQueue::<'_>::pop_highest
+
+Check 93: run_queue::RunQueue::<'_>::pop_highest.pointer_dereference.11
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:374:33 in function run_queue::RunQueue::<'_>::pop_highest
+
+Check 94: run_queue::RunQueue::<'_>::pop_highest.pointer_dereference.12
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:374:33 in function run_queue::RunQueue::<'_>::pop_highest
+
+Check 95: run_queue::RunQueue::<'_>::pop_highest.pointer_dereference.13
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:374:17 in function run_queue::RunQueue::<'_>::pop_highest
+
+Check 96: run_queue::RunQueue::<'_>::pop_highest.pointer_dereference.14
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:374:17 in function run_queue::RunQueue::<'_>::pop_highest
+
+Check 97: run_queue::RunQueue::<'_>::pop_highest.pointer_dereference.15
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:374:17 in function run_queue::RunQueue::<'_>::pop_highest
+
+Check 98: run_queue::RunQueue::<'_>::pop_highest.pointer_dereference.16
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:374:17 in function run_queue::RunQueue::<'_>::pop_highest
+
+Check 99: run_queue::RunQueue::<'_>::pop_highest.pointer_dereference.17
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:374:17 in function run_queue::RunQueue::<'_>::pop_highest
+
+Check 100: run_queue::RunQueue::<'_>::pop_highest.pointer_dereference.18
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:374:17 in function run_queue::RunQueue::<'_>::pop_highest
+
+Check 101: run_queue::RunQueue::<'_>::level_offset.pointer_dereference.1
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:348:32 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 102: run_queue::RunQueue::<'_>::level_offset.pointer_dereference.2
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:348:32 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 103: run_queue::RunQueue::<'_>::level_offset.pointer_dereference.3
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:348:32 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 104: run_queue::RunQueue::<'_>::level_offset.pointer_dereference.4
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:348:32 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 105: run_queue::RunQueue::<'_>::level_offset.pointer_dereference.5
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:348:32 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 106: run_queue::RunQueue::<'_>::level_offset.pointer_dereference.6
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:348:32 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 107: run_queue::RunQueue::<'_>::level_offset.array_bounds.1
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:348:32 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 108: run_queue::RunQueue::<'_>::level_offset.pointer_dereference.7
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:349:31 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 109: run_queue::RunQueue::<'_>::level_offset.pointer_dereference.8
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:349:31 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 110: run_queue::RunQueue::<'_>::level_offset.pointer_dereference.9
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:349:31 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 111: run_queue::RunQueue::<'_>::level_offset.pointer_dereference.10
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:349:31 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 112: run_queue::RunQueue::<'_>::level_offset.pointer_dereference.11
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:349:31 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 113: run_queue::RunQueue::<'_>::level_offset.pointer_dereference.12
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:349:31 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 114: run_queue::RunQueue::<'_>::level_offset.array_bounds.2
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:349:31 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 115: run_queue::RunQueue::<'_>::level_offset.pointer_dereference.13
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:353:16 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 116: run_queue::RunQueue::<'_>::level_offset.pointer_dereference.14
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:353:16 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 117: run_queue::RunQueue::<'_>::level_offset.pointer_dereference.15
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:353:16 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 118: run_queue::RunQueue::<'_>::level_offset.pointer_dereference.16
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:353:16 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 119: run_queue::RunQueue::<'_>::level_offset.pointer_dereference.17
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:353:16 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 120: run_queue::RunQueue::<'_>::level_offset.pointer_dereference.18
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:353:16 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 121: run_queue::RunQueue::<'_>::level_offset.pointer_dereference.19
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:353:16 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 122: run_queue::RunQueue::<'_>::level_offset.pointer_dereference.20
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:353:16 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 123: run_queue::RunQueue::<'_>::level_offset.pointer_dereference.21
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:353:16 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 124: run_queue::RunQueue::<'_>::level_offset.pointer_dereference.22
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:353:16 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 125: run_queue::RunQueue::<'_>::level_offset.pointer_dereference.23
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:353:16 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 126: run_queue::RunQueue::<'_>::level_offset.pointer_dereference.24
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:353:16 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 127: run_queue::RunQueue::<'_>::level_offset.pointer_dereference.25
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:353:16 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 128: run_queue::RunQueue::<'_>::level_offset.pointer_dereference.26
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:353:16 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 129: run_queue::RunQueue::<'_>::level_offset.pointer_dereference.27
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:353:16 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 130: run_queue::RunQueue::<'_>::level_offset.pointer_dereference.28
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:353:16 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 131: run_queue::RunQueue::<'_>::level_offset.pointer_dereference.29
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:353:16 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 132: run_queue::RunQueue::<'_>::level_offset.pointer_dereference.30
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:353:16 in function run_queue::RunQueue::<'_>::level_offset
+
+Check 133: run_queue::RunQueue::<'_>::runnable_count.pointer_dereference.1
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:254:9 in function run_queue::RunQueue::<'_>::runnable_count
+
+Check 134: run_queue::RunQueue::<'_>::runnable_count.pointer_dereference.2
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:254:9 in function run_queue::RunQueue::<'_>::runnable_count
+
+Check 135: run_queue::RunQueue::<'_>::runnable_count.pointer_dereference.3
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:254:9 in function run_queue::RunQueue::<'_>::runnable_count
+
+Check 136: run_queue::RunQueue::<'_>::runnable_count.pointer_dereference.4
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:254:9 in function run_queue::RunQueue::<'_>::runnable_count
+
+Check 137: run_queue::RunQueue::<'_>::runnable_count.pointer_dereference.5
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:254:9 in function run_queue::RunQueue::<'_>::runnable_count
+
+Check 138: run_queue::RunQueue::<'_>::runnable_count.pointer_dereference.6
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:254:9 in function run_queue::RunQueue::<'_>::runnable_count
+
+Check 139: run_queue::RunQueue::<'_>::new.pointer_dereference.1
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:94:20 in function run_queue::RunQueue::<'_>::new
+
+Check 140: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.1
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:130:24 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 141: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.2
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:130:24 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 142: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.3
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:130:24 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 143: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.4
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:130:24 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 144: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.5
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:130:24 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 145: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.6
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:130:24 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 146: run_queue::RunQueue::<'_>::enqueue.array_bounds.1
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:130:24 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 147: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.7
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:134:25 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 148: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.8
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:134:25 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 149: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.9
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:134:25 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 150: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.10
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:134:25 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 151: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.11
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:134:25 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 152: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.12
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:134:25 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 153: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.13
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:134:9 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 154: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.14
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:134:9 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 155: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.15
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:134:9 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 156: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.16
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:134:9 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 157: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.17
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:134:9 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 158: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.18
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:134:9 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 159: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.19
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:135:12 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 160: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.20
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:135:12 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 161: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.21
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:135:12 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 162: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.22
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:135:12 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 163: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.23
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:135:12 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 164: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.24
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:135:12 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 165: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.25
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:135:28 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 166: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.26
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:135:28 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 167: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.27
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:135:28 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 168: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.28
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:135:28 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 169: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.29
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:135:28 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 170: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.30
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:135:28 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 171: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.31
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:136:30 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 172: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.32
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:136:30 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 173: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.33
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:136:30 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 174: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.34
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:136:30 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 175: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.35
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:136:30 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 176: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.36
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:136:30 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 177: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.37
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:136:13 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 178: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.38
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:136:13 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 179: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.39
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:136:13 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 180: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.40
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:136:13 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 181: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.41
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:136:13 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 182: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.42
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:136:13 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 183: run_queue::RunQueue::<'_>::enqueue.pointer_dereference.43
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:138:9 in function run_queue::RunQueue::<'_>::enqueue
+
+Check 184: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.1
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:411:32 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 185: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.2
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:411:32 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 186: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.3
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:411:32 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 187: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.4
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:411:32 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 188: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.5
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:411:32 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 189: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.6
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:411:32 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 190: run_queue::RunQueue::<'_>::ring_pop.array_bounds.1
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:411:32 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 191: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.7
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:413:19 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 192: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.8
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:413:19 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 193: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.9
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:413:19 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 194: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.10
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:413:19 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 195: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.11
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:413:19 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 196: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.12
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:413:19 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 197: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.13
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:413:19 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 198: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.14
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:413:19 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 199: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.15
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:413:19 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 200: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.16
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:413:19 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 201: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.17
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:413:19 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 202: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.18
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:413:19 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 203: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.19
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:413:19 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 204: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.20
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:413:19 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 205: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.21
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:413:19 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 206: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.22
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:413:19 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 207: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.23
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:413:19 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 208: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.24
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:413:19 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 209: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.25
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:414:9 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 210: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.26
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:414:9 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 211: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.27
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:414:9 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 212: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.28
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:414:9 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 213: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.29
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:414:9 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 214: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.30
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:414:9 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 215: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.31
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:414:9 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 216: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.32
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:414:9 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 217: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.33
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:414:9 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 218: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.34
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:414:9 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 219: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.35
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:414:9 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 220: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.36
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:414:9 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 221: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.37
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:415:9 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 222: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.38
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:415:9 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 223: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.39
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:415:9 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 224: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.40
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:415:9 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 225: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.41
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:415:9 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 226: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.42
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:415:9 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 227: run_queue::RunQueue::<'_>::ring_pop.array_bounds.2
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:415:9 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 228: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.43
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:416:28 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 229: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.44
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:416:28 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 230: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.45
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:416:28 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 231: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.46
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:416:28 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 232: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.47
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:416:28 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 233: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.48
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:416:28 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 234: run_queue::RunQueue::<'_>::ring_pop.array_bounds.3
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:416:28 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 235: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.49
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:416:9 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 236: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.50
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:416:9 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 237: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.51
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:416:9 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 238: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.52
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:416:9 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 239: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.53
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:416:9 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 240: run_queue::RunQueue::<'_>::ring_pop.pointer_dereference.54
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:416:9 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 241: run_queue::RunQueue::<'_>::ring_pop.array_bounds.4
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:416:9 in function run_queue::RunQueue::<'_>::ring_pop
+
+Check 242: run_queue::RunQueue::<'_>::level_len.pointer_dereference.1
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:286:12 in function run_queue::RunQueue::<'_>::level_len
+
+Check 243: run_queue::RunQueue::<'_>::level_len.pointer_dereference.2
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:286:12 in function run_queue::RunQueue::<'_>::level_len
+
+Check 244: run_queue::RunQueue::<'_>::level_len.pointer_dereference.3
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:286:12 in function run_queue::RunQueue::<'_>::level_len
+
+Check 245: run_queue::RunQueue::<'_>::level_len.pointer_dereference.4
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:286:12 in function run_queue::RunQueue::<'_>::level_len
+
+Check 246: run_queue::RunQueue::<'_>::level_len.pointer_dereference.5
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:286:12 in function run_queue::RunQueue::<'_>::level_len
+
+Check 247: run_queue::RunQueue::<'_>::level_len.pointer_dereference.6
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:286:12 in function run_queue::RunQueue::<'_>::level_len
+
+Check 248: run_queue::RunQueue::<'_>::level_len.array_bounds.1
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:286:12 in function run_queue::RunQueue::<'_>::level_len
+
+Check 249: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.1
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:394:32 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 250: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.2
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:394:32 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 251: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.3
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:394:32 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 252: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.4
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:394:32 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 253: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.5
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:394:32 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 254: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.6
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:394:32 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 255: run_queue::RunQueue::<'_>::ring_push.array_bounds.1
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:394:32 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 256: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.7
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:395:31 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 257: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.8
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:395:31 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 258: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.9
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:395:31 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 259: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.10
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:395:31 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 260: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.11
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:395:31 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 261: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.12
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:395:31 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 262: run_queue::RunQueue::<'_>::ring_push.array_bounds.2
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:395:31 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 263: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.13
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:397:9 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 264: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.14
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:397:9 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 265: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.15
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:397:9 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 266: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.16
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:397:9 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 267: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.17
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:397:9 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 268: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.18
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:397:9 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 269: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.19
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:397:9 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 270: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.20
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:397:9 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 271: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.21
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:397:9 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 272: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.22
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:397:9 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 273: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.23
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:397:9 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 274: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.24
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:397:9 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 275: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.25
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:397:9 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 276: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.26
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:397:9 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 277: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.27
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:397:9 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 278: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.28
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:397:9 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 279: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.29
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:397:9 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 280: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.30
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:397:9 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 281: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.31
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:398:28 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 282: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.32
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:398:28 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 283: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.33
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:398:28 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 284: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.34
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:398:28 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 285: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.35
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:398:28 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 286: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.36
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:398:28 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 287: run_queue::RunQueue::<'_>::ring_push.array_bounds.3
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:398:28 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 288: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.37
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:398:9 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 289: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.38
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:398:9 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 290: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.39
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:398:9 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 291: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.40
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:398:9 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 292: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.41
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:398:9 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 293: run_queue::RunQueue::<'_>::ring_push.pointer_dereference.42
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:398:9 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 294: run_queue::RunQueue::<'_>::ring_push.array_bounds.4
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/run_queue.rs:398:9 in function run_queue::RunQueue::<'_>::ring_push
+
+Check 295: core::ptr::NonNull::<u64>::as_mut::<'_>.pointer_dereference.1
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:491:24 in function core::ptr::NonNull::<u64>::as_mut::<'_>
+
+Check 296: core::ptr::NonNull::<u64>::as_mut::<'_>.pointer_dereference.2
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:491:24 in function core::ptr::NonNull::<u64>::as_mut::<'_>
+
+Check 297: core::ptr::NonNull::<u64>::as_mut::<'_>.pointer_dereference.3
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:491:24 in function core::ptr::NonNull::<u64>::as_mut::<'_>
+
+Check 298: core::ptr::NonNull::<u64>::as_mut::<'_>.pointer_dereference.4
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:491:24 in function core::ptr::NonNull::<u64>::as_mut::<'_>
+
+Check 299: core::ptr::NonNull::<u64>::as_mut::<'_>.pointer_dereference.5
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:491:24 in function core::ptr::NonNull::<u64>::as_mut::<'_>
+
+Check 300: core::ptr::NonNull::<u64>::as_mut::<'_>.pointer_dereference.6
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:491:24 in function core::ptr::NonNull::<u64>::as_mut::<'_>
+
+Check 301: core::panicking::assert_failed_inner.pointer_dereference.1
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:446:11 in function core::panicking::assert_failed_inner
+
+Check 302: proofs::proof_ring_arithmetic_capacity_invariants.array_bounds.1
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/proofs.rs:327:31 in function proofs::proof_ring_arithmetic_capacity_invariants
+
+Check 303: proofs::proof_ring_arithmetic_capacity_invariants.array_bounds.2
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/proofs.rs:333:25 in function proofs::proof_ring_arithmetic_capacity_invariants
+
+Check 304: proofs::proof_ring_arithmetic_capacity_invariants.pointer_dereference.1
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ring_arithmetic_capacity_invariants
+
+Check 305: proofs::proof_ring_arithmetic_capacity_invariants.pointer_dereference.2
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ring_arithmetic_capacity_invariants
+
+Check 306: proofs::proof_ring_arithmetic_capacity_invariants.pointer_dereference.3
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ring_arithmetic_capacity_invariants
+
+Check 307: proofs::proof_ring_arithmetic_capacity_invariants.pointer_dereference.4
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ring_arithmetic_capacity_invariants
+
+Check 308: proofs::proof_ring_arithmetic_capacity_invariants.pointer_dereference.5
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ring_arithmetic_capacity_invariants
+
+Check 309: proofs::proof_ring_arithmetic_capacity_invariants.pointer_dereference.6
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ring_arithmetic_capacity_invariants
+
+Check 310: proofs::proof_ring_arithmetic_capacity_invariants.pointer_dereference.7
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ring_arithmetic_capacity_invariants
+
+Check 311: proofs::proof_ring_arithmetic_capacity_invariants.pointer_dereference.8
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ring_arithmetic_capacity_invariants
+
+Check 312: proofs::proof_ring_arithmetic_capacity_invariants.pointer_dereference.9
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ring_arithmetic_capacity_invariants
+
+Check 313: proofs::proof_ring_arithmetic_capacity_invariants.pointer_dereference.10
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ring_arithmetic_capacity_invariants
+
+Check 314: proofs::proof_ring_arithmetic_capacity_invariants.pointer_dereference.11
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ring_arithmetic_capacity_invariants
+
+Check 315: proofs::proof_ring_arithmetic_capacity_invariants.pointer_dereference.12
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ring_arithmetic_capacity_invariants
+
+Check 316: proofs::proof_ring_arithmetic_capacity_invariants.array_bounds.3
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/proofs.rs:349:5 in function proofs::proof_ring_arithmetic_capacity_invariants
+
+Check 317: proofs::proof_ring_arithmetic_capacity_invariants.array_bounds.4
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/proofs.rs:350:5 in function proofs::proof_ring_arithmetic_capacity_invariants
+
+Check 318: proofs::proof_ring_arithmetic_capacity_invariants.array_bounds.5
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sched/src/proofs.rs:356:21 in function proofs::proof_ring_arithmetic_capacity_invariants
+
+Check 319: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.1
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:161:27 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 320: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.2
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:161:27 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 321: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.3
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:161:27 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 322: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.4
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:161:27 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 323: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.5
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:161:27 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 324: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.6
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:161:27 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 325: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.7
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:162:34 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 326: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.8
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:162:34 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 327: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.9
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:162:34 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 328: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.10
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:162:34 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 329: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.11
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:162:34 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 330: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.12
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:162:34 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 331: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.13
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:169:36 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 332: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.14
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:175:25 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 333: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.15
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:175:25 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 334: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.16
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:175:25 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 335: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.17
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:175:25 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 336: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.18
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:175:25 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 337: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.19
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:175:25 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 338: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.20
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:181:36 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 339: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.21
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:185:25 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 340: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.22
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:185:25 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 341: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.23
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:185:25 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 342: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.24
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:185:25 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 343: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.25
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:185:25 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 344: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.26
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:185:25 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 345: <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next.pointer_dereference.1
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs:1101:23 in function <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next
+
+Check 346: <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next.pointer_dereference.2
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs:1101:23 in function <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next
+
+Check 347: <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next.pointer_dereference.3
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs:1101:23 in function <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next
+
+Check 348: <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next.pointer_dereference.4
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs:1101:23 in function <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next
+
+Check 349: <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next.pointer_dereference.5
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs:1101:23 in function <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next
+
+Check 350: <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next.pointer_dereference.6
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs:1101:23 in function <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next
+
+Check 351: <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next.pointer_dereference.7
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs:1103:13 in function <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next
+
+Check 352: <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next.pointer_dereference.8
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs:1103:13 in function <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next
+
+Check 353: <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next.pointer_dereference.9
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs:1103:13 in function <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next
+
+Check 354: <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next.pointer_dereference.10
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs:1103:13 in function <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next
+
+Check 355: <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next.pointer_dereference.11
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs:1103:13 in function <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next
+
+Check 356: <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next.pointer_dereference.12
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs:1103:13 in function <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next
+
+Check 357: <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill.array_bounds.1
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs:57:57 in function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill
+
+Check 358: <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill.array_bounds.2
+	 - Status: UNDETERMINED
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs:60:79 in function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill
+
+Check 359: <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill.precondition_instance.1
+	 - Status: UNDETERMINED
+	 - Description: "memset destination region writeable"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs:60:29 in function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill
+
+Check 360: <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill.pointer_dereference.1
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs:65:29 in function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill
+
+Check 361: <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill.pointer_dereference.2
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs:66:21 in function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill
+
+Check 362: <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill.pointer_dereference.3
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs:66:21 in function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill
+
+Check 363: <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill.pointer_dereference.4
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs:66:21 in function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill
+
+Check 364: <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill.pointer_dereference.5
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs:66:21 in function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill
+
+Check 365: <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill.pointer_dereference.6
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs:66:21 in function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill
+
+Check 366: <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill.pointer_dereference.7
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs:66:21 in function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill
+
+Check 367: core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt.pointer_dereference.1
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2192:50 in function core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt
+
+Check 368: core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt.pointer_dereference.2
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2192:50 in function core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt
+
+Check 369: core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt.pointer_dereference.3
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2192:50 in function core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt
+
+Check 370: core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt.pointer_dereference.4
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2192:50 in function core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt
+
+Check 371: core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt.pointer_dereference.5
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2192:50 in function core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt
+
+Check 372: core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt.pointer_dereference.6
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2192:50 in function core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt
+
+Check 373: core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt.pointer_dereference.7
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2192:59 in function core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt
+
+Check 374: core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt.pointer_dereference.8
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2192:59 in function core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt
+
+Check 375: core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt.pointer_dereference.9
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2192:59 in function core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt
+
+Check 376: core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt.pointer_dereference.10
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2192:59 in function core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt
+
+Check 377: core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt.pointer_dereference.11
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2192:59 in function core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt
+
+Check 378: core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt.pointer_dereference.12
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2192:59 in function core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt
+
+Check 379: <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq.pointer_dereference.1
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:1663:9 in function <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq
+
+Check 380: <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq.pointer_dereference.2
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:1663:9 in function <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq
+
+Check 381: <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq.pointer_dereference.3
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:1663:9 in function <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq
+
+Check 382: <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq.pointer_dereference.4
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:1663:9 in function <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq
+
+Check 383: <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq.pointer_dereference.5
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:1663:9 in function <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq
+
+Check 384: <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq.pointer_dereference.6
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:1663:9 in function <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq
+
+Check 385: <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq.pointer_dereference.7
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:1663:26 in function <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq
+
+Check 386: <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq.pointer_dereference.8
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:1663:26 in function <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq
+
+Check 387: <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq.pointer_dereference.9
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:1663:26 in function <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq
+
+Check 388: <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq.pointer_dereference.10
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:1663:26 in function <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq
+
+Check 389: <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq.pointer_dereference.11
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:1663:26 in function <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq
+
+Check 390: <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq.pointer_dereference.12
+	 - Status: UNDETERMINED
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:1663:26 in function <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq
+
+Check 391: <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill.unwind.0
+	 - Status: FAILURE
+	 - Description: "unwinding assertion loop 0"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs:65:17 in function <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill
+
+
+SUMMARY:
+ ** 1 of 391 failed (390 undetermined)
+Failed Checks: unwinding assertion loop 0
+ File: "/home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/specialize.rs", line 65, in <[u64] as core::slice::specialize::SpecFill<u64>>::spec_fill
+
+VERIFICATION:- FAILED
+[Kani] info: Verification output shows one or more unwinding failures.
+[Kani] tip: Consider increasing the unwinding value or disabling `--unwinding-assertions`.
+Verification Time: 0.78726465s
+
+Manual Harness Summary:
+Verification failed for - proofs::proof_ring_arithmetic_capacity_invariants
+Complete - 0 successfully verified harnesses, 1 failures, 1 total.

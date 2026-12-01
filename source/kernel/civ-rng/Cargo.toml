@@ -1,0 +1,14 @@
+[package]
+name = "civ-rng"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "CIV entropy model: entropy accounting pool, NIST SP 800-90B-family health tests, conditioned salt derivation, and seeding policy (design.md 1.1.26, 9.4)"
+
+# Standalone no_std model crate. The audited cryptographic DRBG that design.md
+# 9.4 mandates is ticket CEP-107; the hardware entropy source driver
+# (RDRAND/RDSEED, design.md 1.1.26) is ticket CEP-109; the kernel boot wiring
+# that feeds process handle salts (CIV-3 remaining scope) is ticket CEP-109.
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }

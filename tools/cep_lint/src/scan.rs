@@ -54,13 +54,13 @@ pub fn lex(text: &str) -> Vec<Line> {
 }
 
 // CEP:ID: CS-a43
-// CEP:WHAT: Strips comments and string-literal contents from one line.
-// CEP:WHY: One consistent lexical pass feeds both code-scoped and comment-scoped rules.
+// CEP:WHAT: Strips comments and string-literal contents from one line, advancing the cursor by true UTF-8 character widths so multi-byte input can never split a character.
+// CEP:WHY: One consistent lexical pass feeds both code-scoped and comment-scoped rules; the previous single-byte decode advanced the cursor with the width of a mis-decoded Latin-1 character on multi-byte input, which could panic the scanner on legal UTF-8 (defect found scanning doc-tree content with em-dashes; fixed by decoding the actual character at the cursor).
 // CEP:STATUS: complete
-// CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream).
+// CEP:FAILURE: none for well-formed inputs; bootstrap diagnostics otherwise (exit-code contract upstream); the cursor now advances by the true encoded width of the character under it, so slicing stays on character boundaries for every legal UTF-8 input.
 // CEP:ASSUMES: Runs from the repository root; inputs are repository-trusted UTF-8 text.
 // CEP:COST: offline tool; O(lines * rules) scan cost, deterministic.
-// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree.
+// CEP:EVIDENCE: cep_lint --self-test (48 scenarios); self-lint gate over this source tree; regression check scanning docs/functions content containing multi-byte punctuation (ticket CEP-122 records the defect and fix).
 fn strip_line(raw: &str, in_block: bool) -> (String, bool, bool, String) {
     let mut code = String::new();
     let mut comment = String::new();
@@ -88,7 +88,18 @@ fn strip_line(raw: &str, in_block: bool) -> (String, bool, bool, String) {
             }
             continue;
         }
-        let character = bytes[i] as char;
+        // Decode the actual character at the cursor: `bytes[i] as char` would
+        // mis-decode a multi-byte UTF-8 lead or continuation byte as a Latin-1
+        // character whose `len_utf8()` width disagrees with the encoded width,
+        // advancing the cursor into the middle of a character and panicking the
+        // next slice. Decoding the real character keeps every advance aligned.
+        let character = match raw[i..].chars().next() {
+            Some(decoded) => decoded,
+            None => {
+                i += 1;
+                continue;
+            }
+        };
         if !in_string && rest.starts_with("//") {
             comment.push_str(&rest[2..]);
             break;

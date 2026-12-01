@@ -4,6 +4,16 @@ members = [
     "source/kernel/civ-pmm",
     "source/kernel/civ-capability",
     "source/kernel/civ-proc",
+    "source/kernel/civ-heap",
+    "source/kernel/civ-klog",
+    "source/kernel/civ-time",
+    "source/kernel/civ-exn",
+    "source/kernel/civ-intr",
+    "source/kernel/civ-rng",
+    "source/kernel/civ-vmm",
+    "source/kernel/civ-sync",
+    "source/kernel/civ-sched",
+    "source/kernel/civ-thread",
     "tools/cep_lint",
 ]
 

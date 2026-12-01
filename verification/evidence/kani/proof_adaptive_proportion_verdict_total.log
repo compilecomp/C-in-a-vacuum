@@ -1,0 +1,960 @@
+Kani Rust Verifier 0.68.0 (cargo plugin)
+CBMC 6.11.0
+   Compiling civ-rng v0.1.0 (/home/z/agentwork/w2-1/source/kernel/civ-rng)
+warning: use of an unstable feature
+ --> <crate attribute>:1:12
+  |
+1 | #![feature(register_tool)]
+  |            ^^^^^^^^^^^^^
+  |
+  = note: requested on the command line with `--force-warn unstable-features`
+
+warning: Found the following unsupported constructs:
+             - caller_location (1)
+             - foreign function (1)
+         
+         Verification will fail if one or more of these constructs is reachable.
+         See https://model-checking.github.io/kani/rust-feature-support.html for more details.
+
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.39s
+Checking harness proofs::proof_adaptive_proportion_verdict_total...
+CBMC 6.11.0 (cbmc-6.11.0)
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Reading GOTO program from file /home/z/agentwork/w2-1/target/kani/x86_64-unknown-linux-gnu/debug/build/civ-rng/d284233e8faac1ea/out/civ_rng-d284233e8faac1ea__RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.out
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 16 object bits, 48 offset bits (user-specified)
+Starting Bounded Model Checking
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 1 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/health.rs line 56 column 30 function <health::HealthVerdict as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 2 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/health.rs line 56 column 30 function <health::HealthVerdict as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 3 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/health.rs line 56 column 30 function <health::HealthVerdict as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 4 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/health.rs line 56 column 30 function <health::HealthVerdict as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 5 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/health.rs line 56 column 30 function <health::HealthVerdict as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 6 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/health.rs line 56 column 30 function <health::HealthVerdict as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 7 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/health.rs line 56 column 30 function <health::HealthVerdict as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 8 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/health.rs line 56 column 30 function <health::HealthVerdict as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 9 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/health.rs line 56 column 30 function <health::HealthVerdict as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 10 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/health.rs line 56 column 30 function <health::HealthVerdict as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 11 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/health.rs line 56 column 30 function <health::HealthVerdict as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 12 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/health.rs line 56 column 30 function <health::HealthVerdict as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 13 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/health.rs line 56 column 30 function <health::HealthVerdict as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 14 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/health.rs line 56 column 30 function <health::HealthVerdict as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 15 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/health.rs line 56 column 30 function <health::HealthVerdict as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 16 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/health.rs line 56 column 30 function <health::HealthVerdict as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 17 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/health.rs line 56 column 30 function <health::HealthVerdict as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 18 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/health.rs line 56 column 30 function <health::HealthVerdict as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 19 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/health.rs line 56 column 30 function <health::HealthVerdict as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 20 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/health.rs line 56 column 30 function <health::HealthVerdict as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 21 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/health.rs line 56 column 30 function <health::HealthVerdict as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 22 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/health.rs line 56 column 30 function <health::HealthVerdict as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 23 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/health.rs line 56 column 30 function <health::HealthVerdict as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 24 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/health.rs line 56 column 30 function <health::HealthVerdict as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 25 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/health.rs line 56 column 30 function <health::HealthVerdict as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 26 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/health.rs line 56 column 30 function <health::HealthVerdict as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 27 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/health.rs line 56 column 30 function <health::HealthVerdict as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 28 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/health.rs line 56 column 30 function <health::HealthVerdict as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 29 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/health.rs line 56 column 30 function <health::HealthVerdict as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 30 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/health.rs line 56 column 30 function <health::HealthVerdict as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 31 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/health.rs line 56 column 30 function <health::HealthVerdict as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 32 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/health.rs line 56 column 30 function <health::HealthVerdict as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 33 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/health.rs line 56 column 30 function <health::HealthVerdict as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 34 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/health.rs line 56 column 30 function <health::HealthVerdict as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 35 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/health.rs line 56 column 30 function <health::HealthVerdict as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 36 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/health.rs line 56 column 30 function <health::HealthVerdict as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 37 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/health.rs line 56 column 30 function <health::HealthVerdict as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 38 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/health.rs line 56 column 30 function <health::HealthVerdict as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 39 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/health.rs line 56 column 30 function <health::HealthVerdict as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs39proof_adaptive_proportion_verdict_total.0 iteration 40 file source/kernel/civ-rng/src/proofs.rs line 173 column 5 function proofs::proof_adaptive_proportion_verdict_total thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<health::HealthVerdict, health::HealthVerdict> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_adaptive_proportion_verdict_total thread 0
+Runtime Symex: 1.36763s
+size of program expression: 38877 steps
+slicing removed 28816 assignments
+Generated 4792 VCC(s), 393 remaining after simplification
+Runtime Postprocess Equation: 0.0284663s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.109851s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 8.182e-06s
+Solving with CaDiCaL 3.0.0
+62584 variables, 132315 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.00728397s
+Runtime decision procedure: 0.121006s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+62585 variables, 132316 clauses
+SAT checker: instance is UNSATISFIABLE
+Runtime Solver: 1.22236s
+Runtime decision procedure: 1.22294s
+
+RESULTS:
+Check 1: proofs::proof_adaptive_proportion_verdict_total.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-rng/src/proofs.rs:176:15 in function proofs::proof_adaptive_proportion_verdict_total
+
+Check 2: proofs::proof_adaptive_proportion_verdict_total.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-rng/src/proofs.rs:182:17 in function proofs::proof_adaptive_proportion_verdict_total
+
+Check 3: proofs::proof_adaptive_proportion_verdict_total.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-rng/src/proofs.rs:194:9 in function proofs::proof_adaptive_proportion_verdict_total
+
+Check 4: <health::HealthVerdict as core::cmp::PartialEq>::eq.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-rng/src/health.rs:56:30 in function <health::HealthVerdict as core::cmp::PartialEq>::eq
+
+Check 5: <core::option::Option<u64> as core::cmp::PartialEq>::eq.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u64> as core::cmp::PartialEq>::eq
+
+Check 6: core::fmt::Arguments::<'_>::from_str.assertion.1
+	 - Status: UNREACHABLE
+	 - Description: "attempt to shift left with overflow"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/fmt/mod.rs:820:38 in function core::fmt::Arguments::<'_>::from_str
+
+Check 7: core::option::Option::<u64>::is_some.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:633:5 in function core::option::Option::<u64>::is_some
+
+Check 8: core::panicking::assert_failed_inner.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-rng/src/lib.rs:0:0 in function core::panicking::assert_failed_inner
+
+Check 9: core::panicking::assert_failed_inner.assertion.1
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:447:23 in function core::panicking::assert_failed_inner
+
+Check 10: core::panicking::assert_failed_inner.assertion.2
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:452:17 in function core::panicking::assert_failed_inner
+
+Check 11: core::option::Option::<u64>::is_some.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:634:18 in function core::option::Option::<u64>::is_some
+
+Check 12: core::option::Option::<u64>::is_some.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:634:18 in function core::option::Option::<u64>::is_some
+
+Check 13: core::option::Option::<u64>::is_some.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:634:18 in function core::option::Option::<u64>::is_some
+
+Check 14: core::option::Option::<u64>::is_some.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:634:18 in function core::option::Option::<u64>::is_some
+
+Check 15: core::option::Option::<u64>::is_some.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:634:18 in function core::option::Option::<u64>::is_some
+
+Check 16: core::option::Option::<u64>::is_some.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:634:18 in function core::option::Option::<u64>::is_some
+
+Check 17: health::AdaptiveProportionTest::observe.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/health.rs:141:13 in function health::AdaptiveProportionTest::observe
+
+Check 18: health::AdaptiveProportionTest::observe.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/health.rs:141:13 in function health::AdaptiveProportionTest::observe
+
+Check 19: health::AdaptiveProportionTest::observe.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/health.rs:141:13 in function health::AdaptiveProportionTest::observe
+
+Check 20: health::AdaptiveProportionTest::observe.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/health.rs:141:13 in function health::AdaptiveProportionTest::observe
+
+Check 21: health::AdaptiveProportionTest::observe.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/health.rs:141:13 in function health::AdaptiveProportionTest::observe
+
+Check 22: health::AdaptiveProportionTest::observe.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/health.rs:141:13 in function health::AdaptiveProportionTest::observe
+
+Check 23: health::AdaptiveProportionTest::observe.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/health.rs:142:13 in function health::AdaptiveProportionTest::observe
+
+Check 24: health::AdaptiveProportionTest::observe.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/health.rs:142:13 in function health::AdaptiveProportionTest::observe
+
+Check 25: health::AdaptiveProportionTest::observe.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/health.rs:142:13 in function health::AdaptiveProportionTest::observe
+
+Check 26: health::AdaptiveProportionTest::observe.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/health.rs:142:13 in function health::AdaptiveProportionTest::observe
+
+Check 27: health::AdaptiveProportionTest::observe.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/health.rs:142:13 in function health::AdaptiveProportionTest::observe
+
+Check 28: health::AdaptiveProportionTest::observe.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/health.rs:142:13 in function health::AdaptiveProportionTest::observe
+
+Check 29: health::AdaptiveProportionTest::observe.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/health.rs:144:32 in function health::AdaptiveProportionTest::observe
+
+Check 30: health::AdaptiveProportionTest::observe.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/health.rs:144:32 in function health::AdaptiveProportionTest::observe
+
+Check 31: health::AdaptiveProportionTest::observe.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/health.rs:144:32 in function health::AdaptiveProportionTest::observe
+
+Check 32: health::AdaptiveProportionTest::observe.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/health.rs:144:32 in function health::AdaptiveProportionTest::observe
+
+Check 33: health::AdaptiveProportionTest::observe.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/health.rs:144:32 in function health::AdaptiveProportionTest::observe
+
+Check 34: health::AdaptiveProportionTest::observe.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/health.rs:144:32 in function health::AdaptiveProportionTest::observe
+
+Check 35: health::AdaptiveProportionTest::observe.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/health.rs:144:13 in function health::AdaptiveProportionTest::observe
+
+Check 36: health::AdaptiveProportionTest::observe.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/health.rs:144:13 in function health::AdaptiveProportionTest::observe
+
+Check 37: health::AdaptiveProportionTest::observe.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/health.rs:144:13 in function health::AdaptiveProportionTest::observe
+
+Check 38: health::AdaptiveProportionTest::observe.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/health.rs:144:13 in function health::AdaptiveProportionTest::observe
+
+Check 39: health::AdaptiveProportionTest::observe.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/health.rs:144:13 in function health::AdaptiveProportionTest::observe
+
+Check 40: health::AdaptiveProportionTest::observe.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/health.rs:144:13 in function health::AdaptiveProportionTest::observe
+
+Check 41: health::AdaptiveProportionTest::observe.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/health.rs:146:32 in function health::AdaptiveProportionTest::observe
+
+Check 42: health::AdaptiveProportionTest::observe.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/health.rs:146:32 in function health::AdaptiveProportionTest::observe
+
+Check 43: health::AdaptiveProportionTest::observe.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/health.rs:146:32 in function health::AdaptiveProportionTest::observe
+
+Check 44: health::AdaptiveProportionTest::observe.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/health.rs:146:32 in function health::AdaptiveProportionTest::observe
+
+Check 45: health::AdaptiveProportionTest::observe.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/health.rs:146:32 in function health::AdaptiveProportionTest::observe
+
+Check 46: health::AdaptiveProportionTest::observe.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/health.rs:146:32 in function health::AdaptiveProportionTest::observe
+
+Check 47: health::AdaptiveProportionTest::observe.pointer_dereference.31
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/health.rs:146:9 in function health::AdaptiveProportionTest::observe
+
+Check 48: health::AdaptiveProportionTest::observe.pointer_dereference.32
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/health.rs:146:9 in function health::AdaptiveProportionTest::observe
+
+Check 49: health::AdaptiveProportionTest::observe.pointer_dereference.33
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/health.rs:146:9 in function health::AdaptiveProportionTest::observe
+
+Check 50: health::AdaptiveProportionTest::observe.pointer_dereference.34
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/health.rs:146:9 in function health::AdaptiveProportionTest::observe
+
+Check 51: health::AdaptiveProportionTest::observe.pointer_dereference.35
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/health.rs:146:9 in function health::AdaptiveProportionTest::observe
+
+Check 52: health::AdaptiveProportionTest::observe.pointer_dereference.36
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/health.rs:146:9 in function health::AdaptiveProportionTest::observe
+
+Check 53: health::AdaptiveProportionTest::observe.pointer_dereference.37
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/health.rs:147:26 in function health::AdaptiveProportionTest::observe
+
+Check 54: health::AdaptiveProportionTest::observe.pointer_dereference.38
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/health.rs:147:26 in function health::AdaptiveProportionTest::observe
+
+Check 55: health::AdaptiveProportionTest::observe.pointer_dereference.39
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/health.rs:147:26 in function health::AdaptiveProportionTest::observe
+
+Check 56: health::AdaptiveProportionTest::observe.pointer_dereference.40
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/health.rs:147:26 in function health::AdaptiveProportionTest::observe
+
+Check 57: health::AdaptiveProportionTest::observe.pointer_dereference.41
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/health.rs:147:26 in function health::AdaptiveProportionTest::observe
+
+Check 58: health::AdaptiveProportionTest::observe.pointer_dereference.42
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/health.rs:147:26 in function health::AdaptiveProportionTest::observe
+
+Check 59: health::AdaptiveProportionTest::observe.pointer_dereference.43
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/health.rs:150:13 in function health::AdaptiveProportionTest::observe
+
+Check 60: health::AdaptiveProportionTest::observe.pointer_dereference.44
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/health.rs:152:12 in function health::AdaptiveProportionTest::observe
+
+Check 61: health::AdaptiveProportionTest::observe.pointer_dereference.45
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/health.rs:152:12 in function health::AdaptiveProportionTest::observe
+
+Check 62: health::AdaptiveProportionTest::observe.pointer_dereference.46
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/health.rs:152:12 in function health::AdaptiveProportionTest::observe
+
+Check 63: health::AdaptiveProportionTest::observe.pointer_dereference.47
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/health.rs:152:12 in function health::AdaptiveProportionTest::observe
+
+Check 64: health::AdaptiveProportionTest::observe.pointer_dereference.48
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/health.rs:152:12 in function health::AdaptiveProportionTest::observe
+
+Check 65: health::AdaptiveProportionTest::observe.pointer_dereference.49
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/health.rs:152:12 in function health::AdaptiveProportionTest::observe
+
+Check 66: health::AdaptiveProportionTest::observe.pointer_dereference.50
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/health.rs:153:13 in function health::AdaptiveProportionTest::observe
+
+Check 67: health::AdaptiveProportionTest::observe.pointer_dereference.51
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/health.rs:153:13 in function health::AdaptiveProportionTest::observe
+
+Check 68: health::AdaptiveProportionTest::observe.pointer_dereference.52
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/health.rs:153:13 in function health::AdaptiveProportionTest::observe
+
+Check 69: health::AdaptiveProportionTest::observe.pointer_dereference.53
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/health.rs:153:13 in function health::AdaptiveProportionTest::observe
+
+Check 70: health::AdaptiveProportionTest::observe.pointer_dereference.54
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/health.rs:153:13 in function health::AdaptiveProportionTest::observe
+
+Check 71: health::AdaptiveProportionTest::observe.pointer_dereference.55
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/health.rs:153:13 in function health::AdaptiveProportionTest::observe
+
+Check 72: health::AdaptiveProportionTest::observe.pointer_dereference.56
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/health.rs:154:13 in function health::AdaptiveProportionTest::observe
+
+Check 73: health::AdaptiveProportionTest::observe.pointer_dereference.57
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/health.rs:154:13 in function health::AdaptiveProportionTest::observe
+
+Check 74: health::AdaptiveProportionTest::observe.pointer_dereference.58
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/health.rs:154:13 in function health::AdaptiveProportionTest::observe
+
+Check 75: health::AdaptiveProportionTest::observe.pointer_dereference.59
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/health.rs:154:13 in function health::AdaptiveProportionTest::observe
+
+Check 76: health::AdaptiveProportionTest::observe.pointer_dereference.60
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/health.rs:154:13 in function health::AdaptiveProportionTest::observe
+
+Check 77: health::AdaptiveProportionTest::observe.pointer_dereference.61
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/health.rs:154:13 in function health::AdaptiveProportionTest::observe
+
+Check 78: health::AdaptiveProportionTest::observe.pointer_dereference.62
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/health.rs:155:13 in function health::AdaptiveProportionTest::observe
+
+Check 79: health::AdaptiveProportionTest::observe.pointer_dereference.63
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/health.rs:155:13 in function health::AdaptiveProportionTest::observe
+
+Check 80: health::AdaptiveProportionTest::observe.pointer_dereference.64
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/health.rs:155:13 in function health::AdaptiveProportionTest::observe
+
+Check 81: health::AdaptiveProportionTest::observe.pointer_dereference.65
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/health.rs:155:13 in function health::AdaptiveProportionTest::observe
+
+Check 82: health::AdaptiveProportionTest::observe.pointer_dereference.66
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/health.rs:155:13 in function health::AdaptiveProportionTest::observe
+
+Check 83: health::AdaptiveProportionTest::observe.pointer_dereference.67
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/health.rs:155:13 in function health::AdaptiveProportionTest::observe
+
+Check 84: core::panicking::assert_failed_inner.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:446:11 in function core::panicking::assert_failed_inner
+
+Check 85: proofs::proof_adaptive_proportion_verdict_total.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/proofs.rs:188:13 in function proofs::proof_adaptive_proportion_verdict_total
+
+Check 86: <health::HealthReason as core::cmp::PartialEq>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/health.rs:38:30 in function <health::HealthReason as core::cmp::PartialEq>::eq
+
+Check 87: <health::HealthReason as core::cmp::PartialEq>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/health.rs:38:30 in function <health::HealthReason as core::cmp::PartialEq>::eq
+
+Check 88: <health::HealthReason as core::cmp::PartialEq>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/health.rs:38:30 in function <health::HealthReason as core::cmp::PartialEq>::eq
+
+Check 89: <health::HealthReason as core::cmp::PartialEq>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/health.rs:38:30 in function <health::HealthReason as core::cmp::PartialEq>::eq
+
+Check 90: <health::HealthReason as core::cmp::PartialEq>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/health.rs:38:30 in function <health::HealthReason as core::cmp::PartialEq>::eq
+
+Check 91: <health::HealthReason as core::cmp::PartialEq>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/health.rs:38:30 in function <health::HealthReason as core::cmp::PartialEq>::eq
+
+Check 92: <health::HealthReason as core::cmp::PartialEq>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/health.rs:38:30 in function <health::HealthReason as core::cmp::PartialEq>::eq
+
+Check 93: <health::HealthReason as core::cmp::PartialEq>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/health.rs:38:30 in function <health::HealthReason as core::cmp::PartialEq>::eq
+
+Check 94: <health::HealthReason as core::cmp::PartialEq>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/health.rs:38:30 in function <health::HealthReason as core::cmp::PartialEq>::eq
+
+Check 95: <health::HealthReason as core::cmp::PartialEq>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/health.rs:38:30 in function <health::HealthReason as core::cmp::PartialEq>::eq
+
+Check 96: <health::HealthReason as core::cmp::PartialEq>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/health.rs:38:30 in function <health::HealthReason as core::cmp::PartialEq>::eq
+
+Check 97: <health::HealthReason as core::cmp::PartialEq>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/health.rs:38:30 in function <health::HealthReason as core::cmp::PartialEq>::eq
+
+Check 98: core::cmp::impls::<impl core::cmp::PartialEq for &health::HealthReason>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &health::HealthReason>::eq
+
+Check 99: core::cmp::impls::<impl core::cmp::PartialEq for &health::HealthReason>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &health::HealthReason>::eq
+
+Check 100: core::cmp::impls::<impl core::cmp::PartialEq for &health::HealthReason>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &health::HealthReason>::eq
+
+Check 101: core::cmp::impls::<impl core::cmp::PartialEq for &health::HealthReason>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &health::HealthReason>::eq
+
+Check 102: core::cmp::impls::<impl core::cmp::PartialEq for &health::HealthReason>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &health::HealthReason>::eq
+
+Check 103: core::cmp::impls::<impl core::cmp::PartialEq for &health::HealthReason>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &health::HealthReason>::eq
+
+Check 104: core::cmp::impls::<impl core::cmp::PartialEq for &health::HealthReason>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &health::HealthReason>::eq
+
+Check 105: core::cmp::impls::<impl core::cmp::PartialEq for &health::HealthReason>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &health::HealthReason>::eq
+
+Check 106: core::cmp::impls::<impl core::cmp::PartialEq for &health::HealthReason>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &health::HealthReason>::eq
+
+Check 107: core::cmp::impls::<impl core::cmp::PartialEq for &health::HealthReason>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &health::HealthReason>::eq
+
+Check 108: core::cmp::impls::<impl core::cmp::PartialEq for &health::HealthReason>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &health::HealthReason>::eq
+
+Check 109: core::cmp::impls::<impl core::cmp::PartialEq for &health::HealthReason>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &health::HealthReason>::eq
+
+Check 110: <health::HealthVerdict as core::cmp::PartialEq>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/health.rs:56:30 in function <health::HealthVerdict as core::cmp::PartialEq>::eq
+
+Check 111: <health::HealthVerdict as core::cmp::PartialEq>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/health.rs:56:30 in function <health::HealthVerdict as core::cmp::PartialEq>::eq
+
+Check 112: <health::HealthVerdict as core::cmp::PartialEq>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/health.rs:56:30 in function <health::HealthVerdict as core::cmp::PartialEq>::eq
+
+Check 113: <health::HealthVerdict as core::cmp::PartialEq>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/health.rs:56:30 in function <health::HealthVerdict as core::cmp::PartialEq>::eq
+
+Check 114: <health::HealthVerdict as core::cmp::PartialEq>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/health.rs:56:30 in function <health::HealthVerdict as core::cmp::PartialEq>::eq
+
+Check 115: <health::HealthVerdict as core::cmp::PartialEq>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/health.rs:56:30 in function <health::HealthVerdict as core::cmp::PartialEq>::eq
+
+Check 116: <health::HealthVerdict as core::cmp::PartialEq>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/health.rs:56:30 in function <health::HealthVerdict as core::cmp::PartialEq>::eq
+
+Check 117: <health::HealthVerdict as core::cmp::PartialEq>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/health.rs:56:30 in function <health::HealthVerdict as core::cmp::PartialEq>::eq
+
+Check 118: <health::HealthVerdict as core::cmp::PartialEq>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/health.rs:56:30 in function <health::HealthVerdict as core::cmp::PartialEq>::eq
+
+Check 119: <health::HealthVerdict as core::cmp::PartialEq>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/health.rs:56:30 in function <health::HealthVerdict as core::cmp::PartialEq>::eq
+
+Check 120: <health::HealthVerdict as core::cmp::PartialEq>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/health.rs:56:30 in function <health::HealthVerdict as core::cmp::PartialEq>::eq
+
+Check 121: <health::HealthVerdict as core::cmp::PartialEq>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/health.rs:56:30 in function <health::HealthVerdict as core::cmp::PartialEq>::eq
+
+Check 122: <health::HealthVerdict as core::cmp::PartialEq>::eq.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/health.rs:56:30 in function <health::HealthVerdict as core::cmp::PartialEq>::eq
+
+Check 123: <health::HealthVerdict as core::cmp::PartialEq>::eq.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/health.rs:56:30 in function <health::HealthVerdict as core::cmp::PartialEq>::eq
+
+Check 124: <health::HealthVerdict as core::cmp::PartialEq>::eq.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/health.rs:56:30 in function <health::HealthVerdict as core::cmp::PartialEq>::eq
+
+Check 125: <health::HealthVerdict as core::cmp::PartialEq>::eq.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/health.rs:56:30 in function <health::HealthVerdict as core::cmp::PartialEq>::eq
+
+Check 126: <health::HealthVerdict as core::cmp::PartialEq>::eq.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/health.rs:56:30 in function <health::HealthVerdict as core::cmp::PartialEq>::eq
+
+Check 127: <health::HealthVerdict as core::cmp::PartialEq>::eq.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/health.rs:56:30 in function <health::HealthVerdict as core::cmp::PartialEq>::eq
+
+Check 128: <health::HealthVerdict as core::cmp::PartialEq>::eq.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/health.rs:56:30 in function <health::HealthVerdict as core::cmp::PartialEq>::eq
+
+Check 129: <health::HealthVerdict as core::cmp::PartialEq>::eq.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/health.rs:56:30 in function <health::HealthVerdict as core::cmp::PartialEq>::eq
+
+Check 130: <health::HealthVerdict as core::cmp::PartialEq>::eq.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/health.rs:56:30 in function <health::HealthVerdict as core::cmp::PartialEq>::eq
+
+Check 131: <health::HealthVerdict as core::cmp::PartialEq>::eq.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/health.rs:56:30 in function <health::HealthVerdict as core::cmp::PartialEq>::eq
+
+Check 132: <health::HealthVerdict as core::cmp::PartialEq>::eq.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/health.rs:56:30 in function <health::HealthVerdict as core::cmp::PartialEq>::eq
+
+Check 133: <health::HealthVerdict as core::cmp::PartialEq>::eq.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/health.rs:56:30 in function <health::HealthVerdict as core::cmp::PartialEq>::eq
+
+Check 134: <core::option::Option<u64> as core::cmp::PartialEq>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u64> as core::cmp::PartialEq>::eq
+
+Check 135: <core::option::Option<u64> as core::cmp::PartialEq>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u64> as core::cmp::PartialEq>::eq
+
+Check 136: <core::option::Option<u64> as core::cmp::PartialEq>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u64> as core::cmp::PartialEq>::eq
+
+Check 137: <core::option::Option<u64> as core::cmp::PartialEq>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u64> as core::cmp::PartialEq>::eq
+
+Check 138: <core::option::Option<u64> as core::cmp::PartialEq>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u64> as core::cmp::PartialEq>::eq
+
+Check 139: <core::option::Option<u64> as core::cmp::PartialEq>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u64> as core::cmp::PartialEq>::eq
+
+Check 140: <core::option::Option<u64> as core::cmp::PartialEq>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u64> as core::cmp::PartialEq>::eq
+
+Check 141: <core::option::Option<u64> as core::cmp::PartialEq>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u64> as core::cmp::PartialEq>::eq
+
+Check 142: <core::option::Option<u64> as core::cmp::PartialEq>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u64> as core::cmp::PartialEq>::eq
+
+Check 143: <core::option::Option<u64> as core::cmp::PartialEq>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u64> as core::cmp::PartialEq>::eq
+
+Check 144: <core::option::Option<u64> as core::cmp::PartialEq>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u64> as core::cmp::PartialEq>::eq
+
+Check 145: <core::option::Option<u64> as core::cmp::PartialEq>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u64> as core::cmp::PartialEq>::eq
+
+Check 146: <core::option::Option<u64> as core::cmp::PartialEq>::eq.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u64> as core::cmp::PartialEq>::eq
+
+Check 147: <core::option::Option<u64> as core::cmp::PartialEq>::eq.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u64> as core::cmp::PartialEq>::eq
+
+Check 148: <core::option::Option<u64> as core::cmp::PartialEq>::eq.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u64> as core::cmp::PartialEq>::eq
+
+Check 149: <core::option::Option<u64> as core::cmp::PartialEq>::eq.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u64> as core::cmp::PartialEq>::eq
+
+Check 150: <core::option::Option<u64> as core::cmp::PartialEq>::eq.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u64> as core::cmp::PartialEq>::eq
+
+Check 151: <core::option::Option<u64> as core::cmp::PartialEq>::eq.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u64> as core::cmp::PartialEq>::eq
+
+Check 152: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 153: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 154: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 155: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 156: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 157: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 158: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 159: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 160: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 161: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 162: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 163: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+
+SUMMARY:
+ ** 0 of 163 failed (1 unreachable)
+
+VERIFICATION:- SUCCESSFUL
+Verification Time: 3.0734496s
+
+Manual Harness Summary:
+Complete - 1 successfully verified harnesses, 0 failures, 1 total.

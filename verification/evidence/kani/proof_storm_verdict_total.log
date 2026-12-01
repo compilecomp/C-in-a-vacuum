@@ -1,0 +1,529 @@
+Kani Rust Verifier 0.68.0 (cargo plugin)
+CBMC 6.11.0
+   Compiling civ-intr v0.1.0 (/home/z/agentwork/w2-2/source/kernel/civ-intr)
+warning: unused variable: `allocator`
+   --> source/kernel/civ-intr/src/proofs.rs:243:5
+    |
+243 |     allocator: &VectorAllocator,
+    |     ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_allocator`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: use of an unstable feature
+ --> <crate attribute>:1:12
+  |
+1 | #![feature(register_tool)]
+  |            ^^^^^^^^^^^^^
+  |
+  = note: requested on the command line with `--force-warn unstable-features`
+
+warning: Found the following unsupported constructs:
+             - caller_location (1)
+             - foreign function (1)
+         
+         Verification will fail if one or more of these constructs is reachable.
+         See https://model-checking.github.io/kani/rust-feature-support.html for more details.
+
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.74s
+Checking harness proofs::proof_storm_verdict_total...
+CBMC 6.11.0 (cbmc-6.11.0)
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Reading GOTO program from file /home/z/agentwork/w2-2/target/kani/x86_64-unknown-linux-gnu/debug/build/civ-intr/926482b779f682a3/out/civ_intr-926482b779f682a3__RNvNtCskqQ2ObhYJwL_8civ_intr6proofs25proof_storm_verdict_total.out
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 16 object bits, 48 offset bits (user-specified)
+Starting Bounded Model Checking
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<line::IrqLine, error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<line::IrqLine, error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs25proof_storm_verdict_total.0 iteration 1 file source/kernel/civ-intr/src/proofs.rs line 336 column 5 function proofs::proof_storm_verdict_total thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs25proof_storm_verdict_total.0 iteration 2 file source/kernel/civ-intr/src/proofs.rs line 336 column 5 function proofs::proof_storm_verdict_total thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs25proof_storm_verdict_total.0 iteration 3 file source/kernel/civ-intr/src/proofs.rs line 336 column 5 function proofs::proof_storm_verdict_total thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<bool, bool> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_storm_verdict_total thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<bool, bool> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_storm_verdict_total thread 0
+Runtime Symex: 0.18158s
+size of program expression: 5795 steps
+slicing removed 3655 assignments
+Generated 226 VCC(s), 13 remaining after simplification
+Runtime Postprocess Equation: 0.00227251s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.0241548s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 1.9183e-05s
+Solving with CaDiCaL 3.0.0
+10170 variables, 15378 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.0013362s
+Runtime decision procedure: 0.0261234s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+10171 variables, 15379 clauses
+SAT checker: instance is UNSATISFIABLE
+Runtime Solver: 0.057442s
+Runtime decision procedure: 0.0576461s
+
+RESULTS:
+Check 1: core::result::Result::<line::IrqLine, error::IntrError>::unwrap.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1230:15 in function core::result::Result::<line::IrqLine, error::IntrError>::unwrap
+
+Check 2: core::panicking::assert_failed_inner.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-intr/src/lib.rs:0:0 in function core::panicking::assert_failed_inner
+
+Check 3: core::panicking::assert_failed_inner.assertion.1
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:447:23 in function core::panicking::assert_failed_inner
+
+Check 4: core::panicking::assert_failed_inner.assertion.2
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:452:17 in function core::panicking::assert_failed_inner
+
+Check 5: proofs::proof_storm_verdict_total.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:350:9 in function proofs::proof_storm_verdict_total
+
+Check 6: core::result::unwrap_failed.assertion.1
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1871:5 in function core::result::unwrap_failed
+
+Check 7: core::fmt::Arguments::<'_>::from_str.assertion.1
+	 - Status: UNREACHABLE
+	 - Description: "attempt to shift left with overflow"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/fmt/mod.rs:820:38 in function core::fmt::Arguments::<'_>::from_str
+
+Check 8: core::result::Result::<line::IrqLine, error::IntrError>::unwrap.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1230:15 in function core::result::Result::<line::IrqLine, error::IntrError>::unwrap
+
+Check 9: line::IrqLine::advance_window.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/line.rs:351:9 in function line::IrqLine::advance_window
+
+Check 10: line::IrqLine::advance_window.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/line.rs:351:9 in function line::IrqLine::advance_window
+
+Check 11: line::IrqLine::advance_window.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/line.rs:351:9 in function line::IrqLine::advance_window
+
+Check 12: line::IrqLine::advance_window.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/line.rs:351:9 in function line::IrqLine::advance_window
+
+Check 13: line::IrqLine::advance_window.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/line.rs:351:9 in function line::IrqLine::advance_window
+
+Check 14: line::IrqLine::advance_window.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/line.rs:351:9 in function line::IrqLine::advance_window
+
+Check 15: line::IrqLine::advance_window.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/line.rs:352:24 in function line::IrqLine::advance_window
+
+Check 16: line::IrqLine::advance_window.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/line.rs:352:24 in function line::IrqLine::advance_window
+
+Check 17: line::IrqLine::advance_window.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/line.rs:352:24 in function line::IrqLine::advance_window
+
+Check 18: line::IrqLine::advance_window.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/line.rs:352:24 in function line::IrqLine::advance_window
+
+Check 19: line::IrqLine::advance_window.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/line.rs:352:24 in function line::IrqLine::advance_window
+
+Check 20: line::IrqLine::advance_window.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/line.rs:352:24 in function line::IrqLine::advance_window
+
+Check 21: line::IrqLine::advance_window.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/line.rs:352:9 in function line::IrqLine::advance_window
+
+Check 22: line::IrqLine::advance_window.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/line.rs:352:9 in function line::IrqLine::advance_window
+
+Check 23: line::IrqLine::advance_window.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/line.rs:352:9 in function line::IrqLine::advance_window
+
+Check 24: line::IrqLine::advance_window.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/line.rs:352:9 in function line::IrqLine::advance_window
+
+Check 25: line::IrqLine::advance_window.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/line.rs:352:9 in function line::IrqLine::advance_window
+
+Check 26: line::IrqLine::advance_window.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/line.rs:352:9 in function line::IrqLine::advance_window
+
+Check 27: line::IrqLine::record_delivery.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/line.rs:365:30 in function line::IrqLine::record_delivery
+
+Check 28: line::IrqLine::record_delivery.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/line.rs:365:30 in function line::IrqLine::record_delivery
+
+Check 29: line::IrqLine::record_delivery.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/line.rs:365:30 in function line::IrqLine::record_delivery
+
+Check 30: line::IrqLine::record_delivery.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/line.rs:365:30 in function line::IrqLine::record_delivery
+
+Check 31: line::IrqLine::record_delivery.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/line.rs:365:30 in function line::IrqLine::record_delivery
+
+Check 32: line::IrqLine::record_delivery.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/line.rs:365:30 in function line::IrqLine::record_delivery
+
+Check 33: line::IrqLine::record_delivery.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/line.rs:365:9 in function line::IrqLine::record_delivery
+
+Check 34: line::IrqLine::record_delivery.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/line.rs:365:9 in function line::IrqLine::record_delivery
+
+Check 35: line::IrqLine::record_delivery.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/line.rs:365:9 in function line::IrqLine::record_delivery
+
+Check 36: line::IrqLine::record_delivery.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/line.rs:365:9 in function line::IrqLine::record_delivery
+
+Check 37: line::IrqLine::record_delivery.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/line.rs:365:9 in function line::IrqLine::record_delivery
+
+Check 38: line::IrqLine::record_delivery.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/line.rs:365:9 in function line::IrqLine::record_delivery
+
+Check 39: line::IrqLine::record_delivery.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/line.rs:366:29 in function line::IrqLine::record_delivery
+
+Check 40: line::IrqLine::record_delivery.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/line.rs:366:29 in function line::IrqLine::record_delivery
+
+Check 41: line::IrqLine::record_delivery.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/line.rs:366:29 in function line::IrqLine::record_delivery
+
+Check 42: line::IrqLine::record_delivery.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/line.rs:366:29 in function line::IrqLine::record_delivery
+
+Check 43: line::IrqLine::record_delivery.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/line.rs:366:29 in function line::IrqLine::record_delivery
+
+Check 44: line::IrqLine::record_delivery.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/line.rs:366:29 in function line::IrqLine::record_delivery
+
+Check 45: line::IrqLine::record_delivery.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/line.rs:366:9 in function line::IrqLine::record_delivery
+
+Check 46: line::IrqLine::record_delivery.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/line.rs:366:9 in function line::IrqLine::record_delivery
+
+Check 47: line::IrqLine::record_delivery.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/line.rs:366:9 in function line::IrqLine::record_delivery
+
+Check 48: line::IrqLine::record_delivery.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/line.rs:366:9 in function line::IrqLine::record_delivery
+
+Check 49: line::IrqLine::record_delivery.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/line.rs:366:9 in function line::IrqLine::record_delivery
+
+Check 50: line::IrqLine::record_delivery.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/line.rs:366:9 in function line::IrqLine::record_delivery
+
+Check 51: line::IrqLine::proof_seed_window.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/line.rs:397:9 in function line::IrqLine::proof_seed_window
+
+Check 52: line::IrqLine::proof_seed_window.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/line.rs:397:9 in function line::IrqLine::proof_seed_window
+
+Check 53: line::IrqLine::proof_seed_window.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/line.rs:397:9 in function line::IrqLine::proof_seed_window
+
+Check 54: line::IrqLine::proof_seed_window.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/line.rs:397:9 in function line::IrqLine::proof_seed_window
+
+Check 55: line::IrqLine::proof_seed_window.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/line.rs:397:9 in function line::IrqLine::proof_seed_window
+
+Check 56: line::IrqLine::proof_seed_window.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/line.rs:397:9 in function line::IrqLine::proof_seed_window
+
+Check 57: line::IrqLine::new.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/line.rs:171:20 in function line::IrqLine::new
+
+Check 58: line::IrqLine::new.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/line.rs:174:20 in function line::IrqLine::new
+
+Check 59: line::IrqLine::storm.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/line.rs:338:9 in function line::IrqLine::storm
+
+Check 60: line::IrqLine::storm.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/line.rs:338:9 in function line::IrqLine::storm
+
+Check 61: line::IrqLine::storm.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/line.rs:338:9 in function line::IrqLine::storm
+
+Check 62: line::IrqLine::storm.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/line.rs:338:9 in function line::IrqLine::storm
+
+Check 63: line::IrqLine::storm.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/line.rs:338:9 in function line::IrqLine::storm
+
+Check 64: line::IrqLine::storm.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/line.rs:338:9 in function line::IrqLine::storm
+
+Check 65: core::panicking::assert_failed_inner.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:446:11 in function core::panicking::assert_failed_inner
+
+Check 66: proofs::proof_storm_verdict_total.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_storm_verdict_total
+
+Check 67: proofs::proof_storm_verdict_total.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_storm_verdict_total
+
+Check 68: proofs::proof_storm_verdict_total.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_storm_verdict_total
+
+Check 69: proofs::proof_storm_verdict_total.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_storm_verdict_total
+
+Check 70: proofs::proof_storm_verdict_total.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_storm_verdict_total
+
+Check 71: proofs::proof_storm_verdict_total.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_storm_verdict_total
+
+Check 72: proofs::proof_storm_verdict_total.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_storm_verdict_total
+
+Check 73: proofs::proof_storm_verdict_total.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_storm_verdict_total
+
+Check 74: proofs::proof_storm_verdict_total.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_storm_verdict_total
+
+Check 75: proofs::proof_storm_verdict_total.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_storm_verdict_total
+
+Check 76: proofs::proof_storm_verdict_total.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_storm_verdict_total
+
+Check 77: proofs::proof_storm_verdict_total.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_storm_verdict_total
+
+Check 78: proofs::proof_storm_verdict_total.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_storm_verdict_total
+
+Check 79: proofs::proof_storm_verdict_total.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_storm_verdict_total
+
+Check 80: proofs::proof_storm_verdict_total.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_storm_verdict_total
+
+Check 81: proofs::proof_storm_verdict_total.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_storm_verdict_total
+
+Check 82: proofs::proof_storm_verdict_total.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_storm_verdict_total
+
+Check 83: proofs::proof_storm_verdict_total.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_storm_verdict_total
+
+Check 84: proofs::proof_storm_verdict_total.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_storm_verdict_total
+
+Check 85: proofs::proof_storm_verdict_total.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_storm_verdict_total
+
+Check 86: proofs::proof_storm_verdict_total.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_storm_verdict_total
+
+Check 87: proofs::proof_storm_verdict_total.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_storm_verdict_total
+
+Check 88: proofs::proof_storm_verdict_total.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_storm_verdict_total
+
+Check 89: proofs::proof_storm_verdict_total.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_storm_verdict_total
+
+
+SUMMARY:
+ ** 0 of 89 failed (1 unreachable)
+
+VERIFICATION:- SUCCESSFUL
+Verification Time: 0.5433792s
+
+Manual Harness Summary:
+Complete - 1 successfully verified harnesses, 0 failures, 1 total.

@@ -1,0 +1,1690 @@
+Kani Rust Verifier 0.68.0 (cargo plugin)
+CBMC 6.11.0
+   Compiling civ-klog v0.1.0 (/home/z/my-project/C-in-a-vacuum/source/kernel/civ-klog)
+warning: use of an unstable feature
+ --> <crate attribute>:1:12
+  |
+1 | #![feature(register_tool)]
+  |            ^^^^^^^^^^^^^
+  |
+  = note: requested on the command line with `--force-warn unstable-features`
+
+warning: Found the following unsupported constructs:
+             - caller_location (1)
+             - foreign function (1)
+         
+         Verification will fail if one or more of these constructs is reachable.
+         See https://model-checking.github.io/kani/rust-feature-support.html for more details.
+
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.79s
+Checking harness proofs::rate::proof_rate_limit_drop_only_at_limit...
+CBMC 6.11.0 (cbmc-6.11.0)
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Reading GOTO program from file /home/z/agentwork/review-r5/target/kani/x86_64-unknown-linux-gnu/debug/build/civ-klog/6285c944e860d45b/out/civ_klog-6285c944e860d45b__RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.out
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 16 object bits, 48 offset bits (user-specified)
+Starting Bounded Model Checking
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 1 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 2 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 3 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 4 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 5 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 6 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 7 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 8 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 1 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 2 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 3 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 4 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 5 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 6 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 7 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 8 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.1 iteration 1 file source/kernel/civ-klog/src/proofs/rate.rs line 104 column 25 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.1 iteration 2 file source/kernel/civ-klog/src/proofs/rate.rs line 104 column 25 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.1 iteration 3 file source/kernel/civ-klog/src/proofs/rate.rs line 104 column 25 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.1 iteration 4 file source/kernel/civ-klog/src/proofs/rate.rs line 104 column 25 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.1 iteration 5 file source/kernel/civ-klog/src/proofs/rate.rs line 104 column 25 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.1 iteration 6 file source/kernel/civ-klog/src/proofs/rate.rs line 104 column 25 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.1 iteration 7 file source/kernel/civ-klog/src/proofs/rate.rs line 104 column 25 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.1 iteration 8 file source/kernel/civ-klog/src/proofs/rate.rs line 104 column 25 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.2 iteration 1 file source/kernel/civ-klog/src/proofs/rate.rs line 58 column 5 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 1 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 2 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 3 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 4 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 5 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 6 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 7 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 8 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 1 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 2 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 3 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 4 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 5 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 6 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 7 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 8 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/rate.rs line 136 column 25 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u16, u16> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/rate.rs line 134 column 25 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/lib.rs line 0 column 0 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u16, u16> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/rate.rs line 98 column 29 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u16, u16> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.2 iteration 2 file source/kernel/civ-klog/src/proofs/rate.rs line 58 column 5 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 1 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 2 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 3 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 4 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 5 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 6 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 7 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 8 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 1 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 2 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 3 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 4 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 5 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 6 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 7 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 8 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/rate.rs line 136 column 25 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u16, u16> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u16, u16> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/rate.rs line 134 column 25 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/lib.rs line 0 column 0 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u16, u16> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/rate.rs line 98 column 29 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u16, u16> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.2 iteration 3 file source/kernel/civ-klog/src/proofs/rate.rs line 58 column 5 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 1 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 2 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 3 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 4 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 5 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 6 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 7 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 8 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 1 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 2 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 3 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 4 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 5 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 6 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 7 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 8 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/rate.rs line 136 column 25 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u16, u16> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u16, u16> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/rate.rs line 134 column 25 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/lib.rs line 0 column 0 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u16, u16> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/rate.rs line 98 column 29 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u16, u16> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.2 iteration 4 file source/kernel/civ-klog/src/proofs/rate.rs line 58 column 5 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 1 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 2 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 3 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 4 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 5 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 6 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 7 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 8 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 1 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 2 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 3 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 4 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 5 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 6 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 7 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 8 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/rate.rs line 136 column 25 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u16, u16> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u16, u16> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/rate.rs line 134 column 25 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/lib.rs line 0 column 0 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u16, u16> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/rate.rs line 98 column 29 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u16, u16> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.2 iteration 5 file source/kernel/civ-klog/src/proofs/rate.rs line 58 column 5 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 1 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 2 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 3 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 4 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 5 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 6 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 7 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 8 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 1 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 2 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 3 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 4 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 5 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 6 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 7 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 8 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/rate.rs line 136 column 25 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u16, u16> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u16, u16> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/rate.rs line 134 column 25 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/lib.rs line 0 column 0 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u16, u16> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/rate.rs line 98 column 29 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u16, u16> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.2 iteration 6 file source/kernel/civ-klog/src/proofs/rate.rs line 58 column 5 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 1 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 2 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 3 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 4 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 5 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 6 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 7 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 8 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 1 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 2 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 3 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 4 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 5 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 6 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 7 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 8 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/rate.rs line 136 column 25 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u16, u16> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u16, u16> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/rate.rs line 134 column 25 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/lib.rs line 0 column 0 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u16, u16> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/rate.rs line 98 column 29 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u16, u16> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.2 iteration 7 file source/kernel/civ-klog/src/proofs/rate.rs line 58 column 5 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 1 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 2 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 3 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 4 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 5 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 6 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 7 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 8 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 1 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 2 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 3 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 4 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 5 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 6 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 7 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 8 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/rate.rs line 136 column 25 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u16, u16> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u16, u16> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/rate.rs line 134 column 25 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/lib.rs line 0 column 0 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u16, u16> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/rate.rs line 98 column 29 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u16, u16> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.2 iteration 8 file source/kernel/civ-klog/src/proofs/rate.rs line 58 column 5 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 1 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 2 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 3 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 4 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 5 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 6 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 7 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.0 iteration 8 file source/kernel/civ-klog/src/proofs/rate.rs line 61 column 9 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 1 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 2 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 3 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 4 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 5 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 6 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 7 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+Unwinding loop _RNvMs_NtCs5zr4Z27FI2C_8civ_klog4rateNtB4_11RateLimiter6permit.0 iteration 8 file source/kernel/civ-klog/src/rate.rs line 152 column 9 function rate::RateLimiter::permit thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/rate.rs line 136 column 25 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u16, u16> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u16, u16> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/rate.rs line 134 column 25 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/lib.rs line 0 column 0 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u16, u16> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/rate.rs line 98 column 29 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u16, u16> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs4rate35proof_rate_limit_drop_only_at_limit.2 iteration 9 file source/kernel/civ-klog/src/proofs/rate.rs line 58 column 5 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::rate::proof_rate_limit_drop_only_at_limit thread 0
+Runtime Symex: 5.00815s
+size of program expression: 71297 steps
+slicing removed 56270 assignments
+Generated 4464 VCC(s), 685 remaining after simplification
+Runtime Postprocess Equation: 0.0733981s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.238711s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 1.031e-05s
+Solving with CaDiCaL 3.0.0
+189845 variables, 231831 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.470522s
+Runtime decision procedure: 0.717581s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+189846 variables, 231832 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.222093s
+Runtime decision procedure: 0.224337s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+189847 variables, 231833 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.735221s
+Runtime decision procedure: 0.736883s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+189848 variables, 231834 clauses
+SAT checker: instance is UNSATISFIABLE
+Runtime Solver: 0.578712s
+Runtime decision procedure: 0.582873s
+
+RESULTS:
+Check 1: proofs::rate::proof_rate_limit_drop_only_at_limit.assertion.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-klog/src/proofs/rate.rs:62:16 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 2: proofs::rate::proof_rate_limit_drop_only_at_limit.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-klog/src/proofs/rate.rs:65:13 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 3: proofs::rate::proof_rate_limit_drop_only_at_limit.assertion.3
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-klog/src/proofs/rate.rs:70:17 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 4: proofs::rate::proof_rate_limit_drop_only_at_limit.assertion.4
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-klog/src/proofs/rate.rs:71:17 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 5: proofs::rate::proof_rate_limit_drop_only_at_limit.assertion.5
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-klog/src/proofs/rate.rs:136:25 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 6: proofs::rate::proof_rate_limit_drop_only_at_limit.assertion.6
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-klog/src/proofs/rate.rs:121:25 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 7: proofs::rate::proof_rate_limit_drop_only_at_limit.assertion.7
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-klog/src/proofs/rate.rs:125:25 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 8: proofs::rate::proof_rate_limit_drop_only_at_limit.assertion.8
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-klog/src/proofs/rate.rs:130:25 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 9: proofs::rate::proof_rate_limit_drop_only_at_limit.assertion.9
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-klog/src/proofs/rate.rs:134:25 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 10: proofs::rate::proof_rate_limit_drop_only_at_limit.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-klog/src/lib.rs:0:0 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 11: proofs::rate::proof_rate_limit_drop_only_at_limit.assertion.10
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-klog/src/proofs/rate.rs:87:36 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 12: proofs::rate::proof_rate_limit_drop_only_at_limit.assertion.11
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-klog/src/proofs/rate.rs:97:52 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 13: proofs::rate::proof_rate_limit_drop_only_at_limit.assertion.12
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-klog/src/proofs/rate.rs:98:29 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 14: proofs::rate::proof_rate_limit_drop_only_at_limit.assertion.13
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-klog/src/proofs/rate.rs:105:32 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 15: proofs::rate::proof_rate_limit_drop_only_at_limit.assertion.14
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-klog/src/proofs/rate.rs:108:29 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 16: proofs::rate::proof_rate_limit_drop_only_at_limit.assertion.15
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-klog/src/proofs/rate.rs:138:9 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 17: proofs::rate::proof_rate_limit_drop_only_at_limit.assertion.16
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-klog/src/proofs/rate.rs:110:25 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 18: core::fmt::Arguments::<'_>::from_str.assertion.1
+	 - Status: UNREACHABLE
+	 - Description: "attempt to shift left with overflow"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/fmt/mod.rs:820:38 in function core::fmt::Arguments::<'_>::from_str
+
+Check 19: rate::RateLimiter::permit.assertion.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-klog/src/rate.rs:153:24 in function rate::RateLimiter::permit
+
+Check 20: rate::RateLimiter::permit.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-klog/src/rate.rs:159:13 in function rate::RateLimiter::permit
+
+Check 21: rate::RateLimiter::permit.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-klog/src/rate.rs:143:5 in function rate::RateLimiter::permit
+
+Check 22: rate::RateLimiter::permit.assertion.3
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-klog/src/rate.rs:181:13 in function rate::RateLimiter::permit
+
+Check 23: rate::RateLimiter::permit.assertion.4
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-klog/src/rate.rs:162:32 in function rate::RateLimiter::permit
+
+Check 24: rate::RateLimiter::permit.assertion.5
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-klog/src/rate.rs:163:25 in function rate::RateLimiter::permit
+
+Check 25: rate::RateLimiter::permit.assertion.6
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-klog/src/rate.rs:169:17 in function rate::RateLimiter::permit
+
+Check 26: rate::RateLimiter::permit.assertion.7
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-klog/src/rate.rs:170:17 in function rate::RateLimiter::permit
+
+Check 27: rate::RateLimiter::permit.assertion.8
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-klog/src/rate.rs:174:48 in function rate::RateLimiter::permit
+
+Check 28: rate::RateLimiter::permit.assertion.9
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-klog/src/rate.rs:174:17 in function rate::RateLimiter::permit
+
+Check 29: core::panicking::assert_failed_inner.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-klog/src/lib.rs:0:0 in function core::panicking::assert_failed_inner
+
+Check 30: core::panicking::assert_failed_inner.assertion.1
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:447:23 in function core::panicking::assert_failed_inner
+
+Check 31: core::panicking::assert_failed_inner.assertion.2
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:452:17 in function core::panicking::assert_failed_inner
+
+Check 32: core::option::Option::<usize>::is_some.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:633:5 in function core::option::Option::<usize>::is_some
+
+Check 33: rate::RateSlot::matches.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-klog/src/rate.rs:75:9 in function rate::RateSlot::matches
+
+Check 34: rate::RateSlot::matches.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-klog/src/rate.rs:75:9 in function rate::RateSlot::matches
+
+Check 35: rate::RateSlot::matches.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-klog/src/rate.rs:75:9 in function rate::RateSlot::matches
+
+Check 36: rate::RateSlot::matches.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-klog/src/rate.rs:75:9 in function rate::RateSlot::matches
+
+Check 37: rate::RateSlot::matches.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-klog/src/rate.rs:75:9 in function rate::RateSlot::matches
+
+Check 38: rate::RateSlot::matches.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-klog/src/rate.rs:75:9 in function rate::RateSlot::matches
+
+Check 39: rate::RateSlot::matches.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-klog/src/rate.rs:75:55 in function rate::RateSlot::matches
+
+Check 40: rate::RateSlot::matches.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-klog/src/rate.rs:75:55 in function rate::RateSlot::matches
+
+Check 41: rate::RateSlot::matches.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-klog/src/rate.rs:75:55 in function rate::RateSlot::matches
+
+Check 42: rate::RateSlot::matches.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-klog/src/rate.rs:75:55 in function rate::RateSlot::matches
+
+Check 43: rate::RateSlot::matches.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-klog/src/rate.rs:75:55 in function rate::RateSlot::matches
+
+Check 44: rate::RateSlot::matches.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-klog/src/rate.rs:75:55 in function rate::RateSlot::matches
+
+Check 45: core::option::Option::<usize>::is_some.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:634:18 in function core::option::Option::<usize>::is_some
+
+Check 46: core::option::Option::<usize>::is_some.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:634:18 in function core::option::Option::<usize>::is_some
+
+Check 47: core::option::Option::<usize>::is_some.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:634:18 in function core::option::Option::<usize>::is_some
+
+Check 48: core::option::Option::<usize>::is_some.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:634:18 in function core::option::Option::<usize>::is_some
+
+Check 49: core::option::Option::<usize>::is_some.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:634:18 in function core::option::Option::<usize>::is_some
+
+Check 50: core::option::Option::<usize>::is_some.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:634:18 in function core::option::Option::<usize>::is_some
+
+Check 51: rate::RateLimiter::permit.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-klog/src/rate.rs:153:24 in function rate::RateLimiter::permit
+
+Check 52: rate::RateLimiter::permit.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-klog/src/rate.rs:153:24 in function rate::RateLimiter::permit
+
+Check 53: rate::RateLimiter::permit.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-klog/src/rate.rs:153:24 in function rate::RateLimiter::permit
+
+Check 54: rate::RateLimiter::permit.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-klog/src/rate.rs:153:24 in function rate::RateLimiter::permit
+
+Check 55: rate::RateLimiter::permit.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-klog/src/rate.rs:153:24 in function rate::RateLimiter::permit
+
+Check 56: rate::RateLimiter::permit.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-klog/src/rate.rs:153:24 in function rate::RateLimiter::permit
+
+Check 57: rate::RateLimiter::permit.array_bounds.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-klog/src/rate.rs:153:24 in function rate::RateLimiter::permit
+
+Check 58: rate::RateLimiter::permit.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-klog/src/rate.rs:181:13 in function rate::RateLimiter::permit
+
+Check 59: rate::RateLimiter::permit.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-klog/src/rate.rs:181:13 in function rate::RateLimiter::permit
+
+Check 60: rate::RateLimiter::permit.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-klog/src/rate.rs:181:13 in function rate::RateLimiter::permit
+
+Check 61: rate::RateLimiter::permit.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-klog/src/rate.rs:181:13 in function rate::RateLimiter::permit
+
+Check 62: rate::RateLimiter::permit.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-klog/src/rate.rs:181:13 in function rate::RateLimiter::permit
+
+Check 63: rate::RateLimiter::permit.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-klog/src/rate.rs:181:13 in function rate::RateLimiter::permit
+
+Check 64: rate::RateLimiter::permit.array_bounds.2
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-klog/src/rate.rs:181:13 in function rate::RateLimiter::permit
+
+Check 65: rate::RateLimiter::permit.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-klog/src/rate.rs:162:32 in function rate::RateLimiter::permit
+
+Check 66: rate::RateLimiter::permit.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-klog/src/rate.rs:162:32 in function rate::RateLimiter::permit
+
+Check 67: rate::RateLimiter::permit.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-klog/src/rate.rs:162:32 in function rate::RateLimiter::permit
+
+Check 68: rate::RateLimiter::permit.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-klog/src/rate.rs:162:32 in function rate::RateLimiter::permit
+
+Check 69: rate::RateLimiter::permit.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-klog/src/rate.rs:162:32 in function rate::RateLimiter::permit
+
+Check 70: rate::RateLimiter::permit.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-klog/src/rate.rs:162:32 in function rate::RateLimiter::permit
+
+Check 71: rate::RateLimiter::permit.array_bounds.3
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-klog/src/rate.rs:162:32 in function rate::RateLimiter::permit
+
+Check 72: rate::RateLimiter::permit.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-klog/src/rate.rs:163:25 in function rate::RateLimiter::permit
+
+Check 73: rate::RateLimiter::permit.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-klog/src/rate.rs:163:25 in function rate::RateLimiter::permit
+
+Check 74: rate::RateLimiter::permit.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-klog/src/rate.rs:163:25 in function rate::RateLimiter::permit
+
+Check 75: rate::RateLimiter::permit.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-klog/src/rate.rs:163:25 in function rate::RateLimiter::permit
+
+Check 76: rate::RateLimiter::permit.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-klog/src/rate.rs:163:25 in function rate::RateLimiter::permit
+
+Check 77: rate::RateLimiter::permit.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-klog/src/rate.rs:163:25 in function rate::RateLimiter::permit
+
+Check 78: rate::RateLimiter::permit.array_bounds.4
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-klog/src/rate.rs:163:25 in function rate::RateLimiter::permit
+
+Check 79: rate::RateLimiter::permit.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-klog/src/rate.rs:169:17 in function rate::RateLimiter::permit
+
+Check 80: rate::RateLimiter::permit.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-klog/src/rate.rs:169:17 in function rate::RateLimiter::permit
+
+Check 81: rate::RateLimiter::permit.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-klog/src/rate.rs:169:17 in function rate::RateLimiter::permit
+
+Check 82: rate::RateLimiter::permit.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-klog/src/rate.rs:169:17 in function rate::RateLimiter::permit
+
+Check 83: rate::RateLimiter::permit.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-klog/src/rate.rs:169:17 in function rate::RateLimiter::permit
+
+Check 84: rate::RateLimiter::permit.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-klog/src/rate.rs:169:17 in function rate::RateLimiter::permit
+
+Check 85: rate::RateLimiter::permit.array_bounds.5
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-klog/src/rate.rs:169:17 in function rate::RateLimiter::permit
+
+Check 86: rate::RateLimiter::permit.pointer_dereference.31
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-klog/src/rate.rs:170:17 in function rate::RateLimiter::permit
+
+Check 87: rate::RateLimiter::permit.pointer_dereference.32
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-klog/src/rate.rs:170:17 in function rate::RateLimiter::permit
+
+Check 88: rate::RateLimiter::permit.pointer_dereference.33
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-klog/src/rate.rs:170:17 in function rate::RateLimiter::permit
+
+Check 89: rate::RateLimiter::permit.pointer_dereference.34
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-klog/src/rate.rs:170:17 in function rate::RateLimiter::permit
+
+Check 90: rate::RateLimiter::permit.pointer_dereference.35
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-klog/src/rate.rs:170:17 in function rate::RateLimiter::permit
+
+Check 91: rate::RateLimiter::permit.pointer_dereference.36
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-klog/src/rate.rs:170:17 in function rate::RateLimiter::permit
+
+Check 92: rate::RateLimiter::permit.array_bounds.6
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-klog/src/rate.rs:170:17 in function rate::RateLimiter::permit
+
+Check 93: rate::RateLimiter::permit.pointer_dereference.37
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-klog/src/rate.rs:174:17 in function rate::RateLimiter::permit
+
+Check 94: rate::RateLimiter::permit.pointer_dereference.38
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-klog/src/rate.rs:174:17 in function rate::RateLimiter::permit
+
+Check 95: rate::RateLimiter::permit.pointer_dereference.39
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-klog/src/rate.rs:174:17 in function rate::RateLimiter::permit
+
+Check 96: rate::RateLimiter::permit.pointer_dereference.40
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-klog/src/rate.rs:174:17 in function rate::RateLimiter::permit
+
+Check 97: rate::RateLimiter::permit.pointer_dereference.41
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-klog/src/rate.rs:174:17 in function rate::RateLimiter::permit
+
+Check 98: rate::RateLimiter::permit.pointer_dereference.42
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-klog/src/rate.rs:174:17 in function rate::RateLimiter::permit
+
+Check 99: rate::RateLimiter::permit.array_bounds.7
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-klog/src/rate.rs:174:17 in function rate::RateLimiter::permit
+
+Check 100: rate::RateLimiter::permit.pointer_dereference.43
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-klog/src/rate.rs:177:28 in function rate::RateLimiter::permit
+
+Check 101: rate::RateLimiter::permit.pointer_dereference.44
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-klog/src/rate.rs:177:28 in function rate::RateLimiter::permit
+
+Check 102: rate::RateLimiter::permit.pointer_dereference.45
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-klog/src/rate.rs:177:28 in function rate::RateLimiter::permit
+
+Check 103: rate::RateLimiter::permit.pointer_dereference.46
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-klog/src/rate.rs:177:28 in function rate::RateLimiter::permit
+
+Check 104: rate::RateLimiter::permit.pointer_dereference.47
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-klog/src/rate.rs:177:28 in function rate::RateLimiter::permit
+
+Check 105: rate::RateLimiter::permit.pointer_dereference.48
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-klog/src/rate.rs:177:28 in function rate::RateLimiter::permit
+
+Check 106: rate::RateLimiter::permit.pointer_dereference.49
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-klog/src/rate.rs:177:13 in function rate::RateLimiter::permit
+
+Check 107: rate::RateLimiter::permit.pointer_dereference.50
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-klog/src/rate.rs:177:13 in function rate::RateLimiter::permit
+
+Check 108: rate::RateLimiter::permit.pointer_dereference.51
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-klog/src/rate.rs:177:13 in function rate::RateLimiter::permit
+
+Check 109: rate::RateLimiter::permit.pointer_dereference.52
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-klog/src/rate.rs:177:13 in function rate::RateLimiter::permit
+
+Check 110: rate::RateLimiter::permit.pointer_dereference.53
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-klog/src/rate.rs:177:13 in function rate::RateLimiter::permit
+
+Check 111: rate::RateLimiter::permit.pointer_dereference.54
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-klog/src/rate.rs:177:13 in function rate::RateLimiter::permit
+
+Check 112: core::panicking::assert_failed_inner.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:446:11 in function core::panicking::assert_failed_inner
+
+Check 113: proofs::rate::proof_rate_limit_drop_only_at_limit.array_bounds.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-klog/src/proofs/rate.rs:70:17 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 114: proofs::rate::proof_rate_limit_drop_only_at_limit.array_bounds.2
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-klog/src/proofs/rate.rs:71:17 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 115: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 116: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 117: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 118: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 119: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 120: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 121: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 122: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 123: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 124: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 125: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 126: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 127: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 128: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 129: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 130: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 131: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 132: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 133: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 134: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 135: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 136: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 137: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 138: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 139: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 140: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 141: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 142: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 143: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 144: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 145: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.31
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 146: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.32
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 147: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.33
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 148: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.34
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 149: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.35
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 150: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.36
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 151: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.37
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 152: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.38
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 153: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.39
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 154: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.40
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 155: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.41
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 156: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.42
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 157: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.43
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 158: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.44
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 159: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.45
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 160: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.46
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 161: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.47
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 162: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.48
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 163: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.49
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 164: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.50
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 165: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.51
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 166: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.52
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 167: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.53
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 168: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.54
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 169: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.55
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 170: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.56
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 171: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.57
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 172: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.58
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 173: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.59
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 174: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.60
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 175: proofs::rate::proof_rate_limit_drop_only_at_limit.array_bounds.3
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-klog/src/proofs/rate.rs:87:36 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 176: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.61
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 177: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.62
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 178: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.63
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 179: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.64
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 180: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.65
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 181: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.66
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 182: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.67
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 183: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.68
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 184: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.69
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 185: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.70
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 186: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.71
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 187: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.72
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 188: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.73
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 189: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.74
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 190: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.75
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 191: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.76
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 192: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.77
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 193: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.78
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 194: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.79
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 195: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.80
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 196: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.81
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 197: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.82
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 198: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.83
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 199: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.84
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 200: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.85
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 201: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.86
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 202: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.87
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 203: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.88
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 204: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.89
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 205: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.90
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 206: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.91
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 207: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.92
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 208: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.93
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 209: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.94
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 210: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.95
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 211: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.96
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 212: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.97
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 213: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.98
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 214: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.99
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 215: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.100
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 216: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.101
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 217: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.102
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 218: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.103
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 219: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.104
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 220: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.105
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 221: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.106
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 222: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.107
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 223: proofs::rate::proof_rate_limit_drop_only_at_limit.pointer_dereference.108
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::rate::proof_rate_limit_drop_only_at_limit
+
+Check 224: <record::LogFacility as core::cmp::PartialEq>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-klog/src/record.rs:82:30 in function <record::LogFacility as core::cmp::PartialEq>::eq
+
+Check 225: <record::LogFacility as core::cmp::PartialEq>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-klog/src/record.rs:82:30 in function <record::LogFacility as core::cmp::PartialEq>::eq
+
+Check 226: <record::LogFacility as core::cmp::PartialEq>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-klog/src/record.rs:82:30 in function <record::LogFacility as core::cmp::PartialEq>::eq
+
+Check 227: <record::LogFacility as core::cmp::PartialEq>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-klog/src/record.rs:82:30 in function <record::LogFacility as core::cmp::PartialEq>::eq
+
+Check 228: <record::LogFacility as core::cmp::PartialEq>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-klog/src/record.rs:82:30 in function <record::LogFacility as core::cmp::PartialEq>::eq
+
+Check 229: <record::LogFacility as core::cmp::PartialEq>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-klog/src/record.rs:82:30 in function <record::LogFacility as core::cmp::PartialEq>::eq
+
+Check 230: <record::LogFacility as core::cmp::PartialEq>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-klog/src/record.rs:82:30 in function <record::LogFacility as core::cmp::PartialEq>::eq
+
+Check 231: <record::LogFacility as core::cmp::PartialEq>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-klog/src/record.rs:82:30 in function <record::LogFacility as core::cmp::PartialEq>::eq
+
+Check 232: <record::LogFacility as core::cmp::PartialEq>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-klog/src/record.rs:82:30 in function <record::LogFacility as core::cmp::PartialEq>::eq
+
+Check 233: <record::LogFacility as core::cmp::PartialEq>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-klog/src/record.rs:82:30 in function <record::LogFacility as core::cmp::PartialEq>::eq
+
+Check 234: <record::LogFacility as core::cmp::PartialEq>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-klog/src/record.rs:82:30 in function <record::LogFacility as core::cmp::PartialEq>::eq
+
+Check 235: <record::LogFacility as core::cmp::PartialEq>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-klog/src/record.rs:82:30 in function <record::LogFacility as core::cmp::PartialEq>::eq
+
+
+SUMMARY:
+ ** 0 of 235 failed (1 unreachable)
+
+VERIFICATION:- SUCCESSFUL
+Verification Time: 9.746784s
+
+Manual Harness Summary:
+Complete - 1 successfully verified harnesses, 0 failures, 1 total.

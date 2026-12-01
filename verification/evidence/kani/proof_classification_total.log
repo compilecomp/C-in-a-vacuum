@@ -1,0 +1,501 @@
+Kani Rust Verifier 0.68.0 (cargo plugin)
+CBMC 6.11.0
+warning: use of an unstable feature
+ --> <crate attribute>:1:12
+  |
+1 | #![feature(register_tool)]
+  |            ^^^^^^^^^^^^^
+  |
+  = note: requested on the command line with `--force-warn unstable-features`
+
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.00s
+Checking harness proofs::proof_classification_total...
+CBMC 6.11.0 (cbmc-6.11.0)
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Reading GOTO program from file /home/z/agentwork/w2-3/target/kani/x86_64-unknown-linux-gnu/debug/build/civ-exn/355444c81f4c9ec4/out/civ_exn-355444c81f4c9ec4__RNvNtCslTSKxTqr7VC_7civ_exn6proofs26proof_classification_total.out
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 16 object bits, 48 offset bits (user-specified)
+Starting Bounded Model Checking
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 64 column 11 function proofs::proof_classification_total thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 78 column 13 function proofs::proof_classification_total thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 77 column 13 function proofs::proof_classification_total thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/lib.rs line 0 column 0 function <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 84 column 5 function proofs::proof_classification_total thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 67 column 13 function proofs::proof_classification_total thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 66 column 13 function proofs::proof_classification_total thread 0
+Runtime Symex: 0.0701734s
+size of program expression: 1881 steps
+slicing removed 1343 assignments
+Generated 173 VCC(s), 18 remaining after simplification
+Runtime Postprocess Equation: 0.000508523s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.00468339s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 1.6538e-05s
+Solving with CaDiCaL 3.0.0
+4549 variables, 5905 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.000287612s
+Runtime decision procedure: 0.00529282s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+4550 variables, 5906 clauses
+SAT checker: instance is UNSATISFIABLE
+Runtime Solver: 0.00102446s
+Runtime decision procedure: 0.00113134s
+
+RESULTS:
+Check 1: <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-exn/src/lib.rs:0:0 in function <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq
+
+Check 2: class::ExceptionClass::classify.assertion.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-exn/src/class.rs:213:12 in function class::ExceptionClass::classify
+
+Check 3: core::fmt::Arguments::<'_>::from_str.assertion.1
+	 - Status: UNREACHABLE
+	 - Description: "attempt to shift left with overflow"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/fmt/mod.rs:820:38 in function core::fmt::Arguments::<'_>::from_str
+
+Check 4: proofs::proof_classification_total.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-exn/src/proofs.rs:64:11 in function proofs::proof_classification_total
+
+Check 5: proofs::proof_classification_total.assertion.1
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-exn/src/proofs.rs:78:13 in function proofs::proof_classification_total
+
+Check 6: proofs::proof_classification_total.assertion.2
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-exn/src/proofs.rs:77:13 in function proofs::proof_classification_total
+
+Check 7: proofs::proof_classification_total.assertion.3
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-exn/src/proofs.rs:84:5 in function proofs::proof_classification_total
+
+Check 8: proofs::proof_classification_total.assertion.4
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-exn/src/proofs.rs:67:13 in function proofs::proof_classification_total
+
+Check 9: proofs::proof_classification_total.assertion.5
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-exn/src/proofs.rs:66:13 in function proofs::proof_classification_total
+
+Check 10: class::ExceptionClass::classify.array_bounds.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-exn/src/class.rs:213:12 in function class::ExceptionClass::classify
+
+Check 11: <class::Class as core::cmp::PartialEq>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/class.rs:42:30 in function <class::Class as core::cmp::PartialEq>::eq
+
+Check 12: <class::Class as core::cmp::PartialEq>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/class.rs:42:30 in function <class::Class as core::cmp::PartialEq>::eq
+
+Check 13: <class::Class as core::cmp::PartialEq>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/class.rs:42:30 in function <class::Class as core::cmp::PartialEq>::eq
+
+Check 14: <class::Class as core::cmp::PartialEq>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/class.rs:42:30 in function <class::Class as core::cmp::PartialEq>::eq
+
+Check 15: <class::Class as core::cmp::PartialEq>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/class.rs:42:30 in function <class::Class as core::cmp::PartialEq>::eq
+
+Check 16: <class::Class as core::cmp::PartialEq>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/class.rs:42:30 in function <class::Class as core::cmp::PartialEq>::eq
+
+Check 17: <class::Class as core::cmp::PartialEq>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/class.rs:42:30 in function <class::Class as core::cmp::PartialEq>::eq
+
+Check 18: <class::Class as core::cmp::PartialEq>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/class.rs:42:30 in function <class::Class as core::cmp::PartialEq>::eq
+
+Check 19: <class::Class as core::cmp::PartialEq>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/class.rs:42:30 in function <class::Class as core::cmp::PartialEq>::eq
+
+Check 20: <class::Class as core::cmp::PartialEq>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/class.rs:42:30 in function <class::Class as core::cmp::PartialEq>::eq
+
+Check 21: <class::Class as core::cmp::PartialEq>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/class.rs:42:30 in function <class::Class as core::cmp::PartialEq>::eq
+
+Check 22: <class::Class as core::cmp::PartialEq>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/class.rs:42:30 in function <class::Class as core::cmp::PartialEq>::eq
+
+Check 23: <error::ExnError as core::cmp::PartialEq>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/error.rs:29:30 in function <error::ExnError as core::cmp::PartialEq>::eq
+
+Check 24: <error::ExnError as core::cmp::PartialEq>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/error.rs:29:30 in function <error::ExnError as core::cmp::PartialEq>::eq
+
+Check 25: <error::ExnError as core::cmp::PartialEq>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/error.rs:29:30 in function <error::ExnError as core::cmp::PartialEq>::eq
+
+Check 26: <error::ExnError as core::cmp::PartialEq>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/error.rs:29:30 in function <error::ExnError as core::cmp::PartialEq>::eq
+
+Check 27: <error::ExnError as core::cmp::PartialEq>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/error.rs:29:30 in function <error::ExnError as core::cmp::PartialEq>::eq
+
+Check 28: <error::ExnError as core::cmp::PartialEq>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/error.rs:29:30 in function <error::ExnError as core::cmp::PartialEq>::eq
+
+Check 29: <error::ExnError as core::cmp::PartialEq>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/error.rs:29:30 in function <error::ExnError as core::cmp::PartialEq>::eq
+
+Check 30: <error::ExnError as core::cmp::PartialEq>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/error.rs:29:30 in function <error::ExnError as core::cmp::PartialEq>::eq
+
+Check 31: <error::ExnError as core::cmp::PartialEq>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/error.rs:29:30 in function <error::ExnError as core::cmp::PartialEq>::eq
+
+Check 32: <error::ExnError as core::cmp::PartialEq>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/error.rs:29:30 in function <error::ExnError as core::cmp::PartialEq>::eq
+
+Check 33: <error::ExnError as core::cmp::PartialEq>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/error.rs:29:30 in function <error::ExnError as core::cmp::PartialEq>::eq
+
+Check 34: <error::ExnError as core::cmp::PartialEq>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/error.rs:29:30 in function <error::ExnError as core::cmp::PartialEq>::eq
+
+Check 35: core::cmp::impls::<impl core::cmp::PartialEq for &class::Class>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &class::Class>::eq
+
+Check 36: core::cmp::impls::<impl core::cmp::PartialEq for &class::Class>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &class::Class>::eq
+
+Check 37: core::cmp::impls::<impl core::cmp::PartialEq for &class::Class>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &class::Class>::eq
+
+Check 38: core::cmp::impls::<impl core::cmp::PartialEq for &class::Class>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &class::Class>::eq
+
+Check 39: core::cmp::impls::<impl core::cmp::PartialEq for &class::Class>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &class::Class>::eq
+
+Check 40: core::cmp::impls::<impl core::cmp::PartialEq for &class::Class>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &class::Class>::eq
+
+Check 41: core::cmp::impls::<impl core::cmp::PartialEq for &class::Class>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &class::Class>::eq
+
+Check 42: core::cmp::impls::<impl core::cmp::PartialEq for &class::Class>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &class::Class>::eq
+
+Check 43: core::cmp::impls::<impl core::cmp::PartialEq for &class::Class>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &class::Class>::eq
+
+Check 44: core::cmp::impls::<impl core::cmp::PartialEq for &class::Class>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &class::Class>::eq
+
+Check 45: core::cmp::impls::<impl core::cmp::PartialEq for &class::Class>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &class::Class>::eq
+
+Check 46: core::cmp::impls::<impl core::cmp::PartialEq for &class::Class>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &class::Class>::eq
+
+Check 47: core::cmp::impls::<impl core::cmp::PartialEq for &error::ExnError>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &error::ExnError>::eq
+
+Check 48: core::cmp::impls::<impl core::cmp::PartialEq for &error::ExnError>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &error::ExnError>::eq
+
+Check 49: core::cmp::impls::<impl core::cmp::PartialEq for &error::ExnError>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &error::ExnError>::eq
+
+Check 50: core::cmp::impls::<impl core::cmp::PartialEq for &error::ExnError>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &error::ExnError>::eq
+
+Check 51: core::cmp::impls::<impl core::cmp::PartialEq for &error::ExnError>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &error::ExnError>::eq
+
+Check 52: core::cmp::impls::<impl core::cmp::PartialEq for &error::ExnError>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &error::ExnError>::eq
+
+Check 53: core::cmp::impls::<impl core::cmp::PartialEq for &error::ExnError>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &error::ExnError>::eq
+
+Check 54: core::cmp::impls::<impl core::cmp::PartialEq for &error::ExnError>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &error::ExnError>::eq
+
+Check 55: core::cmp::impls::<impl core::cmp::PartialEq for &error::ExnError>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &error::ExnError>::eq
+
+Check 56: core::cmp::impls::<impl core::cmp::PartialEq for &error::ExnError>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &error::ExnError>::eq
+
+Check 57: core::cmp::impls::<impl core::cmp::PartialEq for &error::ExnError>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &error::ExnError>::eq
+
+Check 58: core::cmp::impls::<impl core::cmp::PartialEq for &error::ExnError>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &error::ExnError>::eq
+
+Check 59: <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:554:16 in function <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq
+
+Check 60: <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:554:16 in function <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq
+
+Check 61: <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:554:16 in function <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq
+
+Check 62: <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:554:16 in function <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq
+
+Check 63: <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:554:16 in function <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq
+
+Check 64: <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:554:16 in function <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq
+
+Check 65: <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:554:16 in function <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq
+
+Check 66: <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:554:16 in function <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq
+
+Check 67: <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:554:16 in function <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq
+
+Check 68: <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:554:16 in function <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq
+
+Check 69: <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:554:16 in function <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq
+
+Check 70: <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:554:16 in function <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq
+
+Check 71: <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:554:16 in function <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq
+
+Check 72: <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:554:16 in function <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq
+
+Check 73: <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:554:16 in function <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq
+
+Check 74: <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:554:16 in function <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq
+
+Check 75: <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:554:16 in function <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq
+
+Check 76: <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:554:16 in function <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq
+
+Check 77: <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:554:16 in function <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq
+
+Check 78: <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:554:16 in function <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq
+
+Check 79: <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:554:16 in function <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq
+
+Check 80: <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:554:16 in function <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq
+
+Check 81: <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:554:16 in function <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq
+
+Check 82: <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:554:16 in function <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq
+
+Check 83: <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:554:16 in function <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq
+
+Check 84: <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:554:16 in function <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq
+
+Check 85: <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:554:16 in function <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq
+
+Check 86: <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:554:16 in function <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq
+
+Check 87: <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:554:16 in function <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq
+
+Check 88: <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:554:16 in function <core::result::Result<class::Class, error::ExnError> as core::cmp::PartialEq>::eq
+
+
+SUMMARY:
+ ** 0 of 88 failed (1 unreachable)
+
+VERIFICATION:- SUCCESSFUL
+Verification Time: 0.11480661s
+
+Manual Harness Summary:
+Complete - 1 successfully verified harnesses, 0 failures, 1 total.

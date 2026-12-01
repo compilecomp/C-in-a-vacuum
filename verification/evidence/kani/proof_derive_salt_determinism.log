@@ -1,0 +1,134 @@
+Kani Rust Verifier 0.68.0 (cargo plugin)
+CBMC 6.11.0
+   Compiling civ-rng v0.1.0 (/home/z/my-project/C-in-a-vacuum/source/kernel/civ-rng)
+warning: use of an unstable feature
+ --> <crate attribute>:1:12
+  |
+1 | #![feature(register_tool)]
+  |            ^^^^^^^^^^^^^
+  |
+  = note: requested on the command line with `--force-warn unstable-features`
+
+warning: Found the following unsupported constructs:
+             - caller_location (1)
+             - foreign function (1)
+         
+         Verification will fail if one or more of these constructs is reachable.
+         See https://model-checking.github.io/kani/rust-feature-support.html for more details.
+
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.42s
+Checking harness proofs::proof_derive_salt_determinism...
+CBMC 6.11.0 (cbmc-6.11.0)
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Reading GOTO program from file /home/z/my-project/C-in-a-vacuum/target/kani/x86_64-unknown-linux-gnu/debug/build/civ-rng/71b1c1d08b8fa2c9/out/civ_rng-71b1c1d08b8fa2c9__RNvNtCscgC3mA9t3D0_7civ_rng6proofs29proof_derive_salt_determinism.out
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 16 object bits, 48 offset bits (user-specified)
+Starting Bounded Model Checking
+aborting path on assume(false) at file library/kani_core/src/models.rs line 203 column 17 function <usize as kani::rustc_intrinsics::ToISize>::to_isize thread 0
+aborting path on assume(false) at file library/kani/src/lib.rs line 57 column 1 function <usize as kani::rustc_intrinsics::ToISize>::to_isize thread 0
+aborting path on assume(false) at file library/kani/src/lib.rs line 57 column 1 function <usize as kani::rustc_intrinsics::ToISize>::to_isize thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/derive.rs line 92 column 17 function derive::derive_salt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6derive11derive_salt.0 iteration 1 file source/kernel/civ-rng/src/derive.rs line 92 column 5 function derive::derive_salt thread 0
+aborting path on assume(false) at file library/kani/src/lib.rs line 57 column 1 function kani::mem::cbmc::same_allocation thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/derive.rs line 92 column 17 function derive::derive_salt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6derive11derive_salt.0 iteration 2 file source/kernel/civ-rng/src/derive.rs line 92 column 5 function derive::derive_salt thread 0
+aborting path on assume(false) at file library/kani/src/lib.rs line 57 column 1 function kani::mem::cbmc::same_allocation thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/derive.rs line 92 column 17 function derive::derive_salt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6derive11derive_salt.0 iteration 3 file source/kernel/civ-rng/src/derive.rs line 92 column 5 function derive::derive_salt thread 0
+aborting path on assume(false) at file library/kani/src/lib.rs line 57 column 1 function kani::mem::cbmc::same_allocation thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/derive.rs line 92 column 17 function derive::derive_salt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6derive11derive_salt.0 iteration 4 file source/kernel/civ-rng/src/derive.rs line 92 column 5 function derive::derive_salt thread 0
+aborting path on assume(false) at file library/kani/src/lib.rs line 57 column 1 function kani::mem::cbmc::same_allocation thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/derive.rs line 92 column 17 function derive::derive_salt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6derive11derive_salt.0 iteration 5 file source/kernel/civ-rng/src/derive.rs line 92 column 5 function derive::derive_salt thread 0
+aborting path on assume(false) at file library/kani/src/lib.rs line 57 column 1 function kani::mem::cbmc::same_allocation thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/derive.rs line 92 column 17 function derive::derive_salt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6derive11derive_salt.0 iteration 6 file source/kernel/civ-rng/src/derive.rs line 92 column 5 function derive::derive_salt thread 0
+aborting path on assume(false) at file library/kani/src/lib.rs line 57 column 1 function kani::mem::cbmc::same_allocation thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/derive.rs line 92 column 17 function derive::derive_salt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6derive11derive_salt.0 iteration 7 file source/kernel/civ-rng/src/derive.rs line 92 column 5 function derive::derive_salt thread 0
+aborting path on assume(false) at file library/kani/src/lib.rs line 57 column 1 function kani::mem::cbmc::same_allocation thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/derive.rs line 92 column 17 function derive::derive_salt thread 0
+Not unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6derive11derive_salt.0 iteration 8 file source/kernel/civ-rng/src/derive.rs line 92 column 5 function derive::derive_salt thread 0
+aborting path on assume(false) at file library/kani_core/src/models.rs line 203 column 17 function <usize as kani::rustc_intrinsics::ToISize>::to_isize thread 0
+aborting path on assume(false) at file library/kani/src/lib.rs line 57 column 1 function <usize as kani::rustc_intrinsics::ToISize>::to_isize thread 0
+aborting path on assume(false) at file library/kani/src/lib.rs line 57 column 1 function <usize as kani::rustc_intrinsics::ToISize>::to_isize thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/derive.rs line 92 column 17 function derive::derive_salt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6derive11derive_salt.0 iteration 1 file source/kernel/civ-rng/src/derive.rs line 92 column 5 function derive::derive_salt thread 0
+aborting path on assume(false) at file library/kani/src/lib.rs line 57 column 1 function kani::mem::cbmc::same_allocation thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/derive.rs line 92 column 17 function derive::derive_salt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6derive11derive_salt.0 iteration 2 file source/kernel/civ-rng/src/derive.rs line 92 column 5 function derive::derive_salt thread 0
+aborting path on assume(false) at file library/kani/src/lib.rs line 57 column 1 function kani::mem::cbmc::same_allocation thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/derive.rs line 92 column 17 function derive::derive_salt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6derive11derive_salt.0 iteration 3 file source/kernel/civ-rng/src/derive.rs line 92 column 5 function derive::derive_salt thread 0
+aborting path on assume(false) at file library/kani/src/lib.rs line 57 column 1 function kani::mem::cbmc::same_allocation thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/derive.rs line 92 column 17 function derive::derive_salt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6derive11derive_salt.0 iteration 4 file source/kernel/civ-rng/src/derive.rs line 92 column 5 function derive::derive_salt thread 0
+aborting path on assume(false) at file library/kani/src/lib.rs line 57 column 1 function kani::mem::cbmc::same_allocation thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/derive.rs line 92 column 17 function derive::derive_salt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6derive11derive_salt.0 iteration 5 file source/kernel/civ-rng/src/derive.rs line 92 column 5 function derive::derive_salt thread 0
+aborting path on assume(false) at file library/kani/src/lib.rs line 57 column 1 function kani::mem::cbmc::same_allocation thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/derive.rs line 92 column 17 function derive::derive_salt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6derive11derive_salt.0 iteration 6 file source/kernel/civ-rng/src/derive.rs line 92 column 5 function derive::derive_salt thread 0
+aborting path on assume(false) at file library/kani/src/lib.rs line 57 column 1 function kani::mem::cbmc::same_allocation thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/derive.rs line 92 column 17 function derive::derive_salt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6derive11derive_salt.0 iteration 7 file source/kernel/civ-rng/src/derive.rs line 92 column 5 function derive::derive_salt thread 0
+aborting path on assume(false) at file library/kani/src/lib.rs line 57 column 1 function kani::mem::cbmc::same_allocation thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/derive.rs line 92 column 17 function derive::derive_salt thread 0
+Not unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6derive11derive_salt.0 iteration 8 file source/kernel/civ-rng/src/derive.rs line 92 column 5 function derive::derive_salt thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/lib.rs line 0 column 0 function <core::result::Result<u64, error::RngError> as core::cmp::PartialEq>::eq thread 0
+aborting path on assume(false) at file library/kani_core/src/models.rs line 203 column 17 function <usize as kani::rustc_intrinsics::ToISize>::to_isize thread 0
+aborting path on assume(false) at file library/kani/src/lib.rs line 57 column 1 function <usize as kani::rustc_intrinsics::ToISize>::to_isize thread 0
+aborting path on assume(false) at file library/kani/src/lib.rs line 57 column 1 function <usize as kani::rustc_intrinsics::ToISize>::to_isize thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/derive.rs line 92 column 17 function derive::derive_salt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6derive11derive_salt.0 iteration 1 file source/kernel/civ-rng/src/derive.rs line 92 column 5 function derive::derive_salt thread 0
+aborting path on assume(false) at file library/kani/src/lib.rs line 57 column 1 function kani::mem::cbmc::same_allocation thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/derive.rs line 92 column 17 function derive::derive_salt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6derive11derive_salt.0 iteration 2 file source/kernel/civ-rng/src/derive.rs line 92 column 5 function derive::derive_salt thread 0
+aborting path on assume(false) at file library/kani/src/lib.rs line 57 column 1 function kani::mem::cbmc::same_allocation thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/derive.rs line 92 column 17 function derive::derive_salt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6derive11derive_salt.0 iteration 3 file source/kernel/civ-rng/src/derive.rs line 92 column 5 function derive::derive_salt thread 0
+aborting path on assume(false) at file library/kani/src/lib.rs line 57 column 1 function kani::mem::cbmc::same_allocation thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/derive.rs line 92 column 17 function derive::derive_salt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6derive11derive_salt.0 iteration 4 file source/kernel/civ-rng/src/derive.rs line 92 column 5 function derive::derive_salt thread 0
+aborting path on assume(false) at file library/kani/src/lib.rs line 57 column 1 function kani::mem::cbmc::same_allocation thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/derive.rs line 92 column 17 function derive::derive_salt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6derive11derive_salt.0 iteration 5 file source/kernel/civ-rng/src/derive.rs line 92 column 5 function derive::derive_salt thread 0
+aborting path on assume(false) at file library/kani/src/lib.rs line 57 column 1 function kani::mem::cbmc::same_allocation thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/derive.rs line 92 column 17 function derive::derive_salt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6derive11derive_salt.0 iteration 6 file source/kernel/civ-rng/src/derive.rs line 92 column 5 function derive::derive_salt thread 0
+aborting path on assume(false) at file library/kani/src/lib.rs line 57 column 1 function kani::mem::cbmc::same_allocation thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/derive.rs line 92 column 17 function derive::derive_salt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6derive11derive_salt.0 iteration 7 file source/kernel/civ-rng/src/derive.rs line 92 column 5 function derive::derive_salt thread 0
+aborting path on assume(false) at file library/kani/src/lib.rs line 57 column 1 function kani::mem::cbmc::same_allocation thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/derive.rs line 92 column 17 function derive::derive_salt thread 0
+Not unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6derive11derive_salt.0 iteration 8 file source/kernel/civ-rng/src/derive.rs line 92 column 5 function derive::derive_salt thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/lib.rs line 0 column 0 function <core::result::Result<u64, error::RngError> as core::cmp::PartialEq>::eq thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<core::result::Result<u64, error::RngError>, core::result::Result<u64, error::RngError>> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_derive_salt_determinism thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<core::result::Result<u64, error::RngError>, core::result::Result<u64, error::RngError>> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_derive_salt_determinism thread 0
+Runtime Symex: 0.799932s
+size of program expression: 27492 steps
+slicing removed 16938 assignments
+Generated 1579 VCC(s), 338 remaining after simplification
+Runtime Postprocess Equation: 0.0285096s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.302233s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 0.0341237s
+Solving with CaDiCaL 3.0.0
+225089 variables, 941456 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 1.77897s
+Runtime decision procedure: 2.09132s
+Running propositional reduction

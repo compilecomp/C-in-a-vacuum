@@ -1,0 +1,1427 @@
+Kani Rust Verifier 0.68.0 (cargo plugin)
+CBMC 6.11.0
+   Compiling civ-sync v0.1.0 (/home/z/my-project/C-in-a-vacuum/source/kernel/civ-sync)
+warning: use of an unstable feature
+ --> <crate attribute>:1:12
+  |
+1 | #![feature(register_tool)]
+  |            ^^^^^^^^^^^^^
+  |
+  = note: requested on the command line with `--force-warn unstable-features`
+
+warning: Found the following unsupported constructs:
+             - caller_location (1)
+             - foreign function (1)
+         
+         Verification will fail if one or more of these constructs is reachable.
+         See https://model-checking.github.io/kani/rust-feature-support.html for more details.
+
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.93s
+Checking harness proofs::proof_ticket_mutual_exclusion_core...
+CBMC 6.11.0 (cbmc-6.11.0)
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Reading GOTO program from file /home/z/my-project/C-in-a-vacuum/target/kani/x86_64-unknown-linux-gnu/debug/build/civ-sync/203d2e3c2a700b80/out/civ_sync-203d2e3c2a700b80__RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.out
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 16 object bits, 48 offset bits (user-specified)
+Starting Bounded Model Checking
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 1 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 2 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 3 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 4 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 5 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 6 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 7 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 8 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 9 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 10 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 11 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 12 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 13 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 14 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 15 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Not unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 16 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 1 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 2 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 3 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 4 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 5 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 6 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 7 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 8 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 9 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 10 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 11 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 12 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 13 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 14 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 15 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Not unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 16 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.3 iteration 1 file source/kernel/civ-sync/src/proofs.rs line 69 column 5 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 82 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/lib.rs line 0 column 0 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 93 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 1 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 2 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 3 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 4 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 5 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 6 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 7 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 8 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 9 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 10 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 11 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 12 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 13 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 14 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 15 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Not unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 16 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.1 iteration 1 file source/kernel/civ-sync/src/proofs.rs line 114 column 13 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.1 iteration 2 file source/kernel/civ-sync/src/proofs.rs line 114 column 13 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.1 iteration 3 file source/kernel/civ-sync/src/proofs.rs line 114 column 13 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 1 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.1 iteration 1 file source/kernel/civ-sync/src/proofs.rs line 114 column 13 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.1 iteration 2 file source/kernel/civ-sync/src/proofs.rs line 114 column 13 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 2 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.1 iteration 1 file source/kernel/civ-sync/src/proofs.rs line 114 column 13 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 3 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 4 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 5 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 6 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 7 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 8 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 9 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 10 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 11 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 12 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 13 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 14 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 15 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Not unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 16 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.3 iteration 2 file source/kernel/civ-sync/src/proofs.rs line 69 column 5 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 82 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/lib.rs line 0 column 0 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 93 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 1 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 2 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 3 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 4 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 5 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 6 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 7 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 8 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 9 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 10 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 11 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 12 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 13 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 14 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 15 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Not unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 16 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.1 iteration 1 file source/kernel/civ-sync/src/proofs.rs line 114 column 13 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.1 iteration 2 file source/kernel/civ-sync/src/proofs.rs line 114 column 13 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.1 iteration 3 file source/kernel/civ-sync/src/proofs.rs line 114 column 13 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 1 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.1 iteration 1 file source/kernel/civ-sync/src/proofs.rs line 114 column 13 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.1 iteration 2 file source/kernel/civ-sync/src/proofs.rs line 114 column 13 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 2 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.1 iteration 1 file source/kernel/civ-sync/src/proofs.rs line 114 column 13 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 3 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 4 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 5 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 6 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 7 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 8 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 9 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 10 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 11 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 12 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 13 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 14 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 15 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Not unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 16 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.3 iteration 3 file source/kernel/civ-sync/src/proofs.rs line 69 column 5 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 82 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/lib.rs line 0 column 0 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 93 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 1 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 2 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 3 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 4 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 5 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 6 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 7 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 8 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 9 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 10 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 11 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 12 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 13 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 14 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 15 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Not unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.0 iteration 16 file source/kernel/civ-sync/src/proofs.rs line 104 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.1 iteration 1 file source/kernel/civ-sync/src/proofs.rs line 114 column 13 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.1 iteration 2 file source/kernel/civ-sync/src/proofs.rs line 114 column 13 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.1 iteration 3 file source/kernel/civ-sync/src/proofs.rs line 114 column 13 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 1 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.1 iteration 1 file source/kernel/civ-sync/src/proofs.rs line 114 column 13 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.1 iteration 2 file source/kernel/civ-sync/src/proofs.rs line 114 column 13 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 2 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.1 iteration 1 file source/kernel/civ-sync/src/proofs.rs line 114 column 13 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 3 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 4 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 5 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 6 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 7 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 8 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 9 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 10 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 11 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 12 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 13 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 14 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 15 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 122 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Not unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.2 iteration 16 file source/kernel/civ-sync/src/proofs.rs line 112 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_ticket_mutual_exclusion_core.3 iteration 4 file source/kernel/civ-sync/src/proofs.rs line 69 column 5 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 110 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 101 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 100 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 99 column 9 function proofs::proof_ticket_mutual_exclusion_core thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_ticket_mutual_exclusion_core thread 0
+Runtime Symex: 3.00722s
+size of program expression: 46395 steps
+slicing removed 36433 assignments
+Generated 2950 VCC(s), 703 remaining after simplification
+Runtime Postprocess Equation: 0.0598685s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.148672s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 1.7923e-05s
+Solving with CaDiCaL 3.0.0
+111088 variables, 150286 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.00208568s
+Runtime decision procedure: 0.156086s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+111089 variables, 150287 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.00118142s
+Runtime decision procedure: 0.00222097s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+111090 variables, 150288 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.0201161s
+Runtime decision procedure: 0.0207118s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+111091 variables, 150289 clauses
+SAT checker: instance is UNSATISFIABLE
+Runtime Solver: 0.0162723s
+Runtime decision procedure: 0.0168925s
+
+RESULTS:
+Check 1: ticket_lock::TicketLock::acquire.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:193:9 in function ticket_lock::TicketLock::acquire
+
+Check 2: core::fmt::Arguments::<'_>::from_str.assertion.1
+	 - Status: UNREACHABLE
+	 - Description: "attempt to shift left with overflow"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/fmt/mod.rs:820:38 in function core::fmt::Arguments::<'_>::from_str
+
+Check 3: ticket_lock::TicketLock::release.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:217:9 in function ticket_lock::TicketLock::release
+
+Check 4: proofs::proof_ticket_mutual_exclusion_core.assertion.1
+	 - Status: SUCCESS
+	 - Description: "assertion failed: matches!(class, SyncError::TicketOverflow)"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:82:21 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 5: proofs::proof_ticket_mutual_exclusion_core.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:77:52 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 6: proofs::proof_ticket_mutual_exclusion_core.assertion.3
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:78:21 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 7: proofs::proof_ticket_mutual_exclusion_core.assertion.4
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:79:21 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 8: proofs::proof_ticket_mutual_exclusion_core.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-sync/src/lib.rs:0:0 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 9: proofs::proof_ticket_mutual_exclusion_core.assertion.5
+	 - Status: SUCCESS
+	 - Description: "assertion failed: matches!(class, SyncError::NotHeld)"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:93:21 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 10: proofs::proof_ticket_mutual_exclusion_core.assertion.6
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:90:52 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 11: proofs::proof_ticket_mutual_exclusion_core.assertion.7
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:105:36 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 12: proofs::proof_ticket_mutual_exclusion_core.assertion.8
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:106:17 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 13: proofs::proof_ticket_mutual_exclusion_core.assertion.9
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:108:13 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 14: proofs::proof_ticket_mutual_exclusion_core.assertion.10
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:113:29 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 15: proofs::proof_ticket_mutual_exclusion_core.assertion.11
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:115:28 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 16: proofs::proof_ticket_mutual_exclusion_core.assertion.12
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:115:43 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 17: proofs::proof_ticket_mutual_exclusion_core.assertion.13
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:116:17 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 18: proofs::proof_ticket_mutual_exclusion_core.assertion.14
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:118:13 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 19: proofs::proof_ticket_mutual_exclusion_core.assertion.15
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:120:9 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 20: proofs::proof_ticket_mutual_exclusion_core.assertion.16
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:110:9 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 21: proofs::proof_ticket_mutual_exclusion_core.assertion.17
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:101:9 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 22: proofs::proof_ticket_mutual_exclusion_core.assertion.18
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:100:9 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 23: proofs::proof_ticket_mutual_exclusion_core.assertion.19
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:99:9 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 24: core::panicking::assert_failed_inner.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-sync/src/lib.rs:0:0 in function core::panicking::assert_failed_inner
+
+Check 25: core::panicking::assert_failed_inner.assertion.1
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:447:23 in function core::panicking::assert_failed_inner
+
+Check 26: core::panicking::assert_failed_inner.assertion.2
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:452:17 in function core::panicking::assert_failed_inner
+
+Check 27: ticket_lock::TicketLock::next_ticket.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:290:9 in function ticket_lock::TicketLock::next_ticket
+
+Check 28: ticket_lock::TicketLock::next_ticket.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:290:9 in function ticket_lock::TicketLock::next_ticket
+
+Check 29: ticket_lock::TicketLock::next_ticket.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:290:9 in function ticket_lock::TicketLock::next_ticket
+
+Check 30: ticket_lock::TicketLock::next_ticket.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:290:9 in function ticket_lock::TicketLock::next_ticket
+
+Check 31: ticket_lock::TicketLock::next_ticket.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:290:9 in function ticket_lock::TicketLock::next_ticket
+
+Check 32: ticket_lock::TicketLock::next_ticket.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:290:9 in function ticket_lock::TicketLock::next_ticket
+
+Check 33: ticket_lock::TicketLock::now_serving.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:277:9 in function ticket_lock::TicketLock::now_serving
+
+Check 34: ticket_lock::TicketLock::now_serving.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:277:9 in function ticket_lock::TicketLock::now_serving
+
+Check 35: ticket_lock::TicketLock::now_serving.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:277:9 in function ticket_lock::TicketLock::now_serving
+
+Check 36: ticket_lock::TicketLock::now_serving.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:277:9 in function ticket_lock::TicketLock::now_serving
+
+Check 37: ticket_lock::TicketLock::now_serving.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:277:9 in function ticket_lock::TicketLock::now_serving
+
+Check 38: ticket_lock::TicketLock::now_serving.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:277:9 in function ticket_lock::TicketLock::now_serving
+
+Check 39: ticket_lock::TicketLock::acquire.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:189:12 in function ticket_lock::TicketLock::acquire
+
+Check 40: ticket_lock::TicketLock::acquire.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:189:12 in function ticket_lock::TicketLock::acquire
+
+Check 41: ticket_lock::TicketLock::acquire.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:189:12 in function ticket_lock::TicketLock::acquire
+
+Check 42: ticket_lock::TicketLock::acquire.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:189:12 in function ticket_lock::TicketLock::acquire
+
+Check 43: ticket_lock::TicketLock::acquire.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:189:12 in function ticket_lock::TicketLock::acquire
+
+Check 44: ticket_lock::TicketLock::acquire.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:189:12 in function ticket_lock::TicketLock::acquire
+
+Check 45: ticket_lock::TicketLock::acquire.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:192:22 in function ticket_lock::TicketLock::acquire
+
+Check 46: ticket_lock::TicketLock::acquire.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:192:22 in function ticket_lock::TicketLock::acquire
+
+Check 47: ticket_lock::TicketLock::acquire.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:192:22 in function ticket_lock::TicketLock::acquire
+
+Check 48: ticket_lock::TicketLock::acquire.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:192:22 in function ticket_lock::TicketLock::acquire
+
+Check 49: ticket_lock::TicketLock::acquire.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:192:22 in function ticket_lock::TicketLock::acquire
+
+Check 50: ticket_lock::TicketLock::acquire.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:192:22 in function ticket_lock::TicketLock::acquire
+
+Check 51: ticket_lock::TicketLock::acquire.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:193:9 in function ticket_lock::TicketLock::acquire
+
+Check 52: ticket_lock::TicketLock::acquire.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:193:9 in function ticket_lock::TicketLock::acquire
+
+Check 53: ticket_lock::TicketLock::acquire.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:193:9 in function ticket_lock::TicketLock::acquire
+
+Check 54: ticket_lock::TicketLock::acquire.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:193:9 in function ticket_lock::TicketLock::acquire
+
+Check 55: ticket_lock::TicketLock::acquire.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:193:9 in function ticket_lock::TicketLock::acquire
+
+Check 56: ticket_lock::TicketLock::acquire.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:193:9 in function ticket_lock::TicketLock::acquire
+
+Check 57: ticket_lock::TicketLock::release.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:214:12 in function ticket_lock::TicketLock::release
+
+Check 58: ticket_lock::TicketLock::release.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:214:12 in function ticket_lock::TicketLock::release
+
+Check 59: ticket_lock::TicketLock::release.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:214:12 in function ticket_lock::TicketLock::release
+
+Check 60: ticket_lock::TicketLock::release.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:214:12 in function ticket_lock::TicketLock::release
+
+Check 61: ticket_lock::TicketLock::release.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:214:12 in function ticket_lock::TicketLock::release
+
+Check 62: ticket_lock::TicketLock::release.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:214:12 in function ticket_lock::TicketLock::release
+
+Check 63: ticket_lock::TicketLock::release.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:214:32 in function ticket_lock::TicketLock::release
+
+Check 64: ticket_lock::TicketLock::release.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:214:32 in function ticket_lock::TicketLock::release
+
+Check 65: ticket_lock::TicketLock::release.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:214:32 in function ticket_lock::TicketLock::release
+
+Check 66: ticket_lock::TicketLock::release.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:214:32 in function ticket_lock::TicketLock::release
+
+Check 67: ticket_lock::TicketLock::release.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:214:32 in function ticket_lock::TicketLock::release
+
+Check 68: ticket_lock::TicketLock::release.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:214:32 in function ticket_lock::TicketLock::release
+
+Check 69: pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+
+Check 70: pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+
+Check 71: pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+
+Check 72: pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+
+Check 73: pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+
+Check 74: pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+
+Check 75: ticket_lock::TicketLock::release.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:217:9 in function ticket_lock::TicketLock::release
+
+Check 76: ticket_lock::TicketLock::release.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:217:9 in function ticket_lock::TicketLock::release
+
+Check 77: ticket_lock::TicketLock::release.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:217:9 in function ticket_lock::TicketLock::release
+
+Check 78: ticket_lock::TicketLock::release.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:217:9 in function ticket_lock::TicketLock::release
+
+Check 79: ticket_lock::TicketLock::release.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:217:9 in function ticket_lock::TicketLock::release
+
+Check 80: ticket_lock::TicketLock::release.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:217:9 in function ticket_lock::TicketLock::release
+
+Check 81: ticket_lock::TicketLock::release.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:218:9 in function ticket_lock::TicketLock::release
+
+Check 82: ticket_lock::TicketLock::is_locked.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:232:9 in function ticket_lock::TicketLock::is_locked
+
+Check 83: ticket_lock::TicketLock::is_locked.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:232:9 in function ticket_lock::TicketLock::is_locked
+
+Check 84: ticket_lock::TicketLock::is_locked.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:232:9 in function ticket_lock::TicketLock::is_locked
+
+Check 85: ticket_lock::TicketLock::is_locked.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:232:9 in function ticket_lock::TicketLock::is_locked
+
+Check 86: ticket_lock::TicketLock::is_locked.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:232:9 in function ticket_lock::TicketLock::is_locked
+
+Check 87: ticket_lock::TicketLock::is_locked.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:232:9 in function ticket_lock::TicketLock::is_locked
+
+Check 88: ticket_lock::TicketLock::is_locked.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:232:28 in function ticket_lock::TicketLock::is_locked
+
+Check 89: ticket_lock::TicketLock::is_locked.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:232:28 in function ticket_lock::TicketLock::is_locked
+
+Check 90: ticket_lock::TicketLock::is_locked.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:232:28 in function ticket_lock::TicketLock::is_locked
+
+Check 91: ticket_lock::TicketLock::is_locked.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:232:28 in function ticket_lock::TicketLock::is_locked
+
+Check 92: ticket_lock::TicketLock::is_locked.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:232:28 in function ticket_lock::TicketLock::is_locked
+
+Check 93: ticket_lock::TicketLock::is_locked.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/ticket_lock.rs:232:28 in function ticket_lock::TicketLock::is_locked
+
+Check 94: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 95: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 96: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 97: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 98: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 99: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 100: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 101: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 102: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 103: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 104: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 105: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 106: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 107: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 108: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 109: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 110: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 111: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 112: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 113: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 114: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 115: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 116: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 117: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 118: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 119: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 120: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 121: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 122: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 123: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 124: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.31
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 125: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.32
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 126: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.33
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 127: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.34
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 128: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.35
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 129: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.36
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 130: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.37
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 131: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.38
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 132: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.39
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 133: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.40
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 134: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.41
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 135: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.42
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 136: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.43
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 137: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.44
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 138: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.45
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 139: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.46
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 140: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.47
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 141: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.48
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 142: proofs::proof_ticket_mutual_exclusion_core.array_bounds.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:78:21 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 143: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.49
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:88:19 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 144: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.50
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 145: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.51
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 146: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.52
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 147: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.53
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 148: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.54
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 149: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.55
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 150: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.56
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 151: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.57
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 152: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.58
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 153: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.59
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 154: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.60
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 155: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.61
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 156: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.62
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 157: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.63
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 158: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.64
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 159: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.65
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 160: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.66
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 161: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.67
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 162: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.68
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 163: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.69
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 164: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.70
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 165: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.71
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 166: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.72
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 167: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.73
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 168: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.74
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 169: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.75
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 170: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.76
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 171: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.77
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 172: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.78
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 173: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.79
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 174: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.80
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 175: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.81
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 176: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.82
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 177: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.83
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 178: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.84
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 179: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.85
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 180: proofs::proof_ticket_mutual_exclusion_core.array_bounds.2
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:105:36 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 181: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.86
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:117:20 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 182: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.87
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:117:20 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 183: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.88
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:117:20 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 184: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.89
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:117:20 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 185: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.90
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:117:20 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 186: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.91
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:117:20 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 187: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.92
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:117:33 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 188: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.93
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:117:33 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 189: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.94
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:117:33 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 190: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.95
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:117:33 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 191: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.96
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:117:33 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 192: proofs::proof_ticket_mutual_exclusion_core.pointer_dereference.97
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:117:33 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 193: core::panicking::assert_failed_inner.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:446:11 in function core::panicking::assert_failed_inner
+
+Check 194: proofs::proof_ticket_mutual_exclusion_core.unwind.0
+	 - Status: SUCCESS
+	 - Description: "unwinding assertion loop 0"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:104:9 in function proofs::proof_ticket_mutual_exclusion_core
+
+Check 195: proofs::proof_ticket_mutual_exclusion_core.unwind.2
+	 - Status: SUCCESS
+	 - Description: "unwinding assertion loop 2"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:112:9 in function proofs::proof_ticket_mutual_exclusion_core
+
+
+SUMMARY:
+ ** 0 of 195 failed (1 unreachable)
+
+VERIFICATION:- SUCCESSFUL
+Verification Time: 3.9452813s
+
+Manual Harness Summary:
+Complete - 1 successfully verified harnesses, 0 failures, 1 total.

@@ -1,0 +1,507 @@
+// CEP:FILE: source/kernel/civ-thread/tests/thread_resource_tests.rs
+// CEP:WHAT: Resource-half adversarial test suite for the thread manager: spawn argument validation and exhaustion, stack validation precedence, forged-identifier fail-closed classification across mutating operations, affinity migration, the bounded TLS model, context-token validity, and cpu-token accounting with stable Display strings.
+// CEP:WHY: Standards 61.1 and 61.4 require worst-case-dominant coverage; design.md 3.3 and threat models TM-2/TM-3 make untrusted stack arguments, forged identifiers, zero affinity masks, and accounting overflow the properties that must be pinned before the kernel trusts the thread resource boundary. Split from the former single tests/thread_tests.rs binary to hold the ATOMIC-FILE line limit (standards 62.5) without dropping a scenario.
+// CEP:CLASS: CC
+// CEP:STATUS: complete
+// CEP:FAILURE: A failing assertion fails the cargo test run and blocks CI; no test mutates shared state.
+// CEP:ASSUMES: Tests run on the host target; test-only std allocation for scaffolding, none in the code under test.
+// CEP:COST: offline; runtime cost irrelevant (CC-class evidence generation).
+// CEP:EVIDENCE: cargo test -p civ-thread --test thread_resource_tests output; results recorded in the workspace test run.
+// CEP:SECURITY: Scenarios model threat-model TM-2/TM-3 adversaries: forged identifiers, untrusted stack arguments, zero affinity masks, counter overflow.
+// CEP:TEST-CLASS: Unit + property (adversarial-dominant)
+// CEP:TEST-TARGET: civ-thread ThreadTable spawn, ThreadStack validation, affinity, TlsStore bounds, accounting
+// CEP:TEST-QUOTA: 5 scenarios per change; Kani bounded proofs per src/proofs.rs (5 harnesses)
+// CEP:TEST-DISTRIBUTION: 5 worst-case/adversarial (100%); the happy path is embedded in the resource walk of test_migration_tls_and_context
+// CEP:TEST-SCALING: Every new failure mode adds its regression matrix (standards 61.3)
+// CEP:TEST-EVIDENCE: cargo test -p civ-thread --test thread_resource_tests output recorded in the workspace test run
+
+//! Adversarial resource tests for the thread manager.
+
+use civ_thread::{
+    BlockReason, ThreadEntry, ThreadError, ThreadId, ThreadStack, ThreadState, ThreadTable,
+    MAX_SLOT_INDEX, STACK_ALIGNMENT_BYTES, STACK_PAGE_BYTES,
+};
+
+/// Slots used by every small-table scenario.
+const SLOTS: usize = 4;
+/// A valid stack base: 16-byte aligned, far from the u64 top.
+const STACK_BASE: u64 = 0x2000_0000;
+/// A valid stack size: one page.
+const STACK_SIZE: u64 = STACK_PAGE_BYTES;
+/// A misaligned stack base: half the alignment off.
+const MISALIGNED_BASE: u64 = STACK_BASE + 8;
+/// An aligned base whose range cannot be represented.
+const OVERFLOW_BASE: u64 = u64::MAX - STACK_ALIGNMENT_BYTES + 1;
+/// A valid owning process id.
+const OWNER_A: u64 = 0x1111_0000_0000_0001;
+/// A second valid owning process id.
+const OWNER_B: u64 = 0x2222_0000_0000_0002;
+/// A valid affinity mask: CPUs zero through two.
+const AFFINITY_A: u64 = 0b0111;
+/// A second valid affinity mask: CPU sixty-three only.
+const AFFINITY_B: u64 = 0x8000_0000_0000_0000;
+/// A voluntary exit code distinct from the reserved cancellation code.
+const EXIT_CODE_A: u64 = 0x77;
+/// A cpu-token charge.
+const TOKENS_A: u64 = 0x1000;
+/// A TLS key.
+const TLS_KEY_A: u64 = 0xAAAA_0000_0000_0001;
+/// A second TLS key.
+const TLS_KEY_B: u64 = 0xBBBB_0000_0000_0002;
+/// A third TLS key.
+const TLS_KEY_C: u64 = 0xCCCC_0000_0000_0003;
+/// A fourth TLS key.
+const TLS_KEY_D: u64 = 0xDDDD_0000_0000_0004;
+/// A fifth TLS key, beyond the model capacity.
+const TLS_KEY_E: u64 = 0xEEEE_0000_0000_0005;
+/// A TLS value.
+const TLS_VALUE_A: u64 = 0x5A5A_5A5A_5A5A_5A5A;
+/// A second TLS value.
+const TLS_VALUE_B: u64 = 0xC3C3_C3C3_C3C3_C3C3;
+/// A slot index just outside a SLOTS-sized table.
+const JUST_OUT_OF_RANGE: u16 = SLOTS as u16;
+/// An unallocated slot index inside a SLOTS-sized table.
+const EMPTY_SLOT_INDEX: u16 = 1;
+
+/// Builds a table over `slots` fresh slots.
+// CEP:WHAT: Builds a fresh thread table over a leaked backing store of the requested size.
+// CEP:WHY: Shared test scaffolding; the deliberate leak stands in for kernel-owned table memory while the code under test stays allocation-free. Each integration-test binary carries its own copy because cargo compiles tests/*.rs files as separate crates.
+// CEP:STATUS: complete
+// CEP:FAILURE: A failing assertion aborts the cargo test run; no state escapes the harness.
+// CEP:ASSUMES: Host test target; test-only std allocation for scaffolding, none in the code under test.
+// CEP:COST: offline test execution; runtime cost irrelevant to the kernel image.
+// CEP:EVIDENCE: cargo test -p civ-thread --test thread_resource_tests suite build; results recorded in the workspace test run.
+fn build(slots: usize) -> ThreadTable<'static> {
+    let backing: &'static mut [ThreadEntry] =
+        Box::leak(vec![ThreadEntry::empty(); slots].into_boxed_slice());
+    ThreadTable::new(backing).expect("test configuration must be structurally valid")
+}
+
+/// Owned snapshot of the complete table state for transactionality asserts.
+// CEP:WHAT: Copies the state witness into an owned snapshot for later comparison.
+// CEP:WHY: The state witness borrows the table, but the transactionality property must compare state across a mutation; an owned copy (test-side allocation only) holds the before-state while the table is mutably borrowed.
+// CEP:STATUS: complete
+// CEP:FAILURE: A failing assertion aborts the cargo test run; no state escapes the harness.
+// CEP:ASSUMES: Host test target; test-side allocation only.
+// CEP:COST: O(capacity) per snapshot; test-side only.
+// CEP:EVIDENCE: cargo test -p civ-thread --test thread_resource_tests error-path scenarios.
+fn snapshot(table: &ThreadTable<'_>) -> (u64, Option<u16>, Vec<ThreadEntry>) {
+    let (allocated, free_head, slots) = table.state();
+    (allocated, free_head, slots.to_vec())
+}
+
+/// A valid stack value for spawn scenarios.
+// CEP:WHAT: Builds the shared valid stack metadata.
+// CEP:WHY: One scaffolding constructor keeps every scenario on the same validated arguments.
+// CEP:STATUS: complete
+// CEP:FAILURE: A failing assertion aborts the cargo test run.
+// CEP:ASSUMES: STACK_BASE and STACK_SIZE satisfy every invariant.
+// CEP:COST: offline test execution.
+// CEP:EVIDENCE: cargo test -p civ-thread --test thread_resource_tests suite.
+fn valid_stack() -> ThreadStack {
+    ThreadStack::new(STACK_BASE, STACK_SIZE).expect("test stack must be valid")
+}
+
+/// True when the result is exactly a forged-identifier classification.
+// CEP:WHAT: Classifies a result as one of the three identifier failure variants.
+// CEP:WHY: The forged-identifier matrix pushes five operations per identifier through the identical classification; one predicate keeps the five assertions one line each.
+// CEP:STATUS: complete
+// CEP:FAILURE: A failing assertion aborts the cargo test run.
+// CEP:ASSUMES: The result comes from a table operation on a forged identifier.
+// CEP:COST: O(1); three variant comparisons.
+// CEP:EVIDENCE: cargo test -p civ-thread --test thread_resource_tests test_forged_tids_fail_closed.
+fn classified<T>(result: Result<T, ThreadError>) -> bool {
+    matches!(
+        result,
+        Err(ThreadError::InvalidTid) | Err(ThreadError::TidEmpty) | Err(ThreadError::StaleTid)
+    )
+}
+
+#[test]
+// CEP:ID: CS-c34
+// CEP:WHAT: Verifies spawn validates the owner and affinity, records the stack, owner, affinity, and Embryo state exactly, reports exhaustion, and leaves state unchanged on a refused spawn.
+// CEP:WHY: Content-checking creation scenario for the thread-object contract; zero owner and zero affinity are the silent-defect refusals (standards 66.1) and TableFull is the capacity bound (design.md 3.3 identifier allocator).
+// CEP:STATUS: complete
+// CEP:FAILURE: A failing assertion aborts the cargo test run; no state escapes the harness.
+// CEP:ASSUMES: Host test target; a four-slot table.
+// CEP:COST: offline test execution.
+// CEP:EVIDENCE: cargo test -p civ-thread test_spawn_validates_arguments.
+fn test_spawn_validates_arguments() {
+    let mut table = build(SLOTS);
+    let outcome = table.spawn(valid_stack(), 0, AFFINITY_A).unwrap_err();
+    assert_eq!(outcome, ThreadError::InvalidArgument);
+    let outcome = table.spawn(valid_stack(), OWNER_A, 0).unwrap_err();
+    assert_eq!(
+        outcome,
+        ThreadError::InvalidArgument,
+        "a zero affinity mask must be refused"
+    );
+    let tid = table
+        .spawn(valid_stack(), OWNER_A, AFFINITY_A)
+        .expect("spawn");
+    assert_eq!(table.lookup(tid).expect("lookup"), ThreadState::Embryo);
+    assert_eq!(table.owner(tid).expect("owner"), OWNER_A);
+    assert_eq!(table.affinity(tid).expect("affinity"), AFFINITY_A);
+    let stack = table.stack(tid).expect("stack");
+    assert_eq!(stack.base(), STACK_BASE);
+    assert_eq!(stack.size(), STACK_SIZE);
+    assert_eq!(stack.top(), STACK_BASE + STACK_SIZE);
+    assert_eq!(table.allocated_count(), 1);
+    assert_eq!(table.allocated_popcount(), 1);
+
+    for index in 1..SLOTS {
+        let extra = table
+            .spawn(valid_stack(), OWNER_B, AFFINITY_A)
+            .expect("fill");
+        assert_eq!(extra.slot_index() as usize, index);
+    }
+    let state_before = snapshot(&table);
+    let outcome = table.spawn(valid_stack(), OWNER_A, AFFINITY_A).unwrap_err();
+    assert_eq!(
+        outcome,
+        ThreadError::TableFull,
+        "a full table must report exhaustion"
+    );
+    assert_eq!(
+        snapshot(&table),
+        state_before,
+        "refused spawn mutated state"
+    );
+}
+
+#[test]
+// CEP:ID: CS-c35
+// CEP:WHAT: Verifies stack validation rejects a misaligned base, a zero size, a non-page-multiple size, and an unrepresentable range, with the exact typed classification and precedence.
+// CEP:WHY: design.md 3.3 thread stack fail-closed validation over untrusted arguments (threat model TM-2); the precedence assertions pin the classification order so no argument pair can produce a wrong or missing error.
+// CEP:STATUS: complete
+// CEP:FAILURE: A failing assertion aborts the cargo test run; no state escapes the harness.
+// CEP:ASSUMES: Host test target; the x86-64 baseline alignment and page constants.
+// CEP:COST: offline test execution.
+// CEP:EVIDENCE: cargo test -p civ-thread test_stack_validation_rejects_bad_args; Kani harness proof_stack_validation_total.
+fn test_stack_validation_rejects_bad_args() {
+    let outcome = ThreadStack::new(MISALIGNED_BASE, STACK_PAGE_BYTES).unwrap_err();
+    assert_eq!(outcome, ThreadError::StackMisaligned);
+    let outcome = ThreadStack::new(MISALIGNED_BASE, 0).unwrap_err();
+    assert_eq!(
+        outcome,
+        ThreadError::StackMisaligned,
+        "alignment is classified before size"
+    );
+    assert_eq!(
+        ThreadStack::new(STACK_BASE, 0).unwrap_err(),
+        ThreadError::StackSizeInvalid
+    );
+    let outcome = ThreadStack::new(STACK_BASE, STACK_PAGE_BYTES - 1).unwrap_err();
+    assert_eq!(outcome, ThreadError::StackSizeInvalid);
+    let outcome = ThreadStack::new(OVERFLOW_BASE, STACK_PAGE_BYTES).unwrap_err();
+    assert_eq!(outcome, ThreadError::StackOverflow);
+    let zero_base = ThreadStack::new(0, STACK_PAGE_BYTES).expect("a zero base is aligned");
+    assert_eq!(zero_base.base(), 0);
+    assert_eq!(zero_base.top(), STACK_PAGE_BYTES);
+    let maximal = ThreadStack::new(OVERFLOW_BASE - STACK_PAGE_BYTES, STACK_PAGE_BYTES)
+        .expect("the highest representable range is accepted");
+    assert_eq!(maximal.top(), OVERFLOW_BASE);
+}
+
+#[test]
+// CEP:ID: CS-c38
+// CEP:WHAT: Verifies forged identifiers (out-of-range index, stale generation, empty slot, high-bits forgery) fail closed with typed classifications across lookup and mutating operations, with byte-identical state.
+// CEP:WHY: Threat model TM-3 treats identifiers as untrusted u64 values; the thread boundary must inherit the fail-closed classification discipline of the process table, and the snapshot comparisons prove forged operations are transactional.
+// CEP:STATUS: complete
+// CEP:FAILURE: A failing assertion aborts the cargo test run; no state escapes the harness.
+// CEP:ASSUMES: Host test target; a four-slot table with one live thread.
+// CEP:COST: offline test execution.
+// CEP:EVIDENCE: cargo test -p civ-thread test_forged_tids_fail_closed; Kani harness proof_identifier_resolution_fails_closed.
+fn test_forged_tids_fail_closed() {
+    let mut table = build(SLOTS);
+    let live = table
+        .spawn(valid_stack(), OWNER_A, AFFINITY_A)
+        .expect("spawn");
+    let forged = [
+        ThreadId::from_raw(u64::MAX),
+        ThreadId::pack(JUST_OUT_OF_RANGE, 0),
+        ThreadId::pack(MAX_SLOT_INDEX, live.generation()),
+        ThreadId::pack(live.slot_index(), live.generation().wrapping_add(1)),
+        ThreadId::pack(live.slot_index(), live.generation().wrapping_sub(1)),
+        ThreadId::pack(EMPTY_SLOT_INDEX, 0),
+    ];
+    for tid in forged {
+        let state_before = snapshot(&table);
+        assert!(
+            classified(table.lookup(tid)),
+            "forged identifiers must fail closed on lookup"
+        );
+        let outcome = classified(table.block(tid, BlockReason::Mutex));
+        assert!(outcome, "forged identifiers must not block");
+        assert!(
+            classified(table.cancel(tid)),
+            "forged identifiers must not cancel"
+        );
+        let outcome = classified(table.set_affinity(tid, AFFINITY_B));
+        assert!(outcome, "forged identifiers must not migrate");
+        let outcome = classified(table.tls_set(tid, TLS_KEY_A, TLS_VALUE_A));
+        assert!(outcome, "forged identifiers must not write TLS");
+        assert_eq!(snapshot(&table), state_before, "state mutated on Err");
+    }
+    assert_eq!(
+        table.lookup(live).expect("live thread"),
+        ThreadState::Embryo
+    );
+    assert_eq!(table.allocated_count(), 1);
+}
+
+#[test]
+// CEP:ID: CS-c40
+// CEP:WHAT: Verifies affinity migration and its refusals, the bounded TLS model's exact round-trip, replacement, exhaustion, and removal, the context token's validity across the lifecycle, and terminal-state refusals for TLS writes and migration.
+// CEP:WHY: design.md 3.3 thread migration and thread-local storage; a zero mask or a dead-thread write must be a typed refusal, and the context-token observations pin the register-context model's validity contract.
+// CEP:STATUS: complete
+// CEP:FAILURE: A failing assertion aborts the cargo test run; no state escapes the harness.
+// CEP:ASSUMES: Host test target; a four-slot table.
+// CEP:COST: offline test execution.
+// CEP:EVIDENCE: cargo test -p civ-thread test_migration_tls_and_context; Kani harness proof_tls_bounded_and_exact.
+fn test_migration_tls_and_context() {
+    let mut table = build(SLOTS);
+    let tid = table
+        .spawn(valid_stack(), OWNER_A, AFFINITY_A)
+        .expect("spawn");
+
+    table.set_affinity(tid, AFFINITY_B).expect("migrate");
+    assert_eq!(table.affinity(tid).expect("affinity"), AFFINITY_B);
+    let migrated = snapshot(&table);
+    let outcome = table.set_affinity(tid, 0).unwrap_err();
+    assert_eq!(
+        outcome,
+        ThreadError::InvalidArgument,
+        "a zero affinity mask must be refused"
+    );
+    assert_eq!(
+        snapshot(&table),
+        migrated,
+        "refused migration mutated state"
+    );
+
+    table.tls_set(tid, TLS_KEY_A, TLS_VALUE_A).expect("tls set");
+    assert_eq!(table.tls_get(tid, TLS_KEY_A).expect("tls get"), TLS_VALUE_A);
+    table
+        .tls_set(tid, TLS_KEY_A, TLS_VALUE_B)
+        .expect("tls replace");
+    let outcome = table.tls_get(tid, TLS_KEY_A).expect("tls get");
+    assert_eq!(outcome, TLS_VALUE_B, "replacement must overwrite in place");
+    assert_eq!(
+        table.tls_get(tid, TLS_KEY_B).unwrap_err(),
+        ThreadError::TlsKeyAbsent
+    );
+
+    table.tls_set(tid, TLS_KEY_B, TLS_VALUE_A).expect("fill b");
+    table.tls_set(tid, TLS_KEY_C, TLS_VALUE_B).expect("fill c");
+    table.tls_set(tid, TLS_KEY_D, TLS_VALUE_A).expect("fill d");
+    let full_state = snapshot(&table);
+    assert_eq!(
+        table.tls_set(tid, TLS_KEY_E, TLS_VALUE_A).unwrap_err(),
+        ThreadError::TlsFull,
+        "the fifth distinct key must exceed the model capacity",
+    );
+    assert_eq!(
+        snapshot(&table),
+        full_state,
+        "refused TLS write mutated state"
+    );
+    assert_eq!(
+        table.tls_get(tid, TLS_KEY_E).unwrap_err(),
+        ThreadError::TlsKeyAbsent
+    );
+    assert!(table.tls_remove(tid, TLS_KEY_B).expect("tls remove"));
+    assert_eq!(
+        table.tls_get(tid, TLS_KEY_B).unwrap_err(),
+        ThreadError::TlsKeyAbsent
+    );
+    let outcome = !table.tls_remove(tid, TLS_KEY_B).expect("tls remove again");
+    assert!(outcome, "removing an absent key reports false");
+    table
+        .tls_set(tid, TLS_KEY_E, TLS_VALUE_A)
+        .expect("reuse freed slot");
+    assert_eq!(table.tls_get(tid, TLS_KEY_E).expect("tls get"), TLS_VALUE_A);
+
+    // Context-token validity across the lifecycle edges.
+    assert!(!table.context_token(tid).expect("context").is_valid());
+    table.admit(tid).expect("admit");
+    table.dispatch(tid).expect("dispatch");
+    assert!(!table.context_token(tid).expect("context").is_valid());
+    table.block(tid, BlockReason::Io).expect("block");
+    assert!(table.context_token(tid).expect("context").is_valid());
+    table.unblock(tid).expect("wake");
+    table.dispatch(tid).expect("dispatch");
+    assert!(!table.context_token(tid).expect("context").is_valid());
+
+    // Terminal states refuse migration and TLS writes.
+    table.exit(tid, EXIT_CODE_A).expect("exit");
+    let exited_state = snapshot(&table);
+    let outcome = table.set_affinity(tid, AFFINITY_A).unwrap_err();
+    assert_eq!(
+        outcome,
+        ThreadError::IllegalTransition,
+        "an exited thread cannot be migrated"
+    );
+    let outcome = table.tls_set(tid, TLS_KEY_A, TLS_VALUE_A).unwrap_err();
+    assert_eq!(
+        outcome,
+        ThreadError::IllegalTransition,
+        "an exited thread accepts no new TLS"
+    );
+    assert_eq!(snapshot(&table), exited_state);
+    table.destroy(tid).expect("destroy");
+    let outcome = table.stack(tid).unwrap_err();
+    assert_eq!(
+        outcome,
+        ThreadError::StackMissing,
+        "destruction scrubs the stack"
+    );
+    let outcome = table.tls_get(tid, TLS_KEY_A).unwrap_err();
+    assert_eq!(
+        outcome,
+        ThreadError::TlsKeyAbsent,
+        "destruction scrubs the TLS"
+    );
+    assert!(!table.context_token(tid).expect("context").is_valid());
+    let outcome = table.accounting(tid).expect("accounting");
+    assert_eq!(outcome, (0, 0, 0), "destruction scrubs the accounting");
+}
+
+#[test]
+// CEP:ID: CS-c41
+// CEP:WHAT: Verifies cpu-token charging is Running-only and checked (overflow refused with the counter unchanged), the block/wake counters accumulate, the counter and popcount witnesses agree, and every error, state, and reason Display string is stable.
+// CEP:WHY: design.md 3.3 thread accounting and standards 25.3.1 diagnostics; the checked-add refusal and the two-source counter witness make counter drift detectable corruption rather than silent failure (standards 66.1).
+// CEP:STATUS: complete
+// CEP:FAILURE: A failing assertion aborts the cargo test run; no state escapes the harness.
+// CEP:ASSUMES: Host test target; a four-slot table.
+// CEP:COST: offline test execution.
+// CEP:EVIDENCE: cargo test -p civ-thread test_accounting_and_error_display.
+fn test_accounting_and_error_display() {
+    let mut table = build(SLOTS);
+    let tid = table
+        .spawn(valid_stack(), OWNER_A, AFFINITY_A)
+        .expect("spawn");
+    let outcome = table.charge_cpu_tokens(tid, TOKENS_A).unwrap_err();
+    assert_eq!(
+        outcome,
+        ThreadError::IllegalTransition,
+        "an embryo consumes no CPU"
+    );
+    table.admit(tid).expect("admit");
+    let outcome = table.charge_cpu_tokens(tid, TOKENS_A).unwrap_err();
+    assert_eq!(
+        outcome,
+        ThreadError::IllegalTransition,
+        "a ready thread consumes no CPU"
+    );
+    table.dispatch(tid).expect("dispatch");
+    table.charge_cpu_tokens(tid, TOKENS_A).expect("charge");
+    assert_eq!(table.accounting(tid).expect("accounting"), (TOKENS_A, 0, 0));
+
+    table
+        .charge_cpu_tokens(tid, u64::MAX - TOKENS_A)
+        .expect("charge to the ceiling");
+    let ceiling = snapshot(&table);
+    assert_eq!(
+        table.charge_cpu_tokens(tid, 1).unwrap_err(),
+        ThreadError::AccountingOverflow,
+        "the checked add must refuse overflow",
+    );
+    assert_eq!(snapshot(&table), ceiling, "refused charge mutated state");
+    let outcome = table.accounting(tid).expect("accounting");
+    assert_eq!(
+        outcome,
+        (u64::MAX, 0, 0),
+        "the counter must hold the exact ceiling"
+    );
+
+    table.block(tid, BlockReason::WaitQueue).expect("block");
+    let outcome = table.charge_cpu_tokens(tid, TOKENS_A).unwrap_err();
+    assert_eq!(
+        outcome,
+        ThreadError::IllegalTransition,
+        "a blocked thread consumes no CPU"
+    );
+    table.unblock(tid).expect("wake");
+    table.dispatch(tid).expect("dispatch");
+    table.block(tid, BlockReason::CondVar).expect("block");
+    table.unblock(tid).expect("wake");
+    let outcome = table.accounting(tid).expect("accounting");
+    assert_eq!(
+        outcome,
+        (u64::MAX, 2, 2),
+        "block and wake counts accumulate"
+    );
+    assert_eq!(table.allocated_count(), table.allocated_popcount());
+
+    let messages = [
+        (
+            ThreadError::InvalidArgument,
+            "invalid argument to thread table",
+        ),
+        (
+            ThreadError::StackMisaligned,
+            "thread stack base is not 16-byte aligned",
+        ),
+        (
+            ThreadError::StackSizeInvalid,
+            "thread stack size is zero or not page-multiple",
+        ),
+        (
+            ThreadError::StackOverflow,
+            "thread stack base plus size overflows u64",
+        ),
+        (ThreadError::StackMissing, "thread object holds no stack"),
+        (ThreadError::TableFull, "thread table has no free slot"),
+        (
+            ThreadError::InvalidTid,
+            "thread id slot index outside table",
+        ),
+        (ThreadError::TidEmpty, "thread id slot is not allocated"),
+        (
+            ThreadError::StaleTid,
+            "stale thread id (generation mismatch)",
+        ),
+        (
+            ThreadError::IllegalTransition,
+            "requested transition is illegal from current state",
+        ),
+        (ThreadError::TlsFull, "thread-local storage array is full"),
+        (ThreadError::TlsKeyAbsent, "thread-local key is not present"),
+        (
+            ThreadError::AccountingOverflow,
+            "accounting counter arithmetic overflow",
+        ),
+    ];
+    for (error, message) in messages {
+        assert_eq!(error.to_string(), message);
+    }
+    let names = [
+        (ThreadState::Embryo, "embryo"),
+        (ThreadState::Ready, "ready"),
+        (ThreadState::Running, "running"),
+        (
+            ThreadState::Blocked {
+                reason: BlockReason::Mutex,
+            },
+            "blocked",
+        ),
+        (ThreadState::Exited { code: 0 }, "exited"),
+        (ThreadState::Reaped, "reaped"),
+    ];
+    for (state, name) in names {
+        assert_eq!(state.to_string(), name);
+    }
+    let reasons = [
+        (BlockReason::WaitQueue, "wait-queue"),
+        (BlockReason::Mutex, "mutex"),
+        (BlockReason::CondVar, "condvar"),
+        (BlockReason::Semaphore, "semaphore"),
+        (BlockReason::Io, "io"),
+        (BlockReason::Futex, "futex"),
+        (BlockReason::Other, "other"),
+    ];
+    for (reason, name) in reasons {
+        assert_eq!(reason.to_string(), name);
+    }
+}

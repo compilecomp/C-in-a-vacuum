@@ -1,13 +1,13 @@
-// CEP:FILE: .github/workflows/ci.yml
-// CEP:WHAT: The per-commit CI pipeline: build, clippy, tests, linter gates, DOC-SYNC, and self-test over the whole workspace.
-// CEP:WHY: Standards 16 and 50.6 require mechanical enforcement on every commit; design.md CIV-REQ-013 requires reproducible build evidence.
-// CEP:CLASS: CEP-2
-// CEP:STATUS: complete
-// CEP:FAILURE: Any failing gate blocks the merge (exit non-zero).
-// CEP:ASSUMES: GitHub Actions runner with the pinned stable toolchain; Kani runs are a separate manual step until the CI budget allows the toolchain download.
-// CEP:COST: CI time only; not part of the kernel image.
-// CEP:EVIDENCE: each push to main runs this pipeline; results in the Actions tab.
-// CEP:SECURITY: No secrets in the workflow; token-free; pinned toolchain.
+# CEP:FILE: .github/workflows/ci.yml
+# CEP:WHAT: The per-commit CI pipeline: build, clippy, tests, linter gates, DOC-SYNC, and self-test over the whole workspace.
+# CEP:WHY: Standards 16 and 50.6 require mechanical enforcement on every commit; design.md CIV-REQ-013 requires reproducible build evidence.
+# CEP:CLASS: CEP-2
+# CEP:STATUS: complete
+# CEP:FAILURE: Any failing gate blocks the merge (exit non-zero).
+# CEP:ASSUMES: GitHub Actions runner with the pinned stable toolchain; Kani runs are a separate manual step until the CI budget allows the toolchain download.
+# CEP:COST: CI time only; not part of the kernel image.
+# CEP:EVIDENCE: each push to main runs this pipeline; results in the Actions tab.
+# CEP:SECURITY: No secrets in the workflow; token-free; pinned toolchain.
 name: ci
 
 on:
@@ -38,7 +38,7 @@ jobs:
       - name: Clippy (all targets, warnings as errors)
         run: cargo clippy --workspace --all-targets -- -D warnings
 
-      - name: Tests (workspace, 87 scenarios)
+      - name: Tests (workspace, 181 scenarios)
         run: cargo test --workspace
 
       - name: cep_lint self-test (48 scenarios)
@@ -59,14 +59,17 @@ jobs:
       - name: Rustfmt check
         run: cargo fmt --workspace -- --check
 
-  # Kani bounded model checking runs on a larger runner (the standard
-  # ubuntu-latest runner matches the recording environment's limits): a
-  # recorded run (2026-12-01) verified 14 of the 21 registered harnesses;
-  # the other 7 exceeded that environment's memory and time budget. All
-  # harnesses are registered in verification/proof-registry.json with
-  # reproduction instructions and logs in verification/evidence/kani/.
+  # Kani bounded model checking is not part of this job: recorded runs
+  # (2026-12-01, kani 0.68.0/CBMC 6.11.0) ran on environments of the
+  # 2 vCPU / 4 GiB class and verified 52 of the 73 registered harnesses;
+  # the other 21 exceeded that environment's solver budget and are
+  # recorded as RUN RESOURCE-LIMITED non-claims in
+  # verification/proof-registry.json, with logs in
+  # verification/evidence/kani/. A larger runner is required to
+  # discharge them (ticket CIV-1); the commented job below sketches
+  # that run.
   # kani:
-  #   runs-on: ubuntu-latest
+  #   runs-on: ubuntu-latest-large
   #   steps:
   #     - uses: actions/checkout@v4
   #     - run: cargo install --locked kani-verifier && cargo kani setup

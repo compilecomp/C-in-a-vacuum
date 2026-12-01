@@ -1,0 +1,14 @@
+[package]
+name = "civ-sched"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "CIV scheduler: multilevel feedback queue model over caller-provided backing, quantum preemption decisions, anti-starvation boost, and work stealing (design.md 3.4)"
+
+# Integration dependency (DECLARED, NOT PRESENT at this increment): civ-thread
+# (design.md 3.3). This crate models threads as opaque u64 identifiers and
+# holds no thread state; the dependency edge lands with the thread-manager
+# increment (see src/lib.rs Integration points).
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }

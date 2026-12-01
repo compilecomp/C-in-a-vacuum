@@ -1,0 +1,16 @@
+[package]
+name = "civ-klog"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "CIV kernel logging: fixed-format log records over caller-provided ring backing, fail-closed codec, per-key rate limiting, kernel assertion decisions, and the crash recorder for panic evidence (design.md 3.1, 17.2)"
+
+# Integration dependency (DECLARED, NOT PRESENT at this increment): civ-exn
+# (design.md 3.1 kernel exception handling). This crate deliberately does NOT
+# depend on it: the PanicReason taxonomy is duplicated here with a documented
+# synchronization obligation (ticket CEP-120) so the crash recorder stays
+# dependency-free for the panic path. The dependency edge lands with the
+# exception-handler increment (see src/lib.rs Integration points).
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }

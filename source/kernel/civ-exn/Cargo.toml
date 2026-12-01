@@ -1,0 +1,14 @@
+[package]
+name = "civ-exn"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "CIV exception subsystem: x86-64 vector classification, page-fault error-code codec, delivery policy, fault-storm counters, and panic reason records (design.md 3.7)"
+
+# Model crate (design.md 0.3 known-subset contract): classification, decoding,
+# and decision logic only. No IDT code, no IST/TSS stack switching (ticket
+# CEP-113), no user-space delivery pipeline (ticket CEP-114), no PKU/PKE
+# page-fault error-code bits (ticket CEP-115).
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }

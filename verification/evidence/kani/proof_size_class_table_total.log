@@ -1,0 +1,291 @@
+Kani Rust Verifier 0.68.0 (cargo plugin)
+CBMC 6.11.0
+   Compiling civ-heap v0.1.0 (/home/z/my-project/C-in-a-vacuum/source/kernel/civ-heap)
+warning: use of an unstable feature
+ --> <crate attribute>:1:12
+  |
+1 | #![feature(register_tool)]
+  |            ^^^^^^^^^^^^^
+  |
+  = note: requested on the command line with `--force-warn unstable-features`
+
+warning: Found the following unsupported constructs:
+             - caller_location (1)
+             - foreign function (1)
+         
+         Verification will fail if one or more of these constructs is reachable.
+         See https://model-checking.github.io/kani/rust-feature-support.html for more details.
+
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.41s
+Checking harness proofs_classes::proof_size_class_table_total...
+CBMC 6.11.0 (cbmc-6.11.0)
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Reading GOTO program from file /home/z/my-project/C-in-a-vacuum/target/kani/x86_64-unknown-linux-gnu/debug/build/civ-heap/4fdefe3e1d2699f2/out/civ_heap-4fdefe3e1d2699f2__RNvNtCsjQtXp9XuxF3_8civ_heap14proofs_classes28proof_size_class_table_total.out
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 16 object bits, 48 offset bits (user-specified)
+Starting Bounded Model Checking
+Unwinding loop _RNvMNtCsjQtXp9XuxF3_8civ_heap7classesNtB2_14SizeClassTable20class_index_for_size.0 iteration 1 file source/kernel/civ-heap/src/classes.rs line 68 column 9 function classes::SizeClassTable::class_index_for_size thread 0
+Unwinding loop _RNvMNtCsjQtXp9XuxF3_8civ_heap7classesNtB2_14SizeClassTable20class_index_for_size.0 iteration 2 file source/kernel/civ-heap/src/classes.rs line 68 column 9 function classes::SizeClassTable::class_index_for_size thread 0
+Unwinding loop _RNvMNtCsjQtXp9XuxF3_8civ_heap7classesNtB2_14SizeClassTable20class_index_for_size.0 iteration 3 file source/kernel/civ-heap/src/classes.rs line 68 column 9 function classes::SizeClassTable::class_index_for_size thread 0
+Unwinding loop _RNvMNtCsjQtXp9XuxF3_8civ_heap7classesNtB2_14SizeClassTable20class_index_for_size.0 iteration 4 file source/kernel/civ-heap/src/classes.rs line 68 column 9 function classes::SizeClassTable::class_index_for_size thread 0
+Unwinding loop _RNvMNtCsjQtXp9XuxF3_8civ_heap7classesNtB2_14SizeClassTable20class_index_for_size.0 iteration 5 file source/kernel/civ-heap/src/classes.rs line 68 column 9 function classes::SizeClassTable::class_index_for_size thread 0
+Unwinding loop _RNvMNtCsjQtXp9XuxF3_8civ_heap7classesNtB2_14SizeClassTable20class_index_for_size.0 iteration 6 file source/kernel/civ-heap/src/classes.rs line 68 column 9 function classes::SizeClassTable::class_index_for_size thread 0
+Unwinding loop _RNvMNtCsjQtXp9XuxF3_8civ_heap7classesNtB2_14SizeClassTable20class_index_for_size.0 iteration 7 file source/kernel/civ-heap/src/classes.rs line 68 column 9 function classes::SizeClassTable::class_index_for_size thread 0
+Unwinding loop _RNvMNtCsjQtXp9XuxF3_8civ_heap7classesNtB2_14SizeClassTable20class_index_for_size.0 iteration 8 file source/kernel/civ-heap/src/classes.rs line 68 column 9 function classes::SizeClassTable::class_index_for_size thread 0
+Unwinding loop _RNvMNtCsjQtXp9XuxF3_8civ_heap7classesNtB2_14SizeClassTable20class_index_for_size.0 iteration 9 file source/kernel/civ-heap/src/classes.rs line 68 column 9 function classes::SizeClassTable::class_index_for_size thread 0
+Unwinding loop _RNvMNtCsjQtXp9XuxF3_8civ_heap7classesNtB2_14SizeClassTable20class_index_for_size.0 iteration 10 file source/kernel/civ-heap/src/classes.rs line 68 column 9 function classes::SizeClassTable::class_index_for_size thread 0
+Unwinding loop _RNvMNtCsjQtXp9XuxF3_8civ_heap7classesNtB2_14SizeClassTable20class_index_for_size.0 iteration 11 file source/kernel/civ-heap/src/classes.rs line 68 column 9 function classes::SizeClassTable::class_index_for_size thread 0
+Unwinding loop _RNvMNtCsjQtXp9XuxF3_8civ_heap7classesNtB2_14SizeClassTable20class_index_for_size.0 iteration 12 file source/kernel/civ-heap/src/classes.rs line 68 column 9 function classes::SizeClassTable::class_index_for_size thread 0
+Unwinding loop _RNvMNtCsjQtXp9XuxF3_8civ_heap7classesNtB2_14SizeClassTable20class_index_for_size.0 iteration 13 file source/kernel/civ-heap/src/classes.rs line 68 column 9 function classes::SizeClassTable::class_index_for_size thread 0
+Unwinding loop _RNvMNtCsjQtXp9XuxF3_8civ_heap7classesNtB2_14SizeClassTable20class_index_for_size.0 iteration 14 file source/kernel/civ-heap/src/classes.rs line 68 column 9 function classes::SizeClassTable::class_index_for_size thread 0
+Unwinding loop _RNvMNtCsjQtXp9XuxF3_8civ_heap7classesNtB2_14SizeClassTable20class_index_for_size.0 iteration 15 file source/kernel/civ-heap/src/classes.rs line 68 column 9 function classes::SizeClassTable::class_index_for_size thread 0
+Not unwinding loop _RNvMNtCsjQtXp9XuxF3_8civ_heap7classesNtB2_14SizeClassTable20class_index_for_size.0 iteration 16 file source/kernel/civ-heap/src/classes.rs line 68 column 9 function classes::SizeClassTable::class_index_for_size thread 0
+aborting path on assume(false) at file source/kernel/civ-heap/src/proofs_classes.rs line 55 column 23 function proofs_classes::proof_size_class_table_total thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<usize, usize> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs_classes::proof_size_class_table_total thread 0
+aborting path on assume(false) at file source/kernel/civ-heap/src/proofs_classes.rs line 41 column 44 function proofs_classes::proof_size_class_table_total thread 0
+aborting path on assume(false) at file source/kernel/civ-heap/src/proofs_classes.rs line 47 column 29 function proofs_classes::proof_size_class_table_total thread 0
+aborting path on assume(false) at file source/kernel/civ-heap/src/lib.rs line 0 column 0 function proofs_classes::proof_size_class_table_total thread 0
+aborting path on assume(false) at file source/kernel/civ-heap/src/proofs_classes.rs line 66 column 23 function proofs_classes::proof_size_class_table_total thread 0
+aborting path on assume(false) at file source/kernel/civ-heap/src/proofs_classes.rs line 65 column 44 function proofs_classes::proof_size_class_table_total thread 0
+aborting path on assume(false) at file source/kernel/civ-heap/src/proofs_classes.rs line 63 column 13 function proofs_classes::proof_size_class_table_total thread 0
+aborting path on assume(false) at file source/kernel/civ-heap/src/proofs_classes.rs line 62 column 13 function proofs_classes::proof_size_class_table_total thread 0
+aborting path on assume(false) at file source/kernel/civ-heap/src/proofs_classes.rs line 61 column 13 function proofs_classes::proof_size_class_table_total thread 0
+aborting path on assume(false) at file source/kernel/civ-heap/src/proofs_classes.rs line 60 column 13 function proofs_classes::proof_size_class_table_total thread 0
+aborting path on assume(false) at file source/kernel/civ-heap/src/proofs_classes.rs line 50 column 13 function proofs_classes::proof_size_class_table_total thread 0
+aborting path on assume(false) at file source/kernel/civ-heap/src/proofs_classes.rs line 49 column 13 function proofs_classes::proof_size_class_table_total thread 0
+aborting path on assume(false) at file source/kernel/civ-heap/src/proofs_classes.rs line 44 column 13 function proofs_classes::proof_size_class_table_total thread 0
+aborting path on assume(false) at file source/kernel/civ-heap/src/proofs_classes.rs line 43 column 13 function proofs_classes::proof_size_class_table_total thread 0
+Runtime Symex: 0.0985261s
+size of program expression: 5640 steps
+slicing removed 3592 assignments
+Generated 109 VCC(s), 55 remaining after simplification
+Runtime Postprocess Equation: 0.00147969s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.017933s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 8.016e-06s
+Solving with CaDiCaL 3.0.0
+10889 variables, 23622 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.0804863s
+Runtime decision procedure: 0.0990067s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+10890 variables, 23623 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.00326551s
+Runtime decision procedure: 0.00365601s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+10891 variables, 23624 clauses
+SAT checker: instance is UNSATISFIABLE
+Runtime Solver: 0.00207637s
+Runtime decision procedure: 0.00223285s
+
+RESULTS:
+Check 1: classes::SizeClassTable::object_size_for_class.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to shift left with overflow"
+	 - Location: source/kernel/civ-heap/src/classes.rs:92:12 in function classes::SizeClassTable::object_size_for_class
+
+Check 2: classes::SizeClassTable::class_index_for_size.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to shift left with overflow"
+	 - Location: source/kernel/civ-heap/src/classes.rs:69:13 in function classes::SizeClassTable::class_index_for_size
+
+Check 3: classes::SizeClassTable::class_index_for_size.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-heap/src/classes.rs:70:13 in function classes::SizeClassTable::class_index_for_size
+
+Check 4: proofs_classes::proof_size_class_table_total.assertion.1
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-heap/src/proofs_classes.rs:55:23 in function proofs_classes::proof_size_class_table_total
+
+Check 5: proofs_classes::proof_size_class_table_total.assertion.2
+	 - Status: SUCCESS
+	 - Description: "assertion failed: request > SizeClassTable::MAX_CLASS_SIZE"
+	 - Location: source/kernel/civ-heap/src/proofs_classes.rs:41:44 in function proofs_classes::proof_size_class_table_total
+
+Check 6: proofs_classes::proof_size_class_table_total.assertion.3
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-heap/src/proofs_classes.rs:47:29 in function proofs_classes::proof_size_class_table_total
+
+Check 7: proofs_classes::proof_size_class_table_total.assertion.4
+	 - Status: SUCCESS
+	 - Description: "attempt to divide by zero"
+	 - Location: source/kernel/civ-heap/src/proofs_classes.rs:51:59 in function proofs_classes::proof_size_class_table_total
+
+Check 8: proofs_classes::proof_size_class_table_total.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to divide by zero"
+	 - Location: source/kernel/civ-heap/src/proofs_classes.rs:51:59 in function proofs_classes::proof_size_class_table_total
+
+Check 9: proofs_classes::proof_size_class_table_total.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-heap/src/lib.rs:0:0 in function proofs_classes::proof_size_class_table_total
+
+Check 10: proofs_classes::proof_size_class_table_total.assertion.5
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-heap/src/proofs_classes.rs:66:23 in function proofs_classes::proof_size_class_table_total
+
+Check 11: proofs_classes::proof_size_class_table_total.assertion.6
+	 - Status: SUCCESS
+	 - Description: "assertion failed: index >= SizeClassTable::CLASS_COUNT"
+	 - Location: source/kernel/civ-heap/src/proofs_classes.rs:65:44 in function proofs_classes::proof_size_class_table_total
+
+Check 12: proofs_classes::proof_size_class_table_total.assertion.7
+	 - Status: SUCCESS
+	 - Description: "assertion failed: size.is_power_of_two()"
+	 - Location: source/kernel/civ-heap/src/proofs_classes.rs:63:13 in function proofs_classes::proof_size_class_table_total
+
+Check 13: proofs_classes::proof_size_class_table_total.assertion.8
+	 - Status: SUCCESS
+	 - Description: "assertion failed: size <= SizeClassTable::MAX_CLASS_SIZE"
+	 - Location: source/kernel/civ-heap/src/proofs_classes.rs:62:13 in function proofs_classes::proof_size_class_table_total
+
+Check 14: proofs_classes::proof_size_class_table_total.assertion.9
+	 - Status: SUCCESS
+	 - Description: "assertion failed: size >= SizeClassTable::MIN_CLASS_SIZE"
+	 - Location: source/kernel/civ-heap/src/proofs_classes.rs:61:13 in function proofs_classes::proof_size_class_table_total
+
+Check 15: proofs_classes::proof_size_class_table_total.assertion.10
+	 - Status: SUCCESS
+	 - Description: "assertion failed: index < SizeClassTable::CLASS_COUNT"
+	 - Location: source/kernel/civ-heap/src/proofs_classes.rs:60:13 in function proofs_classes::proof_size_class_table_total
+
+Check 16: proofs_classes::proof_size_class_table_total.assertion.11
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-heap/src/proofs_classes.rs:50:13 in function proofs_classes::proof_size_class_table_total
+
+Check 17: proofs_classes::proof_size_class_table_total.assertion.12
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-heap/src/proofs_classes.rs:49:13 in function proofs_classes::proof_size_class_table_total
+
+Check 18: proofs_classes::proof_size_class_table_total.assertion.13
+	 - Status: SUCCESS
+	 - Description: "assertion failed: index < SizeClassTable::CLASS_COUNT"
+	 - Location: source/kernel/civ-heap/src/proofs_classes.rs:44:13 in function proofs_classes::proof_size_class_table_total
+
+Check 19: proofs_classes::proof_size_class_table_total.assertion.14
+	 - Status: SUCCESS
+	 - Description: "assertion failed: request > 0 && request <= SizeClassTable::MAX_CLASS_SIZE"
+	 - Location: source/kernel/civ-heap/src/proofs_classes.rs:43:13 in function proofs_classes::proof_size_class_table_total
+
+Check 20: core::panicking::assert_failed_inner.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-heap/src/lib.rs:0:0 in function core::panicking::assert_failed_inner
+
+Check 21: core::panicking::assert_failed_inner.assertion.1
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:447:23 in function core::panicking::assert_failed_inner
+
+Check 22: core::panicking::assert_failed_inner.assertion.2
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:452:17 in function core::panicking::assert_failed_inner
+
+Check 23: core::fmt::Arguments::<'_>::from_str.assertion.1
+	 - Status: UNREACHABLE
+	 - Description: "attempt to shift left with overflow"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/fmt/mod.rs:820:38 in function core::fmt::Arguments::<'_>::from_str
+
+Check 24: core::panicking::assert_failed_inner.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:446:11 in function core::panicking::assert_failed_inner
+
+Check 25: proofs_classes::proof_size_class_table_total.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs_classes::proof_size_class_table_total
+
+Check 26: proofs_classes::proof_size_class_table_total.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs_classes::proof_size_class_table_total
+
+Check 27: proofs_classes::proof_size_class_table_total.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs_classes::proof_size_class_table_total
+
+Check 28: proofs_classes::proof_size_class_table_total.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs_classes::proof_size_class_table_total
+
+Check 29: proofs_classes::proof_size_class_table_total.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs_classes::proof_size_class_table_total
+
+Check 30: proofs_classes::proof_size_class_table_total.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs_classes::proof_size_class_table_total
+
+Check 31: proofs_classes::proof_size_class_table_total.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs_classes::proof_size_class_table_total
+
+Check 32: proofs_classes::proof_size_class_table_total.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs_classes::proof_size_class_table_total
+
+Check 33: proofs_classes::proof_size_class_table_total.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs_classes::proof_size_class_table_total
+
+Check 34: proofs_classes::proof_size_class_table_total.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs_classes::proof_size_class_table_total
+
+Check 35: proofs_classes::proof_size_class_table_total.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs_classes::proof_size_class_table_total
+
+Check 36: proofs_classes::proof_size_class_table_total.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs_classes::proof_size_class_table_total
+
+Check 37: proofs_classes::proof_size_class_table_total.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:52:85 in function proofs_classes::proof_size_class_table_total
+
+Check 38: classes::SizeClassTable::class_index_for_size.unwind.0
+	 - Status: SUCCESS
+	 - Description: "unwinding assertion loop 0"
+	 - Location: source/kernel/civ-heap/src/classes.rs:68:9 in function classes::SizeClassTable::class_index_for_size
+
+
+SUMMARY:
+ ** 0 of 38 failed (1 unreachable)
+
+VERIFICATION:- SUCCESSFUL
+Verification Time: 0.361843s
+
+Manual Harness Summary:
+Complete - 1 successfully verified harnesses, 0 failures, 1 total.

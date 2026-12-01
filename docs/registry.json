@@ -560,6 +560,1281 @@
       "id": "CS-c31",
       "domain": "CS",
       "summary": "test_proc_error_display"
+    },
+    {
+      "id": "CS-a51",
+      "domain": "CS",
+      "summary": "ThreadTable::new"
+    },
+    {
+      "id": "CS-a52",
+      "domain": "CS",
+      "summary": "ThreadTable::spawn"
+    },
+    {
+      "id": "CS-a53",
+      "domain": "CS",
+      "summary": "ThreadTable::lookup"
+    },
+    {
+      "id": "CS-a54",
+      "domain": "CS",
+      "summary": "ThreadTable::block"
+    },
+    {
+      "id": "CS-a55",
+      "domain": "CS",
+      "summary": "ThreadTable::unblock"
+    },
+    {
+      "id": "CS-a56",
+      "domain": "CS",
+      "summary": "ThreadTable::exit"
+    },
+    {
+      "id": "CS-a57",
+      "domain": "CS",
+      "summary": "ThreadTable::cancel"
+    },
+    {
+      "id": "CS-a58",
+      "domain": "CS",
+      "summary": "ThreadTable::destroy"
+    },
+    {
+      "id": "CS-a59",
+      "domain": "CS",
+      "summary": "ThreadTable::reap"
+    },
+    {
+      "id": "CS-a60",
+      "domain": "CS",
+      "summary": "ThreadState::can_transition"
+    },
+    {
+      "id": "CS-b12",
+      "domain": "CS",
+      "summary": "proof_thread_state_machine_total"
+    },
+    {
+      "id": "CS-b13",
+      "domain": "CS",
+      "summary": "proof_identifier_resolution_fails_closed"
+    },
+    {
+      "id": "CS-b14",
+      "domain": "CS",
+      "summary": "proof_reap_closes_identifier"
+    },
+    {
+      "id": "CS-b15",
+      "domain": "CS",
+      "summary": "proof_stack_validation_total"
+    },
+    {
+      "id": "CS-b16",
+      "domain": "CS",
+      "summary": "proof_tls_bounded_and_exact"
+    },
+    {
+      "id": "CS-c32",
+      "domain": "CS",
+      "summary": "test_table_rejects_invalid_backing"
+    },
+    {
+      "id": "CS-c33",
+      "domain": "CS",
+      "summary": "test_tid_roundtrip_encoding"
+    },
+    {
+      "id": "CS-c34",
+      "domain": "CS",
+      "summary": "test_spawn_validates_arguments"
+    },
+    {
+      "id": "CS-c35",
+      "domain": "CS",
+      "summary": "test_stack_validation_rejects_bad_args"
+    },
+    {
+      "id": "CS-c36",
+      "domain": "CS",
+      "summary": "test_full_lifecycle_walk"
+    },
+    {
+      "id": "CS-c37",
+      "domain": "CS",
+      "summary": "test_cancel_semantics_and_refusals"
+    },
+    {
+      "id": "CS-c38",
+      "domain": "CS",
+      "summary": "test_forged_tids_fail_closed"
+    },
+    {
+      "id": "CS-c39",
+      "domain": "CS",
+      "summary": "test_reap_closes_tid_and_reuse"
+    },
+    {
+      "id": "CS-c40",
+      "domain": "CS",
+      "summary": "test_migration_tls_and_context"
+    },
+    {
+      "id": "CS-c41",
+      "domain": "CS",
+      "summary": "test_accounting_and_error_display"
+    },
+    {
+      "id": "CS-a61",
+      "domain": "CS",
+      "summary": "RunQueue::new"
+    },
+    {
+      "id": "CS-a62",
+      "domain": "CS",
+      "summary": "RunQueue::enqueue"
+    },
+    {
+      "id": "CS-a63",
+      "domain": "CS",
+      "summary": "RunQueue::dequeue"
+    },
+    {
+      "id": "CS-a64",
+      "domain": "CS",
+      "summary": "on_tick"
+    },
+    {
+      "id": "CS-a65",
+      "domain": "CS",
+      "summary": "RunQueue::demote"
+    },
+    {
+      "id": "CS-a66",
+      "domain": "CS",
+      "summary": "RunQueue::boost_all"
+    },
+    {
+      "id": "CS-a67",
+      "domain": "CS",
+      "summary": "RunQueue::can_steal"
+    },
+    {
+      "id": "CS-a68",
+      "domain": "CS",
+      "summary": "RunQueue::steal_highest"
+    },
+    {
+      "id": "CS-a69",
+      "domain": "CS",
+      "summary": "RunQueue::runnable_count"
+    },
+    {
+      "id": "CS-a70",
+      "domain": "CS",
+      "summary": "RunQueue::watermark"
+    },
+    {
+      "id": "CS-b17",
+      "domain": "CS",
+      "summary": "proof_enqueue_dequeue_conservation"
+    },
+    {
+      "id": "CS-b18",
+      "domain": "CS",
+      "summary": "proof_priority_dominance"
+    },
+    {
+      "id": "CS-b19",
+      "domain": "CS",
+      "summary": "proof_boost_conserves_multiset"
+    },
+    {
+      "id": "CS-b20",
+      "domain": "CS",
+      "summary": "proof_ring_arithmetic_capacity_invariants"
+    },
+    {
+      "id": "CS-b21",
+      "domain": "CS",
+      "summary": "proof_on_tick_total_and_exact"
+    },
+    {
+      "id": "CS-c42",
+      "domain": "CS",
+      "summary": "test_fresh_queue_empty_and_backing_validated"
+    },
+    {
+      "id": "CS-c43",
+      "domain": "CS",
+      "summary": "test_level_bounds_rejected_transactionally"
+    },
+    {
+      "id": "CS-c44",
+      "domain": "CS",
+      "summary": "test_capacity_exhaustion_is_exact"
+    },
+    {
+      "id": "CS-c45",
+      "domain": "CS",
+      "summary": "test_duplicate_enqueue_refused"
+    },
+    {
+      "id": "CS-c46",
+      "domain": "CS",
+      "summary": "test_drain_is_strict_priority_order"
+    },
+    {
+      "id": "CS-c47",
+      "domain": "CS",
+      "summary": "test_fifo_within_level_exact"
+    },
+    {
+      "id": "CS-c48",
+      "domain": "CS",
+      "summary": "test_demotion_preserves_membership"
+    },
+    {
+      "id": "CS-c49",
+      "domain": "CS",
+      "summary": "test_boost_preserves_multiset_and_order"
+    },
+    {
+      "id": "CS-c50",
+      "domain": "CS",
+      "summary": "test_quantum_boundary_decisions"
+    },
+    {
+      "id": "CS-c51",
+      "domain": "CS",
+      "summary": "test_steal_exactness_transactionality_watermark"
+    },
+    {
+      "id": "CS-a71",
+      "domain": "CS",
+      "summary": "civ-sync SyncError"
+    },
+    {
+      "id": "CS-a72",
+      "domain": "CS",
+      "summary": "TicketLock::acquire"
+    },
+    {
+      "id": "CS-a73",
+      "domain": "CS",
+      "summary": "TicketLock::release"
+    },
+    {
+      "id": "CS-a74",
+      "domain": "CS",
+      "summary": "TicketLock::from_counters"
+    },
+    {
+      "id": "CS-a75",
+      "domain": "CS",
+      "summary": "Mutex::lock"
+    },
+    {
+      "id": "CS-a76",
+      "domain": "CS",
+      "summary": "Mutex::unlock"
+    },
+    {
+      "id": "CS-a77",
+      "domain": "CS",
+      "summary": "WaitQueue::wake_n"
+    },
+    {
+      "id": "CS-a78",
+      "domain": "CS",
+      "summary": "CondVar::signal"
+    },
+    {
+      "id": "CS-a79",
+      "domain": "CS",
+      "summary": "Semaphore::acquire"
+    },
+    {
+      "id": "CS-a80",
+      "domain": "CS",
+      "summary": "Semaphore::release"
+    },
+    {
+      "id": "CS-b22",
+      "domain": "CS",
+      "summary": "proof_ticket_mutual_exclusion_core"
+    },
+    {
+      "id": "CS-b23",
+      "domain": "CS",
+      "summary": "proof_mutex_owner_exclusivity"
+    },
+    {
+      "id": "CS-b24",
+      "domain": "CS",
+      "summary": "proof_wait_queue_fifo_wake"
+    },
+    {
+      "id": "CS-b25",
+      "domain": "CS",
+      "summary": "proof_semaphore_bounds"
+    },
+    {
+      "id": "CS-b26",
+      "domain": "CS",
+      "summary": "proof_condvar_signal_seq_monotonic"
+    },
+    {
+      "id": "CS-c52",
+      "domain": "CS",
+      "summary": "test_ticket_lock_fairness_order"
+    },
+    {
+      "id": "CS-c53",
+      "domain": "CS",
+      "summary": "test_ticket_lock_release_without_hold"
+    },
+    {
+      "id": "CS-c54",
+      "domain": "CS",
+      "summary": "test_ticket_lock_overflow_boundary"
+    },
+    {
+      "id": "CS-c55",
+      "domain": "CS",
+      "summary": "test_mutex_owner_exclusivity_and_non_owner_unlock"
+    },
+    {
+      "id": "CS-c56",
+      "domain": "CS",
+      "summary": "test_mutex_recursion_limit"
+    },
+    {
+      "id": "CS-c57",
+      "domain": "CS",
+      "summary": "test_wait_queue_duplicate_push_and_wake_bounds"
+    },
+    {
+      "id": "CS-c58",
+      "domain": "CS",
+      "summary": "test_semaphore_bounds_and_waiter_handoff"
+    },
+    {
+      "id": "CS-c59",
+      "domain": "CS",
+      "summary": "test_condvar_lost_wakeup_sequence"
+    },
+    {
+      "id": "CS-c60",
+      "domain": "CS",
+      "summary": "test_transactionality_matrix"
+    },
+    {
+      "id": "CS-c61",
+      "domain": "CS",
+      "summary": "test_wait_queue_fifo_wrap_and_exhaustion"
+    },
+    {
+      "id": "MEM-a26",
+      "domain": "MEM",
+      "summary": "entry::encode"
+    },
+    {
+      "id": "MEM-a27",
+      "domain": "MEM",
+      "summary": "entry::decode"
+    },
+    {
+      "id": "MEM-a28",
+      "domain": "MEM",
+      "summary": "MapFlags::from_raw"
+    },
+    {
+      "id": "MEM-a29",
+      "domain": "MEM",
+      "summary": "addr::is_canonical"
+    },
+    {
+      "id": "MEM-a30",
+      "domain": "MEM",
+      "summary": "VaIndex::from_va"
+    },
+    {
+      "id": "MEM-a31",
+      "domain": "MEM",
+      "summary": "PageTableArena::new"
+    },
+    {
+      "id": "MEM-a32",
+      "domain": "MEM",
+      "summary": "PageTableArena::alloc_table"
+    },
+    {
+      "id": "MEM-a33",
+      "domain": "MEM",
+      "summary": "PageTableArena::free_table"
+    },
+    {
+      "id": "MEM-a34",
+      "domain": "MEM",
+      "summary": "AddressSpace::map_4k"
+    },
+    {
+      "id": "MEM-a35",
+      "domain": "MEM",
+      "summary": "AddressSpace::unmap_4k"
+    },
+    {
+      "id": "MEM-a36",
+      "domain": "MEM",
+      "summary": "AddressSpace::protect"
+    },
+    {
+      "id": "MEM-a37",
+      "domain": "MEM",
+      "summary": "AddressSpace::query"
+    },
+    {
+      "id": "MEM-a38",
+      "domain": "MEM",
+      "summary": "AddressSpace::map_2m"
+    },
+    {
+      "id": "MEM-a39",
+      "domain": "MEM",
+      "summary": "AddressSpace::unmap_2m"
+    },
+    {
+      "id": "MEM-a40",
+      "domain": "MEM",
+      "summary": "TlbRing::drain_into"
+    },
+    {
+      "id": "MEM-b01",
+      "domain": "MEM",
+      "summary": "proof_entry_codec_roundtrip"
+    },
+    {
+      "id": "MEM-b02",
+      "domain": "MEM",
+      "summary": "proof_canonical_classification_total"
+    },
+    {
+      "id": "MEM-b03",
+      "domain": "MEM",
+      "summary": "proof_map_unmap_inverse"
+    },
+    {
+      "id": "MEM-b04",
+      "domain": "MEM",
+      "summary": "proof_double_map_is_transactional"
+    },
+    {
+      "id": "MEM-b05",
+      "domain": "MEM",
+      "summary": "proof_unmap_queues_exactly_one_invalidation"
+    },
+    {
+      "id": "MEM-b06",
+      "domain": "MEM",
+      "summary": "proof_arena_accounting_invariant"
+    },
+    {
+      "id": "MEM-c01",
+      "domain": "MEM",
+      "summary": "test_entry_codec_matrix"
+    },
+    {
+      "id": "MEM-c02",
+      "domain": "MEM",
+      "summary": "test_address_validation_matrix"
+    },
+    {
+      "id": "MEM-c03",
+      "domain": "MEM",
+      "summary": "test_map_unmap_protect_transactional"
+    },
+    {
+      "id": "MEM-c04",
+      "domain": "MEM",
+      "summary": "test_arena_matrix"
+    },
+    {
+      "id": "MEM-c05",
+      "domain": "MEM",
+      "summary": "test_large_page_matrix"
+    },
+    {
+      "id": "MEM-c06",
+      "domain": "MEM",
+      "summary": "test_tlb_ring_matrix"
+    },
+    {
+      "id": "MEM-a41",
+      "domain": "MEM",
+      "summary": "SlabConfig::new"
+    },
+    {
+      "id": "MEM-a42",
+      "domain": "MEM",
+      "summary": "Slab::new"
+    },
+    {
+      "id": "MEM-a43",
+      "domain": "MEM",
+      "summary": "Slab::alloc"
+    },
+    {
+      "id": "MEM-a44",
+      "domain": "MEM",
+      "summary": "Slab::free"
+    },
+    {
+      "id": "MEM-a45",
+      "domain": "MEM",
+      "summary": "Slab::alloc_with_init"
+    },
+    {
+      "id": "MEM-a46",
+      "domain": "MEM",
+      "summary": "Slab::free_with_finalize"
+    },
+    {
+      "id": "MEM-a47",
+      "domain": "MEM",
+      "summary": "SizeClassTable::class_index_for_size"
+    },
+    {
+      "id": "MEM-a48",
+      "domain": "MEM",
+      "summary": "SizeClassTable::object_size_for_class"
+    },
+    {
+      "id": "MEM-a49",
+      "domain": "MEM",
+      "summary": "SlotBytes::read_u64_le"
+    },
+    {
+      "id": "MEM-a50",
+      "domain": "MEM",
+      "summary": "SlotBytes::write_u64_le"
+    },
+    {
+      "id": "MEM-a51",
+      "domain": "MEM",
+      "summary": "Slab::slot_mut"
+    },
+    {
+      "id": "MEM-a52",
+      "domain": "MEM",
+      "summary": "Slab::live_popcount"
+    },
+    {
+      "id": "MEM-a53",
+      "domain": "MEM",
+      "summary": "Slab::state"
+    },
+    {
+      "id": "MEM-a54",
+      "domain": "MEM",
+      "summary": "SlotHandle::from_raw"
+    },
+    {
+      "id": "MEM-a55",
+      "domain": "MEM",
+      "summary": "SlotHandle::pack"
+    },
+    {
+      "id": "MEM-b07",
+      "domain": "MEM",
+      "summary": "proof_alloc_free_inverse_and_uniqueness"
+    },
+    {
+      "id": "MEM-b08",
+      "domain": "MEM",
+      "summary": "proof_exact_exhaustion_and_reuse"
+    },
+    {
+      "id": "MEM-b09",
+      "domain": "MEM",
+      "summary": "proof_handle_fail_closed"
+    },
+    {
+      "id": "MEM-b10",
+      "domain": "MEM",
+      "summary": "proof_accounting_invariant_and_write_bounds"
+    },
+    {
+      "id": "MEM-b10h",
+      "domain": "MEM",
+      "summary": "walk_free_list"
+    },
+    {
+      "id": "MEM-b11",
+      "domain": "MEM",
+      "summary": "proof_construction_fail_closed"
+    },
+    {
+      "id": "MEM-b12",
+      "domain": "MEM",
+      "summary": "proof_size_class_table_total"
+    },
+    {
+      "id": "MEM-c07",
+      "domain": "MEM",
+      "summary": "test_config_validation_matrix"
+    },
+    {
+      "id": "MEM-c08",
+      "domain": "MEM",
+      "summary": "test_exhaustion_exactness_and_lifo_reuse"
+    },
+    {
+      "id": "MEM-c09",
+      "domain": "MEM",
+      "summary": "test_free_refuses_forged_and_stale_handles"
+    },
+    {
+      "id": "MEM-c10",
+      "domain": "MEM",
+      "summary": "test_zero_poison_and_hook_semantics"
+    },
+    {
+      "id": "MEM-c11",
+      "domain": "MEM",
+      "summary": "test_stats_invariant_lcg_interleavings"
+    },
+    {
+      "id": "MEM-c12",
+      "domain": "MEM",
+      "summary": "test_size_class_boundary_matrix"
+    },
+    {
+      "id": "CS-a81",
+      "domain": "CS",
+      "summary": "civ-rng EntropyPool::new"
+    },
+    {
+      "id": "CS-a82",
+      "domain": "CS",
+      "summary": "civ-rng EntropyPool::accumulate"
+    },
+    {
+      "id": "CS-a83",
+      "domain": "CS",
+      "summary": "civ-rng EntropyPool::drain_seed"
+    },
+    {
+      "id": "CS-a84",
+      "domain": "CS",
+      "summary": "civ-rng EntropyPool::accounting"
+    },
+    {
+      "id": "CS-a85",
+      "domain": "CS",
+      "summary": "civ-rng RepetitionCountTest::observe"
+    },
+    {
+      "id": "CS-a86",
+      "domain": "CS",
+      "summary": "civ-rng AdaptiveProportionTest::observe"
+    },
+    {
+      "id": "CS-a87",
+      "domain": "CS",
+      "summary": "civ-rng derive::mix64"
+    },
+    {
+      "id": "CS-a88",
+      "domain": "CS",
+      "summary": "civ-rng derive::derive_salt"
+    },
+    {
+      "id": "CS-a89",
+      "domain": "CS",
+      "summary": "civ-rng RngPolicy::can_seed"
+    },
+    {
+      "id": "CS-a90",
+      "domain": "CS",
+      "summary": "civ-rng RngPolicy::refill_needed"
+    },
+    {
+      "id": "CS-b27",
+      "domain": "CS",
+      "summary": "civ-rng proof_entropy_accounting_total"
+    },
+    {
+      "id": "CS-b28",
+      "domain": "CS",
+      "summary": "civ-rng proof_repetition_count_verdict_total"
+    },
+    {
+      "id": "CS-b29",
+      "domain": "CS",
+      "summary": "civ-rng proof_adaptive_proportion_verdict_total"
+    },
+    {
+      "id": "CS-b30",
+      "domain": "CS",
+      "summary": "civ-rng proof_derive_salt_determinism"
+    },
+    {
+      "id": "CS-b31",
+      "domain": "CS",
+      "summary": "civ-rng proof_pool_drain_exactness"
+    },
+    {
+      "id": "CS-c62",
+      "domain": "CS",
+      "summary": "civ-rng test_error_taxonomy_and_claim_bounds"
+    },
+    {
+      "id": "CS-c63",
+      "domain": "CS",
+      "summary": "civ-rng test_entropy_cap_fail_closed"
+    },
+    {
+      "id": "CS-c64",
+      "domain": "CS",
+      "summary": "civ-rng test_pool_capacity_exhaustion"
+    },
+    {
+      "id": "CS-c65",
+      "domain": "CS",
+      "summary": "civ-rng test_drain_requires_min_seed_bits"
+    },
+    {
+      "id": "CS-c66",
+      "domain": "CS",
+      "summary": "civ-rng test_drain_exactness_refill_ring_reset"
+    },
+    {
+      "id": "CS-c67",
+      "domain": "CS",
+      "summary": "civ-rng test_repetition_count_verdicts"
+    },
+    {
+      "id": "CS-c68",
+      "domain": "CS",
+      "summary": "civ-rng test_adaptive_proportion_window_verdicts"
+    },
+    {
+      "id": "CS-c69",
+      "domain": "CS",
+      "summary": "civ-rng test_derive_salt_determinism_and_domain_separation"
+    },
+    {
+      "id": "CS-c70",
+      "domain": "CS",
+      "summary": "civ-rng test_mix64_injective_and_avalanche"
+    },
+    {
+      "id": "CS-c71",
+      "domain": "CS",
+      "summary": "civ-rng test_policy_seed_and_refill_decisions"
+    },
+    {
+      "id": "CS-a91",
+      "domain": "CS",
+      "summary": "VectorAllocator::allocate"
+    },
+    {
+      "id": "CS-a92",
+      "domain": "CS",
+      "summary": "VectorAllocator::allocate_specific"
+    },
+    {
+      "id": "CS-a93",
+      "domain": "CS",
+      "summary": "VectorAllocator::free"
+    },
+    {
+      "id": "CS-a94",
+      "domain": "CS",
+      "summary": "IrqTable::register"
+    },
+    {
+      "id": "CS-a95",
+      "domain": "CS",
+      "summary": "IrqTable::unregister"
+    },
+    {
+      "id": "CS-a96",
+      "domain": "CS",
+      "summary": "IrqTable::raise"
+    },
+    {
+      "id": "CS-a97",
+      "domain": "CS",
+      "summary": "IrqTable::lookup"
+    },
+    {
+      "id": "CS-a98",
+      "domain": "CS",
+      "summary": "IrqLine::storm"
+    },
+    {
+      "id": "CS-a99",
+      "domain": "CS",
+      "summary": "DeferredQueue::enqueue"
+    },
+    {
+      "id": "CS-a100",
+      "domain": "CS",
+      "summary": "DeferredQueue::drain"
+    },
+    {
+      "id": "CS-b32",
+      "domain": "CS",
+      "summary": "proof_vector_alloc_unique"
+    },
+    {
+      "id": "CS-b33",
+      "domain": "CS",
+      "summary": "proof_nesting_bound"
+    },
+    {
+      "id": "CS-b34",
+      "domain": "CS",
+      "summary": "proof_line_id_fail_closed"
+    },
+    {
+      "id": "CS-b35",
+      "domain": "CS",
+      "summary": "proof_storm_verdict_total"
+    },
+    {
+      "id": "CS-b36",
+      "domain": "CS",
+      "summary": "proof_deferred_drain_fifo"
+    },
+    {
+      "id": "CS-c72",
+      "domain": "CS",
+      "summary": "test_vector_allocation_lifecycle"
+    },
+    {
+      "id": "CS-c73",
+      "domain": "CS",
+      "summary": "test_vector_free_semantics"
+    },
+    {
+      "id": "CS-c74",
+      "domain": "CS",
+      "summary": "test_line_lifecycle_and_nesting"
+    },
+    {
+      "id": "CS-c75",
+      "domain": "CS",
+      "summary": "test_storm_detection_window"
+    },
+    {
+      "id": "CS-c76",
+      "domain": "CS",
+      "summary": "test_table_registration_paths"
+    },
+    {
+      "id": "CS-c77",
+      "domain": "CS",
+      "summary": "test_line_id_fail_closed_generation"
+    },
+    {
+      "id": "CS-c78",
+      "domain": "CS",
+      "summary": "test_affinity_mask_intent"
+    },
+    {
+      "id": "CS-c79",
+      "domain": "CS",
+      "summary": "test_deferred_work_ring"
+    },
+    {
+      "id": "CS-c80",
+      "domain": "CS",
+      "summary": "test_statistics_accounting"
+    },
+    {
+      "id": "CS-c81",
+      "domain": "CS",
+      "summary": "test_error_display_and_constants"
+    },
+    {
+      "id": "CS-a101",
+      "domain": "CS",
+      "summary": "civ-exn ExceptionClass::classify"
+    },
+    {
+      "id": "CS-a102",
+      "domain": "CS",
+      "summary": "civ-exn PageFaultCodec::decode"
+    },
+    {
+      "id": "CS-a103",
+      "domain": "CS",
+      "summary": "civ-exn PageFaultCodec::encode"
+    },
+    {
+      "id": "CS-a104",
+      "domain": "CS",
+      "summary": "civ-exn DeliveryPolicy::decide"
+    },
+    {
+      "id": "CS-a105",
+      "domain": "CS",
+      "summary": "civ-exn FaultContext::new"
+    },
+    {
+      "id": "CS-a106",
+      "domain": "CS",
+      "summary": "civ-exn ExceptionCounters::record"
+    },
+    {
+      "id": "CS-a107",
+      "domain": "CS",
+      "summary": "civ-exn ExceptionCounters::reset"
+    },
+    {
+      "id": "CS-a108",
+      "domain": "CS",
+      "summary": "civ-exn PanicRecord::for_fault"
+    },
+    {
+      "id": "CS-a109",
+      "domain": "CS",
+      "summary": "civ-exn ExceptionCounters::new"
+    },
+    {
+      "id": "CS-a110",
+      "domain": "CS",
+      "summary": "civ-exn ExnError Display"
+    },
+    {
+      "id": "CS-b37",
+      "domain": "CS",
+      "summary": "civ-exn Kani proof_classification_total"
+    },
+    {
+      "id": "CS-b38",
+      "domain": "CS",
+      "summary": "civ-exn Kani proof_page_fault_round_trip"
+    },
+    {
+      "id": "CS-b39",
+      "domain": "CS",
+      "summary": "civ-exn Kani proof_policy_total_deterministic"
+    },
+    {
+      "id": "CS-b40",
+      "domain": "CS",
+      "summary": "civ-exn Kani proof_counters_bounded"
+    },
+    {
+      "id": "CS-b41",
+      "domain": "CS",
+      "summary": "civ-exn Kani proof_panic_record_total"
+    },
+    {
+      "id": "CS-c82",
+      "domain": "CS",
+      "summary": "civ-exn test_classify_total_and_boundary"
+    },
+    {
+      "id": "CS-c83",
+      "domain": "CS",
+      "summary": "civ-exn test_vector_constants_pinned"
+    },
+    {
+      "id": "CS-c84",
+      "domain": "CS",
+      "summary": "civ-exn test_page_fault_decode_bits_and_round_trip"
+    },
+    {
+      "id": "CS-c85",
+      "domain": "CS",
+      "summary": "civ-exn test_policy_user_delivery_paths"
+    },
+    {
+      "id": "CS-c86",
+      "domain": "CS",
+      "summary": "civ-exn test_policy_fatal_and_reserved_paths"
+    },
+    {
+      "id": "CS-c87",
+      "domain": "CS",
+      "summary": "civ-exn test_policy_total_sweep_no_contained_retry"
+    },
+    {
+      "id": "CS-c88",
+      "domain": "CS",
+      "summary": "civ-exn test_fault_context_fail_closed"
+    },
+    {
+      "id": "CS-c89",
+      "domain": "CS",
+      "summary": "civ-exn test_counters_limit_storm_and_transactional"
+    },
+    {
+      "id": "CS-c90",
+      "domain": "CS",
+      "summary": "civ-exn test_counters_any_token_accepted"
+    },
+    {
+      "id": "CS-c91",
+      "domain": "CS",
+      "summary": "civ-exn test_panic_record_mapping_and_detail"
+    },
+    {
+      "id": "CS-a111",
+      "domain": "CS",
+      "summary": "MonotonicTime::advance"
+    },
+    {
+      "id": "CS-a112",
+      "domain": "CS",
+      "summary": "MonotonicTime::before"
+    },
+    {
+      "id": "CS-a113",
+      "domain": "CS",
+      "summary": "MonotonicTime::elapsed_since"
+    },
+    {
+      "id": "CS-a114",
+      "domain": "CS",
+      "summary": "TimerWheel::new"
+    },
+    {
+      "id": "CS-a115",
+      "domain": "CS",
+      "summary": "TimerWheel::schedule"
+    },
+    {
+      "id": "CS-a116",
+      "domain": "CS",
+      "summary": "TimerWheel::cancel"
+    },
+    {
+      "id": "CS-a117",
+      "domain": "CS",
+      "summary": "TimerWheel::on_tick"
+    },
+    {
+      "id": "CS-a118",
+      "domain": "CS",
+      "summary": "TimerWheel::next_deadline"
+    },
+    {
+      "id": "CS-a119",
+      "domain": "CS",
+      "summary": "ClockPolicy::deadline_slice_for_prio"
+    },
+    {
+      "id": "CS-a120",
+      "domain": "CS",
+      "summary": "ClockPolicy::classify_rearm"
+    },
+    {
+      "id": "CS-b42",
+      "domain": "CS",
+      "summary": "proof_monotonic_comparison_totality"
+    },
+    {
+      "id": "CS-b43",
+      "domain": "CS",
+      "summary": "proof_oneshot_deadline_exact"
+    },
+    {
+      "id": "CS-b44",
+      "domain": "CS",
+      "summary": "proof_periodic_rearm_multiples"
+    },
+    {
+      "id": "CS-b45",
+      "domain": "CS",
+      "summary": "proof_cancel_fail_closed"
+    },
+    {
+      "id": "CS-b46",
+      "domain": "CS",
+      "summary": "proof_wheel_accounting_invariants"
+    },
+    {
+      "id": "CS-c92",
+      "domain": "CS",
+      "summary": "test_fresh_wheel_empty_and_backing_validated"
+    },
+    {
+      "id": "CS-c93",
+      "domain": "CS",
+      "summary": "test_schedule_rejects_stale_and_beyond_horizon"
+    },
+    {
+      "id": "CS-c94",
+      "domain": "CS",
+      "summary": "test_level0_oneshot_fires_exactly_at_deadline"
+    },
+    {
+      "id": "CS-c95",
+      "domain": "CS",
+      "summary": "test_cascade_delivers_far_deadlines_exactly"
+    },
+    {
+      "id": "CS-c96",
+      "domain": "CS",
+      "summary": "test_fifo_order_same_deadline"
+    },
+    {
+      "id": "CS-c97",
+      "domain": "CS",
+      "summary": "test_periodic_rearm_exact_and_drop_counted"
+    },
+    {
+      "id": "CS-c98",
+      "domain": "CS",
+      "summary": "test_cancel_fail_closed_and_generation_reuse"
+    },
+    {
+      "id": "CS-c99",
+      "domain": "CS",
+      "summary": "test_capacity_exhaustion_transactional"
+    },
+    {
+      "id": "CS-c100",
+      "domain": "CS",
+      "summary": "test_monotonic_order_and_wrap_safety"
+    },
+    {
+      "id": "CS-c101",
+      "domain": "CS",
+      "summary": "test_clock_policy_decisions"
+    },
+    {
+      "id": "CS-a121",
+      "domain": "CS",
+      "summary": "civ-klog KlogError"
+    },
+    {
+      "id": "CS-a122",
+      "domain": "CS",
+      "summary": "LogRecord"
+    },
+    {
+      "id": "CS-a123",
+      "domain": "CS",
+      "summary": "codec::encode"
+    },
+    {
+      "id": "CS-a124",
+      "domain": "CS",
+      "summary": "codec::decode"
+    },
+    {
+      "id": "CS-a125",
+      "domain": "CS",
+      "summary": "KernelLog::new_with_sequence"
+    },
+    {
+      "id": "CS-a126",
+      "domain": "CS",
+      "summary": "KernelLog::log"
+    },
+    {
+      "id": "CS-a127",
+      "domain": "CS",
+      "summary": "KernelLog::pop_oldest"
+    },
+    {
+      "id": "CS-a128",
+      "domain": "CS",
+      "summary": "RateLimiter::permit"
+    },
+    {
+      "id": "CS-a129",
+      "domain": "CS",
+      "summary": "assert::check"
+    },
+    {
+      "id": "CS-a130",
+      "domain": "CS",
+      "summary": "CrashRecorder::record"
+    },
+    {
+      "id": "CS-b47",
+      "domain": "CS",
+      "summary": "proof_codec_round_trip_fail_closed"
+    },
+    {
+      "id": "CS-b48",
+      "domain": "CS",
+      "summary": "proof_ring_sequence_fifo_and_bound"
+    },
+    {
+      "id": "CS-b49",
+      "domain": "CS",
+      "summary": "proof_rate_limit_drop_only_at_limit"
+    },
+    {
+      "id": "CS-b50",
+      "domain": "CS",
+      "summary": "proof_assertion_totality_and_token"
+    },
+    {
+      "id": "CS-b51",
+      "domain": "CS",
+      "summary": "proof_crash_store_bounded_and_fifo"
+    },
+    {
+      "id": "CS-c102",
+      "domain": "CS",
+      "summary": "test_codec_round_trip_fail_closed"
+    },
+    {
+      "id": "CS-c103",
+      "domain": "CS",
+      "summary": "test_ring_eviction_fifo_and_drop_counter"
+    },
+    {
+      "id": "CS-c104",
+      "domain": "CS",
+      "summary": "test_ring_fail_closed_transactional"
+    },
+    {
+      "id": "CS-c105",
+      "domain": "CS",
+      "summary": "test_sequence_monotonic_and_overflow_refusal"
+    },
+    {
+      "id": "CS-c106",
+      "domain": "CS",
+      "summary": "test_rate_limit_window_and_regression"
+    },
+    {
+      "id": "CS-c107",
+      "domain": "CS",
+      "summary": "test_rate_table_full_fail_closed"
+    },
+    {
+      "id": "CS-c108",
+      "domain": "CS",
+      "summary": "test_assertion_decision_totality_and_token"
+    },
+    {
+      "id": "CS-c109",
+      "domain": "CS",
+      "summary": "test_crash_recorder_fifo_and_fail_closed"
+    },
+    {
+      "id": "CS-c110",
+      "domain": "CS",
+      "summary": "test_enum_codecs_total_over_code_space"
+    },
+    {
+      "id": "CS-c111",
+      "domain": "CS",
+      "summary": "test_pipeline_rate_log_codec"
     }
   ]
 }

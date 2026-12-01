@@ -1,0 +1,11 @@
+[package]
+name = "civ-vmm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "CIV virtual memory manager: x86-64 4-level paging model over a caller-provided table arena (design.md 4.2)"
+
+[dependencies]
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }

@@ -1,0 +1,965 @@
+Kani Rust Verifier 0.68.0 (cargo plugin)
+CBMC 6.11.0
+   Compiling civ-vmm v0.1.0 (/home/z/my-project/C-in-a-vacuum/source/kernel/civ-vmm)
+warning: use of an unstable feature
+ --> <crate attribute>:1:12
+  |
+1 | #![feature(register_tool)]
+  |            ^^^^^^^^^^^^^
+  |
+  = note: requested on the command line with `--force-warn unstable-features`
+
+warning: Found the following unsupported constructs:
+             - caller_location (1)
+             - foreign function (1)
+         
+         Verification will fail if one or more of these constructs is reachable.
+         See https://model-checking.github.io/kani/rust-feature-support.html for more details.
+
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.87s
+Checking harness proofs::proof_entry_codec_roundtrip...
+CBMC 6.11.0 (cbmc-6.11.0)
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Reading GOTO program from file /home/z/my-project/C-in-a-vacuum/target/kani/x86_64-unknown-linux-gnu/debug/build/civ-vmm/409386ee425a9c13/out/civ_vmm-409386ee425a9c13__RNvNtCs2KfQWYYyUAB_7civ_vmm6proofs27proof_entry_codec_roundtrip.out
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 16 object bits, 48 offset bits (user-specified)
+Starting Bounded Model Checking
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 594 column 5 function core::result::Result::<(), error::VmmError>::is_ok thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<(), error::VmmError> as core::ops::Try>::branch thread 0
+aborting path on assume(false) at file source/kernel/civ-vmm/src/entry.rs line 190 column 5 function entry::encode thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<u64, error::VmmError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<u64, error::VmmError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<flags::MapFlags, error::VmmError> as core::ops::Try>::branch thread 0
+aborting path on assume(false) at file source/kernel/civ-vmm/src/entry.rs line 218 column 17 function entry::decode thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(u64, flags::MapFlags), error::VmmError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(u64, flags::MapFlags), error::VmmError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<flags::MapFlags, error::VmmError> as core::ops::Try>::branch thread 0
+aborting path on assume(false) at file source/kernel/civ-vmm/src/entry.rs line 218 column 17 function entry::decode thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 594 column 5 function core::result::Result::<(), error::VmmError>::is_ok thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<(), error::VmmError> as core::ops::Try>::branch thread 0
+aborting path on assume(false) at file source/kernel/civ-vmm/src/entry.rs line 190 column 5 function entry::encode thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<u64, error::VmmError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<u64, error::VmmError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<flags::MapFlags, error::VmmError> as core::ops::Try>::branch thread 0
+aborting path on assume(false) at file source/kernel/civ-vmm/src/entry.rs line 218 column 17 function entry::decode thread 0
+aborting path on assume(false) at file source/kernel/civ-vmm/src/proofs.rs line 78 column 1 function proofs::proof_entry_codec_roundtrip thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<error::VmmError, error::VmmError> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_entry_codec_roundtrip thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_entry_codec_roundtrip thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<flags::MapFlags, flags::MapFlags> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_entry_codec_roundtrip thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_entry_codec_roundtrip thread 0
+Runtime Symex: 0.326857s
+size of program expression: 12867 steps
+slicing removed 8126 assignments
+Generated 282 VCC(s), 52 remaining after simplification
+Runtime Postprocess Equation: 0.00605922s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.0322436s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 8.573e-06s
+Solving with CaDiCaL 3.0.0
+17818 variables, 23523 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.0527223s
+Runtime decision procedure: 0.0864031s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+17819 variables, 23524 clauses
+SAT checker: instance is UNSATISFIABLE
+Runtime Solver: 0.0015409s
+Runtime decision procedure: 0.00180166s
+
+RESULTS:
+Check 1: core::result::Result::<(), error::VmmError>::is_ok.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:594:5 in function core::result::Result::<(), error::VmmError>::is_ok
+
+Check 2: core::panicking::assert_failed_inner.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-vmm/src/lib.rs:0:0 in function core::panicking::assert_failed_inner
+
+Check 3: core::panicking::assert_failed_inner.assertion.1
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:447:23 in function core::panicking::assert_failed_inner
+
+Check 4: core::panicking::assert_failed_inner.assertion.2
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:452:17 in function core::panicking::assert_failed_inner
+
+Check 5: core::fmt::Arguments::<'_>::from_str.assertion.1
+	 - Status: UNREACHABLE
+	 - Description: "attempt to shift left with overflow"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/fmt/mod.rs:820:38 in function core::fmt::Arguments::<'_>::from_str
+
+Check 6: entry::encode.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-vmm/src/entry.rs:190:5 in function entry::encode
+
+Check 7: <core::result::Result<(u64, flags::MapFlags), error::VmmError> as core::ops::FromResidual<core::result::Result<core::convert::Infallible, error::VmmError>>>::from_residual.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:2192:15 in function <core::result::Result<(u64, flags::MapFlags), error::VmmError> as core::ops::FromResidual<core::result::Result<core::convert::Infallible, error::VmmError>>>::from_residual
+
+Check 8: entry::decode.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-vmm/src/entry.rs:218:17 in function entry::decode
+
+Check 9: <core::result::Result<flags::MapFlags, error::VmmError> as core::ops::Try>::branch.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:2177:15 in function <core::result::Result<flags::MapFlags, error::VmmError> as core::ops::Try>::branch
+
+Check 10: core::result::unwrap_failed.assertion.1
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1871:5 in function core::result::unwrap_failed
+
+Check 11: <core::result::Result<(), error::VmmError> as core::ops::Try>::branch.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:2177:15 in function <core::result::Result<(), error::VmmError> as core::ops::Try>::branch
+
+Check 12: <core::result::Result<u64, error::VmmError> as core::ops::FromResidual<core::result::Result<core::convert::Infallible, error::VmmError>>>::from_residual.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:2192:15 in function <core::result::Result<u64, error::VmmError> as core::ops::FromResidual<core::result::Result<core::convert::Infallible, error::VmmError>>>::from_residual
+
+Check 13: proofs::proof_entry_codec_roundtrip.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-vmm/src/proofs.rs:78:1 in function proofs::proof_entry_codec_roundtrip
+
+Check 14: flags::MapFlags::to_raw.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to multiply with overflow"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:94:9 in function flags::MapFlags::to_raw
+
+Check 15: flags::MapFlags::to_raw.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to multiply with overflow"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:95:15 in function flags::MapFlags::to_raw
+
+Check 16: flags::MapFlags::to_raw.assertion.3
+	 - Status: SUCCESS
+	 - Description: "attempt to multiply with overflow"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:96:15 in function flags::MapFlags::to_raw
+
+Check 17: flags::MapFlags::to_raw.assertion.4
+	 - Status: SUCCESS
+	 - Description: "attempt to multiply with overflow"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:97:15 in function flags::MapFlags::to_raw
+
+Check 18: flags::MapFlags::to_raw.assertion.5
+	 - Status: SUCCESS
+	 - Description: "attempt to multiply with overflow"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:98:15 in function flags::MapFlags::to_raw
+
+Check 19: flags::MapFlags::to_raw.assertion.6
+	 - Status: SUCCESS
+	 - Description: "attempt to multiply with overflow"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:99:15 in function flags::MapFlags::to_raw
+
+Check 20: flags::MapFlags::to_raw.assertion.7
+	 - Status: SUCCESS
+	 - Description: "attempt to multiply with overflow"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:100:15 in function flags::MapFlags::to_raw
+
+Check 21: core::result::Result::<(u64, flags::MapFlags), error::VmmError>::unwrap.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1230:15 in function core::result::Result::<(u64, flags::MapFlags), error::VmmError>::unwrap
+
+Check 22: core::result::Result::<u64, error::VmmError>::unwrap.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1230:15 in function core::result::Result::<u64, error::VmmError>::unwrap
+
+Check 23: flags::MapFlags::from_raw.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:67:20 in function flags::MapFlags::from_raw
+
+Check 24: flags::MapFlags::validate.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:122:12 in function flags::MapFlags::validate
+
+Check 25: flags::MapFlags::validate.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:122:12 in function flags::MapFlags::validate
+
+Check 26: flags::MapFlags::validate.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:122:12 in function flags::MapFlags::validate
+
+Check 27: flags::MapFlags::validate.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:122:12 in function flags::MapFlags::validate
+
+Check 28: flags::MapFlags::validate.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:122:12 in function flags::MapFlags::validate
+
+Check 29: flags::MapFlags::validate.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:122:12 in function flags::MapFlags::validate
+
+Check 30: flags::MapFlags::validate.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:122:27 in function flags::MapFlags::validate
+
+Check 31: flags::MapFlags::validate.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:122:27 in function flags::MapFlags::validate
+
+Check 32: flags::MapFlags::validate.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:122:27 in function flags::MapFlags::validate
+
+Check 33: flags::MapFlags::validate.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:122:27 in function flags::MapFlags::validate
+
+Check 34: flags::MapFlags::validate.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:122:27 in function flags::MapFlags::validate
+
+Check 35: flags::MapFlags::validate.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:122:27 in function flags::MapFlags::validate
+
+Check 36: flags::MapFlags::validate.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:125:9 in function flags::MapFlags::validate
+
+Check 37: core::result::Result::<(u64, flags::MapFlags), error::VmmError>::unwrap.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1230:15 in function core::result::Result::<(u64, flags::MapFlags), error::VmmError>::unwrap
+
+Check 38: core::result::Result::<(), error::VmmError>::is_ok.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:595:18 in function core::result::Result::<(), error::VmmError>::is_ok
+
+Check 39: core::result::Result::<(), error::VmmError>::is_ok.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:595:18 in function core::result::Result::<(), error::VmmError>::is_ok
+
+Check 40: core::result::Result::<(), error::VmmError>::is_ok.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:595:18 in function core::result::Result::<(), error::VmmError>::is_ok
+
+Check 41: core::result::Result::<(), error::VmmError>::is_ok.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:595:18 in function core::result::Result::<(), error::VmmError>::is_ok
+
+Check 42: core::result::Result::<(), error::VmmError>::is_ok.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:595:18 in function core::result::Result::<(), error::VmmError>::is_ok
+
+Check 43: core::result::Result::<(), error::VmmError>::is_ok.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:595:18 in function core::result::Result::<(), error::VmmError>::is_ok
+
+Check 44: entry::decode.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-vmm/src/entry.rs:218:17 in function entry::decode
+
+Check 45: entry::encode.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-vmm/src/entry.rs:190:5 in function entry::encode
+
+Check 46: proofs::proof_entry_codec_roundtrip.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_entry_codec_roundtrip
+
+Check 47: proofs::proof_entry_codec_roundtrip.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_entry_codec_roundtrip
+
+Check 48: proofs::proof_entry_codec_roundtrip.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_entry_codec_roundtrip
+
+Check 49: proofs::proof_entry_codec_roundtrip.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_entry_codec_roundtrip
+
+Check 50: proofs::proof_entry_codec_roundtrip.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_entry_codec_roundtrip
+
+Check 51: proofs::proof_entry_codec_roundtrip.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_entry_codec_roundtrip
+
+Check 52: proofs::proof_entry_codec_roundtrip.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_entry_codec_roundtrip
+
+Check 53: proofs::proof_entry_codec_roundtrip.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_entry_codec_roundtrip
+
+Check 54: proofs::proof_entry_codec_roundtrip.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_entry_codec_roundtrip
+
+Check 55: proofs::proof_entry_codec_roundtrip.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_entry_codec_roundtrip
+
+Check 56: proofs::proof_entry_codec_roundtrip.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_entry_codec_roundtrip
+
+Check 57: proofs::proof_entry_codec_roundtrip.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_entry_codec_roundtrip
+
+Check 58: proofs::proof_entry_codec_roundtrip.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-vmm/src/proofs.rs:88:40 in function proofs::proof_entry_codec_roundtrip
+
+Check 59: proofs::proof_entry_codec_roundtrip.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_entry_codec_roundtrip
+
+Check 60: proofs::proof_entry_codec_roundtrip.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_entry_codec_roundtrip
+
+Check 61: proofs::proof_entry_codec_roundtrip.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_entry_codec_roundtrip
+
+Check 62: proofs::proof_entry_codec_roundtrip.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_entry_codec_roundtrip
+
+Check 63: proofs::proof_entry_codec_roundtrip.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_entry_codec_roundtrip
+
+Check 64: proofs::proof_entry_codec_roundtrip.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_entry_codec_roundtrip
+
+Check 65: proofs::proof_entry_codec_roundtrip.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_entry_codec_roundtrip
+
+Check 66: proofs::proof_entry_codec_roundtrip.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_entry_codec_roundtrip
+
+Check 67: proofs::proof_entry_codec_roundtrip.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_entry_codec_roundtrip
+
+Check 68: proofs::proof_entry_codec_roundtrip.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_entry_codec_roundtrip
+
+Check 69: proofs::proof_entry_codec_roundtrip.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_entry_codec_roundtrip
+
+Check 70: proofs::proof_entry_codec_roundtrip.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_entry_codec_roundtrip
+
+Check 71: proofs::proof_entry_codec_roundtrip.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-vmm/src/proofs.rs:96:23 in function proofs::proof_entry_codec_roundtrip
+
+Check 72: core::panicking::assert_failed_inner.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:446:11 in function core::panicking::assert_failed_inner
+
+Check 73: <error::VmmError as core::cmp::PartialEq>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-vmm/src/error.rs:29:30 in function <error::VmmError as core::cmp::PartialEq>::eq
+
+Check 74: <error::VmmError as core::cmp::PartialEq>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-vmm/src/error.rs:29:30 in function <error::VmmError as core::cmp::PartialEq>::eq
+
+Check 75: <error::VmmError as core::cmp::PartialEq>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-vmm/src/error.rs:29:30 in function <error::VmmError as core::cmp::PartialEq>::eq
+
+Check 76: <error::VmmError as core::cmp::PartialEq>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-vmm/src/error.rs:29:30 in function <error::VmmError as core::cmp::PartialEq>::eq
+
+Check 77: <error::VmmError as core::cmp::PartialEq>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-vmm/src/error.rs:29:30 in function <error::VmmError as core::cmp::PartialEq>::eq
+
+Check 78: <error::VmmError as core::cmp::PartialEq>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-vmm/src/error.rs:29:30 in function <error::VmmError as core::cmp::PartialEq>::eq
+
+Check 79: <error::VmmError as core::cmp::PartialEq>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-vmm/src/error.rs:29:30 in function <error::VmmError as core::cmp::PartialEq>::eq
+
+Check 80: <error::VmmError as core::cmp::PartialEq>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-vmm/src/error.rs:29:30 in function <error::VmmError as core::cmp::PartialEq>::eq
+
+Check 81: <error::VmmError as core::cmp::PartialEq>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-vmm/src/error.rs:29:30 in function <error::VmmError as core::cmp::PartialEq>::eq
+
+Check 82: <error::VmmError as core::cmp::PartialEq>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-vmm/src/error.rs:29:30 in function <error::VmmError as core::cmp::PartialEq>::eq
+
+Check 83: <error::VmmError as core::cmp::PartialEq>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-vmm/src/error.rs:29:30 in function <error::VmmError as core::cmp::PartialEq>::eq
+
+Check 84: <error::VmmError as core::cmp::PartialEq>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-vmm/src/error.rs:29:30 in function <error::VmmError as core::cmp::PartialEq>::eq
+
+Check 85: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:35:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 86: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:35:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 87: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:35:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 88: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:35:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 89: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:35:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 90: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:35:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 91: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:35:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 92: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:35:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 93: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:35:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 94: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:35:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 95: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:35:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 96: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:35:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 97: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:37:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 98: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:37:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 99: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:37:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 100: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:37:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 101: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:37:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 102: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:37:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 103: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:37:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 104: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:37:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 105: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:37:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 106: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:37:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 107: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:37:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 108: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:37:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 109: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:39:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 110: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:39:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 111: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:39:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 112: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:39:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 113: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:39:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 114: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:39:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 115: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.31
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:39:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 116: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.32
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:39:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 117: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.33
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:39:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 118: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.34
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:39:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 119: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.35
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:39:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 120: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.36
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:39:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 121: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.37
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:41:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 122: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.38
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:41:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 123: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.39
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:41:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 124: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.40
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:41:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 125: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.41
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:41:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 126: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.42
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:41:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 127: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.43
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:41:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 128: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.44
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:41:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 129: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.45
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:41:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 130: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.46
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:41:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 131: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.47
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:41:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 132: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.48
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:41:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 133: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.49
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:43:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 134: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.50
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:43:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 135: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.51
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:43:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 136: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.52
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:43:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 137: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.53
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:43:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 138: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.54
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:43:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 139: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.55
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:43:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 140: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.56
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:43:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 141: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.57
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:43:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 142: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.58
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:43:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 143: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.59
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:43:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 144: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.60
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:43:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 145: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.61
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:45:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 146: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.62
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:45:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 147: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.63
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:45:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 148: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.64
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:45:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 149: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.65
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:45:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 150: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.66
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:45:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 151: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.67
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:45:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 152: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.68
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:45:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 153: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.69
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:45:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 154: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.70
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:45:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 155: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.71
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:45:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 156: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.72
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:45:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 157: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.73
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:47:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 158: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.74
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:47:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 159: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.75
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:47:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 160: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.76
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:47:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 161: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.77
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:47:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 162: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.78
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:47:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 163: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.79
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:47:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 164: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.80
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:47:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 165: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.81
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:47:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 166: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.82
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:47:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 167: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.83
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:47:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 168: <flags::MapFlags as core::cmp::PartialEq>::eq.pointer_dereference.84
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-vmm/src/flags.rs:47:5 in function <flags::MapFlags as core::cmp::PartialEq>::eq
+
+Check 169: <core::result::Result<flags::MapFlags, error::VmmError> as core::ops::Try>::branch.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:2177:15 in function <core::result::Result<flags::MapFlags, error::VmmError> as core::ops::Try>::branch
+
+Check 170: <core::result::Result<flags::MapFlags, error::VmmError> as core::ops::Try>::branch.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:2179:23 in function <core::result::Result<flags::MapFlags, error::VmmError> as core::ops::Try>::branch
+
+Check 171: <core::result::Result<(), error::VmmError> as core::ops::Try>::branch.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:2177:15 in function <core::result::Result<(), error::VmmError> as core::ops::Try>::branch
+
+Check 172: <core::result::Result<(), error::VmmError> as core::ops::Try>::branch.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:2178:22 in function <core::result::Result<(), error::VmmError> as core::ops::Try>::branch
+
+Check 173: <core::result::Result<(u64, flags::MapFlags), error::VmmError> as core::ops::FromResidual<core::result::Result<core::convert::Infallible, error::VmmError>>>::from_residual.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:2193:23 in function <core::result::Result<(u64, flags::MapFlags), error::VmmError> as core::ops::FromResidual<core::result::Result<core::convert::Infallible, error::VmmError>>>::from_residual
+
+
+SUMMARY:
+ ** 0 of 173 failed (1 unreachable)
+
+VERIFICATION:- SUCCESSFUL
+Verification Time: 0.8551521s
+
+Manual Harness Summary:
+Complete - 1 successfully verified harnesses, 0 failures, 1 total.

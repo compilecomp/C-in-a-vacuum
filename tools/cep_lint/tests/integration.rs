@@ -21,7 +21,7 @@ fn exit_code_contract() {
         .expect("binary runs");
     assert_eq!(output.status.code(), Some(0));
     let stdout = String::from_utf8_lossy(&output.stdout);
-    assert!(stdout.contains("cep_lint 0.5.0"));
+    assert!(stdout.contains("cep_lint 0.5.1"));
     assert!(stdout.contains("CEP&CC 0.4"));
 
     // Usage error exits 3.

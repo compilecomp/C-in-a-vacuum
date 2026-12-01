@@ -1,0 +1,1335 @@
+Kani Rust Verifier 0.68.0 (cargo plugin)
+CBMC 6.11.0
+   Compiling civ-sync v0.1.0 (/home/z/my-project/C-in-a-vacuum/source/kernel/civ-sync)
+warning: use of an unstable feature
+ --> <crate attribute>:1:12
+  |
+1 | #![feature(register_tool)]
+  |            ^^^^^^^^^^^^^
+  |
+  = note: requested on the command line with `--force-warn unstable-features`
+
+warning: Found the following unsupported constructs:
+             - caller_location (1)
+             - foreign function (1)
+         
+         Verification will fail if one or more of these constructs is reachable.
+         See https://model-checking.github.io/kani/rust-feature-support.html for more details.
+
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.56s
+Checking harness proofs::proof_mutex_owner_exclusivity...
+CBMC 6.11.0 (cbmc-6.11.0)
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Reading GOTO program from file /home/z/my-project/C-in-a-vacuum/target/kani/x86_64-unknown-linux-gnu/debug/build/civ-sync/7bfcb6ab187299f3/out/civ_sync-7bfcb6ab187299f3__RNvNtCs8t5XBQdv209_8civ_sync6proofs29proof_mutex_owner_exclusivity.out
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 16 object bits, 48 offset bits (user-specified)
+Starting Bounded Model Checking
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 742 column 15 function core::result::Result::<(), error::SyncError>::err thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 2439 column 15 function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<mutex::MutexState, mutex::MutexState> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_mutex_owner_exclusivity thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<core::option::Option<error::SyncError>, core::option::Option<error::SyncError>> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_mutex_owner_exclusivity thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 742 column 15 function core::result::Result::<(), error::SyncError>::err thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 2439 column 15 function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/mutex.rs line 42 column 30 function <mutex::MutexState as core::cmp::PartialEq>::eq thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/mutex.rs line 210 column 15 function mutex::Mutex::unlock thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 141 column 1 function proofs::proof_mutex_owner_exclusivity thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/mutex.rs line 255 column 15 function mutex::Mutex::owner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 633 column 5 function core::option::Option::<u64>::is_some thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/mutex.rs line 255 column 15 function mutex::Mutex::owner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 2439 column 15 function <core::option::Option<u64> as core::cmp::PartialEq>::eq thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 160 column 5 function proofs::proof_mutex_owner_exclusivity thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 159 column 5 function proofs::proof_mutex_owner_exclusivity thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<mutex::MutexState, mutex::MutexState> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_mutex_owner_exclusivity thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<core::option::Option<error::SyncError>, core::option::Option<error::SyncError>> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_mutex_owner_exclusivity thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u16, u16> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_mutex_owner_exclusivity thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 151 column 9 function proofs::proof_mutex_owner_exclusivity thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 145 column 5 function proofs::proof_mutex_owner_exclusivity thread 0
+Runtime Symex: 0.220473s
+size of program expression: 9058 steps
+slicing removed 6171 assignments
+Generated 474 VCC(s), 30 remaining after simplification
+Runtime Postprocess Equation: 0.00272793s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.0190561s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 7.958e-06s
+Solving with CaDiCaL 3.0.0
+17515 variables, 23796 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.0483637s
+Runtime decision procedure: 0.0680548s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+17516 variables, 23797 clauses
+SAT checker: instance is UNSATISFIABLE
+Runtime Solver: 0.0814166s
+Runtime decision procedure: 0.0816135s
+
+RESULTS:
+Check 1: core::option::Option::<u64>::is_some.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:633:5 in function core::option::Option::<u64>::is_some
+
+Check 2: proofs::proof_mutex_owner_exclusivity.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:141:1 in function proofs::proof_mutex_owner_exclusivity
+
+Check 3: proofs::proof_mutex_owner_exclusivity.assertion.1
+	 - Status: SUCCESS
+	 - Description: "assertion failed: mutex.owner().is_none() || mutex.owner() == Some(owner_a)"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:160:5 in function proofs::proof_mutex_owner_exclusivity
+
+Check 4: proofs::proof_mutex_owner_exclusivity.assertion.2
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:159:5 in function proofs::proof_mutex_owner_exclusivity
+
+Check 5: proofs::proof_mutex_owner_exclusivity.assertion.3
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:151:9 in function proofs::proof_mutex_owner_exclusivity
+
+Check 6: proofs::proof_mutex_owner_exclusivity.assertion.4
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:145:5 in function proofs::proof_mutex_owner_exclusivity
+
+Check 7: mutex::Mutex::unlock.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:210:15 in function mutex::Mutex::unlock
+
+Check 8: mutex::Mutex::unlock.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to subtract with overflow"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:222:36 in function mutex::Mutex::unlock
+
+Check 9: mutex::Mutex::owner.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:255:15 in function mutex::Mutex::owner
+
+Check 10: <mutex::MutexState as core::cmp::PartialEq>::eq.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:42:30 in function <mutex::MutexState as core::cmp::PartialEq>::eq
+
+Check 11: mutex::Mutex::apply_recursion.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:312:24 in function mutex::Mutex::apply_recursion
+
+Check 12: core::panicking::assert_failed_inner.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-sync/src/lib.rs:0:0 in function core::panicking::assert_failed_inner
+
+Check 13: core::panicking::assert_failed_inner.assertion.1
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:447:23 in function core::panicking::assert_failed_inner
+
+Check 14: core::panicking::assert_failed_inner.assertion.2
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:452:17 in function core::panicking::assert_failed_inner
+
+Check 15: <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq
+
+Check 16: core::result::Result::<(), error::SyncError>::err.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:742:15 in function core::result::Result::<(), error::SyncError>::err
+
+Check 17: mutex::Mutex::lock.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:156:15 in function mutex::Mutex::lock
+
+Check 18: core::fmt::Arguments::<'_>::from_str.assertion.1
+	 - Status: UNREACHABLE
+	 - Description: "attempt to shift left with overflow"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/fmt/mod.rs:820:38 in function core::fmt::Arguments::<'_>::from_str
+
+Check 19: <core::option::Option<u64> as core::cmp::PartialEq>::eq.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u64> as core::cmp::PartialEq>::eq
+
+Check 20: mutex::Mutex::recursion.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:272:15 in function mutex::Mutex::recursion
+
+Check 21: mutex::Mutex::apply_recursion.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:310:9 in function mutex::Mutex::apply_recursion
+
+Check 22: mutex::Mutex::apply_recursion.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:310:9 in function mutex::Mutex::apply_recursion
+
+Check 23: mutex::Mutex::apply_recursion.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:310:9 in function mutex::Mutex::apply_recursion
+
+Check 24: mutex::Mutex::apply_recursion.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:310:9 in function mutex::Mutex::apply_recursion
+
+Check 25: mutex::Mutex::apply_recursion.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:310:9 in function mutex::Mutex::apply_recursion
+
+Check 26: mutex::Mutex::apply_recursion.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:310:9 in function mutex::Mutex::apply_recursion
+
+Check 27: mutex::Mutex::apply_recursion.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:314:9 in function mutex::Mutex::apply_recursion
+
+Check 28: mutex::Mutex::lock.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:156:15 in function mutex::Mutex::lock
+
+Check 29: mutex::Mutex::lock.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:156:15 in function mutex::Mutex::lock
+
+Check 30: mutex::Mutex::lock.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:156:15 in function mutex::Mutex::lock
+
+Check 31: mutex::Mutex::lock.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:156:15 in function mutex::Mutex::lock
+
+Check 32: mutex::Mutex::lock.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:156:15 in function mutex::Mutex::lock
+
+Check 33: mutex::Mutex::lock.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:156:15 in function mutex::Mutex::lock
+
+Check 34: mutex::Mutex::lock.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:165:24 in function mutex::Mutex::lock
+
+Check 35: mutex::Mutex::lock.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:165:24 in function mutex::Mutex::lock
+
+Check 36: mutex::Mutex::lock.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:165:24 in function mutex::Mutex::lock
+
+Check 37: mutex::Mutex::lock.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:165:24 in function mutex::Mutex::lock
+
+Check 38: mutex::Mutex::lock.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:165:24 in function mutex::Mutex::lock
+
+Check 39: mutex::Mutex::lock.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:165:24 in function mutex::Mutex::lock
+
+Check 40: mutex::Mutex::lock.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:158:17 in function mutex::Mutex::lock
+
+Check 41: mutex::Mutex::lock.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:158:17 in function mutex::Mutex::lock
+
+Check 42: mutex::Mutex::lock.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:158:17 in function mutex::Mutex::lock
+
+Check 43: mutex::Mutex::lock.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:158:17 in function mutex::Mutex::lock
+
+Check 44: mutex::Mutex::lock.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:158:17 in function mutex::Mutex::lock
+
+Check 45: mutex::Mutex::lock.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:158:17 in function mutex::Mutex::lock
+
+Check 46: mutex::Mutex::lock.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:162:17 in function mutex::Mutex::lock
+
+Check 47: mutex::Mutex::owner.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:255:15 in function mutex::Mutex::owner
+
+Check 48: mutex::Mutex::owner.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:255:15 in function mutex::Mutex::owner
+
+Check 49: mutex::Mutex::owner.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:255:15 in function mutex::Mutex::owner
+
+Check 50: mutex::Mutex::owner.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:255:15 in function mutex::Mutex::owner
+
+Check 51: mutex::Mutex::owner.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:255:15 in function mutex::Mutex::owner
+
+Check 52: mutex::Mutex::owner.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:255:15 in function mutex::Mutex::owner
+
+Check 53: mutex::Mutex::owner.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:257:34 in function mutex::Mutex::owner
+
+Check 54: mutex::Mutex::owner.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:257:34 in function mutex::Mutex::owner
+
+Check 55: mutex::Mutex::owner.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:257:34 in function mutex::Mutex::owner
+
+Check 56: mutex::Mutex::owner.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:257:34 in function mutex::Mutex::owner
+
+Check 57: mutex::Mutex::owner.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:257:34 in function mutex::Mutex::owner
+
+Check 58: mutex::Mutex::owner.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:257:34 in function mutex::Mutex::owner
+
+Check 59: mutex::Mutex::state.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:242:9 in function mutex::Mutex::state
+
+Check 60: mutex::Mutex::state.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:242:9 in function mutex::Mutex::state
+
+Check 61: mutex::Mutex::state.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:242:9 in function mutex::Mutex::state
+
+Check 62: mutex::Mutex::state.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:242:9 in function mutex::Mutex::state
+
+Check 63: mutex::Mutex::state.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:242:9 in function mutex::Mutex::state
+
+Check 64: mutex::Mutex::state.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:242:9 in function mutex::Mutex::state
+
+Check 65: mutex::Mutex::unlock.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:210:15 in function mutex::Mutex::unlock
+
+Check 66: mutex::Mutex::unlock.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:210:15 in function mutex::Mutex::unlock
+
+Check 67: mutex::Mutex::unlock.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:210:15 in function mutex::Mutex::unlock
+
+Check 68: mutex::Mutex::unlock.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:210:15 in function mutex::Mutex::unlock
+
+Check 69: mutex::Mutex::unlock.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:210:15 in function mutex::Mutex::unlock
+
+Check 70: mutex::Mutex::unlock.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:210:15 in function mutex::Mutex::unlock
+
+Check 71: mutex::Mutex::unlock.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:213:24 in function mutex::Mutex::unlock
+
+Check 72: mutex::Mutex::unlock.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:213:24 in function mutex::Mutex::unlock
+
+Check 73: mutex::Mutex::unlock.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:213:24 in function mutex::Mutex::unlock
+
+Check 74: mutex::Mutex::unlock.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:213:24 in function mutex::Mutex::unlock
+
+Check 75: mutex::Mutex::unlock.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:213:24 in function mutex::Mutex::unlock
+
+Check 76: mutex::Mutex::unlock.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:213:24 in function mutex::Mutex::unlock
+
+Check 77: mutex::Mutex::unlock.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:220:21 in function mutex::Mutex::unlock
+
+Check 78: mutex::Mutex::unlock.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:220:21 in function mutex::Mutex::unlock
+
+Check 79: mutex::Mutex::unlock.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:220:21 in function mutex::Mutex::unlock
+
+Check 80: mutex::Mutex::unlock.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:220:21 in function mutex::Mutex::unlock
+
+Check 81: mutex::Mutex::unlock.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:220:21 in function mutex::Mutex::unlock
+
+Check 82: mutex::Mutex::unlock.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:220:21 in function mutex::Mutex::unlock
+
+Check 83: mutex::Mutex::unlock.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:225:21 in function mutex::Mutex::unlock
+
+Check 84: mutex::Mutex::unlock.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:225:21 in function mutex::Mutex::unlock
+
+Check 85: mutex::Mutex::unlock.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:225:21 in function mutex::Mutex::unlock
+
+Check 86: mutex::Mutex::unlock.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:225:21 in function mutex::Mutex::unlock
+
+Check 87: mutex::Mutex::unlock.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:225:21 in function mutex::Mutex::unlock
+
+Check 88: mutex::Mutex::unlock.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:225:21 in function mutex::Mutex::unlock
+
+Check 89: mutex::Mutex::unlock.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:227:17 in function mutex::Mutex::unlock
+
+Check 90: mutex::Mutex::recursion.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:272:15 in function mutex::Mutex::recursion
+
+Check 91: mutex::Mutex::recursion.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:272:15 in function mutex::Mutex::recursion
+
+Check 92: mutex::Mutex::recursion.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:272:15 in function mutex::Mutex::recursion
+
+Check 93: mutex::Mutex::recursion.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:272:15 in function mutex::Mutex::recursion
+
+Check 94: mutex::Mutex::recursion.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:272:15 in function mutex::Mutex::recursion
+
+Check 95: mutex::Mutex::recursion.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:272:15 in function mutex::Mutex::recursion
+
+Check 96: mutex::Mutex::recursion.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:274:34 in function mutex::Mutex::recursion
+
+Check 97: mutex::Mutex::recursion.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:274:34 in function mutex::Mutex::recursion
+
+Check 98: mutex::Mutex::recursion.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:274:34 in function mutex::Mutex::recursion
+
+Check 99: mutex::Mutex::recursion.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:274:34 in function mutex::Mutex::recursion
+
+Check 100: mutex::Mutex::recursion.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:274:34 in function mutex::Mutex::recursion
+
+Check 101: mutex::Mutex::recursion.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:274:34 in function mutex::Mutex::recursion
+
+Check 102: core::option::Option::<u64>::is_some.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:634:18 in function core::option::Option::<u64>::is_some
+
+Check 103: core::option::Option::<u64>::is_some.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:634:18 in function core::option::Option::<u64>::is_some
+
+Check 104: core::option::Option::<u64>::is_some.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:634:18 in function core::option::Option::<u64>::is_some
+
+Check 105: core::option::Option::<u64>::is_some.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:634:18 in function core::option::Option::<u64>::is_some
+
+Check 106: core::option::Option::<u64>::is_some.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:634:18 in function core::option::Option::<u64>::is_some
+
+Check 107: core::option::Option::<u64>::is_some.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:634:18 in function core::option::Option::<u64>::is_some
+
+Check 108: core::result::Result::<(), error::SyncError>::err.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:742:15 in function core::result::Result::<(), error::SyncError>::err
+
+Check 109: core::result::Result::<(), error::SyncError>::err.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:743:22 in function core::result::Result::<(), error::SyncError>::err
+
+Check 110: core::result::Result::<(), error::SyncError>::err.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:746:5 in function core::result::Result::<(), error::SyncError>::err
+
+Check 111: proofs::proof_mutex_owner_exclusivity.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:145:22 in function proofs::proof_mutex_owner_exclusivity
+
+Check 112: proofs::proof_mutex_owner_exclusivity.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:52:85 in function proofs::proof_mutex_owner_exclusivity
+
+Check 113: proofs::proof_mutex_owner_exclusivity.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:151:26 in function proofs::proof_mutex_owner_exclusivity
+
+Check 114: proofs::proof_mutex_owner_exclusivity.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_mutex_owner_exclusivity
+
+Check 115: proofs::proof_mutex_owner_exclusivity.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_mutex_owner_exclusivity
+
+Check 116: proofs::proof_mutex_owner_exclusivity.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_mutex_owner_exclusivity
+
+Check 117: proofs::proof_mutex_owner_exclusivity.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_mutex_owner_exclusivity
+
+Check 118: proofs::proof_mutex_owner_exclusivity.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_mutex_owner_exclusivity
+
+Check 119: proofs::proof_mutex_owner_exclusivity.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_mutex_owner_exclusivity
+
+Check 120: proofs::proof_mutex_owner_exclusivity.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_mutex_owner_exclusivity
+
+Check 121: proofs::proof_mutex_owner_exclusivity.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_mutex_owner_exclusivity
+
+Check 122: proofs::proof_mutex_owner_exclusivity.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_mutex_owner_exclusivity
+
+Check 123: proofs::proof_mutex_owner_exclusivity.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_mutex_owner_exclusivity
+
+Check 124: proofs::proof_mutex_owner_exclusivity.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_mutex_owner_exclusivity
+
+Check 125: proofs::proof_mutex_owner_exclusivity.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_mutex_owner_exclusivity
+
+Check 126: proofs::proof_mutex_owner_exclusivity.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:159:22 in function proofs::proof_mutex_owner_exclusivity
+
+Check 127: proofs::proof_mutex_owner_exclusivity.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:52:85 in function proofs::proof_mutex_owner_exclusivity
+
+Check 128: core::panicking::assert_failed_inner.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:446:11 in function core::panicking::assert_failed_inner
+
+Check 129: <error::SyncError as core::cmp::PartialEq>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/error.rs:30:30 in function <error::SyncError as core::cmp::PartialEq>::eq
+
+Check 130: <error::SyncError as core::cmp::PartialEq>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/error.rs:30:30 in function <error::SyncError as core::cmp::PartialEq>::eq
+
+Check 131: <error::SyncError as core::cmp::PartialEq>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/error.rs:30:30 in function <error::SyncError as core::cmp::PartialEq>::eq
+
+Check 132: <error::SyncError as core::cmp::PartialEq>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/error.rs:30:30 in function <error::SyncError as core::cmp::PartialEq>::eq
+
+Check 133: <error::SyncError as core::cmp::PartialEq>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/error.rs:30:30 in function <error::SyncError as core::cmp::PartialEq>::eq
+
+Check 134: <error::SyncError as core::cmp::PartialEq>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/error.rs:30:30 in function <error::SyncError as core::cmp::PartialEq>::eq
+
+Check 135: <error::SyncError as core::cmp::PartialEq>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/error.rs:30:30 in function <error::SyncError as core::cmp::PartialEq>::eq
+
+Check 136: <error::SyncError as core::cmp::PartialEq>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/error.rs:30:30 in function <error::SyncError as core::cmp::PartialEq>::eq
+
+Check 137: <error::SyncError as core::cmp::PartialEq>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/error.rs:30:30 in function <error::SyncError as core::cmp::PartialEq>::eq
+
+Check 138: <error::SyncError as core::cmp::PartialEq>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/error.rs:30:30 in function <error::SyncError as core::cmp::PartialEq>::eq
+
+Check 139: <error::SyncError as core::cmp::PartialEq>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/error.rs:30:30 in function <error::SyncError as core::cmp::PartialEq>::eq
+
+Check 140: <error::SyncError as core::cmp::PartialEq>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/error.rs:30:30 in function <error::SyncError as core::cmp::PartialEq>::eq
+
+Check 141: <mutex::MutexState as core::cmp::PartialEq>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:42:30 in function <mutex::MutexState as core::cmp::PartialEq>::eq
+
+Check 142: <mutex::MutexState as core::cmp::PartialEq>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:42:30 in function <mutex::MutexState as core::cmp::PartialEq>::eq
+
+Check 143: <mutex::MutexState as core::cmp::PartialEq>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:42:30 in function <mutex::MutexState as core::cmp::PartialEq>::eq
+
+Check 144: <mutex::MutexState as core::cmp::PartialEq>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:42:30 in function <mutex::MutexState as core::cmp::PartialEq>::eq
+
+Check 145: <mutex::MutexState as core::cmp::PartialEq>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:42:30 in function <mutex::MutexState as core::cmp::PartialEq>::eq
+
+Check 146: <mutex::MutexState as core::cmp::PartialEq>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:42:30 in function <mutex::MutexState as core::cmp::PartialEq>::eq
+
+Check 147: <mutex::MutexState as core::cmp::PartialEq>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:42:30 in function <mutex::MutexState as core::cmp::PartialEq>::eq
+
+Check 148: <mutex::MutexState as core::cmp::PartialEq>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:42:30 in function <mutex::MutexState as core::cmp::PartialEq>::eq
+
+Check 149: <mutex::MutexState as core::cmp::PartialEq>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:42:30 in function <mutex::MutexState as core::cmp::PartialEq>::eq
+
+Check 150: <mutex::MutexState as core::cmp::PartialEq>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:42:30 in function <mutex::MutexState as core::cmp::PartialEq>::eq
+
+Check 151: <mutex::MutexState as core::cmp::PartialEq>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:42:30 in function <mutex::MutexState as core::cmp::PartialEq>::eq
+
+Check 152: <mutex::MutexState as core::cmp::PartialEq>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:42:30 in function <mutex::MutexState as core::cmp::PartialEq>::eq
+
+Check 153: <mutex::MutexState as core::cmp::PartialEq>::eq.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:42:30 in function <mutex::MutexState as core::cmp::PartialEq>::eq
+
+Check 154: <mutex::MutexState as core::cmp::PartialEq>::eq.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:42:30 in function <mutex::MutexState as core::cmp::PartialEq>::eq
+
+Check 155: <mutex::MutexState as core::cmp::PartialEq>::eq.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:42:30 in function <mutex::MutexState as core::cmp::PartialEq>::eq
+
+Check 156: <mutex::MutexState as core::cmp::PartialEq>::eq.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:42:30 in function <mutex::MutexState as core::cmp::PartialEq>::eq
+
+Check 157: <mutex::MutexState as core::cmp::PartialEq>::eq.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:42:30 in function <mutex::MutexState as core::cmp::PartialEq>::eq
+
+Check 158: <mutex::MutexState as core::cmp::PartialEq>::eq.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:42:30 in function <mutex::MutexState as core::cmp::PartialEq>::eq
+
+Check 159: <mutex::MutexState as core::cmp::PartialEq>::eq.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:42:30 in function <mutex::MutexState as core::cmp::PartialEq>::eq
+
+Check 160: <mutex::MutexState as core::cmp::PartialEq>::eq.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:42:30 in function <mutex::MutexState as core::cmp::PartialEq>::eq
+
+Check 161: <mutex::MutexState as core::cmp::PartialEq>::eq.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:42:30 in function <mutex::MutexState as core::cmp::PartialEq>::eq
+
+Check 162: <mutex::MutexState as core::cmp::PartialEq>::eq.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:42:30 in function <mutex::MutexState as core::cmp::PartialEq>::eq
+
+Check 163: <mutex::MutexState as core::cmp::PartialEq>::eq.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:42:30 in function <mutex::MutexState as core::cmp::PartialEq>::eq
+
+Check 164: <mutex::MutexState as core::cmp::PartialEq>::eq.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/mutex.rs:42:30 in function <mutex::MutexState as core::cmp::PartialEq>::eq
+
+Check 165: core::cmp::impls::<impl core::cmp::PartialEq for &u16>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &u16>::eq
+
+Check 166: core::cmp::impls::<impl core::cmp::PartialEq for &u16>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &u16>::eq
+
+Check 167: core::cmp::impls::<impl core::cmp::PartialEq for &u16>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &u16>::eq
+
+Check 168: core::cmp::impls::<impl core::cmp::PartialEq for &u16>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &u16>::eq
+
+Check 169: core::cmp::impls::<impl core::cmp::PartialEq for &u16>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &u16>::eq
+
+Check 170: core::cmp::impls::<impl core::cmp::PartialEq for &u16>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &u16>::eq
+
+Check 171: core::cmp::impls::<impl core::cmp::PartialEq for &u16>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &u16>::eq
+
+Check 172: core::cmp::impls::<impl core::cmp::PartialEq for &u16>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &u16>::eq
+
+Check 173: core::cmp::impls::<impl core::cmp::PartialEq for &u16>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &u16>::eq
+
+Check 174: core::cmp::impls::<impl core::cmp::PartialEq for &u16>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &u16>::eq
+
+Check 175: core::cmp::impls::<impl core::cmp::PartialEq for &u16>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &u16>::eq
+
+Check 176: core::cmp::impls::<impl core::cmp::PartialEq for &u16>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &u16>::eq
+
+Check 177: core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq
+
+Check 178: core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq
+
+Check 179: core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq
+
+Check 180: core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq
+
+Check 181: core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq
+
+Check 182: core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq
+
+Check 183: core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq
+
+Check 184: core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq
+
+Check 185: core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq
+
+Check 186: core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq
+
+Check 187: core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq
+
+Check 188: core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq
+
+Check 189: <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq
+
+Check 190: <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq
+
+Check 191: <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq
+
+Check 192: <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq
+
+Check 193: <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq
+
+Check 194: <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq
+
+Check 195: <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq
+
+Check 196: <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq
+
+Check 197: <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq
+
+Check 198: <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq
+
+Check 199: <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq
+
+Check 200: <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq
+
+Check 201: <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq
+
+Check 202: <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq
+
+Check 203: <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq
+
+Check 204: <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq
+
+Check 205: <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq
+
+Check 206: <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq
+
+Check 207: <core::option::Option<u64> as core::cmp::PartialEq>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u64> as core::cmp::PartialEq>::eq
+
+Check 208: <core::option::Option<u64> as core::cmp::PartialEq>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u64> as core::cmp::PartialEq>::eq
+
+Check 209: <core::option::Option<u64> as core::cmp::PartialEq>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u64> as core::cmp::PartialEq>::eq
+
+Check 210: <core::option::Option<u64> as core::cmp::PartialEq>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u64> as core::cmp::PartialEq>::eq
+
+Check 211: <core::option::Option<u64> as core::cmp::PartialEq>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u64> as core::cmp::PartialEq>::eq
+
+Check 212: <core::option::Option<u64> as core::cmp::PartialEq>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u64> as core::cmp::PartialEq>::eq
+
+Check 213: <core::option::Option<u64> as core::cmp::PartialEq>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u64> as core::cmp::PartialEq>::eq
+
+Check 214: <core::option::Option<u64> as core::cmp::PartialEq>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u64> as core::cmp::PartialEq>::eq
+
+Check 215: <core::option::Option<u64> as core::cmp::PartialEq>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u64> as core::cmp::PartialEq>::eq
+
+Check 216: <core::option::Option<u64> as core::cmp::PartialEq>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u64> as core::cmp::PartialEq>::eq
+
+Check 217: <core::option::Option<u64> as core::cmp::PartialEq>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u64> as core::cmp::PartialEq>::eq
+
+Check 218: <core::option::Option<u64> as core::cmp::PartialEq>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u64> as core::cmp::PartialEq>::eq
+
+Check 219: <core::option::Option<u64> as core::cmp::PartialEq>::eq.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u64> as core::cmp::PartialEq>::eq
+
+Check 220: <core::option::Option<u64> as core::cmp::PartialEq>::eq.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u64> as core::cmp::PartialEq>::eq
+
+Check 221: <core::option::Option<u64> as core::cmp::PartialEq>::eq.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u64> as core::cmp::PartialEq>::eq
+
+Check 222: <core::option::Option<u64> as core::cmp::PartialEq>::eq.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u64> as core::cmp::PartialEq>::eq
+
+Check 223: <core::option::Option<u64> as core::cmp::PartialEq>::eq.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u64> as core::cmp::PartialEq>::eq
+
+Check 224: <core::option::Option<u64> as core::cmp::PartialEq>::eq.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u64> as core::cmp::PartialEq>::eq
+
+Check 225: core::cmp::impls::<impl core::cmp::PartialEq for u16>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u16>::eq
+
+Check 226: core::cmp::impls::<impl core::cmp::PartialEq for u16>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u16>::eq
+
+Check 227: core::cmp::impls::<impl core::cmp::PartialEq for u16>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u16>::eq
+
+Check 228: core::cmp::impls::<impl core::cmp::PartialEq for u16>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u16>::eq
+
+Check 229: core::cmp::impls::<impl core::cmp::PartialEq for u16>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u16>::eq
+
+Check 230: core::cmp::impls::<impl core::cmp::PartialEq for u16>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u16>::eq
+
+Check 231: core::cmp::impls::<impl core::cmp::PartialEq for u16>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u16>::eq
+
+Check 232: core::cmp::impls::<impl core::cmp::PartialEq for u16>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u16>::eq
+
+Check 233: core::cmp::impls::<impl core::cmp::PartialEq for u16>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u16>::eq
+
+Check 234: core::cmp::impls::<impl core::cmp::PartialEq for u16>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u16>::eq
+
+Check 235: core::cmp::impls::<impl core::cmp::PartialEq for u16>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u16>::eq
+
+Check 236: core::cmp::impls::<impl core::cmp::PartialEq for u16>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u16>::eq
+
+Check 237: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 238: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 239: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 240: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 241: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 242: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 243: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 244: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 245: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 246: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 247: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 248: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+
+SUMMARY:
+ ** 0 of 248 failed (1 unreachable)
+
+VERIFICATION:- SUCCESSFUL
+Verification Time: 0.6581308s
+
+Manual Harness Summary:
+Complete - 1 successfully verified harnesses, 0 failures, 1 total.

@@ -1,0 +1,1685 @@
+Kani Rust Verifier 0.68.0 (cargo plugin)
+CBMC 6.11.0
+   Compiling civ-klog v0.1.0 (/home/z/my-project/C-in-a-vacuum/source/kernel/civ-klog)
+warning: use of an unstable feature
+ --> <crate attribute>:1:12
+  |
+1 | #![feature(register_tool)]
+  |            ^^^^^^^^^^^^^
+  |
+  = note: requested on the command line with `--force-warn unstable-features`
+
+warning: Found the following unsupported constructs:
+             - caller_location (1)
+             - foreign function (1)
+         
+         Verification will fail if one or more of these constructs is reachable.
+         See https://model-checking.github.io/kani/rust-feature-support.html for more details.
+
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.81s
+Checking harness proofs::crash::proof_crash_store_bounded_and_fifo...
+CBMC 6.11.0 (cbmc-6.11.0)
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Reading GOTO program from file /home/z/agentwork/review-r5/target/kani/x86_64-unknown-linux-gnu/debug/build/civ-klog/4717c27cfd2d0abd/out/civ_klog-4717c27cfd2d0abd__RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs5crash34proof_crash_store_bounded_and_fifo.out
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 16 object bits, 48 offset bits (user-specified)
+Starting Bounded Model Checking
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs5crash34proof_crash_store_bounded_and_fifo.0 iteration 1 file source/kernel/civ-klog/src/proofs/crash.rs line 58 column 5 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/crash.rs line 100 column 31 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<(usize, usize), (usize, usize)> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<usize, usize> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/crash.rs line 75 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/lib.rs line 0 column 0 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<crash::PanicReason, crash::PanicReason> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/crash.rs line 105 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs5crash34proof_crash_store_bounded_and_fifo.0 iteration 2 file source/kernel/civ-klog/src/proofs/crash.rs line 58 column 5 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/crash.rs line 100 column 31 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<(usize, usize), (usize, usize)> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<usize, usize> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/crash.rs line 75 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/lib.rs line 0 column 0 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<crash::PanicReason, crash::PanicReason> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/crash.rs line 105 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs5crash34proof_crash_store_bounded_and_fifo.0 iteration 3 file source/kernel/civ-klog/src/proofs/crash.rs line 58 column 5 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/crash.rs line 100 column 31 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<(usize, usize), (usize, usize)> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<usize, usize> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/crash.rs line 75 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/lib.rs line 0 column 0 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<crash::PanicReason, crash::PanicReason> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/crash.rs line 105 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs5crash34proof_crash_store_bounded_and_fifo.0 iteration 4 file source/kernel/civ-klog/src/proofs/crash.rs line 58 column 5 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/crash.rs line 100 column 31 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<(usize, usize), (usize, usize)> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<usize, usize> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/crash.rs line 75 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/lib.rs line 0 column 0 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<crash::PanicReason, crash::PanicReason> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/crash.rs line 105 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs5crash34proof_crash_store_bounded_and_fifo.0 iteration 5 file source/kernel/civ-klog/src/proofs/crash.rs line 58 column 5 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/crash.rs line 100 column 31 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<(usize, usize), (usize, usize)> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<usize, usize> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/crash.rs line 75 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/lib.rs line 0 column 0 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<crash::PanicReason, crash::PanicReason> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/crash.rs line 105 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs5crash34proof_crash_store_bounded_and_fifo.0 iteration 6 file source/kernel/civ-klog/src/proofs/crash.rs line 58 column 5 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/crash.rs line 100 column 31 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<(usize, usize), (usize, usize)> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<usize, usize> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/crash.rs line 75 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/lib.rs line 0 column 0 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<crash::PanicReason, crash::PanicReason> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/crash.rs line 105 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs5crash34proof_crash_store_bounded_and_fifo.0 iteration 7 file source/kernel/civ-klog/src/proofs/crash.rs line 58 column 5 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/crash.rs line 100 column 31 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<(usize, usize), (usize, usize)> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<usize, usize> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/crash.rs line 75 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/lib.rs line 0 column 0 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<crash::PanicReason, crash::PanicReason> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/crash.rs line 105 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs5crash34proof_crash_store_bounded_and_fifo.0 iteration 8 file source/kernel/civ-klog/src/proofs/crash.rs line 58 column 5 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/crash.rs line 100 column 31 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<(usize, usize), (usize, usize)> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<usize, usize> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/crash.rs line 75 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/lib.rs line 0 column 0 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<crash::PanicReason, crash::PanicReason> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/crash.rs line 105 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs5crash34proof_crash_store_bounded_and_fifo.0 iteration 9 file source/kernel/civ-klog/src/proofs/crash.rs line 58 column 5 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/crash.rs line 100 column 31 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<(usize, usize), (usize, usize)> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<usize, usize> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/crash.rs line 75 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/lib.rs line 0 column 0 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<crash::PanicReason, crash::PanicReason> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/crash.rs line 105 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs5crash34proof_crash_store_bounded_and_fifo.0 iteration 10 file source/kernel/civ-klog/src/proofs/crash.rs line 58 column 5 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<usize, usize> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/crash.rs line 122 column 9 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<usize, usize> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1012 column 15 function core::option::Option::<crash::PanicRecord>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 2248 column 5 function core::option::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1014 column 21 function core::option::Option::<crash::PanicRecord>::unwrap thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs5crash34proof_crash_store_bounded_and_fifo.1 iteration 1 file source/kernel/civ-klog/src/proofs/crash.rs line 130 column 5 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1012 column 15 function core::option::Option::<crash::PanicRecord>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 2248 column 5 function core::option::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1014 column 21 function core::option::Option::<crash::PanicRecord>::unwrap thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs5crash34proof_crash_store_bounded_and_fifo.1 iteration 2 file source/kernel/civ-klog/src/proofs/crash.rs line 130 column 5 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1012 column 15 function core::option::Option::<crash::PanicRecord>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 2248 column 5 function core::option::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1014 column 21 function core::option::Option::<crash::PanicRecord>::unwrap thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs5crash34proof_crash_store_bounded_and_fifo.1 iteration 3 file source/kernel/civ-klog/src/proofs/crash.rs line 130 column 5 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1012 column 15 function core::option::Option::<crash::PanicRecord>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 2248 column 5 function core::option::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1014 column 21 function core::option::Option::<crash::PanicRecord>::unwrap thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs5crash34proof_crash_store_bounded_and_fifo.1 iteration 4 file source/kernel/civ-klog/src/proofs/crash.rs line 130 column 5 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1012 column 15 function core::option::Option::<crash::PanicRecord>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 2248 column 5 function core::option::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1014 column 21 function core::option::Option::<crash::PanicRecord>::unwrap thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs5crash34proof_crash_store_bounded_and_fifo.1 iteration 5 file source/kernel/civ-klog/src/proofs/crash.rs line 130 column 5 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1012 column 15 function core::option::Option::<crash::PanicRecord>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 2248 column 5 function core::option::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1014 column 21 function core::option::Option::<crash::PanicRecord>::unwrap thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs5crash34proof_crash_store_bounded_and_fifo.1 iteration 6 file source/kernel/civ-klog/src/proofs/crash.rs line 130 column 5 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1012 column 15 function core::option::Option::<crash::PanicRecord>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 2248 column 5 function core::option::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1014 column 21 function core::option::Option::<crash::PanicRecord>::unwrap thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs5crash34proof_crash_store_bounded_and_fifo.1 iteration 7 file source/kernel/civ-klog/src/proofs/crash.rs line 130 column 5 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1012 column 15 function core::option::Option::<crash::PanicRecord>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 2248 column 5 function core::option::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1014 column 21 function core::option::Option::<crash::PanicRecord>::unwrap thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs5crash34proof_crash_store_bounded_and_fifo.1 iteration 8 file source/kernel/civ-klog/src/proofs/crash.rs line 130 column 5 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1012 column 15 function core::option::Option::<crash::PanicRecord>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 2248 column 5 function core::option::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1014 column 21 function core::option::Option::<crash::PanicRecord>::unwrap thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs5crash34proof_crash_store_bounded_and_fifo.1 iteration 9 file source/kernel/civ-klog/src/proofs/crash.rs line 130 column 5 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1012 column 15 function core::option::Option::<crash::PanicRecord>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 2248 column 5 function core::option::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1014 column 21 function core::option::Option::<crash::PanicRecord>::unwrap thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs5crash34proof_crash_store_bounded_and_fifo.1 iteration 10 file source/kernel/civ-klog/src/proofs/crash.rs line 130 column 5 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1012 column 15 function core::option::Option::<crash::PanicRecord>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 2248 column 5 function core::option::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1014 column 21 function core::option::Option::<crash::PanicRecord>::unwrap thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs5crash34proof_crash_store_bounded_and_fifo.1 iteration 11 file source/kernel/civ-klog/src/proofs/crash.rs line 130 column 5 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1012 column 15 function core::option::Option::<crash::PanicRecord>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 2248 column 5 function core::option::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1014 column 21 function core::option::Option::<crash::PanicRecord>::unwrap thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs5crash34proof_crash_store_bounded_and_fifo.1 iteration 12 file source/kernel/civ-klog/src/proofs/crash.rs line 130 column 5 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1012 column 15 function core::option::Option::<crash::PanicRecord>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 2248 column 5 function core::option::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1014 column 21 function core::option::Option::<crash::PanicRecord>::unwrap thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs5crash34proof_crash_store_bounded_and_fifo.1 iteration 13 file source/kernel/civ-klog/src/proofs/crash.rs line 130 column 5 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1012 column 15 function core::option::Option::<crash::PanicRecord>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 2248 column 5 function core::option::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1014 column 21 function core::option::Option::<crash::PanicRecord>::unwrap thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs5crash34proof_crash_store_bounded_and_fifo.1 iteration 14 file source/kernel/civ-klog/src/proofs/crash.rs line 130 column 5 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1012 column 15 function core::option::Option::<crash::PanicRecord>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 2248 column 5 function core::option::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1014 column 21 function core::option::Option::<crash::PanicRecord>::unwrap thread 0
+Unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs5crash34proof_crash_store_bounded_and_fifo.1 iteration 15 file source/kernel/civ-klog/src/proofs/crash.rs line 130 column 5 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1012 column 15 function core::option::Option::<crash::PanicRecord>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 2248 column 5 function core::option::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1014 column 21 function core::option::Option::<crash::PanicRecord>::unwrap thread 0
+Not unwinding loop _RNvNtNtCs5zr4Z27FI2C_8civ_klog6proofs5crash34proof_crash_store_bounded_and_fifo.1 iteration 16 file source/kernel/civ-klog/src/proofs/crash.rs line 130 column 5 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<crash::PanicReason, crash::PanicReason> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 633 column 5 function core::option::Option::<crash::PanicRecord>::is_some thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<usize, usize> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+aborting path on assume(false) at file source/kernel/civ-klog/src/proofs/crash.rs line 142 column 5 function proofs::crash::proof_crash_store_bounded_and_fifo thread 0
+Runtime Symex: 20.3543s
+size of program expression: 76747 steps
+slicing removed 58763 assignments
+Generated 4089 VCC(s), 1044 remaining after simplification
+Runtime Postprocess Equation: 0.96738s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.60084s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 0.075734s
+Solving with CaDiCaL 3.0.0
+307915 variables, 847179 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.126585s
+Runtime decision procedure: 0.739108s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+307916 variables, 847180 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.914639s
+Runtime decision procedure: 0.91893s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+307917 variables, 847181 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.152424s
+Runtime decision procedure: 0.157421s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+307918 variables, 847182 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 1.13004s
+Runtime decision procedure: 1.13505s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+307919 variables, 847183 clauses
+SAT checker: instance is UNSATISFIABLE
+Runtime Solver: 70.0176s
+Runtime decision procedure: 70.0259s
+
+RESULTS:
+Check 1: crash::CrashRecorder::pop_next.assertion.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-klog/src/crash.rs:209:22 in function crash::CrashRecorder::pop_next
+
+Check 2: crash::CrashRecorder::pop_next.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-klog/src/crash.rs:210:21 in function crash::CrashRecorder::pop_next
+
+Check 3: crash::CrashRecorder::pop_next.assertion.3
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: source/kernel/civ-klog/src/crash.rs:210:21 in function crash::CrashRecorder::pop_next
+
+Check 4: crash::CrashRecorder::pop_next.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: source/kernel/civ-klog/src/crash.rs:210:9 in function crash::CrashRecorder::pop_next
+
+Check 5: crash::CrashRecorder::pop_next.assertion.4
+	 - Status: SUCCESS
+	 - Description: "attempt to subtract with overflow"
+	 - Location: source/kernel/civ-klog/src/crash.rs:211:9 in function crash::CrashRecorder::pop_next
+
+Check 6: core::fmt::Arguments::<'_>::from_str.assertion.1
+	 - Status: UNREACHABLE
+	 - Description: "attempt to shift left with overflow"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/fmt/mod.rs:820:38 in function core::fmt::Arguments::<'_>::from_str
+
+Check 7: core::option::Option::<crash::PanicRecord>::is_some.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:633:5 in function core::option::Option::<crash::PanicRecord>::is_some
+
+Check 8: core::option::unwrap_failed.assertion.1
+	 - Status: SUCCESS
+	 - Description: "called `Option::unwrap()` on a `None` value"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2248:5 in function core::option::unwrap_failed
+
+Check 9: crash::CrashRecorder::record.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-klog/src/crash.rs:187:20 in function crash::CrashRecorder::record
+
+Check 10: crash::CrashRecorder::record.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: source/kernel/civ-klog/src/crash.rs:187:20 in function crash::CrashRecorder::record
+
+Check 11: crash::CrashRecorder::record.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: source/kernel/civ-klog/src/crash.rs:187:20 in function crash::CrashRecorder::record
+
+Check 12: crash::CrashRecorder::record.assertion.3
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-klog/src/crash.rs:188:9 in function crash::CrashRecorder::record
+
+Check 13: crash::CrashRecorder::record.assertion.4
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-klog/src/crash.rs:189:9 in function crash::CrashRecorder::record
+
+Check 14: proofs::crash::proof_crash_store_bounded_and_fifo.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: source/kernel/civ-klog/src/proofs/crash.rs:60:28 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 15: proofs::crash::proof_crash_store_bounded_and_fifo.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: source/kernel/civ-klog/src/proofs/crash.rs:60:28 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 16: proofs::crash::proof_crash_store_bounded_and_fifo.assertion.2
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-klog/src/proofs/crash.rs:100:31 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 17: proofs::crash::proof_crash_store_bounded_and_fifo.assertion.3
+	 - Status: SUCCESS
+	 - Description: "attempt to subtract with overflow"
+	 - Location: source/kernel/civ-klog/src/proofs/crash.rs:85:25 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 18: proofs::crash::proof_crash_store_bounded_and_fifo.assertion.4
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-klog/src/proofs/crash.rs:91:25 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 19: proofs::crash::proof_crash_store_bounded_and_fifo.assertion.5
+	 - Status: SUCCESS
+	 - Description: "attempt to subtract with overflow"
+	 - Location: source/kernel/civ-klog/src/proofs/crash.rs:76:25 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 20: proofs::crash::proof_crash_store_bounded_and_fifo.assertion.6
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-klog/src/proofs/crash.rs:79:21 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 21: proofs::crash::proof_crash_store_bounded_and_fifo.assertion.7
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-klog/src/proofs/crash.rs:80:21 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 22: proofs::crash::proof_crash_store_bounded_and_fifo.assertion.8
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-klog/src/proofs/crash.rs:81:21 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 23: proofs::crash::proof_crash_store_bounded_and_fifo.assertion.9
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-klog/src/proofs/crash.rs:75:21 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 24: proofs::crash::proof_crash_store_bounded_and_fifo.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-klog/src/lib.rs:0:0 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 25: proofs::crash::proof_crash_store_bounded_and_fifo.assertion.10
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-klog/src/proofs/crash.rs:110:40 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 26: proofs::crash::proof_crash_store_bounded_and_fifo.assertion.11
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-klog/src/proofs/crash.rs:114:40 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 27: proofs::crash::proof_crash_store_bounded_and_fifo.assertion.12
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-klog/src/proofs/crash.rs:117:21 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 28: proofs::crash::proof_crash_store_bounded_and_fifo.assertion.13
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-klog/src/proofs/crash.rs:105:21 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 29: proofs::crash::proof_crash_store_bounded_and_fifo.assertion.14
+	 - Status: SUCCESS
+	 - Description: "attempt to subtract with overflow"
+	 - Location: source/kernel/civ-klog/src/proofs/crash.rs:125:13 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 30: proofs::crash::proof_crash_store_bounded_and_fifo.assertion.15
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-klog/src/proofs/crash.rs:128:9 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 31: proofs::crash::proof_crash_store_bounded_and_fifo.assertion.16
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-klog/src/proofs/crash.rs:122:9 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 32: proofs::crash::proof_crash_store_bounded_and_fifo.assertion.17
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-klog/src/proofs/crash.rs:133:28 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 33: proofs::crash::proof_crash_store_bounded_and_fifo.assertion.18
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-klog/src/proofs/crash.rs:137:28 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 34: proofs::crash::proof_crash_store_bounded_and_fifo.assertion.19
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-klog/src/proofs/crash.rs:140:9 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 35: proofs::crash::proof_crash_store_bounded_and_fifo.assertion.20
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-klog/src/proofs/crash.rs:142:5 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 36: core::option::Option::<crash::PanicRecord>::unwrap.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1012:15 in function core::option::Option::<crash::PanicRecord>::unwrap
+
+Check 37: core::panicking::assert_failed_inner.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-klog/src/lib.rs:0:0 in function core::panicking::assert_failed_inner
+
+Check 38: core::panicking::assert_failed_inner.assertion.1
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:447:23 in function core::panicking::assert_failed_inner
+
+Check 39: core::panicking::assert_failed_inner.assertion.2
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:452:17 in function core::panicking::assert_failed_inner
+
+Check 40: core::option::Option::<crash::PanicRecord>::unwrap.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1012:15 in function core::option::Option::<crash::PanicRecord>::unwrap
+
+Check 41: core::option::Option::<crash::PanicRecord>::is_some.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:634:18 in function core::option::Option::<crash::PanicRecord>::is_some
+
+Check 42: core::option::Option::<crash::PanicRecord>::is_some.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:634:18 in function core::option::Option::<crash::PanicRecord>::is_some
+
+Check 43: core::option::Option::<crash::PanicRecord>::is_some.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:634:18 in function core::option::Option::<crash::PanicRecord>::is_some
+
+Check 44: core::option::Option::<crash::PanicRecord>::is_some.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:634:18 in function core::option::Option::<crash::PanicRecord>::is_some
+
+Check 45: core::option::Option::<crash::PanicRecord>::is_some.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:634:18 in function core::option::Option::<crash::PanicRecord>::is_some
+
+Check 46: core::option::Option::<crash::PanicRecord>::is_some.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:634:18 in function core::option::Option::<crash::PanicRecord>::is_some
+
+Check 47: crash::CrashRecorder::len.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-klog/src/crash.rs:224:9 in function crash::CrashRecorder::len
+
+Check 48: crash::CrashRecorder::len.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-klog/src/crash.rs:224:9 in function crash::CrashRecorder::len
+
+Check 49: crash::CrashRecorder::len.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-klog/src/crash.rs:224:9 in function crash::CrashRecorder::len
+
+Check 50: crash::CrashRecorder::len.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-klog/src/crash.rs:224:9 in function crash::CrashRecorder::len
+
+Check 51: crash::CrashRecorder::len.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-klog/src/crash.rs:224:9 in function crash::CrashRecorder::len
+
+Check 52: crash::CrashRecorder::len.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-klog/src/crash.rs:224:9 in function crash::CrashRecorder::len
+
+Check 53: crash::CrashRecorder::record.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-klog/src/crash.rs:183:12 in function crash::CrashRecorder::record
+
+Check 54: crash::CrashRecorder::record.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-klog/src/crash.rs:183:12 in function crash::CrashRecorder::record
+
+Check 55: crash::CrashRecorder::record.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-klog/src/crash.rs:183:12 in function crash::CrashRecorder::record
+
+Check 56: crash::CrashRecorder::record.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-klog/src/crash.rs:183:12 in function crash::CrashRecorder::record
+
+Check 57: crash::CrashRecorder::record.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-klog/src/crash.rs:183:12 in function crash::CrashRecorder::record
+
+Check 58: crash::CrashRecorder::record.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-klog/src/crash.rs:183:12 in function crash::CrashRecorder::record
+
+Check 59: crash::CrashRecorder::record.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-klog/src/crash.rs:184:28 in function crash::CrashRecorder::record
+
+Check 60: crash::CrashRecorder::record.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-klog/src/crash.rs:184:28 in function crash::CrashRecorder::record
+
+Check 61: crash::CrashRecorder::record.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-klog/src/crash.rs:184:28 in function crash::CrashRecorder::record
+
+Check 62: crash::CrashRecorder::record.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-klog/src/crash.rs:184:28 in function crash::CrashRecorder::record
+
+Check 63: crash::CrashRecorder::record.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-klog/src/crash.rs:184:28 in function crash::CrashRecorder::record
+
+Check 64: crash::CrashRecorder::record.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-klog/src/crash.rs:184:28 in function crash::CrashRecorder::record
+
+Check 65: crash::CrashRecorder::record.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-klog/src/crash.rs:184:13 in function crash::CrashRecorder::record
+
+Check 66: crash::CrashRecorder::record.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-klog/src/crash.rs:184:13 in function crash::CrashRecorder::record
+
+Check 67: crash::CrashRecorder::record.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-klog/src/crash.rs:184:13 in function crash::CrashRecorder::record
+
+Check 68: crash::CrashRecorder::record.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-klog/src/crash.rs:184:13 in function crash::CrashRecorder::record
+
+Check 69: crash::CrashRecorder::record.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-klog/src/crash.rs:184:13 in function crash::CrashRecorder::record
+
+Check 70: crash::CrashRecorder::record.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-klog/src/crash.rs:184:13 in function crash::CrashRecorder::record
+
+Check 71: crash::CrashRecorder::record.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-klog/src/crash.rs:187:21 in function crash::CrashRecorder::record
+
+Check 72: crash::CrashRecorder::record.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-klog/src/crash.rs:187:21 in function crash::CrashRecorder::record
+
+Check 73: crash::CrashRecorder::record.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-klog/src/crash.rs:187:21 in function crash::CrashRecorder::record
+
+Check 74: crash::CrashRecorder::record.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-klog/src/crash.rs:187:21 in function crash::CrashRecorder::record
+
+Check 75: crash::CrashRecorder::record.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-klog/src/crash.rs:187:21 in function crash::CrashRecorder::record
+
+Check 76: crash::CrashRecorder::record.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-klog/src/crash.rs:187:21 in function crash::CrashRecorder::record
+
+Check 77: crash::CrashRecorder::record.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-klog/src/crash.rs:187:33 in function crash::CrashRecorder::record
+
+Check 78: crash::CrashRecorder::record.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-klog/src/crash.rs:187:33 in function crash::CrashRecorder::record
+
+Check 79: crash::CrashRecorder::record.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-klog/src/crash.rs:187:33 in function crash::CrashRecorder::record
+
+Check 80: crash::CrashRecorder::record.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-klog/src/crash.rs:187:33 in function crash::CrashRecorder::record
+
+Check 81: crash::CrashRecorder::record.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-klog/src/crash.rs:187:33 in function crash::CrashRecorder::record
+
+Check 82: crash::CrashRecorder::record.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-klog/src/crash.rs:187:33 in function crash::CrashRecorder::record
+
+Check 83: crash::CrashRecorder::record.pointer_dereference.31
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-klog/src/crash.rs:188:9 in function crash::CrashRecorder::record
+
+Check 84: crash::CrashRecorder::record.pointer_dereference.32
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-klog/src/crash.rs:188:9 in function crash::CrashRecorder::record
+
+Check 85: crash::CrashRecorder::record.pointer_dereference.33
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-klog/src/crash.rs:188:9 in function crash::CrashRecorder::record
+
+Check 86: crash::CrashRecorder::record.pointer_dereference.34
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-klog/src/crash.rs:188:9 in function crash::CrashRecorder::record
+
+Check 87: crash::CrashRecorder::record.pointer_dereference.35
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-klog/src/crash.rs:188:9 in function crash::CrashRecorder::record
+
+Check 88: crash::CrashRecorder::record.pointer_dereference.36
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-klog/src/crash.rs:188:9 in function crash::CrashRecorder::record
+
+Check 89: crash::CrashRecorder::record.array_bounds.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-klog/src/crash.rs:188:9 in function crash::CrashRecorder::record
+
+Check 90: pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+
+Check 91: pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+
+Check 92: pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+
+Check 93: pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+
+Check 94: pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+
+Check 95: pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+
+Check 96: crash::CrashRecorder::record.pointer_dereference.37
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-klog/src/crash.rs:189:9 in function crash::CrashRecorder::record
+
+Check 97: crash::CrashRecorder::record.pointer_dereference.38
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-klog/src/crash.rs:189:9 in function crash::CrashRecorder::record
+
+Check 98: crash::CrashRecorder::record.pointer_dereference.39
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-klog/src/crash.rs:189:9 in function crash::CrashRecorder::record
+
+Check 99: crash::CrashRecorder::record.pointer_dereference.40
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-klog/src/crash.rs:189:9 in function crash::CrashRecorder::record
+
+Check 100: crash::CrashRecorder::record.pointer_dereference.41
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-klog/src/crash.rs:189:9 in function crash::CrashRecorder::record
+
+Check 101: crash::CrashRecorder::record.pointer_dereference.42
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-klog/src/crash.rs:189:9 in function crash::CrashRecorder::record
+
+Check 102: crash::CrashRecorder::record.pointer_dereference.43
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-klog/src/crash.rs:190:9 in function crash::CrashRecorder::record
+
+Check 103: crash::CrashRecorder::pop_next.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-klog/src/crash.rs:206:12 in function crash::CrashRecorder::pop_next
+
+Check 104: crash::CrashRecorder::pop_next.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-klog/src/crash.rs:206:12 in function crash::CrashRecorder::pop_next
+
+Check 105: crash::CrashRecorder::pop_next.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-klog/src/crash.rs:206:12 in function crash::CrashRecorder::pop_next
+
+Check 106: crash::CrashRecorder::pop_next.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-klog/src/crash.rs:206:12 in function crash::CrashRecorder::pop_next
+
+Check 107: crash::CrashRecorder::pop_next.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-klog/src/crash.rs:206:12 in function crash::CrashRecorder::pop_next
+
+Check 108: crash::CrashRecorder::pop_next.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-klog/src/crash.rs:206:12 in function crash::CrashRecorder::pop_next
+
+Check 109: crash::CrashRecorder::pop_next.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-klog/src/crash.rs:207:20 in function crash::CrashRecorder::pop_next
+
+Check 110: crash::CrashRecorder::pop_next.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-klog/src/crash.rs:209:33 in function crash::CrashRecorder::pop_next
+
+Check 111: crash::CrashRecorder::pop_next.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-klog/src/crash.rs:209:33 in function crash::CrashRecorder::pop_next
+
+Check 112: crash::CrashRecorder::pop_next.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-klog/src/crash.rs:209:33 in function crash::CrashRecorder::pop_next
+
+Check 113: crash::CrashRecorder::pop_next.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-klog/src/crash.rs:209:33 in function crash::CrashRecorder::pop_next
+
+Check 114: crash::CrashRecorder::pop_next.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-klog/src/crash.rs:209:33 in function crash::CrashRecorder::pop_next
+
+Check 115: crash::CrashRecorder::pop_next.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-klog/src/crash.rs:209:33 in function crash::CrashRecorder::pop_next
+
+Check 116: crash::CrashRecorder::pop_next.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-klog/src/crash.rs:209:22 in function crash::CrashRecorder::pop_next
+
+Check 117: crash::CrashRecorder::pop_next.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-klog/src/crash.rs:209:22 in function crash::CrashRecorder::pop_next
+
+Check 118: crash::CrashRecorder::pop_next.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-klog/src/crash.rs:209:22 in function crash::CrashRecorder::pop_next
+
+Check 119: crash::CrashRecorder::pop_next.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-klog/src/crash.rs:209:22 in function crash::CrashRecorder::pop_next
+
+Check 120: crash::CrashRecorder::pop_next.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-klog/src/crash.rs:209:22 in function crash::CrashRecorder::pop_next
+
+Check 121: crash::CrashRecorder::pop_next.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-klog/src/crash.rs:209:22 in function crash::CrashRecorder::pop_next
+
+Check 122: crash::CrashRecorder::pop_next.array_bounds.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-klog/src/crash.rs:209:22 in function crash::CrashRecorder::pop_next
+
+Check 123: crash::CrashRecorder::pop_next.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-klog/src/crash.rs:210:22 in function crash::CrashRecorder::pop_next
+
+Check 124: crash::CrashRecorder::pop_next.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-klog/src/crash.rs:210:22 in function crash::CrashRecorder::pop_next
+
+Check 125: crash::CrashRecorder::pop_next.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-klog/src/crash.rs:210:22 in function crash::CrashRecorder::pop_next
+
+Check 126: crash::CrashRecorder::pop_next.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-klog/src/crash.rs:210:22 in function crash::CrashRecorder::pop_next
+
+Check 127: crash::CrashRecorder::pop_next.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-klog/src/crash.rs:210:22 in function crash::CrashRecorder::pop_next
+
+Check 128: crash::CrashRecorder::pop_next.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-klog/src/crash.rs:210:22 in function crash::CrashRecorder::pop_next
+
+Check 129: crash::CrashRecorder::pop_next.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-klog/src/crash.rs:210:9 in function crash::CrashRecorder::pop_next
+
+Check 130: crash::CrashRecorder::pop_next.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-klog/src/crash.rs:210:9 in function crash::CrashRecorder::pop_next
+
+Check 131: crash::CrashRecorder::pop_next.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-klog/src/crash.rs:210:9 in function crash::CrashRecorder::pop_next
+
+Check 132: crash::CrashRecorder::pop_next.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-klog/src/crash.rs:210:9 in function crash::CrashRecorder::pop_next
+
+Check 133: crash::CrashRecorder::pop_next.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-klog/src/crash.rs:210:9 in function crash::CrashRecorder::pop_next
+
+Check 134: crash::CrashRecorder::pop_next.pointer_dereference.31
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-klog/src/crash.rs:210:9 in function crash::CrashRecorder::pop_next
+
+Check 135: pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+
+Check 136: pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+
+Check 137: pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+
+Check 138: pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+
+Check 139: pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+
+Check 140: pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+
+Check 141: crash::CrashRecorder::pop_next.pointer_dereference.32
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-klog/src/crash.rs:211:9 in function crash::CrashRecorder::pop_next
+
+Check 142: crash::CrashRecorder::pop_next.pointer_dereference.33
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-klog/src/crash.rs:211:9 in function crash::CrashRecorder::pop_next
+
+Check 143: crash::CrashRecorder::pop_next.pointer_dereference.34
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-klog/src/crash.rs:211:9 in function crash::CrashRecorder::pop_next
+
+Check 144: crash::CrashRecorder::pop_next.pointer_dereference.35
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-klog/src/crash.rs:211:9 in function crash::CrashRecorder::pop_next
+
+Check 145: crash::CrashRecorder::pop_next.pointer_dereference.36
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-klog/src/crash.rs:211:9 in function crash::CrashRecorder::pop_next
+
+Check 146: crash::CrashRecorder::pop_next.pointer_dereference.37
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-klog/src/crash.rs:211:9 in function crash::CrashRecorder::pop_next
+
+Check 147: core::panicking::assert_failed_inner.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:446:11 in function core::panicking::assert_failed_inner
+
+Check 148: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-klog/src/proofs/crash.rs:73:19 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 149: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 150: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 151: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 152: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 153: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 154: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 155: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 156: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 157: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 158: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 159: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 160: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 161: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 162: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 163: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 164: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 165: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 166: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 167: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 168: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 169: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 170: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 171: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 172: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 173: proofs::crash::proof_crash_store_bounded_and_fifo.array_bounds.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-klog/src/proofs/crash.rs:79:21 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 174: proofs::crash::proof_crash_store_bounded_and_fifo.array_bounds.2
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-klog/src/proofs/crash.rs:80:21 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 175: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-klog/src/proofs/crash.rs:103:19 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 176: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 177: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 178: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 179: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 180: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.31
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 181: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.32
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 182: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.33
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 183: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.34
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 184: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.35
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 185: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.36
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 186: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.37
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 187: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.38
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 188: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.39
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 189: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.40
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 190: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.41
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 191: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.42
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 192: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.43
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 193: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.44
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 194: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.45
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 195: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.46
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 196: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.47
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 197: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.48
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 198: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.49
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 199: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.50
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 200: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.51
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 201: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.52
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 202: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.53
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 203: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.54
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 204: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.55
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 205: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.56
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 206: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.57
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 207: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.58
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 208: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.59
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 209: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.60
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 210: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.61
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 211: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.62
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 212: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.63
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 213: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.64
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 214: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.65
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 215: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.66
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 216: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.67
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 217: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.68
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 218: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.69
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 219: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.70
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 220: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.71
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 221: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.72
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 222: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.73
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 223: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.74
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 224: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.75
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 225: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.76
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 226: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.77
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 227: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.78
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 228: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.79
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 229: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.80
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 230: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.81
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 231: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.82
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 232: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.83
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 233: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.84
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 234: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.85
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 235: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.86
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 236: proofs::crash::proof_crash_store_bounded_and_fifo.pointer_dereference.87
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:52:85 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+Check 237: <crash::PanicReason as core::cmp::PartialEq>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-klog/src/crash.rs:41:30 in function <crash::PanicReason as core::cmp::PartialEq>::eq
+
+Check 238: <crash::PanicReason as core::cmp::PartialEq>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-klog/src/crash.rs:41:30 in function <crash::PanicReason as core::cmp::PartialEq>::eq
+
+Check 239: <crash::PanicReason as core::cmp::PartialEq>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-klog/src/crash.rs:41:30 in function <crash::PanicReason as core::cmp::PartialEq>::eq
+
+Check 240: <crash::PanicReason as core::cmp::PartialEq>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-klog/src/crash.rs:41:30 in function <crash::PanicReason as core::cmp::PartialEq>::eq
+
+Check 241: <crash::PanicReason as core::cmp::PartialEq>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-klog/src/crash.rs:41:30 in function <crash::PanicReason as core::cmp::PartialEq>::eq
+
+Check 242: <crash::PanicReason as core::cmp::PartialEq>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-klog/src/crash.rs:41:30 in function <crash::PanicReason as core::cmp::PartialEq>::eq
+
+Check 243: <crash::PanicReason as core::cmp::PartialEq>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-klog/src/crash.rs:41:30 in function <crash::PanicReason as core::cmp::PartialEq>::eq
+
+Check 244: <crash::PanicReason as core::cmp::PartialEq>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-klog/src/crash.rs:41:30 in function <crash::PanicReason as core::cmp::PartialEq>::eq
+
+Check 245: <crash::PanicReason as core::cmp::PartialEq>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-klog/src/crash.rs:41:30 in function <crash::PanicReason as core::cmp::PartialEq>::eq
+
+Check 246: <crash::PanicReason as core::cmp::PartialEq>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-klog/src/crash.rs:41:30 in function <crash::PanicReason as core::cmp::PartialEq>::eq
+
+Check 247: <crash::PanicReason as core::cmp::PartialEq>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-klog/src/crash.rs:41:30 in function <crash::PanicReason as core::cmp::PartialEq>::eq
+
+Check 248: <crash::PanicReason as core::cmp::PartialEq>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-klog/src/crash.rs:41:30 in function <crash::PanicReason as core::cmp::PartialEq>::eq
+
+Check 249: core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq
+
+Check 250: core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq
+
+Check 251: core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq
+
+Check 252: core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq
+
+Check 253: core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq
+
+Check 254: core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq
+
+Check 255: core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq
+
+Check 256: core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq
+
+Check 257: core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq
+
+Check 258: core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq
+
+Check 259: core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq
+
+Check 260: core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq
+
+Check 261: proofs::crash::proof_crash_store_bounded_and_fifo.unwind.1
+	 - Status: SUCCESS
+	 - Description: "unwinding assertion loop 1"
+	 - Location: source/kernel/civ-klog/src/proofs/crash.rs:130:5 in function proofs::crash::proof_crash_store_bounded_and_fifo
+
+
+SUMMARY:
+ ** 0 of 261 failed (1 unreachable)
+
+VERIFICATION:- SUCCESSFUL
+Verification Time: 97.06s
+
+Manual Harness Summary:
+Complete - 1 successfully verified harnesses, 0 failures, 1 total.

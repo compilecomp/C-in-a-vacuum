@@ -1,0 +1,402 @@
+Kani Rust Verifier 0.68.0 (cargo plugin)
+CBMC 6.11.0
+   Compiling civ-exn v0.1.0 (/home/z/agentwork/w2-3/source/kernel/civ-exn)
+warning: use of an unstable feature
+ --> <crate attribute>:1:12
+  |
+1 | #![feature(register_tool)]
+  |            ^^^^^^^^^^^^^
+  |
+  = note: requested on the command line with `--force-warn unstable-features`
+
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.18s
+Checking harness proofs::proof_page_fault_round_trip...
+CBMC 6.11.0 (cbmc-6.11.0)
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Reading GOTO program from file /home/z/agentwork/w2-3/target/kani/x86_64-unknown-linux-gnu/debug/build/civ-exn/52ce23757719a7da/out/civ_exn-52ce23757719a7da__RNvNtCslTSKxTqr7VC_7civ_exn6proofs27proof_page_fault_round_trip.out
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 16 object bits, 48 offset bits (user-specified)
+Starting Bounded Model Checking
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 125 column 5 function proofs::proof_page_fault_round_trip thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 122 column 5 function proofs::proof_page_fault_round_trip thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 121 column 5 function proofs::proof_page_fault_round_trip thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 120 column 5 function proofs::proof_page_fault_round_trip thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 119 column 5 function proofs::proof_page_fault_round_trip thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 118 column 5 function proofs::proof_page_fault_round_trip thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 114 column 5 function proofs::proof_page_fault_round_trip thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 113 column 5 function proofs::proof_page_fault_round_trip thread 0
+Runtime Symex: 0.0203265s
+size of program expression: 1350 steps
+slicing removed 679 assignments
+Generated 104 VCC(s), 11 remaining after simplification
+Runtime Postprocess Equation: 0.00026148s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.00216428s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 1.7584e-05s
+Solving with CaDiCaL 3.0.0
+2329 variables, 2760 clauses
+SAT checker: instance is UNSATISFIABLE
+Runtime Solver: 0.00145799s
+Runtime decision procedure: 0.0038106s
+
+RESULTS:
+Check 1: proofs::proof_page_fault_round_trip.assertion.1
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-exn/src/proofs.rs:125:5 in function proofs::proof_page_fault_round_trip
+
+Check 2: proofs::proof_page_fault_round_trip.assertion.2
+	 - Status: SUCCESS
+	 - Description: "assertion failed: info.instruction() == ((modeled & BIT_ID) != 0)"
+	 - Location: source/kernel/civ-exn/src/proofs.rs:122:5 in function proofs::proof_page_fault_round_trip
+
+Check 3: proofs::proof_page_fault_round_trip.assertion.3
+	 - Status: SUCCESS
+	 - Description: "assertion failed: info.reserved() == ((modeled & BIT_RSVD) != 0)"
+	 - Location: source/kernel/civ-exn/src/proofs.rs:121:5 in function proofs::proof_page_fault_round_trip
+
+Check 4: proofs::proof_page_fault_round_trip.assertion.4
+	 - Status: SUCCESS
+	 - Description: "assertion failed: info.user() == ((modeled & BIT_U) != 0)"
+	 - Location: source/kernel/civ-exn/src/proofs.rs:120:5 in function proofs::proof_page_fault_round_trip
+
+Check 5: proofs::proof_page_fault_round_trip.assertion.5
+	 - Status: SUCCESS
+	 - Description: "assertion failed: info.write() == ((modeled & BIT_W) != 0)"
+	 - Location: source/kernel/civ-exn/src/proofs.rs:119:5 in function proofs::proof_page_fault_round_trip
+
+Check 6: proofs::proof_page_fault_round_trip.assertion.6
+	 - Status: SUCCESS
+	 - Description: "assertion failed: info.protection() == ((modeled & BIT_P) != 0)"
+	 - Location: source/kernel/civ-exn/src/proofs.rs:118:5 in function proofs::proof_page_fault_round_trip
+
+Check 7: proofs::proof_page_fault_round_trip.assertion.7
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-exn/src/proofs.rs:114:5 in function proofs::proof_page_fault_round_trip
+
+Check 8: proofs::proof_page_fault_round_trip.assertion.8
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-exn/src/proofs.rs:113:5 in function proofs::proof_page_fault_round_trip
+
+Check 9: core::fmt::Arguments::<'_>::from_str.assertion.1
+	 - Status: UNREACHABLE
+	 - Description: "attempt to shift left with overflow"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/fmt/mod.rs:820:38 in function core::fmt::Arguments::<'_>::from_str
+
+Check 10: page_fault::PageFaultInfo::protection.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:97:9 in function page_fault::PageFaultInfo::protection
+
+Check 11: page_fault::PageFaultInfo::protection.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:97:9 in function page_fault::PageFaultInfo::protection
+
+Check 12: page_fault::PageFaultInfo::protection.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:97:9 in function page_fault::PageFaultInfo::protection
+
+Check 13: page_fault::PageFaultInfo::protection.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:97:9 in function page_fault::PageFaultInfo::protection
+
+Check 14: page_fault::PageFaultInfo::protection.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:97:9 in function page_fault::PageFaultInfo::protection
+
+Check 15: page_fault::PageFaultInfo::protection.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:97:9 in function page_fault::PageFaultInfo::protection
+
+Check 16: page_fault::PageFaultInfo::instruction.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:149:9 in function page_fault::PageFaultInfo::instruction
+
+Check 17: page_fault::PageFaultInfo::instruction.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:149:9 in function page_fault::PageFaultInfo::instruction
+
+Check 18: page_fault::PageFaultInfo::instruction.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:149:9 in function page_fault::PageFaultInfo::instruction
+
+Check 19: page_fault::PageFaultInfo::instruction.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:149:9 in function page_fault::PageFaultInfo::instruction
+
+Check 20: page_fault::PageFaultInfo::instruction.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:149:9 in function page_fault::PageFaultInfo::instruction
+
+Check 21: page_fault::PageFaultInfo::instruction.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:149:9 in function page_fault::PageFaultInfo::instruction
+
+Check 22: page_fault::PageFaultInfo::user.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:123:9 in function page_fault::PageFaultInfo::user
+
+Check 23: page_fault::PageFaultInfo::user.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:123:9 in function page_fault::PageFaultInfo::user
+
+Check 24: page_fault::PageFaultInfo::user.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:123:9 in function page_fault::PageFaultInfo::user
+
+Check 25: page_fault::PageFaultInfo::user.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:123:9 in function page_fault::PageFaultInfo::user
+
+Check 26: page_fault::PageFaultInfo::user.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:123:9 in function page_fault::PageFaultInfo::user
+
+Check 27: page_fault::PageFaultInfo::user.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:123:9 in function page_fault::PageFaultInfo::user
+
+Check 28: page_fault::PageFaultInfo::write.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:110:9 in function page_fault::PageFaultInfo::write
+
+Check 29: page_fault::PageFaultInfo::write.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:110:9 in function page_fault::PageFaultInfo::write
+
+Check 30: page_fault::PageFaultInfo::write.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:110:9 in function page_fault::PageFaultInfo::write
+
+Check 31: page_fault::PageFaultInfo::write.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:110:9 in function page_fault::PageFaultInfo::write
+
+Check 32: page_fault::PageFaultInfo::write.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:110:9 in function page_fault::PageFaultInfo::write
+
+Check 33: page_fault::PageFaultInfo::write.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:110:9 in function page_fault::PageFaultInfo::write
+
+Check 34: page_fault::PageFaultInfo::reserved.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:136:9 in function page_fault::PageFaultInfo::reserved
+
+Check 35: page_fault::PageFaultInfo::reserved.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:136:9 in function page_fault::PageFaultInfo::reserved
+
+Check 36: page_fault::PageFaultInfo::reserved.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:136:9 in function page_fault::PageFaultInfo::reserved
+
+Check 37: page_fault::PageFaultInfo::reserved.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:136:9 in function page_fault::PageFaultInfo::reserved
+
+Check 38: page_fault::PageFaultInfo::reserved.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:136:9 in function page_fault::PageFaultInfo::reserved
+
+Check 39: page_fault::PageFaultInfo::reserved.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:136:9 in function page_fault::PageFaultInfo::reserved
+
+Check 40: page_fault::PageFaultCodec::encode.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:215:12 in function page_fault::PageFaultCodec::encode
+
+Check 41: page_fault::PageFaultCodec::encode.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:215:12 in function page_fault::PageFaultCodec::encode
+
+Check 42: page_fault::PageFaultCodec::encode.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:215:12 in function page_fault::PageFaultCodec::encode
+
+Check 43: page_fault::PageFaultCodec::encode.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:215:12 in function page_fault::PageFaultCodec::encode
+
+Check 44: page_fault::PageFaultCodec::encode.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:215:12 in function page_fault::PageFaultCodec::encode
+
+Check 45: page_fault::PageFaultCodec::encode.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:215:12 in function page_fault::PageFaultCodec::encode
+
+Check 46: page_fault::PageFaultCodec::encode.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:218:12 in function page_fault::PageFaultCodec::encode
+
+Check 47: page_fault::PageFaultCodec::encode.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:218:12 in function page_fault::PageFaultCodec::encode
+
+Check 48: page_fault::PageFaultCodec::encode.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:218:12 in function page_fault::PageFaultCodec::encode
+
+Check 49: page_fault::PageFaultCodec::encode.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:218:12 in function page_fault::PageFaultCodec::encode
+
+Check 50: page_fault::PageFaultCodec::encode.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:218:12 in function page_fault::PageFaultCodec::encode
+
+Check 51: page_fault::PageFaultCodec::encode.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:218:12 in function page_fault::PageFaultCodec::encode
+
+Check 52: page_fault::PageFaultCodec::encode.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:221:12 in function page_fault::PageFaultCodec::encode
+
+Check 53: page_fault::PageFaultCodec::encode.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:221:12 in function page_fault::PageFaultCodec::encode
+
+Check 54: page_fault::PageFaultCodec::encode.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:221:12 in function page_fault::PageFaultCodec::encode
+
+Check 55: page_fault::PageFaultCodec::encode.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:221:12 in function page_fault::PageFaultCodec::encode
+
+Check 56: page_fault::PageFaultCodec::encode.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:221:12 in function page_fault::PageFaultCodec::encode
+
+Check 57: page_fault::PageFaultCodec::encode.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:221:12 in function page_fault::PageFaultCodec::encode
+
+Check 58: page_fault::PageFaultCodec::encode.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:224:12 in function page_fault::PageFaultCodec::encode
+
+Check 59: page_fault::PageFaultCodec::encode.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:224:12 in function page_fault::PageFaultCodec::encode
+
+Check 60: page_fault::PageFaultCodec::encode.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:224:12 in function page_fault::PageFaultCodec::encode
+
+Check 61: page_fault::PageFaultCodec::encode.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:224:12 in function page_fault::PageFaultCodec::encode
+
+Check 62: page_fault::PageFaultCodec::encode.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:224:12 in function page_fault::PageFaultCodec::encode
+
+Check 63: page_fault::PageFaultCodec::encode.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:224:12 in function page_fault::PageFaultCodec::encode
+
+Check 64: page_fault::PageFaultCodec::encode.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:227:12 in function page_fault::PageFaultCodec::encode
+
+Check 65: page_fault::PageFaultCodec::encode.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:227:12 in function page_fault::PageFaultCodec::encode
+
+Check 66: page_fault::PageFaultCodec::encode.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:227:12 in function page_fault::PageFaultCodec::encode
+
+Check 67: page_fault::PageFaultCodec::encode.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:227:12 in function page_fault::PageFaultCodec::encode
+
+Check 68: page_fault::PageFaultCodec::encode.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:227:12 in function page_fault::PageFaultCodec::encode
+
+Check 69: page_fault::PageFaultCodec::encode.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/page_fault.rs:227:12 in function page_fault::PageFaultCodec::encode
+
+
+SUMMARY:
+ ** 0 of 69 failed (1 unreachable)
+
+VERIFICATION:- SUCCESSFUL
+Verification Time: 0.05286141s
+
+Manual Harness Summary:
+Complete - 1 successfully verified harnesses, 0 failures, 1 total.

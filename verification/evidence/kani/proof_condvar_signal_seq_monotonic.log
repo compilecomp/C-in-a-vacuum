@@ -1,0 +1,2123 @@
+Kani Rust Verifier 0.68.0 (cargo plugin)
+CBMC 6.11.0
+   Compiling civ-sync v0.1.0 (/home/z/my-project/C-in-a-vacuum/source/kernel/civ-sync)
+warning: use of an unstable feature
+ --> <crate attribute>:1:12
+  |
+1 | #![feature(register_tool)]
+  |            ^^^^^^^^^^^^^
+  |
+  = note: requested on the command line with `--force-warn unstable-features`
+
+warning: Found the following unsupported constructs:
+             - caller_location (1)
+             - foreign function (1)
+         
+         Verification will fail if one or more of these constructs is reachable.
+         See https://model-checking.github.io/kani/rust-feature-support.html for more details.
+
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.54s
+Checking harness proofs::proof_condvar_signal_seq_monotonic...
+CBMC 6.11.0 (cbmc-6.11.0)
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Reading GOTO program from file /home/z/my-project/C-in-a-vacuum/target/kani/x86_64-unknown-linux-gnu/debug/build/civ-sync/62c3a2d07d371ba2/out/civ_sync-62c3a2d07d371ba2__RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_condvar_signal_seq_monotonic.out
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 16 object bits, 48 offset bits (user-specified)
+Starting Bounded Model Checking
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_condvar_signal_seq_monotonic.0 iteration 1 file source/kernel/civ-sync/src/proofs.rs line 341 column 5 function proofs::proof_condvar_signal_seq_monotonic thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 1 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 2 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 3 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 4 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 5 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 6 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 7 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 8 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 9 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Not unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 10 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<usize, usize> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_condvar_signal_seq_monotonic thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 352 column 21 function proofs::proof_condvar_signal_seq_monotonic thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_condvar_signal_seq_monotonic thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<usize, usize> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_condvar_signal_seq_monotonic thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_condvar_signal_seq_monotonic thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 373 column 21 function proofs::proof_condvar_signal_seq_monotonic thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/lib.rs line 0 column 0 function proofs::proof_condvar_signal_seq_monotonic thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_condvar_signal_seq_monotonic thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<usize, usize> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_condvar_signal_seq_monotonic thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 364 column 21 function proofs::proof_condvar_signal_seq_monotonic thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_condvar_signal_seq_monotonic.0 iteration 2 file source/kernel/civ-sync/src/proofs.rs line 341 column 5 function proofs::proof_condvar_signal_seq_monotonic thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 1 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 2 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 3 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 4 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 5 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 6 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 7 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 8 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 9 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Not unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 10 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<usize, usize> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_condvar_signal_seq_monotonic thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 352 column 21 function proofs::proof_condvar_signal_seq_monotonic thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_condvar_signal_seq_monotonic thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<usize, usize> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_condvar_signal_seq_monotonic thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_condvar_signal_seq_monotonic thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 373 column 21 function proofs::proof_condvar_signal_seq_monotonic thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/lib.rs line 0 column 0 function proofs::proof_condvar_signal_seq_monotonic thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_condvar_signal_seq_monotonic thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<usize, usize> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_condvar_signal_seq_monotonic thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 364 column 21 function proofs::proof_condvar_signal_seq_monotonic thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_condvar_signal_seq_monotonic.0 iteration 3 file source/kernel/civ-sync/src/proofs.rs line 341 column 5 function proofs::proof_condvar_signal_seq_monotonic thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 1 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 2 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 3 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 4 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 5 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 6 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 7 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 8 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 9 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Not unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 10 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<usize, usize> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_condvar_signal_seq_monotonic thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 352 column 21 function proofs::proof_condvar_signal_seq_monotonic thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_condvar_signal_seq_monotonic thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<usize, usize> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_condvar_signal_seq_monotonic thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_condvar_signal_seq_monotonic thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 373 column 21 function proofs::proof_condvar_signal_seq_monotonic thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/lib.rs line 0 column 0 function proofs::proof_condvar_signal_seq_monotonic thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_condvar_signal_seq_monotonic thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<usize, usize> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_condvar_signal_seq_monotonic thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 364 column 21 function proofs::proof_condvar_signal_seq_monotonic thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs34proof_condvar_signal_seq_monotonic.0 iteration 4 file source/kernel/civ-sync/src/proofs.rs line 341 column 5 function proofs::proof_condvar_signal_seq_monotonic thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 378 column 9 function proofs::proof_condvar_signal_seq_monotonic thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_condvar_signal_seq_monotonic thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<usize, usize> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_condvar_signal_seq_monotonic thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<usize, usize> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_condvar_signal_seq_monotonic thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_condvar_signal_seq_monotonic thread 0
+Runtime Symex: 1.20634s
+size of program expression: 25225 steps
+slicing removed 19176 assignments
+Generated 2752 VCC(s), 328 remaining after simplification
+Runtime Postprocess Equation: 0.0218642s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.0972239s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 9.073e-06s
+Solving with CaDiCaL 3.0.0
+81112 variables, 183705 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.00568264s
+Runtime decision procedure: 0.106192s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+81113 variables, 183706 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.00377596s
+Runtime decision procedure: 0.00474232s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+81114 variables, 183707 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.0278236s
+Runtime decision procedure: 0.0284648s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+81115 variables, 183708 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.0256311s
+Runtime decision procedure: 0.0266729s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+81116 variables, 183709 clauses
+SAT checker: instance is UNSATISFIABLE
+Runtime Solver: 0.0944336s
+Runtime decision procedure: 0.0951107s
+
+RESULTS:
+Check 1: wait_queue::WaitQueue::<'_>::contains_id.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:218:24 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 2: wait_queue::WaitQueue::<'_>::contains_id.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:218:24 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 3: wait_queue::WaitQueue::<'_>::contains_id.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:218:24 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 4: wait_queue::WaitQueue::<'_>::contains_id.assertion.3
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:219:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 5: wait_queue::WaitQueue::<'_>::contains_id.assertion.4
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:222:13 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 6: core::fmt::Arguments::<'_>::from_str.assertion.1
+	 - Status: UNREACHABLE
+	 - Description: "attempt to shift left with overflow"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/fmt/mod.rs:820:38 in function core::fmt::Arguments::<'_>::from_str
+
+Check 7: condvar::CondVar::<'_>::signal.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/condvar.rs:138:9 in function condvar::CondVar::<'_>::signal
+
+Check 8: <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq
+
+Check 9: wait_queue::WaitQueue::<'_>::push.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:20 in function wait_queue::WaitQueue::<'_>::push
+
+Check 10: wait_queue::WaitQueue::<'_>::push.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:20 in function wait_queue::WaitQueue::<'_>::push
+
+Check 11: wait_queue::WaitQueue::<'_>::push.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:20 in function wait_queue::WaitQueue::<'_>::push
+
+Check 12: wait_queue::WaitQueue::<'_>::push.assertion.3
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 13: wait_queue::WaitQueue::<'_>::push.assertion.4
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:118:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 14: proofs::proof_condvar_signal_seq_monotonic.assertion.1
+	 - Status: SUCCESS
+	 - Description: "assertion failed: matches!(class, SyncError::DuplicateWaiter | SyncError::QueueFull)"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:352:21 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 15: proofs::proof_condvar_signal_seq_monotonic.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:349:55 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 16: proofs::proof_condvar_signal_seq_monotonic.assertion.3
+	 - Status: SUCCESS
+	 - Description: "assertion failed: matches!(class, SyncError::SequenceOverflow)"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:373:21 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 17: proofs::proof_condvar_signal_seq_monotonic.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-sync/src/lib.rs:0:0 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 18: proofs::proof_condvar_signal_seq_monotonic.assertion.4
+	 - Status: SUCCESS
+	 - Description: "attempt to subtract with overflow"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:365:55 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 19: proofs::proof_condvar_signal_seq_monotonic.assertion.5
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:366:54 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 20: proofs::proof_condvar_signal_seq_monotonic.assertion.6
+	 - Status: SUCCESS
+	 - Description: "assertion failed: waiters_before > 0"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:364:21 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 21: proofs::proof_condvar_signal_seq_monotonic.assertion.7
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:370:54 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 22: proofs::proof_condvar_signal_seq_monotonic.assertion.8
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:379:9 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 23: proofs::proof_condvar_signal_seq_monotonic.assertion.9
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:378:9 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 24: core::panicking::assert_failed_inner.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-sync/src/lib.rs:0:0 in function core::panicking::assert_failed_inner
+
+Check 25: core::panicking::assert_failed_inner.assertion.1
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:447:23 in function core::panicking::assert_failed_inner
+
+Check 26: core::panicking::assert_failed_inner.assertion.2
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:452:17 in function core::panicking::assert_failed_inner
+
+Check 27: core::result::Result::<core::option::Option<u64>, error::SyncError>::err.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:742:15 in function core::result::Result::<core::option::Option<u64>, error::SyncError>::err
+
+Check 28: wait_queue::WaitQueue::<'_>::take_front.assertion.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 29: wait_queue::WaitQueue::<'_>::take_front.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:21 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 30: wait_queue::WaitQueue::<'_>::take_front.assertion.3
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:21 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 31: wait_queue::WaitQueue::<'_>::take_front.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 32: wait_queue::WaitQueue::<'_>::take_front.assertion.4
+	 - Status: SUCCESS
+	 - Description: "attempt to subtract with overflow"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:237:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 33: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:31 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 34: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:31 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 35: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:31 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 36: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:31 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 37: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:31 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 38: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:31 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 39: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 40: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 41: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 42: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 43: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 44: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 45: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 46: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 47: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 48: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 49: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 50: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 51: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 52: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 53: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 54: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 55: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 56: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 57: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:22 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 58: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:22 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 59: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:22 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 60: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:22 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 61: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:22 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 62: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:22 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 63: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.31
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:39 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 64: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.32
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:39 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 65: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.33
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:39 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 66: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.34
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:39 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 67: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.35
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:39 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 68: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.36
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:39 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 69: wait_queue::WaitQueue::<'_>::take_front.division-by-zero.1
+	 - Status: SUCCESS
+	 - Description: "division by zero"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 70: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.37
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 71: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.38
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 72: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.39
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 73: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.40
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 74: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.41
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 75: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.42
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 76: pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+
+Check 77: pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+
+Check 78: pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+
+Check 79: pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+
+Check 80: pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+
+Check 81: pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+
+Check 82: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.43
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:237:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 83: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.44
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:237:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 84: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.45
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:237:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 85: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.46
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:237:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 86: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.47
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:237:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 87: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.48
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:237:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 88: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:217:23 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 89: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:217:23 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 90: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:217:23 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 91: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:217:23 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 92: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:217:23 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 93: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:217:23 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 94: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:218:25 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 95: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:218:25 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 96: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:218:25 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 97: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:218:25 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 98: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:218:25 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 99: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:218:25 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 100: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:218:46 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 101: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:218:46 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 102: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:218:46 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 103: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:218:46 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 104: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:218:46 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 105: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:218:46 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 106: wait_queue::WaitQueue::<'_>::contains_id.division-by-zero.1
+	 - Status: SUCCESS
+	 - Description: "division by zero"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:218:24 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 107: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:219:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 108: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:219:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 109: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:219:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 110: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:219:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 111: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:219:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 112: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:219:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 113: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:219:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 114: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:219:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 115: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:219:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 116: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:219:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 117: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:219:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 118: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:219:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 119: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.31
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:219:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 120: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.32
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:219:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 121: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.33
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:219:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 122: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.34
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:219:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 123: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.35
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:219:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 124: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.36
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:219:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 125: wait_queue::WaitQueue::<'_>::len.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:179:9 in function wait_queue::WaitQueue::<'_>::len
+
+Check 126: wait_queue::WaitQueue::<'_>::len.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:179:9 in function wait_queue::WaitQueue::<'_>::len
+
+Check 127: wait_queue::WaitQueue::<'_>::len.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:179:9 in function wait_queue::WaitQueue::<'_>::len
+
+Check 128: wait_queue::WaitQueue::<'_>::len.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:179:9 in function wait_queue::WaitQueue::<'_>::len
+
+Check 129: wait_queue::WaitQueue::<'_>::len.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:179:9 in function wait_queue::WaitQueue::<'_>::len
+
+Check 130: wait_queue::WaitQueue::<'_>::len.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:179:9 in function wait_queue::WaitQueue::<'_>::len
+
+Check 131: wait_queue::WaitQueue::<'_>::push.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:113:12 in function wait_queue::WaitQueue::<'_>::push
+
+Check 132: wait_queue::WaitQueue::<'_>::push.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:113:12 in function wait_queue::WaitQueue::<'_>::push
+
+Check 133: wait_queue::WaitQueue::<'_>::push.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:113:12 in function wait_queue::WaitQueue::<'_>::push
+
+Check 134: wait_queue::WaitQueue::<'_>::push.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:113:12 in function wait_queue::WaitQueue::<'_>::push
+
+Check 135: wait_queue::WaitQueue::<'_>::push.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:113:12 in function wait_queue::WaitQueue::<'_>::push
+
+Check 136: wait_queue::WaitQueue::<'_>::push.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:113:12 in function wait_queue::WaitQueue::<'_>::push
+
+Check 137: wait_queue::WaitQueue::<'_>::push.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:113:26 in function wait_queue::WaitQueue::<'_>::push
+
+Check 138: wait_queue::WaitQueue::<'_>::push.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:113:26 in function wait_queue::WaitQueue::<'_>::push
+
+Check 139: wait_queue::WaitQueue::<'_>::push.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:113:26 in function wait_queue::WaitQueue::<'_>::push
+
+Check 140: wait_queue::WaitQueue::<'_>::push.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:113:26 in function wait_queue::WaitQueue::<'_>::push
+
+Check 141: wait_queue::WaitQueue::<'_>::push.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:113:26 in function wait_queue::WaitQueue::<'_>::push
+
+Check 142: wait_queue::WaitQueue::<'_>::push.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:113:26 in function wait_queue::WaitQueue::<'_>::push
+
+Check 143: wait_queue::WaitQueue::<'_>::push.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:21 in function wait_queue::WaitQueue::<'_>::push
+
+Check 144: wait_queue::WaitQueue::<'_>::push.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:21 in function wait_queue::WaitQueue::<'_>::push
+
+Check 145: wait_queue::WaitQueue::<'_>::push.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:21 in function wait_queue::WaitQueue::<'_>::push
+
+Check 146: wait_queue::WaitQueue::<'_>::push.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:21 in function wait_queue::WaitQueue::<'_>::push
+
+Check 147: wait_queue::WaitQueue::<'_>::push.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:21 in function wait_queue::WaitQueue::<'_>::push
+
+Check 148: wait_queue::WaitQueue::<'_>::push.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:21 in function wait_queue::WaitQueue::<'_>::push
+
+Check 149: wait_queue::WaitQueue::<'_>::push.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:33 in function wait_queue::WaitQueue::<'_>::push
+
+Check 150: wait_queue::WaitQueue::<'_>::push.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:33 in function wait_queue::WaitQueue::<'_>::push
+
+Check 151: wait_queue::WaitQueue::<'_>::push.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:33 in function wait_queue::WaitQueue::<'_>::push
+
+Check 152: wait_queue::WaitQueue::<'_>::push.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:33 in function wait_queue::WaitQueue::<'_>::push
+
+Check 153: wait_queue::WaitQueue::<'_>::push.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:33 in function wait_queue::WaitQueue::<'_>::push
+
+Check 154: wait_queue::WaitQueue::<'_>::push.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:33 in function wait_queue::WaitQueue::<'_>::push
+
+Check 155: wait_queue::WaitQueue::<'_>::push.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:47 in function wait_queue::WaitQueue::<'_>::push
+
+Check 156: wait_queue::WaitQueue::<'_>::push.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:47 in function wait_queue::WaitQueue::<'_>::push
+
+Check 157: wait_queue::WaitQueue::<'_>::push.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:47 in function wait_queue::WaitQueue::<'_>::push
+
+Check 158: wait_queue::WaitQueue::<'_>::push.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:47 in function wait_queue::WaitQueue::<'_>::push
+
+Check 159: wait_queue::WaitQueue::<'_>::push.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:47 in function wait_queue::WaitQueue::<'_>::push
+
+Check 160: wait_queue::WaitQueue::<'_>::push.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:47 in function wait_queue::WaitQueue::<'_>::push
+
+Check 161: wait_queue::WaitQueue::<'_>::push.division-by-zero.1
+	 - Status: SUCCESS
+	 - Description: "division by zero"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:20 in function wait_queue::WaitQueue::<'_>::push
+
+Check 162: wait_queue::WaitQueue::<'_>::push.pointer_dereference.31
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 163: wait_queue::WaitQueue::<'_>::push.pointer_dereference.32
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 164: wait_queue::WaitQueue::<'_>::push.pointer_dereference.33
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 165: wait_queue::WaitQueue::<'_>::push.pointer_dereference.34
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 166: wait_queue::WaitQueue::<'_>::push.pointer_dereference.35
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 167: wait_queue::WaitQueue::<'_>::push.pointer_dereference.36
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 168: wait_queue::WaitQueue::<'_>::push.pointer_dereference.37
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 169: wait_queue::WaitQueue::<'_>::push.pointer_dereference.38
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 170: wait_queue::WaitQueue::<'_>::push.pointer_dereference.39
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 171: wait_queue::WaitQueue::<'_>::push.pointer_dereference.40
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 172: wait_queue::WaitQueue::<'_>::push.pointer_dereference.41
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 173: wait_queue::WaitQueue::<'_>::push.pointer_dereference.42
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 174: wait_queue::WaitQueue::<'_>::push.pointer_dereference.43
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 175: wait_queue::WaitQueue::<'_>::push.pointer_dereference.44
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 176: wait_queue::WaitQueue::<'_>::push.pointer_dereference.45
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 177: wait_queue::WaitQueue::<'_>::push.pointer_dereference.46
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 178: wait_queue::WaitQueue::<'_>::push.pointer_dereference.47
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 179: wait_queue::WaitQueue::<'_>::push.pointer_dereference.48
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 180: pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+
+Check 181: pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+
+Check 182: pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+
+Check 183: pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+
+Check 184: pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+
+Check 185: pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+
+Check 186: wait_queue::WaitQueue::<'_>::push.pointer_dereference.49
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:118:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 187: wait_queue::WaitQueue::<'_>::push.pointer_dereference.50
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:118:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 188: wait_queue::WaitQueue::<'_>::push.pointer_dereference.51
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:118:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 189: wait_queue::WaitQueue::<'_>::push.pointer_dereference.52
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:118:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 190: wait_queue::WaitQueue::<'_>::push.pointer_dereference.53
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:118:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 191: wait_queue::WaitQueue::<'_>::push.pointer_dereference.54
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:118:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 192: wait_queue::WaitQueue::<'_>::push.pointer_dereference.55
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:119:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 193: wait_queue::WaitQueue::<'_>::pop_front.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:133:12 in function wait_queue::WaitQueue::<'_>::pop_front
+
+Check 194: wait_queue::WaitQueue::<'_>::pop_front.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:133:12 in function wait_queue::WaitQueue::<'_>::pop_front
+
+Check 195: wait_queue::WaitQueue::<'_>::pop_front.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:133:12 in function wait_queue::WaitQueue::<'_>::pop_front
+
+Check 196: wait_queue::WaitQueue::<'_>::pop_front.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:133:12 in function wait_queue::WaitQueue::<'_>::pop_front
+
+Check 197: wait_queue::WaitQueue::<'_>::pop_front.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:133:12 in function wait_queue::WaitQueue::<'_>::pop_front
+
+Check 198: wait_queue::WaitQueue::<'_>::pop_front.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:133:12 in function wait_queue::WaitQueue::<'_>::pop_front
+
+Check 199: condvar::CondVar::<'_>::signal_seq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/condvar.rs:180:9 in function condvar::CondVar::<'_>::signal_seq
+
+Check 200: condvar::CondVar::<'_>::signal_seq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/condvar.rs:180:9 in function condvar::CondVar::<'_>::signal_seq
+
+Check 201: condvar::CondVar::<'_>::signal_seq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/condvar.rs:180:9 in function condvar::CondVar::<'_>::signal_seq
+
+Check 202: condvar::CondVar::<'_>::signal_seq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/condvar.rs:180:9 in function condvar::CondVar::<'_>::signal_seq
+
+Check 203: condvar::CondVar::<'_>::signal_seq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/condvar.rs:180:9 in function condvar::CondVar::<'_>::signal_seq
+
+Check 204: condvar::CondVar::<'_>::signal_seq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/condvar.rs:180:9 in function condvar::CondVar::<'_>::signal_seq
+
+Check 205: condvar::CondVar::<'_>::signal.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/condvar.rs:134:12 in function condvar::CondVar::<'_>::signal
+
+Check 206: condvar::CondVar::<'_>::signal.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/condvar.rs:134:12 in function condvar::CondVar::<'_>::signal
+
+Check 207: condvar::CondVar::<'_>::signal.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/condvar.rs:134:12 in function condvar::CondVar::<'_>::signal
+
+Check 208: condvar::CondVar::<'_>::signal.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/condvar.rs:134:12 in function condvar::CondVar::<'_>::signal
+
+Check 209: condvar::CondVar::<'_>::signal.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/condvar.rs:134:12 in function condvar::CondVar::<'_>::signal
+
+Check 210: condvar::CondVar::<'_>::signal.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/condvar.rs:134:12 in function condvar::CondVar::<'_>::signal
+
+Check 211: condvar::CondVar::<'_>::signal.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/condvar.rs:135:20 in function condvar::CondVar::<'_>::signal
+
+Check 212: pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+
+Check 213: pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+
+Check 214: pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+
+Check 215: pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+
+Check 216: pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+
+Check 217: pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+
+Check 218: condvar::CondVar::<'_>::signal.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/condvar.rs:138:9 in function condvar::CondVar::<'_>::signal
+
+Check 219: condvar::CondVar::<'_>::signal.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/condvar.rs:138:9 in function condvar::CondVar::<'_>::signal
+
+Check 220: condvar::CondVar::<'_>::signal.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/condvar.rs:138:9 in function condvar::CondVar::<'_>::signal
+
+Check 221: condvar::CondVar::<'_>::signal.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/condvar.rs:138:9 in function condvar::CondVar::<'_>::signal
+
+Check 222: condvar::CondVar::<'_>::signal.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/condvar.rs:138:9 in function condvar::CondVar::<'_>::signal
+
+Check 223: condvar::CondVar::<'_>::signal.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/condvar.rs:138:9 in function condvar::CondVar::<'_>::signal
+
+Check 224: core::result::Result::<core::option::Option<u64>, error::SyncError>::err.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:742:15 in function core::result::Result::<core::option::Option<u64>, error::SyncError>::err
+
+Check 225: core::result::Result::<core::option::Option<u64>, error::SyncError>::err.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:743:22 in function core::result::Result::<core::option::Option<u64>, error::SyncError>::err
+
+Check 226: core::result::Result::<core::option::Option<u64>, error::SyncError>::err.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:746:5 in function core::result::Result::<core::option::Option<u64>, error::SyncError>::err
+
+Check 227: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:347:19 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 228: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 229: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 230: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 231: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 232: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 233: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 234: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 235: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 236: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 237: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 238: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 239: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 240: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:52:85 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 241: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 242: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 243: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 244: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 245: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 246: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 247: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 248: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 249: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 250: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 251: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 252: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 253: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 254: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 255: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 256: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 257: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.31
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 258: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.32
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 259: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.33
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 260: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.34
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 261: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.35
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 262: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.36
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 263: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.37
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 264: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.38
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 265: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.39
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:52:85 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 266: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.40
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:52:85 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 267: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.41
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:362:19 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 268: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.42
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 269: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.43
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 270: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.44
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 271: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.45
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 272: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.46
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 273: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.47
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 274: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.48
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 275: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.49
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 276: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.50
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 277: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.51
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 278: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.52
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 279: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.53
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 280: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.54
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:52:85 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 281: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.55
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 282: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.56
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 283: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.57
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 284: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.58
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 285: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.59
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 286: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.60
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 287: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.61
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 288: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.62
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 289: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.63
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 290: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.64
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 291: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.65
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 292: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.66
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 293: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.67
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 294: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.68
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 295: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.69
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 296: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.70
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 297: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.71
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 298: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.72
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 299: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.73
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 300: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.74
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 301: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.75
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 302: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.76
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 303: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.77
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 304: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.78
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 305: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.79
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:52:85 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 306: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.80
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:52:85 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 307: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.81
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 308: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.82
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 309: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.83
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 310: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.84
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 311: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.85
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 312: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.86
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 313: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.87
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 314: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.88
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 315: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.89
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 316: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.90
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 317: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.91
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 318: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.92
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 319: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.93
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 320: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.94
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 321: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.95
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 322: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.96
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 323: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.97
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 324: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.98
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 325: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.99
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 326: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.100
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 327: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.101
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 328: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.102
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 329: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.103
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 330: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.104
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 331: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.105
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:52:85 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 332: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.106
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:52:85 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 333: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.107
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 334: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.108
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 335: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.109
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 336: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.110
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 337: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.111
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 338: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.112
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 339: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.113
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 340: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.114
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 341: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.115
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 342: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.116
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 343: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.117
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 344: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.118
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 345: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.119
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 346: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.120
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 347: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.121
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 348: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.122
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 349: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.123
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 350: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.124
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 351: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.125
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 352: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.126
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 353: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.127
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 354: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.128
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 355: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.129
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 356: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.130
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 357: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.131
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:52:85 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 358: proofs::proof_condvar_signal_seq_monotonic.pointer_dereference.132
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:52:85 in function proofs::proof_condvar_signal_seq_monotonic
+
+Check 359: core::panicking::assert_failed_inner.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:446:11 in function core::panicking::assert_failed_inner
+
+Check 360: <error::SyncError as core::cmp::PartialEq>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/error.rs:30:30 in function <error::SyncError as core::cmp::PartialEq>::eq
+
+Check 361: <error::SyncError as core::cmp::PartialEq>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/error.rs:30:30 in function <error::SyncError as core::cmp::PartialEq>::eq
+
+Check 362: <error::SyncError as core::cmp::PartialEq>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/error.rs:30:30 in function <error::SyncError as core::cmp::PartialEq>::eq
+
+Check 363: <error::SyncError as core::cmp::PartialEq>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/error.rs:30:30 in function <error::SyncError as core::cmp::PartialEq>::eq
+
+Check 364: <error::SyncError as core::cmp::PartialEq>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/error.rs:30:30 in function <error::SyncError as core::cmp::PartialEq>::eq
+
+Check 365: <error::SyncError as core::cmp::PartialEq>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/error.rs:30:30 in function <error::SyncError as core::cmp::PartialEq>::eq
+
+Check 366: <error::SyncError as core::cmp::PartialEq>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/error.rs:30:30 in function <error::SyncError as core::cmp::PartialEq>::eq
+
+Check 367: <error::SyncError as core::cmp::PartialEq>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/error.rs:30:30 in function <error::SyncError as core::cmp::PartialEq>::eq
+
+Check 368: <error::SyncError as core::cmp::PartialEq>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/error.rs:30:30 in function <error::SyncError as core::cmp::PartialEq>::eq
+
+Check 369: <error::SyncError as core::cmp::PartialEq>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/error.rs:30:30 in function <error::SyncError as core::cmp::PartialEq>::eq
+
+Check 370: <error::SyncError as core::cmp::PartialEq>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/error.rs:30:30 in function <error::SyncError as core::cmp::PartialEq>::eq
+
+Check 371: <error::SyncError as core::cmp::PartialEq>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/error.rs:30:30 in function <error::SyncError as core::cmp::PartialEq>::eq
+
+Check 372: <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq
+
+Check 373: <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq
+
+Check 374: <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq
+
+Check 375: <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq
+
+Check 376: <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq
+
+Check 377: <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq
+
+Check 378: <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq
+
+Check 379: <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq
+
+Check 380: <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq
+
+Check 381: <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq
+
+Check 382: <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq
+
+Check 383: <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq
+
+Check 384: <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq
+
+Check 385: <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq
+
+Check 386: <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq
+
+Check 387: <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq
+
+Check 388: <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq
+
+Check 389: <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<error::SyncError> as core::cmp::PartialEq>::eq
+
+Check 390: wait_queue::WaitQueue::<'_>::contains_id.unwind.0
+	 - Status: SUCCESS
+	 - Description: "unwinding assertion loop 0"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:217:9 in function wait_queue::WaitQueue::<'_>::contains_id
+
+
+SUMMARY:
+ ** 0 of 390 failed (1 unreachable)
+
+VERIFICATION:- SUCCESSFUL
+Verification Time: 2.153275s
+
+Manual Harness Summary:
+Complete - 1 successfully verified harnesses, 0 failures, 1 total.

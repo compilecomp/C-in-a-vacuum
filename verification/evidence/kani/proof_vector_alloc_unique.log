@@ -1,0 +1,2160 @@
+Kani Rust Verifier 0.68.0 (cargo plugin)
+CBMC 6.11.0
+   Compiling civ-intr v0.1.0 (/home/z/agentwork/w2-2/source/kernel/civ-intr)
+warning: unused variable: `allocator`
+   --> source/kernel/civ-intr/src/proofs.rs:243:5
+    |
+243 |     allocator: &VectorAllocator,
+    |     ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_allocator`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: use of an unstable feature
+ --> <crate attribute>:1:12
+  |
+1 | #![feature(register_tool)]
+  |            ^^^^^^^^^^^^^
+  |
+  = note: requested on the command line with `--force-warn unstable-features`
+
+warning: Found the following unsupported constructs:
+             - caller_location (1)
+             - foreign function (1)
+         
+         Verification will fail if one or more of these constructs is reachable.
+         See https://model-checking.github.io/kani/rust-feature-support.html for more details.
+
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.86s
+Checking harness proofs::proof_vector_alloc_unique...
+CBMC 6.11.0 (cbmc-6.11.0)
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Reading GOTO program from file /home/z/agentwork/w2-2/target/kani/x86_64-unknown-linux-gnu/debug/build/civ-intr/74772a5e02c0089c/out/civ_intr-74772a5e02c0089c__RNvNtCskqQ2ObhYJwL_8civ_intr6proofs25proof_vector_alloc_unique.out
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 16 object bits, 48 offset bits (user-specified)
+Starting Bounded Model Checking
+Unwinding loop _RNvMNtCskqQ2ObhYJwL_8civ_intr6vectorNtB2_15VectorAllocator3new.0 iteration 1 file source/kernel/civ-intr/src/vector.rs line 232 column 9 function vector::VectorAllocator::<'_>::new thread 0
+Unwinding loop _RNvMNtCskqQ2ObhYJwL_8civ_intr6vectorNtB2_15VectorAllocator3new.0 iteration 2 file source/kernel/civ-intr/src/vector.rs line 232 column 9 function vector::VectorAllocator::<'_>::new thread 0
+Unwinding loop _RNvMNtCskqQ2ObhYJwL_8civ_intr6vectorNtB2_15VectorAllocator3new.0 iteration 3 file source/kernel/civ-intr/src/vector.rs line 232 column 9 function vector::VectorAllocator::<'_>::new thread 0
+Unwinding loop _RNvMNtCskqQ2ObhYJwL_8civ_intr6vectorNtB2_15VectorAllocator3new.0 iteration 4 file source/kernel/civ-intr/src/vector.rs line 232 column 9 function vector::VectorAllocator::<'_>::new thread 0
+Unwinding loop _RNvMNtCskqQ2ObhYJwL_8civ_intr6vectorNtB2_15VectorAllocator15allocated_count.0 iteration 1 file source/kernel/civ-intr/src/vector.rs line 216 column 9 function vector::VectorAllocator::<'_>::allocated_count thread 0
+Unwinding loop _RNvMNtCskqQ2ObhYJwL_8civ_intr6vectorNtB2_15VectorAllocator15allocated_count.0 iteration 2 file source/kernel/civ-intr/src/vector.rs line 216 column 9 function vector::VectorAllocator::<'_>::allocated_count thread 0
+Unwinding loop _RNvMNtCskqQ2ObhYJwL_8civ_intr6vectorNtB2_15VectorAllocator15allocated_count.0 iteration 3 file source/kernel/civ-intr/src/vector.rs line 216 column 9 function vector::VectorAllocator::<'_>::allocated_count thread 0
+Unwinding loop _RNvMNtCskqQ2ObhYJwL_8civ_intr6vectorNtB2_15VectorAllocator15allocated_count.0 iteration 4 file source/kernel/civ-intr/src/vector.rs line 216 column 9 function vector::VectorAllocator::<'_>::allocated_count thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 212 column 11 function proofs::shadow_free_round thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 230 column 23 function proofs::shadow_free_round thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 227 column 13 function proofs::shadow_free_round thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 225 column 43 function proofs::shadow_free_round thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 214 column 13 function proofs::shadow_free_round thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 218 column 13 function proofs::shadow_free_round thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 249 column 11 function proofs::shadow_claim_round thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 267 column 23 function proofs::shadow_claim_round thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 264 column 13 function proofs::shadow_claim_round thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 265 column 13 function proofs::shadow_claim_round thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 262 column 43 function proofs::shadow_claim_round thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 251 column 13 function proofs::shadow_claim_round thread 0
+Unwinding loop _RNvMNtCskqQ2ObhYJwL_8civ_intr6vectorNtB2_15VectorAllocator15allocated_count.0 iteration 1 file source/kernel/civ-intr/src/vector.rs line 216 column 9 function vector::VectorAllocator::<'_>::allocated_count thread 0
+Unwinding loop _RNvMNtCskqQ2ObhYJwL_8civ_intr6vectorNtB2_15VectorAllocator15allocated_count.0 iteration 2 file source/kernel/civ-intr/src/vector.rs line 216 column 9 function vector::VectorAllocator::<'_>::allocated_count thread 0
+Unwinding loop _RNvMNtCskqQ2ObhYJwL_8civ_intr6vectorNtB2_15VectorAllocator15allocated_count.0 iteration 3 file source/kernel/civ-intr/src/vector.rs line 216 column 9 function vector::VectorAllocator::<'_>::allocated_count thread 0
+Unwinding loop _RNvMNtCskqQ2ObhYJwL_8civ_intr6vectorNtB2_15VectorAllocator15allocated_count.0 iteration 4 file source/kernel/civ-intr/src/vector.rs line 216 column 9 function vector::VectorAllocator::<'_>::allocated_count thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs25proof_vector_alloc_unique.0 iteration 1 file source/kernel/civ-intr/src/proofs.rs line 162 column 5 function proofs::proof_vector_alloc_unique thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 212 column 11 function proofs::shadow_free_round thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 230 column 23 function proofs::shadow_free_round thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 227 column 13 function proofs::shadow_free_round thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs15shadow_contains.0 iteration 1 file source/kernel/civ-intr/src/proofs.rs line 56 column 5 function proofs::shadow_contains thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs15shadow_contains.0 iteration 2 file source/kernel/civ-intr/src/proofs.rs line 56 column 5 function proofs::shadow_contains thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs15shadow_contains.0 iteration 3 file source/kernel/civ-intr/src/proofs.rs line 56 column 5 function proofs::shadow_contains thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 228 column 13 function proofs::shadow_free_round thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 225 column 43 function proofs::shadow_free_round thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 214 column 13 function proofs::shadow_free_round thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs15shadow_contains.0 iteration 1 file source/kernel/civ-intr/src/proofs.rs line 56 column 5 function proofs::shadow_contains thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs15shadow_contains.0 iteration 2 file source/kernel/civ-intr/src/proofs.rs line 56 column 5 function proofs::shadow_contains thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs15shadow_contains.0 iteration 3 file source/kernel/civ-intr/src/proofs.rs line 56 column 5 function proofs::shadow_contains thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs12shadow_erase.0 iteration 1 file source/kernel/civ-intr/src/proofs.rs line 75 column 5 function proofs::shadow_erase thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs12shadow_erase.0 iteration 2 file source/kernel/civ-intr/src/proofs.rs line 75 column 5 function proofs::shadow_erase thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs12shadow_erase.0 iteration 3 file source/kernel/civ-intr/src/proofs.rs line 75 column 5 function proofs::shadow_erase thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 218 column 13 function proofs::shadow_free_round thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 249 column 11 function proofs::shadow_claim_round thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 267 column 23 function proofs::shadow_claim_round thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 264 column 13 function proofs::shadow_claim_round thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs15shadow_contains.0 iteration 1 file source/kernel/civ-intr/src/proofs.rs line 56 column 5 function proofs::shadow_contains thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs15shadow_contains.0 iteration 2 file source/kernel/civ-intr/src/proofs.rs line 56 column 5 function proofs::shadow_contains thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs15shadow_contains.0 iteration 3 file source/kernel/civ-intr/src/proofs.rs line 56 column 5 function proofs::shadow_contains thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 265 column 13 function proofs::shadow_claim_round thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 262 column 43 function proofs::shadow_claim_round thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 251 column 13 function proofs::shadow_claim_round thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs15shadow_contains.0 iteration 1 file source/kernel/civ-intr/src/proofs.rs line 56 column 5 function proofs::shadow_contains thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs15shadow_contains.0 iteration 2 file source/kernel/civ-intr/src/proofs.rs line 56 column 5 function proofs::shadow_contains thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs15shadow_contains.0 iteration 3 file source/kernel/civ-intr/src/proofs.rs line 56 column 5 function proofs::shadow_contains thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 255 column 13 function proofs::shadow_claim_round thread 0
+Unwinding loop _RNvMNtCskqQ2ObhYJwL_8civ_intr6vectorNtB2_15VectorAllocator8allocate.0 iteration 1 file source/kernel/civ-intr/src/vector.rs line 124 column 9 function vector::VectorAllocator::<'_>::allocate thread 0
+Unwinding loop _RNvMNtCskqQ2ObhYJwL_8civ_intr6vectorNtB2_15VectorAllocator8allocate.0 iteration 2 file source/kernel/civ-intr/src/vector.rs line 124 column 9 function vector::VectorAllocator::<'_>::allocate thread 0
+Unwinding loop _RNvMNtCskqQ2ObhYJwL_8civ_intr6vectorNtB2_15VectorAllocator8allocate.0 iteration 3 file source/kernel/civ-intr/src/vector.rs line 124 column 9 function vector::VectorAllocator::<'_>::allocate thread 0
+Unwinding loop _RNvMNtCskqQ2ObhYJwL_8civ_intr6vectorNtB2_15VectorAllocator8allocate.0 iteration 4 file source/kernel/civ-intr/src/vector.rs line 124 column 9 function vector::VectorAllocator::<'_>::allocate thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 172 column 19 function proofs::proof_vector_alloc_unique thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 174 column 21 function proofs::proof_vector_alloc_unique thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs15shadow_contains.0 iteration 1 file source/kernel/civ-intr/src/proofs.rs line 56 column 5 function proofs::shadow_contains thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs15shadow_contains.0 iteration 2 file source/kernel/civ-intr/src/proofs.rs line 56 column 5 function proofs::shadow_contains thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs15shadow_contains.0 iteration 3 file source/kernel/civ-intr/src/proofs.rs line 56 column 5 function proofs::shadow_contains thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 178 column 21 function proofs::proof_vector_alloc_unique thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 182 column 21 function proofs::proof_vector_alloc_unique thread 0
+Unwinding loop _RNvMNtCskqQ2ObhYJwL_8civ_intr6vectorNtB2_15VectorAllocator15allocated_count.0 iteration 1 file source/kernel/civ-intr/src/vector.rs line 216 column 9 function vector::VectorAllocator::<'_>::allocated_count thread 0
+Unwinding loop _RNvMNtCskqQ2ObhYJwL_8civ_intr6vectorNtB2_15VectorAllocator15allocated_count.0 iteration 2 file source/kernel/civ-intr/src/vector.rs line 216 column 9 function vector::VectorAllocator::<'_>::allocated_count thread 0
+Unwinding loop _RNvMNtCskqQ2ObhYJwL_8civ_intr6vectorNtB2_15VectorAllocator15allocated_count.0 iteration 3 file source/kernel/civ-intr/src/vector.rs line 216 column 9 function vector::VectorAllocator::<'_>::allocated_count thread 0
+Unwinding loop _RNvMNtCskqQ2ObhYJwL_8civ_intr6vectorNtB2_15VectorAllocator15allocated_count.0 iteration 4 file source/kernel/civ-intr/src/vector.rs line 216 column 9 function vector::VectorAllocator::<'_>::allocated_count thread 0
+Unwinding loop _RNvMNtCskqQ2ObhYJwL_8civ_intr6vectorNtB2_15VectorAllocator15allocated_count.0 iteration 1 file source/kernel/civ-intr/src/vector.rs line 216 column 9 function vector::VectorAllocator::<'_>::allocated_count thread 0
+Unwinding loop _RNvMNtCskqQ2ObhYJwL_8civ_intr6vectorNtB2_15VectorAllocator15allocated_count.0 iteration 2 file source/kernel/civ-intr/src/vector.rs line 216 column 9 function vector::VectorAllocator::<'_>::allocated_count thread 0
+Unwinding loop _RNvMNtCskqQ2ObhYJwL_8civ_intr6vectorNtB2_15VectorAllocator15allocated_count.0 iteration 3 file source/kernel/civ-intr/src/vector.rs line 216 column 9 function vector::VectorAllocator::<'_>::allocated_count thread 0
+Unwinding loop _RNvMNtCskqQ2ObhYJwL_8civ_intr6vectorNtB2_15VectorAllocator15allocated_count.0 iteration 4 file source/kernel/civ-intr/src/vector.rs line 216 column 9 function vector::VectorAllocator::<'_>::allocated_count thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs25proof_vector_alloc_unique.0 iteration 2 file source/kernel/civ-intr/src/proofs.rs line 162 column 5 function proofs::proof_vector_alloc_unique thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 212 column 11 function proofs::shadow_free_round thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 230 column 23 function proofs::shadow_free_round thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 227 column 13 function proofs::shadow_free_round thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs15shadow_contains.0 iteration 1 file source/kernel/civ-intr/src/proofs.rs line 56 column 5 function proofs::shadow_contains thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs15shadow_contains.0 iteration 2 file source/kernel/civ-intr/src/proofs.rs line 56 column 5 function proofs::shadow_contains thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs15shadow_contains.0 iteration 3 file source/kernel/civ-intr/src/proofs.rs line 56 column 5 function proofs::shadow_contains thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 228 column 13 function proofs::shadow_free_round thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 225 column 43 function proofs::shadow_free_round thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 214 column 13 function proofs::shadow_free_round thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs15shadow_contains.0 iteration 1 file source/kernel/civ-intr/src/proofs.rs line 56 column 5 function proofs::shadow_contains thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs15shadow_contains.0 iteration 2 file source/kernel/civ-intr/src/proofs.rs line 56 column 5 function proofs::shadow_contains thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs15shadow_contains.0 iteration 3 file source/kernel/civ-intr/src/proofs.rs line 56 column 5 function proofs::shadow_contains thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs12shadow_erase.0 iteration 1 file source/kernel/civ-intr/src/proofs.rs line 75 column 5 function proofs::shadow_erase thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs12shadow_erase.0 iteration 2 file source/kernel/civ-intr/src/proofs.rs line 75 column 5 function proofs::shadow_erase thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs12shadow_erase.0 iteration 3 file source/kernel/civ-intr/src/proofs.rs line 75 column 5 function proofs::shadow_erase thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 218 column 13 function proofs::shadow_free_round thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 249 column 11 function proofs::shadow_claim_round thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 267 column 23 function proofs::shadow_claim_round thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 264 column 13 function proofs::shadow_claim_round thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs15shadow_contains.0 iteration 1 file source/kernel/civ-intr/src/proofs.rs line 56 column 5 function proofs::shadow_contains thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs15shadow_contains.0 iteration 2 file source/kernel/civ-intr/src/proofs.rs line 56 column 5 function proofs::shadow_contains thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs15shadow_contains.0 iteration 3 file source/kernel/civ-intr/src/proofs.rs line 56 column 5 function proofs::shadow_contains thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 265 column 13 function proofs::shadow_claim_round thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 262 column 43 function proofs::shadow_claim_round thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 251 column 13 function proofs::shadow_claim_round thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs15shadow_contains.0 iteration 1 file source/kernel/civ-intr/src/proofs.rs line 56 column 5 function proofs::shadow_contains thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs15shadow_contains.0 iteration 2 file source/kernel/civ-intr/src/proofs.rs line 56 column 5 function proofs::shadow_contains thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs15shadow_contains.0 iteration 3 file source/kernel/civ-intr/src/proofs.rs line 56 column 5 function proofs::shadow_contains thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 255 column 13 function proofs::shadow_claim_round thread 0
+Unwinding loop _RNvMNtCskqQ2ObhYJwL_8civ_intr6vectorNtB2_15VectorAllocator8allocate.0 iteration 1 file source/kernel/civ-intr/src/vector.rs line 124 column 9 function vector::VectorAllocator::<'_>::allocate thread 0
+Unwinding loop _RNvMNtCskqQ2ObhYJwL_8civ_intr6vectorNtB2_15VectorAllocator8allocate.0 iteration 2 file source/kernel/civ-intr/src/vector.rs line 124 column 9 function vector::VectorAllocator::<'_>::allocate thread 0
+Unwinding loop _RNvMNtCskqQ2ObhYJwL_8civ_intr6vectorNtB2_15VectorAllocator8allocate.0 iteration 3 file source/kernel/civ-intr/src/vector.rs line 124 column 9 function vector::VectorAllocator::<'_>::allocate thread 0
+Unwinding loop _RNvMNtCskqQ2ObhYJwL_8civ_intr6vectorNtB2_15VectorAllocator8allocate.0 iteration 4 file source/kernel/civ-intr/src/vector.rs line 124 column 9 function vector::VectorAllocator::<'_>::allocate thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 172 column 19 function proofs::proof_vector_alloc_unique thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 174 column 21 function proofs::proof_vector_alloc_unique thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs15shadow_contains.0 iteration 1 file source/kernel/civ-intr/src/proofs.rs line 56 column 5 function proofs::shadow_contains thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs15shadow_contains.0 iteration 2 file source/kernel/civ-intr/src/proofs.rs line 56 column 5 function proofs::shadow_contains thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs15shadow_contains.0 iteration 3 file source/kernel/civ-intr/src/proofs.rs line 56 column 5 function proofs::shadow_contains thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 178 column 21 function proofs::proof_vector_alloc_unique thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 182 column 21 function proofs::proof_vector_alloc_unique thread 0
+Unwinding loop _RNvMNtCskqQ2ObhYJwL_8civ_intr6vectorNtB2_15VectorAllocator15allocated_count.0 iteration 1 file source/kernel/civ-intr/src/vector.rs line 216 column 9 function vector::VectorAllocator::<'_>::allocated_count thread 0
+Unwinding loop _RNvMNtCskqQ2ObhYJwL_8civ_intr6vectorNtB2_15VectorAllocator15allocated_count.0 iteration 2 file source/kernel/civ-intr/src/vector.rs line 216 column 9 function vector::VectorAllocator::<'_>::allocated_count thread 0
+Unwinding loop _RNvMNtCskqQ2ObhYJwL_8civ_intr6vectorNtB2_15VectorAllocator15allocated_count.0 iteration 3 file source/kernel/civ-intr/src/vector.rs line 216 column 9 function vector::VectorAllocator::<'_>::allocated_count thread 0
+Unwinding loop _RNvMNtCskqQ2ObhYJwL_8civ_intr6vectorNtB2_15VectorAllocator15allocated_count.0 iteration 4 file source/kernel/civ-intr/src/vector.rs line 216 column 9 function vector::VectorAllocator::<'_>::allocated_count thread 0
+Unwinding loop _RNvMNtCskqQ2ObhYJwL_8civ_intr6vectorNtB2_15VectorAllocator15allocated_count.0 iteration 1 file source/kernel/civ-intr/src/vector.rs line 216 column 9 function vector::VectorAllocator::<'_>::allocated_count thread 0
+Unwinding loop _RNvMNtCskqQ2ObhYJwL_8civ_intr6vectorNtB2_15VectorAllocator15allocated_count.0 iteration 2 file source/kernel/civ-intr/src/vector.rs line 216 column 9 function vector::VectorAllocator::<'_>::allocated_count thread 0
+Unwinding loop _RNvMNtCskqQ2ObhYJwL_8civ_intr6vectorNtB2_15VectorAllocator15allocated_count.0 iteration 3 file source/kernel/civ-intr/src/vector.rs line 216 column 9 function vector::VectorAllocator::<'_>::allocated_count thread 0
+Unwinding loop _RNvMNtCskqQ2ObhYJwL_8civ_intr6vectorNtB2_15VectorAllocator15allocated_count.0 iteration 4 file source/kernel/civ-intr/src/vector.rs line 216 column 9 function vector::VectorAllocator::<'_>::allocated_count thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs25proof_vector_alloc_unique.0 iteration 3 file source/kernel/civ-intr/src/proofs.rs line 162 column 5 function proofs::proof_vector_alloc_unique thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_vector_alloc_unique thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_vector_alloc_unique thread 0
+Runtime Symex: 1.65021s
+size of program expression: 36626 steps
+slicing removed 26058 assignments
+Generated 3204 VCC(s), 504 remaining after simplification
+Runtime Postprocess Equation: 0.0640493s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.21635s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 2.7024e-05s
+Solving with CaDiCaL 3.0.0
+131293 variables, 244734 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.0370137s
+Runtime decision procedure: 0.259192s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+131294 variables, 244735 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.232698s
+Runtime decision procedure: 0.234522s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+131295 variables, 244736 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 5.47147s
+Runtime decision procedure: 5.47453s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+131296 variables, 244737 clauses
+SAT checker: instance is UNSATISFIABLE
+Runtime Solver: 57.1719s
+Runtime decision procedure: 57.2009s
+
+RESULTS:
+Check 1: core::panicking::panic_nounwind_fmt::runtime.unsupported_construct.1
+	 - Status: SUCCESS
+	 - Description: "call to foreign "Rust" function `_RNvCskSgPeDzUGbv_7___rustc17rust_begin_unwind` is not currently supported by Kani. Please post your example at https://github.com/model-checking/kani/issues/new/choose"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:110:17 in function core::panicking::panic_nounwind_fmt::runtime
+
+Check 2: core::fmt::Arguments::<'_>::from_str.assertion.1
+	 - Status: UNREACHABLE
+	 - Description: "attempt to shift left with overflow"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/fmt/mod.rs:820:38 in function core::fmt::Arguments::<'_>::from_str
+
+Check 3: vector::VectorAllocator::<'_>::new.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-intr/src/vector.rs:232:21 in function vector::VectorAllocator::<'_>::new
+
+Check 4: vector::VectorAllocator::<'_>::new.assertion.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-intr/src/vector.rs:235:9 in function vector::VectorAllocator::<'_>::new
+
+Check 5: vector::VectorAllocator::<'_>::new.assertion.2
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-intr/src/vector.rs:236:9 in function vector::VectorAllocator::<'_>::new
+
+Check 6: proofs::shadow_free_round.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:212:11 in function proofs::shadow_free_round
+
+Check 7: proofs::shadow_free_round.assertion.1
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:230:23 in function proofs::shadow_free_round
+
+Check 8: proofs::shadow_free_round.assertion.2
+	 - Status: SUCCESS
+	 - Description: "assertion failed: !VectorAllocator::is_reserved(vector)"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:227:13 in function proofs::shadow_free_round
+
+Check 9: proofs::shadow_free_round.assertion.3
+	 - Status: SUCCESS
+	 - Description: "assertion failed: !shadow_contains(shadow, *live, vector)"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:228:13 in function proofs::shadow_free_round
+
+Check 10: proofs::shadow_free_round.assertion.4
+	 - Status: SUCCESS
+	 - Description: "assertion failed: VectorAllocator::is_reserved(vector)"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:225:43 in function proofs::shadow_free_round
+
+Check 11: proofs::shadow_free_round.assertion.5
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:214:13 in function proofs::shadow_free_round
+
+Check 12: proofs::shadow_free_round.assertion.6
+	 - Status: SUCCESS
+	 - Description: "attempt to subtract with overflow"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:223:13 in function proofs::shadow_free_round
+
+Check 13: proofs::shadow_free_round.assertion.7
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:218:13 in function proofs::shadow_free_round
+
+Check 14: kani::rustc_intrinsics::offset::<u64, *mut u64, usize>.safety_check.1
+	 - Status: SUCCESS
+	 - Description: "Offset in bytes overflows isize"
+	 - Location: library/kani/src/lib.rs:57:1 in function kani::rustc_intrinsics::offset::<u64, *mut u64, usize>
+
+Check 15: kani::rustc_intrinsics::offset::<u64, *mut u64, usize>.safety_check.2
+	 - Status: SUCCESS
+	 - Description: "Offset result address must equal original pointer address plus offset"
+	 - Location: library/kani/src/lib.rs:57:1 in function kani::rustc_intrinsics::offset::<u64, *mut u64, usize>
+
+Check 16: kani::rustc_intrinsics::offset::<u64, *mut u64, usize>.safety_check.3
+	 - Status: SUCCESS
+	 - Description: "Offset result and original pointer must point to the same allocation"
+	 - Location: library/kani/src/lib.rs:57:1 in function kani::rustc_intrinsics::offset::<u64, *mut u64, usize>
+
+Check 17: core::ptr::NonNull::<u64>::as_ref::<'_>.safety_check.1
+	 - Status: SUCCESS
+	 - Description: "misaligned pointer to reference cast: address must be a multiple of its type's alignment"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:454:18 in function core::ptr::NonNull::<u64>::as_ref::<'_>
+
+Check 18: core::ptr::NonNull::<u64>::as_ref::<'_>.safety_check.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:454:18 in function core::ptr::NonNull::<u64>::as_ref::<'_>
+
+Check 19: vector::VectorAllocator::<'_>::free.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to shift right with overflow"
+	 - Location: source/kernel/civ-intr/src/vector.rs:184:21 in function vector::VectorAllocator::<'_>::free
+
+Check 20: vector::VectorAllocator::<'_>::free.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to shift left with overflow"
+	 - Location: source/kernel/civ-intr/src/vector.rs:186:31 in function vector::VectorAllocator::<'_>::free
+
+Check 21: vector::VectorAllocator::<'_>::free.assertion.3
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-intr/src/vector.rs:186:9 in function vector::VectorAllocator::<'_>::free
+
+Check 22: core::ptr::NonNull::<u64>::as_mut::<'_>.safety_check.1
+	 - Status: SUCCESS
+	 - Description: "misaligned pointer to reference cast: address must be a multiple of its type's alignment"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:491:18 in function core::ptr::NonNull::<u64>::as_mut::<'_>
+
+Check 23: core::ptr::NonNull::<u64>::as_mut::<'_>.safety_check.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:491:18 in function core::ptr::NonNull::<u64>::as_mut::<'_>
+
+Check 24: proofs::shadow_contains.assertion.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:57:12 in function proofs::shadow_contains
+
+Check 25: proofs::shadow_contains.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:60:9 in function proofs::shadow_contains
+
+Check 26: proofs::shadow_erase.assertion.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:76:12 in function proofs::shadow_erase
+
+Check 27: proofs::shadow_erase.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to subtract with overflow"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:77:36 in function proofs::shadow_erase
+
+Check 28: proofs::shadow_erase.assertion.3
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:77:29 in function proofs::shadow_erase
+
+Check 29: proofs::shadow_erase.assertion.4
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:77:13 in function proofs::shadow_erase
+
+Check 30: proofs::shadow_erase.assertion.5
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:80:9 in function proofs::shadow_erase
+
+Check 31: kani::mem::cbmc::same_allocation.unsupported_construct.1
+	 - Status: SUCCESS
+	 - Description: "Kani does not support reasoning about pointer to unallocated memory"
+	 - Location: library/kani/src/lib.rs:57:1 in function kani::mem::cbmc::same_allocation
+
+Check 32: proofs::shadow_claim_round.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:249:11 in function proofs::shadow_claim_round
+
+Check 33: proofs::shadow_claim_round.assertion.1
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:267:23 in function proofs::shadow_claim_round
+
+Check 34: proofs::shadow_claim_round.assertion.2
+	 - Status: SUCCESS
+	 - Description: "assertion failed: !VectorAllocator::is_reserved(vector)"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:264:13 in function proofs::shadow_claim_round
+
+Check 35: proofs::shadow_claim_round.assertion.3
+	 - Status: SUCCESS
+	 - Description: "assertion failed: shadow_contains(shadow, *live, vector)"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:265:13 in function proofs::shadow_claim_round
+
+Check 36: proofs::shadow_claim_round.assertion.4
+	 - Status: SUCCESS
+	 - Description: "assertion failed: VectorAllocator::is_reserved(vector)"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:262:43 in function proofs::shadow_claim_round
+
+Check 37: proofs::shadow_claim_round.assertion.5
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:251:13 in function proofs::shadow_claim_round
+
+Check 38: proofs::shadow_claim_round.assertion.6
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:255:13 in function proofs::shadow_claim_round
+
+Check 39: proofs::shadow_claim_round.assertion.7
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:259:13 in function proofs::shadow_claim_round
+
+Check 40: proofs::shadow_claim_round.assertion.8
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:260:13 in function proofs::shadow_claim_round
+
+Check 41: vector::VectorAllocator::<'_>::allocate.assertion.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-intr/src/vector.rs:125:24 in function vector::VectorAllocator::<'_>::allocate
+
+Check 42: vector::VectorAllocator::<'_>::allocate.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to multiply with overflow"
+	 - Location: source/kernel/civ-intr/src/vector.rs:128:30 in function vector::VectorAllocator::<'_>::allocate
+
+Check 43: vector::VectorAllocator::<'_>::allocate.assertion.3
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-intr/src/vector.rs:128:30 in function vector::VectorAllocator::<'_>::allocate
+
+Check 44: vector::VectorAllocator::<'_>::allocate.assertion.4
+	 - Status: SUCCESS
+	 - Description: "attempt to shift left with overflow"
+	 - Location: source/kernel/civ-intr/src/vector.rs:129:49 in function vector::VectorAllocator::<'_>::allocate
+
+Check 45: vector::VectorAllocator::<'_>::allocate.assertion.5
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-intr/src/vector.rs:129:17 in function vector::VectorAllocator::<'_>::allocate
+
+Check 46: vector::VectorAllocator::<'_>::allocate.assertion.6
+	 - Status: UNREACHABLE
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-intr/src/vector.rs:132:13 in function vector::VectorAllocator::<'_>::allocate
+
+Check 47: proofs::proof_vector_alloc_unique.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:172:19 in function proofs::proof_vector_alloc_unique
+
+Check 48: proofs::proof_vector_alloc_unique.assertion.1
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:174:21 in function proofs::proof_vector_alloc_unique
+
+Check 49: proofs::proof_vector_alloc_unique.assertion.2
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:178:21 in function proofs::proof_vector_alloc_unique
+
+Check 50: proofs::proof_vector_alloc_unique.assertion.3
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:183:21 in function proofs::proof_vector_alloc_unique
+
+Check 51: proofs::proof_vector_alloc_unique.assertion.4
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:184:21 in function proofs::proof_vector_alloc_unique
+
+Check 52: proofs::proof_vector_alloc_unique.assertion.5
+	 - Status: SUCCESS
+	 - Description: "assertion failed: allocator.is_taken(vector)"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:182:21 in function proofs::proof_vector_alloc_unique
+
+Check 53: proofs::proof_vector_alloc_unique.assertion.6
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:191:13 in function proofs::proof_vector_alloc_unique
+
+Check 54: proofs::proof_vector_alloc_unique.assertion.7
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:194:9 in function proofs::proof_vector_alloc_unique
+
+Check 55: <usize as kani::rustc_intrinsics::ToISize>::to_isize.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: library/kani_core/src/models.rs:203:17 in function <usize as kani::rustc_intrinsics::ToISize>::to_isize
+
+Check 56: <usize as kani::rustc_intrinsics::ToISize>::to_isize.safety_check.1
+	 - Status: SUCCESS
+	 - Description: "Offset value overflows isize"
+	 - Location: library/kani/src/lib.rs:57:1 in function <usize as kani::rustc_intrinsics::ToISize>::to_isize
+
+Check 57: <usize as kani::rustc_intrinsics::ToISize>::to_isize.assertion.1
+	 - Status: SUCCESS
+	 - Description: "internal error: entered unreachable code"
+	 - Location: library/kani/src/lib.rs:57:1 in function <usize as kani::rustc_intrinsics::ToISize>::to_isize
+
+Check 58: vector::VectorAllocator::<'_>::is_taken.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to shift right with overflow"
+	 - Location: source/kernel/civ-intr/src/vector.rs:200:21 in function vector::VectorAllocator::<'_>::is_taken
+
+Check 59: vector::VectorAllocator::<'_>::is_taken.assertion.2
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-intr/src/vector.rs:202:11 in function vector::VectorAllocator::<'_>::is_taken
+
+Check 60: vector::VectorAllocator::<'_>::is_taken.assertion.3
+	 - Status: SUCCESS
+	 - Description: "attempt to shift right with overflow"
+	 - Location: source/kernel/civ-intr/src/vector.rs:202:10 in function vector::VectorAllocator::<'_>::is_taken
+
+Check 61: core::num::<impl usize>::unchecked_sub.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to compute `unchecked_sub` which would overflow"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/uint_macros.rs:1192:17 in function core::num::<impl usize>::unchecked_sub
+
+Check 62: vector::VectorAllocator::<'_>::allocated_count.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-intr/src/vector.rs:216:21 in function vector::VectorAllocator::<'_>::allocated_count
+
+Check 63: vector::VectorAllocator::<'_>::allocated_count.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-intr/src/vector.rs:217:13 in function vector::VectorAllocator::<'_>::allocated_count
+
+Check 64: core::panic::Location::<'_>::caller.unsupported_construct.1
+	 - Status: SUCCESS
+	 - Description: "caller_location is not currently supported by Kani. Please post your example at https://github.com/model-checking/kani/issues/374"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panic/location.rs:181:9 in function core::panic::Location::<'_>::caller
+
+Check 65: core::panicking::assert_failed_inner.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-intr/src/lib.rs:0:0 in function core::panicking::assert_failed_inner
+
+Check 66: core::panicking::assert_failed_inner.assertion.1
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:447:23 in function core::panicking::assert_failed_inner
+
+Check 67: core::panicking::assert_failed_inner.assertion.2
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:452:17 in function core::panicking::assert_failed_inner
+
+Check 68: vector::VectorAllocator::<'_>::allocate_specific.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to shift right with overflow"
+	 - Location: source/kernel/civ-intr/src/vector.rs:158:21 in function vector::VectorAllocator::<'_>::allocate_specific
+
+Check 69: vector::VectorAllocator::<'_>::allocate_specific.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to shift left with overflow"
+	 - Location: source/kernel/civ-intr/src/vector.rs:160:30 in function vector::VectorAllocator::<'_>::allocate_specific
+
+Check 70: vector::VectorAllocator::<'_>::allocate_specific.assertion.3
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-intr/src/vector.rs:160:9 in function vector::VectorAllocator::<'_>::allocate_specific
+
+Check 71: vector::VectorAllocator::<'_>::allocated_count.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/vector.rs:216:21 in function vector::VectorAllocator::<'_>::allocated_count
+
+Check 72: vector::VectorAllocator::<'_>::allocated_count.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/vector.rs:216:21 in function vector::VectorAllocator::<'_>::allocated_count
+
+Check 73: vector::VectorAllocator::<'_>::allocated_count.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/vector.rs:216:21 in function vector::VectorAllocator::<'_>::allocated_count
+
+Check 74: vector::VectorAllocator::<'_>::allocated_count.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/vector.rs:216:21 in function vector::VectorAllocator::<'_>::allocated_count
+
+Check 75: vector::VectorAllocator::<'_>::allocated_count.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/vector.rs:216:21 in function vector::VectorAllocator::<'_>::allocated_count
+
+Check 76: vector::VectorAllocator::<'_>::allocated_count.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/vector.rs:216:21 in function vector::VectorAllocator::<'_>::allocated_count
+
+Check 77: vector::VectorAllocator::<'_>::allocated_count.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/vector.rs:216:21 in function vector::VectorAllocator::<'_>::allocated_count
+
+Check 78: vector::VectorAllocator::<'_>::allocated_count.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/vector.rs:217:22 in function vector::VectorAllocator::<'_>::allocated_count
+
+Check 79: vector::VectorAllocator::<'_>::allocated_count.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/vector.rs:217:22 in function vector::VectorAllocator::<'_>::allocated_count
+
+Check 80: vector::VectorAllocator::<'_>::allocated_count.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/vector.rs:217:22 in function vector::VectorAllocator::<'_>::allocated_count
+
+Check 81: vector::VectorAllocator::<'_>::allocated_count.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/vector.rs:217:22 in function vector::VectorAllocator::<'_>::allocated_count
+
+Check 82: vector::VectorAllocator::<'_>::allocated_count.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/vector.rs:217:22 in function vector::VectorAllocator::<'_>::allocated_count
+
+Check 83: vector::VectorAllocator::<'_>::allocated_count.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/vector.rs:217:22 in function vector::VectorAllocator::<'_>::allocated_count
+
+Check 84: vector::VectorAllocator::<'_>::allocate_specific.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/vector.rs:160:9 in function vector::VectorAllocator::<'_>::allocate_specific
+
+Check 85: vector::VectorAllocator::<'_>::allocate_specific.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/vector.rs:160:9 in function vector::VectorAllocator::<'_>::allocate_specific
+
+Check 86: vector::VectorAllocator::<'_>::allocate_specific.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/vector.rs:160:9 in function vector::VectorAllocator::<'_>::allocate_specific
+
+Check 87: vector::VectorAllocator::<'_>::allocate_specific.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/vector.rs:160:9 in function vector::VectorAllocator::<'_>::allocate_specific
+
+Check 88: vector::VectorAllocator::<'_>::allocate_specific.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/vector.rs:160:9 in function vector::VectorAllocator::<'_>::allocate_specific
+
+Check 89: vector::VectorAllocator::<'_>::allocate_specific.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/vector.rs:160:9 in function vector::VectorAllocator::<'_>::allocate_specific
+
+Check 90: vector::VectorAllocator::<'_>::allocate_specific.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/vector.rs:160:9 in function vector::VectorAllocator::<'_>::allocate_specific
+
+Check 91: vector::VectorAllocator::<'_>::allocate_specific.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/vector.rs:160:9 in function vector::VectorAllocator::<'_>::allocate_specific
+
+Check 92: vector::VectorAllocator::<'_>::allocate_specific.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/vector.rs:160:9 in function vector::VectorAllocator::<'_>::allocate_specific
+
+Check 93: vector::VectorAllocator::<'_>::allocate_specific.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/vector.rs:160:9 in function vector::VectorAllocator::<'_>::allocate_specific
+
+Check 94: vector::VectorAllocator::<'_>::allocate_specific.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/vector.rs:160:9 in function vector::VectorAllocator::<'_>::allocate_specific
+
+Check 95: vector::VectorAllocator::<'_>::allocate_specific.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/vector.rs:160:9 in function vector::VectorAllocator::<'_>::allocate_specific
+
+Check 96: vector::VectorAllocator::<'_>::allocate_specific.array_bounds.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-intr/src/vector.rs:160:9 in function vector::VectorAllocator::<'_>::allocate_specific
+
+Check 97: vector::VectorAllocator::<'_>::allocate_specific.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/vector.rs:160:9 in function vector::VectorAllocator::<'_>::allocate_specific
+
+Check 98: vector::VectorAllocator::<'_>::allocate_specific.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/vector.rs:160:9 in function vector::VectorAllocator::<'_>::allocate_specific
+
+Check 99: vector::VectorAllocator::<'_>::allocate_specific.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/vector.rs:160:9 in function vector::VectorAllocator::<'_>::allocate_specific
+
+Check 100: vector::VectorAllocator::<'_>::allocate_specific.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/vector.rs:160:9 in function vector::VectorAllocator::<'_>::allocate_specific
+
+Check 101: vector::VectorAllocator::<'_>::allocate_specific.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/vector.rs:160:9 in function vector::VectorAllocator::<'_>::allocate_specific
+
+Check 102: vector::VectorAllocator::<'_>::allocate_specific.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/vector.rs:160:9 in function vector::VectorAllocator::<'_>::allocate_specific
+
+Check 103: vector::VectorAllocator::<'_>::allocate_specific.array_bounds.2
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-intr/src/vector.rs:160:9 in function vector::VectorAllocator::<'_>::allocate_specific
+
+Check 104: vector::VectorAllocator::<'_>::allocate_specific.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/vector.rs:161:9 in function vector::VectorAllocator::<'_>::allocate_specific
+
+Check 105: vector::VectorAllocator::<'_>::new.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/vector.rs:232:21 in function vector::VectorAllocator::<'_>::new
+
+Check 106: vector::VectorAllocator::<'_>::new.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/vector.rs:233:13 in function vector::VectorAllocator::<'_>::new
+
+Check 107: vector::VectorAllocator::<'_>::new.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/vector.rs:233:13 in function vector::VectorAllocator::<'_>::new
+
+Check 108: vector::VectorAllocator::<'_>::new.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/vector.rs:233:13 in function vector::VectorAllocator::<'_>::new
+
+Check 109: vector::VectorAllocator::<'_>::new.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/vector.rs:233:13 in function vector::VectorAllocator::<'_>::new
+
+Check 110: vector::VectorAllocator::<'_>::new.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/vector.rs:233:13 in function vector::VectorAllocator::<'_>::new
+
+Check 111: vector::VectorAllocator::<'_>::new.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/vector.rs:233:13 in function vector::VectorAllocator::<'_>::new
+
+Check 112: vector::VectorAllocator::<'_>::new.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/vector.rs:235:9 in function vector::VectorAllocator::<'_>::new
+
+Check 113: vector::VectorAllocator::<'_>::new.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/vector.rs:235:9 in function vector::VectorAllocator::<'_>::new
+
+Check 114: vector::VectorAllocator::<'_>::new.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/vector.rs:235:9 in function vector::VectorAllocator::<'_>::new
+
+Check 115: vector::VectorAllocator::<'_>::new.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/vector.rs:235:9 in function vector::VectorAllocator::<'_>::new
+
+Check 116: vector::VectorAllocator::<'_>::new.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/vector.rs:235:9 in function vector::VectorAllocator::<'_>::new
+
+Check 117: vector::VectorAllocator::<'_>::new.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/vector.rs:235:9 in function vector::VectorAllocator::<'_>::new
+
+Check 118: vector::VectorAllocator::<'_>::new.array_bounds.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-intr/src/vector.rs:235:9 in function vector::VectorAllocator::<'_>::new
+
+Check 119: vector::VectorAllocator::<'_>::new.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/vector.rs:236:9 in function vector::VectorAllocator::<'_>::new
+
+Check 120: vector::VectorAllocator::<'_>::new.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/vector.rs:236:9 in function vector::VectorAllocator::<'_>::new
+
+Check 121: vector::VectorAllocator::<'_>::new.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/vector.rs:236:9 in function vector::VectorAllocator::<'_>::new
+
+Check 122: vector::VectorAllocator::<'_>::new.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/vector.rs:236:9 in function vector::VectorAllocator::<'_>::new
+
+Check 123: vector::VectorAllocator::<'_>::new.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/vector.rs:236:9 in function vector::VectorAllocator::<'_>::new
+
+Check 124: vector::VectorAllocator::<'_>::new.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/vector.rs:236:9 in function vector::VectorAllocator::<'_>::new
+
+Check 125: vector::VectorAllocator::<'_>::new.array_bounds.2
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-intr/src/vector.rs:236:9 in function vector::VectorAllocator::<'_>::new
+
+Check 126: vector::VectorAllocator::<'_>::free.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/vector.rs:186:9 in function vector::VectorAllocator::<'_>::free
+
+Check 127: vector::VectorAllocator::<'_>::free.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/vector.rs:186:9 in function vector::VectorAllocator::<'_>::free
+
+Check 128: vector::VectorAllocator::<'_>::free.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/vector.rs:186:9 in function vector::VectorAllocator::<'_>::free
+
+Check 129: vector::VectorAllocator::<'_>::free.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/vector.rs:186:9 in function vector::VectorAllocator::<'_>::free
+
+Check 130: vector::VectorAllocator::<'_>::free.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/vector.rs:186:9 in function vector::VectorAllocator::<'_>::free
+
+Check 131: vector::VectorAllocator::<'_>::free.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/vector.rs:186:9 in function vector::VectorAllocator::<'_>::free
+
+Check 132: vector::VectorAllocator::<'_>::free.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/vector.rs:186:9 in function vector::VectorAllocator::<'_>::free
+
+Check 133: vector::VectorAllocator::<'_>::free.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/vector.rs:186:9 in function vector::VectorAllocator::<'_>::free
+
+Check 134: vector::VectorAllocator::<'_>::free.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/vector.rs:186:9 in function vector::VectorAllocator::<'_>::free
+
+Check 135: vector::VectorAllocator::<'_>::free.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/vector.rs:186:9 in function vector::VectorAllocator::<'_>::free
+
+Check 136: vector::VectorAllocator::<'_>::free.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/vector.rs:186:9 in function vector::VectorAllocator::<'_>::free
+
+Check 137: vector::VectorAllocator::<'_>::free.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/vector.rs:186:9 in function vector::VectorAllocator::<'_>::free
+
+Check 138: vector::VectorAllocator::<'_>::free.array_bounds.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-intr/src/vector.rs:186:9 in function vector::VectorAllocator::<'_>::free
+
+Check 139: vector::VectorAllocator::<'_>::free.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/vector.rs:186:9 in function vector::VectorAllocator::<'_>::free
+
+Check 140: vector::VectorAllocator::<'_>::free.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/vector.rs:186:9 in function vector::VectorAllocator::<'_>::free
+
+Check 141: vector::VectorAllocator::<'_>::free.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/vector.rs:186:9 in function vector::VectorAllocator::<'_>::free
+
+Check 142: vector::VectorAllocator::<'_>::free.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/vector.rs:186:9 in function vector::VectorAllocator::<'_>::free
+
+Check 143: vector::VectorAllocator::<'_>::free.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/vector.rs:186:9 in function vector::VectorAllocator::<'_>::free
+
+Check 144: vector::VectorAllocator::<'_>::free.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/vector.rs:186:9 in function vector::VectorAllocator::<'_>::free
+
+Check 145: vector::VectorAllocator::<'_>::free.array_bounds.2
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-intr/src/vector.rs:186:9 in function vector::VectorAllocator::<'_>::free
+
+Check 146: vector::VectorAllocator::<'_>::free.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/vector.rs:187:9 in function vector::VectorAllocator::<'_>::free
+
+Check 147: vector::VectorAllocator::<'_>::allocate.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/vector.rs:125:24 in function vector::VectorAllocator::<'_>::allocate
+
+Check 148: vector::VectorAllocator::<'_>::allocate.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/vector.rs:125:24 in function vector::VectorAllocator::<'_>::allocate
+
+Check 149: vector::VectorAllocator::<'_>::allocate.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/vector.rs:125:24 in function vector::VectorAllocator::<'_>::allocate
+
+Check 150: vector::VectorAllocator::<'_>::allocate.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/vector.rs:125:24 in function vector::VectorAllocator::<'_>::allocate
+
+Check 151: vector::VectorAllocator::<'_>::allocate.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/vector.rs:125:24 in function vector::VectorAllocator::<'_>::allocate
+
+Check 152: vector::VectorAllocator::<'_>::allocate.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/vector.rs:125:24 in function vector::VectorAllocator::<'_>::allocate
+
+Check 153: vector::VectorAllocator::<'_>::allocate.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/vector.rs:125:24 in function vector::VectorAllocator::<'_>::allocate
+
+Check 154: vector::VectorAllocator::<'_>::allocate.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/vector.rs:125:24 in function vector::VectorAllocator::<'_>::allocate
+
+Check 155: vector::VectorAllocator::<'_>::allocate.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/vector.rs:125:24 in function vector::VectorAllocator::<'_>::allocate
+
+Check 156: vector::VectorAllocator::<'_>::allocate.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/vector.rs:125:24 in function vector::VectorAllocator::<'_>::allocate
+
+Check 157: vector::VectorAllocator::<'_>::allocate.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/vector.rs:125:24 in function vector::VectorAllocator::<'_>::allocate
+
+Check 158: vector::VectorAllocator::<'_>::allocate.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/vector.rs:125:24 in function vector::VectorAllocator::<'_>::allocate
+
+Check 159: vector::VectorAllocator::<'_>::allocate.array_bounds.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-intr/src/vector.rs:125:24 in function vector::VectorAllocator::<'_>::allocate
+
+Check 160: vector::VectorAllocator::<'_>::allocate.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/vector.rs:129:17 in function vector::VectorAllocator::<'_>::allocate
+
+Check 161: vector::VectorAllocator::<'_>::allocate.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/vector.rs:129:17 in function vector::VectorAllocator::<'_>::allocate
+
+Check 162: vector::VectorAllocator::<'_>::allocate.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/vector.rs:129:17 in function vector::VectorAllocator::<'_>::allocate
+
+Check 163: vector::VectorAllocator::<'_>::allocate.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/vector.rs:129:17 in function vector::VectorAllocator::<'_>::allocate
+
+Check 164: vector::VectorAllocator::<'_>::allocate.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/vector.rs:129:17 in function vector::VectorAllocator::<'_>::allocate
+
+Check 165: vector::VectorAllocator::<'_>::allocate.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/vector.rs:129:17 in function vector::VectorAllocator::<'_>::allocate
+
+Check 166: vector::VectorAllocator::<'_>::allocate.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/vector.rs:129:17 in function vector::VectorAllocator::<'_>::allocate
+
+Check 167: vector::VectorAllocator::<'_>::allocate.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/vector.rs:129:17 in function vector::VectorAllocator::<'_>::allocate
+
+Check 168: vector::VectorAllocator::<'_>::allocate.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/vector.rs:129:17 in function vector::VectorAllocator::<'_>::allocate
+
+Check 169: vector::VectorAllocator::<'_>::allocate.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/vector.rs:129:17 in function vector::VectorAllocator::<'_>::allocate
+
+Check 170: vector::VectorAllocator::<'_>::allocate.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/vector.rs:129:17 in function vector::VectorAllocator::<'_>::allocate
+
+Check 171: vector::VectorAllocator::<'_>::allocate.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/vector.rs:129:17 in function vector::VectorAllocator::<'_>::allocate
+
+Check 172: vector::VectorAllocator::<'_>::allocate.array_bounds.2
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-intr/src/vector.rs:129:17 in function vector::VectorAllocator::<'_>::allocate
+
+Check 173: vector::VectorAllocator::<'_>::is_taken.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/vector.rs:202:11 in function vector::VectorAllocator::<'_>::is_taken
+
+Check 174: vector::VectorAllocator::<'_>::is_taken.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/vector.rs:202:11 in function vector::VectorAllocator::<'_>::is_taken
+
+Check 175: vector::VectorAllocator::<'_>::is_taken.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/vector.rs:202:11 in function vector::VectorAllocator::<'_>::is_taken
+
+Check 176: vector::VectorAllocator::<'_>::is_taken.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/vector.rs:202:11 in function vector::VectorAllocator::<'_>::is_taken
+
+Check 177: vector::VectorAllocator::<'_>::is_taken.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/vector.rs:202:11 in function vector::VectorAllocator::<'_>::is_taken
+
+Check 178: vector::VectorAllocator::<'_>::is_taken.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/vector.rs:202:11 in function vector::VectorAllocator::<'_>::is_taken
+
+Check 179: vector::VectorAllocator::<'_>::is_taken.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/vector.rs:202:11 in function vector::VectorAllocator::<'_>::is_taken
+
+Check 180: vector::VectorAllocator::<'_>::is_taken.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/vector.rs:202:11 in function vector::VectorAllocator::<'_>::is_taken
+
+Check 181: vector::VectorAllocator::<'_>::is_taken.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/vector.rs:202:11 in function vector::VectorAllocator::<'_>::is_taken
+
+Check 182: vector::VectorAllocator::<'_>::is_taken.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/vector.rs:202:11 in function vector::VectorAllocator::<'_>::is_taken
+
+Check 183: vector::VectorAllocator::<'_>::is_taken.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/vector.rs:202:11 in function vector::VectorAllocator::<'_>::is_taken
+
+Check 184: vector::VectorAllocator::<'_>::is_taken.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/vector.rs:202:11 in function vector::VectorAllocator::<'_>::is_taken
+
+Check 185: vector::VectorAllocator::<'_>::is_taken.array_bounds.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-intr/src/vector.rs:202:11 in function vector::VectorAllocator::<'_>::is_taken
+
+Check 186: core::ptr::NonNull::<u64>::as_mut::<'_>.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:491:24 in function core::ptr::NonNull::<u64>::as_mut::<'_>
+
+Check 187: core::ptr::NonNull::<u64>::as_mut::<'_>.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:491:24 in function core::ptr::NonNull::<u64>::as_mut::<'_>
+
+Check 188: core::ptr::NonNull::<u64>::as_mut::<'_>.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:491:24 in function core::ptr::NonNull::<u64>::as_mut::<'_>
+
+Check 189: core::ptr::NonNull::<u64>::as_mut::<'_>.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:491:24 in function core::ptr::NonNull::<u64>::as_mut::<'_>
+
+Check 190: core::ptr::NonNull::<u64>::as_mut::<'_>.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:491:24 in function core::ptr::NonNull::<u64>::as_mut::<'_>
+
+Check 191: core::ptr::NonNull::<u64>::as_mut::<'_>.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:491:24 in function core::ptr::NonNull::<u64>::as_mut::<'_>
+
+Check 192: core::ptr::NonNull::<u64>::as_ref::<'_>.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:454:20 in function core::ptr::NonNull::<u64>::as_ref::<'_>
+
+Check 193: core::ptr::NonNull::<u64>::as_ref::<'_>.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:454:20 in function core::ptr::NonNull::<u64>::as_ref::<'_>
+
+Check 194: core::ptr::NonNull::<u64>::as_ref::<'_>.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:454:20 in function core::ptr::NonNull::<u64>::as_ref::<'_>
+
+Check 195: core::ptr::NonNull::<u64>::as_ref::<'_>.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:454:20 in function core::ptr::NonNull::<u64>::as_ref::<'_>
+
+Check 196: core::ptr::NonNull::<u64>::as_ref::<'_>.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:454:20 in function core::ptr::NonNull::<u64>::as_ref::<'_>
+
+Check 197: core::ptr::NonNull::<u64>::as_ref::<'_>.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:454:20 in function core::ptr::NonNull::<u64>::as_ref::<'_>
+
+Check 198: core::panicking::assert_failed_inner.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:446:11 in function core::panicking::assert_failed_inner
+
+Check 199: proofs::shadow_erase.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:76:12 in function proofs::shadow_erase
+
+Check 200: proofs::shadow_erase.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:76:12 in function proofs::shadow_erase
+
+Check 201: proofs::shadow_erase.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:76:12 in function proofs::shadow_erase
+
+Check 202: proofs::shadow_erase.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:76:12 in function proofs::shadow_erase
+
+Check 203: proofs::shadow_erase.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:76:12 in function proofs::shadow_erase
+
+Check 204: proofs::shadow_erase.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:76:12 in function proofs::shadow_erase
+
+Check 205: proofs::shadow_erase.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:77:29 in function proofs::shadow_erase
+
+Check 206: proofs::shadow_erase.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:77:29 in function proofs::shadow_erase
+
+Check 207: proofs::shadow_erase.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:77:29 in function proofs::shadow_erase
+
+Check 208: proofs::shadow_erase.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:77:29 in function proofs::shadow_erase
+
+Check 209: proofs::shadow_erase.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:77:29 in function proofs::shadow_erase
+
+Check 210: proofs::shadow_erase.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:77:29 in function proofs::shadow_erase
+
+Check 211: proofs::shadow_erase.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:77:13 in function proofs::shadow_erase
+
+Check 212: proofs::shadow_erase.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:77:13 in function proofs::shadow_erase
+
+Check 213: proofs::shadow_erase.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:77:13 in function proofs::shadow_erase
+
+Check 214: proofs::shadow_erase.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:77:13 in function proofs::shadow_erase
+
+Check 215: proofs::shadow_erase.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:77:13 in function proofs::shadow_erase
+
+Check 216: proofs::shadow_erase.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:77:13 in function proofs::shadow_erase
+
+Check 217: proofs::shadow_contains.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:57:12 in function proofs::shadow_contains
+
+Check 218: proofs::shadow_contains.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:57:12 in function proofs::shadow_contains
+
+Check 219: proofs::shadow_contains.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:57:12 in function proofs::shadow_contains
+
+Check 220: proofs::shadow_contains.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:57:12 in function proofs::shadow_contains
+
+Check 221: proofs::shadow_contains.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:57:12 in function proofs::shadow_contains
+
+Check 222: proofs::shadow_contains.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:57:12 in function proofs::shadow_contains
+
+Check 223: proofs::shadow_free_round.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:212:11 in function proofs::shadow_free_round
+
+Check 224: proofs::shadow_free_round.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:228:46 in function proofs::shadow_free_round
+
+Check 225: proofs::shadow_free_round.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:228:46 in function proofs::shadow_free_round
+
+Check 226: proofs::shadow_free_round.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:228:46 in function proofs::shadow_free_round
+
+Check 227: proofs::shadow_free_round.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:228:46 in function proofs::shadow_free_round
+
+Check 228: proofs::shadow_free_round.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:228:46 in function proofs::shadow_free_round
+
+Check 229: proofs::shadow_free_round.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:228:46 in function proofs::shadow_free_round
+
+Check 230: proofs::shadow_free_round.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:219:41 in function proofs::shadow_free_round
+
+Check 231: proofs::shadow_free_round.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:219:41 in function proofs::shadow_free_round
+
+Check 232: proofs::shadow_free_round.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:219:41 in function proofs::shadow_free_round
+
+Check 233: proofs::shadow_free_round.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:219:41 in function proofs::shadow_free_round
+
+Check 234: proofs::shadow_free_round.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:219:41 in function proofs::shadow_free_round
+
+Check 235: proofs::shadow_free_round.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:219:41 in function proofs::shadow_free_round
+
+Check 236: proofs::shadow_free_round.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:222:34 in function proofs::shadow_free_round
+
+Check 237: proofs::shadow_free_round.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:222:34 in function proofs::shadow_free_round
+
+Check 238: proofs::shadow_free_round.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:222:34 in function proofs::shadow_free_round
+
+Check 239: proofs::shadow_free_round.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:222:34 in function proofs::shadow_free_round
+
+Check 240: proofs::shadow_free_round.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:222:34 in function proofs::shadow_free_round
+
+Check 241: proofs::shadow_free_round.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:222:34 in function proofs::shadow_free_round
+
+Check 242: pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+
+Check 243: pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+
+Check 244: pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+
+Check 245: pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+
+Check 246: pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+
+Check 247: pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+
+Check 248: proofs::shadow_free_round.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:223:13 in function proofs::shadow_free_round
+
+Check 249: proofs::shadow_free_round.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:223:13 in function proofs::shadow_free_round
+
+Check 250: proofs::shadow_free_round.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:223:13 in function proofs::shadow_free_round
+
+Check 251: proofs::shadow_free_round.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:223:13 in function proofs::shadow_free_round
+
+Check 252: proofs::shadow_free_round.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:223:13 in function proofs::shadow_free_round
+
+Check 253: proofs::shadow_free_round.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:223:13 in function proofs::shadow_free_round
+
+Check 254: proofs::shadow_claim_round.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:249:11 in function proofs::shadow_claim_round
+
+Check 255: proofs::shadow_claim_round.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:265:45 in function proofs::shadow_claim_round
+
+Check 256: proofs::shadow_claim_round.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:265:45 in function proofs::shadow_claim_round
+
+Check 257: proofs::shadow_claim_round.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:265:45 in function proofs::shadow_claim_round
+
+Check 258: proofs::shadow_claim_round.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:265:45 in function proofs::shadow_claim_round
+
+Check 259: proofs::shadow_claim_round.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:265:45 in function proofs::shadow_claim_round
+
+Check 260: proofs::shadow_claim_round.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:265:45 in function proofs::shadow_claim_round
+
+Check 261: proofs::shadow_claim_round.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:256:42 in function proofs::shadow_claim_round
+
+Check 262: proofs::shadow_claim_round.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:256:42 in function proofs::shadow_claim_round
+
+Check 263: proofs::shadow_claim_round.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:256:42 in function proofs::shadow_claim_round
+
+Check 264: proofs::shadow_claim_round.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:256:42 in function proofs::shadow_claim_round
+
+Check 265: proofs::shadow_claim_round.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:256:42 in function proofs::shadow_claim_round
+
+Check 266: proofs::shadow_claim_round.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:256:42 in function proofs::shadow_claim_round
+
+Check 267: proofs::shadow_claim_round.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:259:20 in function proofs::shadow_claim_round
+
+Check 268: proofs::shadow_claim_round.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:259:20 in function proofs::shadow_claim_round
+
+Check 269: proofs::shadow_claim_round.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:259:20 in function proofs::shadow_claim_round
+
+Check 270: proofs::shadow_claim_round.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:259:20 in function proofs::shadow_claim_round
+
+Check 271: proofs::shadow_claim_round.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:259:20 in function proofs::shadow_claim_round
+
+Check 272: proofs::shadow_claim_round.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:259:20 in function proofs::shadow_claim_round
+
+Check 273: proofs::shadow_claim_round.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:259:13 in function proofs::shadow_claim_round
+
+Check 274: proofs::shadow_claim_round.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:259:13 in function proofs::shadow_claim_round
+
+Check 275: proofs::shadow_claim_round.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:259:13 in function proofs::shadow_claim_round
+
+Check 276: proofs::shadow_claim_round.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:259:13 in function proofs::shadow_claim_round
+
+Check 277: proofs::shadow_claim_round.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:259:13 in function proofs::shadow_claim_round
+
+Check 278: proofs::shadow_claim_round.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:259:13 in function proofs::shadow_claim_round
+
+Check 279: pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+
+Check 280: pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+
+Check 281: pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+
+Check 282: pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+
+Check 283: pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+
+Check 284: pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+
+Check 285: proofs::shadow_claim_round.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:260:13 in function proofs::shadow_claim_round
+
+Check 286: proofs::shadow_claim_round.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:260:13 in function proofs::shadow_claim_round
+
+Check 287: proofs::shadow_claim_round.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:260:13 in function proofs::shadow_claim_round
+
+Check 288: proofs::shadow_claim_round.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:260:13 in function proofs::shadow_claim_round
+
+Check 289: proofs::shadow_claim_round.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:260:13 in function proofs::shadow_claim_round
+
+Check 290: proofs::shadow_claim_round.pointer_dereference.31
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:260:13 in function proofs::shadow_claim_round
+
+Check 291: proofs::proof_vector_alloc_unique.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_vector_alloc_unique
+
+Check 292: proofs::proof_vector_alloc_unique.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_vector_alloc_unique
+
+Check 293: proofs::proof_vector_alloc_unique.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_vector_alloc_unique
+
+Check 294: proofs::proof_vector_alloc_unique.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_vector_alloc_unique
+
+Check 295: proofs::proof_vector_alloc_unique.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_vector_alloc_unique
+
+Check 296: proofs::proof_vector_alloc_unique.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_vector_alloc_unique
+
+Check 297: proofs::proof_vector_alloc_unique.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_vector_alloc_unique
+
+Check 298: proofs::proof_vector_alloc_unique.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_vector_alloc_unique
+
+Check 299: proofs::proof_vector_alloc_unique.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_vector_alloc_unique
+
+Check 300: proofs::proof_vector_alloc_unique.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_vector_alloc_unique
+
+Check 301: proofs::proof_vector_alloc_unique.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_vector_alloc_unique
+
+Check 302: proofs::proof_vector_alloc_unique.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_vector_alloc_unique
+
+Check 303: proofs::proof_vector_alloc_unique.array_bounds.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:183:21 in function proofs::proof_vector_alloc_unique
+
+Check 304: proofs::proof_vector_alloc_unique.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_vector_alloc_unique
+
+Check 305: proofs::proof_vector_alloc_unique.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_vector_alloc_unique
+
+Check 306: proofs::proof_vector_alloc_unique.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_vector_alloc_unique
+
+Check 307: proofs::proof_vector_alloc_unique.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_vector_alloc_unique
+
+Check 308: proofs::proof_vector_alloc_unique.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_vector_alloc_unique
+
+Check 309: proofs::proof_vector_alloc_unique.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_vector_alloc_unique
+
+Check 310: proofs::proof_vector_alloc_unique.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_vector_alloc_unique
+
+Check 311: proofs::proof_vector_alloc_unique.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_vector_alloc_unique
+
+Check 312: proofs::proof_vector_alloc_unique.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_vector_alloc_unique
+
+Check 313: proofs::proof_vector_alloc_unique.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_vector_alloc_unique
+
+Check 314: proofs::proof_vector_alloc_unique.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_vector_alloc_unique
+
+Check 315: proofs::proof_vector_alloc_unique.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_vector_alloc_unique
+
+Check 316: proofs::proof_vector_alloc_unique.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_vector_alloc_unique
+
+Check 317: proofs::proof_vector_alloc_unique.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_vector_alloc_unique
+
+Check 318: proofs::proof_vector_alloc_unique.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_vector_alloc_unique
+
+Check 319: proofs::proof_vector_alloc_unique.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_vector_alloc_unique
+
+Check 320: proofs::proof_vector_alloc_unique.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_vector_alloc_unique
+
+Check 321: proofs::proof_vector_alloc_unique.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_vector_alloc_unique
+
+Check 322: proofs::proof_vector_alloc_unique.pointer_dereference.31
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_vector_alloc_unique
+
+Check 323: proofs::proof_vector_alloc_unique.pointer_dereference.32
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_vector_alloc_unique
+
+Check 324: proofs::proof_vector_alloc_unique.pointer_dereference.33
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_vector_alloc_unique
+
+Check 325: proofs::proof_vector_alloc_unique.pointer_dereference.34
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_vector_alloc_unique
+
+Check 326: proofs::proof_vector_alloc_unique.pointer_dereference.35
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_vector_alloc_unique
+
+Check 327: proofs::proof_vector_alloc_unique.pointer_dereference.36
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_vector_alloc_unique
+
+Check 328: proofs::proof_vector_alloc_unique.pointer_dereference.37
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:52:85 in function proofs::proof_vector_alloc_unique
+
+Check 329: <core::slice::Iter<'_, u64> as core::iter::Iterator>::next.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:161:27 in function <core::slice::Iter<'_, u64> as core::iter::Iterator>::next
+
+Check 330: <core::slice::Iter<'_, u64> as core::iter::Iterator>::next.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:161:27 in function <core::slice::Iter<'_, u64> as core::iter::Iterator>::next
+
+Check 331: <core::slice::Iter<'_, u64> as core::iter::Iterator>::next.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:161:27 in function <core::slice::Iter<'_, u64> as core::iter::Iterator>::next
+
+Check 332: <core::slice::Iter<'_, u64> as core::iter::Iterator>::next.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:161:27 in function <core::slice::Iter<'_, u64> as core::iter::Iterator>::next
+
+Check 333: <core::slice::Iter<'_, u64> as core::iter::Iterator>::next.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:161:27 in function <core::slice::Iter<'_, u64> as core::iter::Iterator>::next
+
+Check 334: <core::slice::Iter<'_, u64> as core::iter::Iterator>::next.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:161:27 in function <core::slice::Iter<'_, u64> as core::iter::Iterator>::next
+
+Check 335: <core::slice::Iter<'_, u64> as core::iter::Iterator>::next.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:162:34 in function <core::slice::Iter<'_, u64> as core::iter::Iterator>::next
+
+Check 336: <core::slice::Iter<'_, u64> as core::iter::Iterator>::next.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:162:34 in function <core::slice::Iter<'_, u64> as core::iter::Iterator>::next
+
+Check 337: <core::slice::Iter<'_, u64> as core::iter::Iterator>::next.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:162:34 in function <core::slice::Iter<'_, u64> as core::iter::Iterator>::next
+
+Check 338: <core::slice::Iter<'_, u64> as core::iter::Iterator>::next.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:162:34 in function <core::slice::Iter<'_, u64> as core::iter::Iterator>::next
+
+Check 339: <core::slice::Iter<'_, u64> as core::iter::Iterator>::next.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:162:34 in function <core::slice::Iter<'_, u64> as core::iter::Iterator>::next
+
+Check 340: <core::slice::Iter<'_, u64> as core::iter::Iterator>::next.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:162:34 in function <core::slice::Iter<'_, u64> as core::iter::Iterator>::next
+
+Check 341: <core::slice::Iter<'_, u64> as core::iter::Iterator>::next.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:169:36 in function <core::slice::Iter<'_, u64> as core::iter::Iterator>::next
+
+Check 342: <core::slice::Iter<'_, u64> as core::iter::Iterator>::next.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:175:25 in function <core::slice::Iter<'_, u64> as core::iter::Iterator>::next
+
+Check 343: <core::slice::Iter<'_, u64> as core::iter::Iterator>::next.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:175:25 in function <core::slice::Iter<'_, u64> as core::iter::Iterator>::next
+
+Check 344: <core::slice::Iter<'_, u64> as core::iter::Iterator>::next.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:175:25 in function <core::slice::Iter<'_, u64> as core::iter::Iterator>::next
+
+Check 345: <core::slice::Iter<'_, u64> as core::iter::Iterator>::next.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:175:25 in function <core::slice::Iter<'_, u64> as core::iter::Iterator>::next
+
+Check 346: <core::slice::Iter<'_, u64> as core::iter::Iterator>::next.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:175:25 in function <core::slice::Iter<'_, u64> as core::iter::Iterator>::next
+
+Check 347: <core::slice::Iter<'_, u64> as core::iter::Iterator>::next.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:175:25 in function <core::slice::Iter<'_, u64> as core::iter::Iterator>::next
+
+Check 348: <core::slice::Iter<'_, u64> as core::iter::Iterator>::next.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:181:36 in function <core::slice::Iter<'_, u64> as core::iter::Iterator>::next
+
+Check 349: <core::slice::Iter<'_, u64> as core::iter::Iterator>::next.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:185:25 in function <core::slice::Iter<'_, u64> as core::iter::Iterator>::next
+
+Check 350: <core::slice::Iter<'_, u64> as core::iter::Iterator>::next.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:185:25 in function <core::slice::Iter<'_, u64> as core::iter::Iterator>::next
+
+Check 351: <core::slice::Iter<'_, u64> as core::iter::Iterator>::next.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:185:25 in function <core::slice::Iter<'_, u64> as core::iter::Iterator>::next
+
+Check 352: <core::slice::Iter<'_, u64> as core::iter::Iterator>::next.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:185:25 in function <core::slice::Iter<'_, u64> as core::iter::Iterator>::next
+
+Check 353: <core::slice::Iter<'_, u64> as core::iter::Iterator>::next.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:185:25 in function <core::slice::Iter<'_, u64> as core::iter::Iterator>::next
+
+Check 354: <core::slice::Iter<'_, u64> as core::iter::Iterator>::next.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:185:25 in function <core::slice::Iter<'_, u64> as core::iter::Iterator>::next
+
+Check 355: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:161:27 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 356: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:161:27 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 357: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:161:27 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 358: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:161:27 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 359: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:161:27 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 360: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:161:27 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 361: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:162:34 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 362: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:162:34 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 363: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:162:34 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 364: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:162:34 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 365: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:162:34 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 366: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:162:34 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 367: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:169:36 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 368: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:175:25 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 369: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:175:25 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 370: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:175:25 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 371: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:175:25 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 372: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:175:25 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 373: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:175:25 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 374: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:181:36 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 375: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:185:25 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 376: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:185:25 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 377: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:185:25 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 378: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:185:25 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 379: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:185:25 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 380: <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:185:25 in function <core::slice::IterMut<'_, u64> as core::iter::Iterator>::next
+
+Check 381: <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:1663:9 in function <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq
+
+Check 382: <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:1663:9 in function <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq
+
+Check 383: <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:1663:9 in function <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq
+
+Check 384: <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:1663:9 in function <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq
+
+Check 385: <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:1663:9 in function <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq
+
+Check 386: <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:1663:9 in function <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq
+
+Check 387: <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:1663:26 in function <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq
+
+Check 388: <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:1663:26 in function <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq
+
+Check 389: <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:1663:26 in function <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq
+
+Check 390: <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:1663:26 in function <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq
+
+Check 391: <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:1663:26 in function <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq
+
+Check 392: <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:1663:26 in function <core::ptr::NonNull<u64> as core::cmp::PartialEq>::eq
+
+
+SUMMARY:
+ ** 0 of 392 failed (2 unreachable)
+
+VERIFICATION:- SUCCESSFUL
+Verification Time: 68.4449s
+
+Manual Harness Summary:
+Complete - 1 successfully verified harnesses, 0 failures, 1 total.

@@ -1,0 +1,9 @@
+[package]
+name = "civ-sync"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "CIV synchronization state-machine models: ticket lock, mutex, wait queue, condition variable, and semaphore queue semantics with typed linearization points (design.md 3.5)"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }

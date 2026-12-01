@@ -1,0 +1,1563 @@
+Kani Rust Verifier 0.68.0 (cargo plugin)
+CBMC 6.11.0
+    Finishedwarning: use of an unstable feature
+ --> <crate attribute>:1:12
+  |
+1 | #![feature(register_tool)]
+  |            ^^^^^^^^^^^^^
+  |
+  = note: requested on the command line with `--force-warn unstable-features`
+
+warning: Found the following unsupported constructs:
+             - caller_location (1)
+             - foreign function (1)
+         
+         Verification will fail if one or more of these constructs is reachable.
+         See https://model-checking.github.io/kani/rust-feature-support.html for more details.
+
+ `dev` profile [unoptimized + debuginfo] target(s) in 0.00s
+Checking harness proofs::proof_pool_drain_exactness...
+CBMC 6.11.0 (cbmc-6.11.0)
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Reading GOTO program from file /home/z/agentwork/w2-1/target/kani/x86_64-unknown-linux-gnu/debug/build/civ-rng/9634301d7ce82eed/out/civ_rng-9634301d7ce82eed__RNvNtCscgC3mA9t3D0_7civ_rng6proofs26proof_pool_drain_exactness.out
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 16 object bits, 48 offset bits (user-specified)
+Starting Bounded Model Checking
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs26proof_pool_drain_exactness.0 iteration 1 file source/kernel/civ-rng/src/proofs.rs line 284 column 5 function proofs::proof_pool_drain_exactness thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/pool.rs line 116 column 5 function pool::EntropyPool::<'_>::accumulate thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs26proof_pool_drain_exactness.0 iteration 2 file source/kernel/civ-rng/src/proofs.rs line 284 column 5 function proofs::proof_pool_drain_exactness thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/pool.rs line 116 column 5 function pool::EntropyPool::<'_>::accumulate thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs26proof_pool_drain_exactness.0 iteration 3 file source/kernel/civ-rng/src/proofs.rs line 284 column 5 function proofs::proof_pool_drain_exactness thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/pool.rs line 116 column 5 function pool::EntropyPool::<'_>::accumulate thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs26proof_pool_drain_exactness.0 iteration 4 file source/kernel/civ-rng/src/proofs.rs line 284 column 5 function proofs::proof_pool_drain_exactness thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/pool.rs line 116 column 5 function pool::EntropyPool::<'_>::accumulate thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng6proofs26proof_pool_drain_exactness.0 iteration 5 file source/kernel/civ-rng/src/proofs.rs line 284 column 5 function proofs::proof_pool_drain_exactness thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/proofs.rs line 293 column 11 function proofs::proof_pool_drain_exactness thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/proofs.rs line 326 column 23 function proofs::proof_pool_drain_exactness thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_pool_drain_exactness thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<usize, usize> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_pool_drain_exactness thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/proofs.rs line 315 column 13 function proofs::proof_pool_drain_exactness thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/pool.rs line 116 column 5 function pool::EntropyPool::<'_>::accumulate thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 594 column 5 function core::result::Result::<(), error::RngError>::is_ok thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_pool_drain_exactness thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_pool_drain_exactness thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<usize, usize> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_pool_drain_exactness thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/proofs.rs line 304 column 13 function proofs::proof_pool_drain_exactness thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_pool_drain_exactness thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<usize, usize> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_pool_drain_exactness thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u32, u32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_pool_drain_exactness thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<usize, usize> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_pool_drain_exactness thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/proofs.rs line 295 column 13 function proofs::proof_pool_drain_exactness thread 0
+Runtime Symex: 0.37932s
+size of program expression: 13068 steps
+slicing removed 9432 assignments
+Generated 910 VCC(s), 77 remaining after simplification
+Runtime Postprocess Equation: 0.00620079s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.0339041s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 9.326e-06s
+Solving with CaDiCaL 3.0.0
+27692 variables, 38919 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.0759429s
+Runtime decision procedure: 0.111509s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+27693 variables, 38920 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.00177775s
+Runtime decision procedure: 0.00227042s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+27694 variables, 38921 clauses
+SAT checker: instance is UNSATISFIABLE
+Runtime Solver: 0.000388342s
+Runtime decision procedure: 0.000639892s
+
+RESULTS:
+Check 1: core::fmt::Arguments::<'_>::from_str.assertion.1
+	 - Status: UNREACHABLE
+	 - Description: "attempt to shift left with overflow"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/fmt/mod.rs:820:38 in function core::fmt::Arguments::<'_>::from_str
+
+Check 2: core::num::<impl u32>::checked_add.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to compute `unchecked_add` which would overflow"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/uint_macros.rs:942:31 in function core::num::<impl u32>::checked_add
+
+Check 3: core::result::Result::<(), error::RngError>::is_ok.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:594:5 in function core::result::Result::<(), error::RngError>::is_ok
+
+Check 4: core::panicking::assert_failed_inner.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-rng/src/lib.rs:0:0 in function core::panicking::assert_failed_inner
+
+Check 5: core::panicking::assert_failed_inner.assertion.1
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:447:23 in function core::panicking::assert_failed_inner
+
+Check 6: core::panicking::assert_failed_inner.assertion.2
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:452:17 in function core::panicking::assert_failed_inner
+
+Check 7: core::result::unwrap_failed.assertion.1
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1871:5 in function core::result::unwrap_failed
+
+Check 8: core::result::Result::<pool::EntropyPool<'_>, error::RngError>::unwrap.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1230:15 in function core::result::Result::<pool::EntropyPool<'_>, error::RngError>::unwrap
+
+Check 9: proofs::proof_pool_drain_exactness.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-rng/src/proofs.rs:289:9 in function proofs::proof_pool_drain_exactness
+
+Check 10: proofs::proof_pool_drain_exactness.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-rng/src/proofs.rs:293:11 in function proofs::proof_pool_drain_exactness
+
+Check 11: proofs::proof_pool_drain_exactness.assertion.2
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-rng/src/proofs.rs:326:23 in function proofs::proof_pool_drain_exactness
+
+Check 12: proofs::proof_pool_drain_exactness.assertion.3
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-rng/src/proofs.rs:315:13 in function proofs::proof_pool_drain_exactness
+
+Check 13: proofs::proof_pool_drain_exactness.assertion.4
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-rng/src/proofs.rs:311:29 in function proofs::proof_pool_drain_exactness
+
+Check 14: proofs::proof_pool_drain_exactness.assertion.5
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-rng/src/proofs.rs:304:13 in function proofs::proof_pool_drain_exactness
+
+Check 15: proofs::proof_pool_drain_exactness.assertion.6
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-rng/src/proofs.rs:295:13 in function proofs::proof_pool_drain_exactness
+
+Check 16: pool::EntropyPool::<'_>::accumulate.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-rng/src/pool.rs:116:5 in function pool::EntropyPool::<'_>::accumulate
+
+Check 17: pool::EntropyPool::<'_>::accumulate.assertion.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-rng/src/pool.rs:128:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 18: pool::EntropyPool::<'_>::accumulate.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-rng/src/pool.rs:129:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 19: pool::EntropyPool::<'_>::accumulate.assertion.3
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-rng/src/pool.rs:133:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 20: core::result::Result::<pool::EntropyPool<'_>, error::RngError>::unwrap.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1230:15 in function core::result::Result::<pool::EntropyPool<'_>, error::RngError>::unwrap
+
+Check 21: core::result::Result::<(), error::RngError>::is_ok.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:595:18 in function core::result::Result::<(), error::RngError>::is_ok
+
+Check 22: core::result::Result::<(), error::RngError>::is_ok.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:595:18 in function core::result::Result::<(), error::RngError>::is_ok
+
+Check 23: core::result::Result::<(), error::RngError>::is_ok.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:595:18 in function core::result::Result::<(), error::RngError>::is_ok
+
+Check 24: core::result::Result::<(), error::RngError>::is_ok.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:595:18 in function core::result::Result::<(), error::RngError>::is_ok
+
+Check 25: core::result::Result::<(), error::RngError>::is_ok.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:595:18 in function core::result::Result::<(), error::RngError>::is_ok
+
+Check 26: core::result::Result::<(), error::RngError>::is_ok.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:595:18 in function core::result::Result::<(), error::RngError>::is_ok
+
+Check 27: pool::EntropyPool::<'_>::accounting.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/pool.rs:182:22 in function pool::EntropyPool::<'_>::accounting
+
+Check 28: pool::EntropyPool::<'_>::accounting.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/pool.rs:182:22 in function pool::EntropyPool::<'_>::accounting
+
+Check 29: pool::EntropyPool::<'_>::accounting.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:182:22 in function pool::EntropyPool::<'_>::accounting
+
+Check 30: pool::EntropyPool::<'_>::accounting.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:182:22 in function pool::EntropyPool::<'_>::accounting
+
+Check 31: pool::EntropyPool::<'_>::accounting.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/pool.rs:182:22 in function pool::EntropyPool::<'_>::accounting
+
+Check 32: pool::EntropyPool::<'_>::accounting.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/pool.rs:182:22 in function pool::EntropyPool::<'_>::accounting
+
+Check 33: pool::EntropyPool::<'_>::accounting.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/pool.rs:183:19 in function pool::EntropyPool::<'_>::accounting
+
+Check 34: pool::EntropyPool::<'_>::accounting.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/pool.rs:183:19 in function pool::EntropyPool::<'_>::accounting
+
+Check 35: pool::EntropyPool::<'_>::accounting.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:183:19 in function pool::EntropyPool::<'_>::accounting
+
+Check 36: pool::EntropyPool::<'_>::accounting.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:183:19 in function pool::EntropyPool::<'_>::accounting
+
+Check 37: pool::EntropyPool::<'_>::accounting.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/pool.rs:183:19 in function pool::EntropyPool::<'_>::accounting
+
+Check 38: pool::EntropyPool::<'_>::accounting.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/pool.rs:183:19 in function pool::EntropyPool::<'_>::accounting
+
+Check 39: pool::EntropyPool::<'_>::accounting.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/pool.rs:184:23 in function pool::EntropyPool::<'_>::accounting
+
+Check 40: pool::EntropyPool::<'_>::accounting.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/pool.rs:184:23 in function pool::EntropyPool::<'_>::accounting
+
+Check 41: pool::EntropyPool::<'_>::accounting.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:184:23 in function pool::EntropyPool::<'_>::accounting
+
+Check 42: pool::EntropyPool::<'_>::accounting.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:184:23 in function pool::EntropyPool::<'_>::accounting
+
+Check 43: pool::EntropyPool::<'_>::accounting.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/pool.rs:184:23 in function pool::EntropyPool::<'_>::accounting
+
+Check 44: pool::EntropyPool::<'_>::accounting.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/pool.rs:184:23 in function pool::EntropyPool::<'_>::accounting
+
+Check 45: pool::EntropyPool::<'_>::accumulate.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/pool.rs:121:35 in function pool::EntropyPool::<'_>::accumulate
+
+Check 46: pool::EntropyPool::<'_>::accumulate.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/pool.rs:121:35 in function pool::EntropyPool::<'_>::accumulate
+
+Check 47: pool::EntropyPool::<'_>::accumulate.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:121:35 in function pool::EntropyPool::<'_>::accumulate
+
+Check 48: pool::EntropyPool::<'_>::accumulate.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:121:35 in function pool::EntropyPool::<'_>::accumulate
+
+Check 49: pool::EntropyPool::<'_>::accumulate.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/pool.rs:121:35 in function pool::EntropyPool::<'_>::accumulate
+
+Check 50: pool::EntropyPool::<'_>::accumulate.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/pool.rs:121:35 in function pool::EntropyPool::<'_>::accumulate
+
+Check 51: pool::EntropyPool::<'_>::accumulate.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/pool.rs:122:27 in function pool::EntropyPool::<'_>::accumulate
+
+Check 52: pool::EntropyPool::<'_>::accumulate.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/pool.rs:122:27 in function pool::EntropyPool::<'_>::accumulate
+
+Check 53: pool::EntropyPool::<'_>::accumulate.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:122:27 in function pool::EntropyPool::<'_>::accumulate
+
+Check 54: pool::EntropyPool::<'_>::accumulate.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:122:27 in function pool::EntropyPool::<'_>::accumulate
+
+Check 55: pool::EntropyPool::<'_>::accumulate.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/pool.rs:122:27 in function pool::EntropyPool::<'_>::accumulate
+
+Check 56: pool::EntropyPool::<'_>::accumulate.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/pool.rs:122:27 in function pool::EntropyPool::<'_>::accumulate
+
+Check 57: pool::EntropyPool::<'_>::accumulate.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/pool.rs:125:12 in function pool::EntropyPool::<'_>::accumulate
+
+Check 58: pool::EntropyPool::<'_>::accumulate.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/pool.rs:125:12 in function pool::EntropyPool::<'_>::accumulate
+
+Check 59: pool::EntropyPool::<'_>::accumulate.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:125:12 in function pool::EntropyPool::<'_>::accumulate
+
+Check 60: pool::EntropyPool::<'_>::accumulate.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:125:12 in function pool::EntropyPool::<'_>::accumulate
+
+Check 61: pool::EntropyPool::<'_>::accumulate.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/pool.rs:125:12 in function pool::EntropyPool::<'_>::accumulate
+
+Check 62: pool::EntropyPool::<'_>::accumulate.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/pool.rs:125:12 in function pool::EntropyPool::<'_>::accumulate
+
+Check 63: pool::EntropyPool::<'_>::accumulate.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/pool.rs:125:24 in function pool::EntropyPool::<'_>::accumulate
+
+Check 64: pool::EntropyPool::<'_>::accumulate.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/pool.rs:125:24 in function pool::EntropyPool::<'_>::accumulate
+
+Check 65: pool::EntropyPool::<'_>::accumulate.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:125:24 in function pool::EntropyPool::<'_>::accumulate
+
+Check 66: pool::EntropyPool::<'_>::accumulate.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:125:24 in function pool::EntropyPool::<'_>::accumulate
+
+Check 67: pool::EntropyPool::<'_>::accumulate.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/pool.rs:125:24 in function pool::EntropyPool::<'_>::accumulate
+
+Check 68: pool::EntropyPool::<'_>::accumulate.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/pool.rs:125:24 in function pool::EntropyPool::<'_>::accumulate
+
+Check 69: pool::EntropyPool::<'_>::accumulate.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/pool.rs:128:22 in function pool::EntropyPool::<'_>::accumulate
+
+Check 70: pool::EntropyPool::<'_>::accumulate.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/pool.rs:128:22 in function pool::EntropyPool::<'_>::accumulate
+
+Check 71: pool::EntropyPool::<'_>::accumulate.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:128:22 in function pool::EntropyPool::<'_>::accumulate
+
+Check 72: pool::EntropyPool::<'_>::accumulate.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:128:22 in function pool::EntropyPool::<'_>::accumulate
+
+Check 73: pool::EntropyPool::<'_>::accumulate.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/pool.rs:128:22 in function pool::EntropyPool::<'_>::accumulate
+
+Check 74: pool::EntropyPool::<'_>::accumulate.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/pool.rs:128:22 in function pool::EntropyPool::<'_>::accumulate
+
+Check 75: pool::EntropyPool::<'_>::accumulate.pointer_dereference.31
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/pool.rs:128:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 76: pool::EntropyPool::<'_>::accumulate.pointer_dereference.32
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/pool.rs:128:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 77: pool::EntropyPool::<'_>::accumulate.pointer_dereference.33
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:128:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 78: pool::EntropyPool::<'_>::accumulate.pointer_dereference.34
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:128:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 79: pool::EntropyPool::<'_>::accumulate.pointer_dereference.35
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/pool.rs:128:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 80: pool::EntropyPool::<'_>::accumulate.pointer_dereference.36
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/pool.rs:128:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 81: pool::EntropyPool::<'_>::accumulate.pointer_dereference.37
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/pool.rs:128:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 82: pool::EntropyPool::<'_>::accumulate.pointer_dereference.38
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/pool.rs:128:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 83: pool::EntropyPool::<'_>::accumulate.pointer_dereference.39
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:128:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 84: pool::EntropyPool::<'_>::accumulate.pointer_dereference.40
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:128:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 85: pool::EntropyPool::<'_>::accumulate.pointer_dereference.41
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/pool.rs:128:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 86: pool::EntropyPool::<'_>::accumulate.pointer_dereference.42
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/pool.rs:128:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 87: pool::EntropyPool::<'_>::accumulate.pointer_dereference.43
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/pool.rs:128:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 88: pool::EntropyPool::<'_>::accumulate.pointer_dereference.44
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/pool.rs:128:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 89: pool::EntropyPool::<'_>::accumulate.pointer_dereference.45
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:128:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 90: pool::EntropyPool::<'_>::accumulate.pointer_dereference.46
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:128:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 91: pool::EntropyPool::<'_>::accumulate.pointer_dereference.47
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/pool.rs:128:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 92: pool::EntropyPool::<'_>::accumulate.pointer_dereference.48
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/pool.rs:128:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 93: pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+
+Check 94: pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+
+Check 95: pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+
+Check 96: pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+
+Check 97: pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+
+Check 98: pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+
+Check 99: pool::EntropyPool::<'_>::accumulate.pointer_dereference.49
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/pool.rs:129:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 100: pool::EntropyPool::<'_>::accumulate.pointer_dereference.50
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/pool.rs:129:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 101: pool::EntropyPool::<'_>::accumulate.pointer_dereference.51
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:129:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 102: pool::EntropyPool::<'_>::accumulate.pointer_dereference.52
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:129:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 103: pool::EntropyPool::<'_>::accumulate.pointer_dereference.53
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/pool.rs:129:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 104: pool::EntropyPool::<'_>::accumulate.pointer_dereference.54
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/pool.rs:129:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 105: pool::EntropyPool::<'_>::accumulate.pointer_dereference.55
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/pool.rs:130:12 in function pool::EntropyPool::<'_>::accumulate
+
+Check 106: pool::EntropyPool::<'_>::accumulate.pointer_dereference.56
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/pool.rs:130:12 in function pool::EntropyPool::<'_>::accumulate
+
+Check 107: pool::EntropyPool::<'_>::accumulate.pointer_dereference.57
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:130:12 in function pool::EntropyPool::<'_>::accumulate
+
+Check 108: pool::EntropyPool::<'_>::accumulate.pointer_dereference.58
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:130:12 in function pool::EntropyPool::<'_>::accumulate
+
+Check 109: pool::EntropyPool::<'_>::accumulate.pointer_dereference.59
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/pool.rs:130:12 in function pool::EntropyPool::<'_>::accumulate
+
+Check 110: pool::EntropyPool::<'_>::accumulate.pointer_dereference.60
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/pool.rs:130:12 in function pool::EntropyPool::<'_>::accumulate
+
+Check 111: pool::EntropyPool::<'_>::accumulate.pointer_dereference.61
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/pool.rs:130:25 in function pool::EntropyPool::<'_>::accumulate
+
+Check 112: pool::EntropyPool::<'_>::accumulate.pointer_dereference.62
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/pool.rs:130:25 in function pool::EntropyPool::<'_>::accumulate
+
+Check 113: pool::EntropyPool::<'_>::accumulate.pointer_dereference.63
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:130:25 in function pool::EntropyPool::<'_>::accumulate
+
+Check 114: pool::EntropyPool::<'_>::accumulate.pointer_dereference.64
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:130:25 in function pool::EntropyPool::<'_>::accumulate
+
+Check 115: pool::EntropyPool::<'_>::accumulate.pointer_dereference.65
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/pool.rs:130:25 in function pool::EntropyPool::<'_>::accumulate
+
+Check 116: pool::EntropyPool::<'_>::accumulate.pointer_dereference.66
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/pool.rs:130:25 in function pool::EntropyPool::<'_>::accumulate
+
+Check 117: pool::EntropyPool::<'_>::accumulate.pointer_dereference.67
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/pool.rs:131:13 in function pool::EntropyPool::<'_>::accumulate
+
+Check 118: pool::EntropyPool::<'_>::accumulate.pointer_dereference.68
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/pool.rs:131:13 in function pool::EntropyPool::<'_>::accumulate
+
+Check 119: pool::EntropyPool::<'_>::accumulate.pointer_dereference.69
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:131:13 in function pool::EntropyPool::<'_>::accumulate
+
+Check 120: pool::EntropyPool::<'_>::accumulate.pointer_dereference.70
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:131:13 in function pool::EntropyPool::<'_>::accumulate
+
+Check 121: pool::EntropyPool::<'_>::accumulate.pointer_dereference.71
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/pool.rs:131:13 in function pool::EntropyPool::<'_>::accumulate
+
+Check 122: pool::EntropyPool::<'_>::accumulate.pointer_dereference.72
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/pool.rs:131:13 in function pool::EntropyPool::<'_>::accumulate
+
+Check 123: pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+
+Check 124: pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+
+Check 125: pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+
+Check 126: pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+
+Check 127: pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+
+Check 128: pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+
+Check 129: pool::EntropyPool::<'_>::accumulate.pointer_dereference.73
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/pool.rs:133:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 130: pool::EntropyPool::<'_>::accumulate.pointer_dereference.74
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/pool.rs:133:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 131: pool::EntropyPool::<'_>::accumulate.pointer_dereference.75
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:133:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 132: pool::EntropyPool::<'_>::accumulate.pointer_dereference.76
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:133:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 133: pool::EntropyPool::<'_>::accumulate.pointer_dereference.77
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/pool.rs:133:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 134: pool::EntropyPool::<'_>::accumulate.pointer_dereference.78
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/pool.rs:133:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 135: pool::EntropyPool::<'_>::accumulate.pointer_dereference.79
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/pool.rs:134:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 136: pool::EntropyPool::<'_>::accumulate.pointer_dereference.80
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/pool.rs:134:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 137: pool::EntropyPool::<'_>::accumulate.pointer_dereference.81
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:134:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 138: pool::EntropyPool::<'_>::accumulate.pointer_dereference.82
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:134:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 139: pool::EntropyPool::<'_>::accumulate.pointer_dereference.83
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/pool.rs:134:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 140: pool::EntropyPool::<'_>::accumulate.pointer_dereference.84
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/pool.rs:134:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 141: pool::EntropyPool::<'_>::accumulate.pointer_dereference.85
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:135:9 in function pool::EntropyPool::<'_>::accumulate
+
+Check 142: pool::EntropyPool::<'_>::drain_seed.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/pool.rs:156:12 in function pool::EntropyPool::<'_>::drain_seed
+
+Check 143: pool::EntropyPool::<'_>::drain_seed.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/pool.rs:156:12 in function pool::EntropyPool::<'_>::drain_seed
+
+Check 144: pool::EntropyPool::<'_>::drain_seed.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:156:12 in function pool::EntropyPool::<'_>::drain_seed
+
+Check 145: pool::EntropyPool::<'_>::drain_seed.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:156:12 in function pool::EntropyPool::<'_>::drain_seed
+
+Check 146: pool::EntropyPool::<'_>::drain_seed.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/pool.rs:156:12 in function pool::EntropyPool::<'_>::drain_seed
+
+Check 147: pool::EntropyPool::<'_>::drain_seed.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/pool.rs:156:12 in function pool::EntropyPool::<'_>::drain_seed
+
+Check 148: pool::EntropyPool::<'_>::drain_seed.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/pool.rs:160:31 in function pool::EntropyPool::<'_>::drain_seed
+
+Check 149: pool::EntropyPool::<'_>::drain_seed.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/pool.rs:160:31 in function pool::EntropyPool::<'_>::drain_seed
+
+Check 150: pool::EntropyPool::<'_>::drain_seed.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:160:31 in function pool::EntropyPool::<'_>::drain_seed
+
+Check 151: pool::EntropyPool::<'_>::drain_seed.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:160:31 in function pool::EntropyPool::<'_>::drain_seed
+
+Check 152: pool::EntropyPool::<'_>::drain_seed.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/pool.rs:160:31 in function pool::EntropyPool::<'_>::drain_seed
+
+Check 153: pool::EntropyPool::<'_>::drain_seed.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/pool.rs:160:31 in function pool::EntropyPool::<'_>::drain_seed
+
+Check 154: pool::EntropyPool::<'_>::drain_seed.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/pool.rs:161:28 in function pool::EntropyPool::<'_>::drain_seed
+
+Check 155: pool::EntropyPool::<'_>::drain_seed.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/pool.rs:161:28 in function pool::EntropyPool::<'_>::drain_seed
+
+Check 156: pool::EntropyPool::<'_>::drain_seed.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:161:28 in function pool::EntropyPool::<'_>::drain_seed
+
+Check 157: pool::EntropyPool::<'_>::drain_seed.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:161:28 in function pool::EntropyPool::<'_>::drain_seed
+
+Check 158: pool::EntropyPool::<'_>::drain_seed.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/pool.rs:161:28 in function pool::EntropyPool::<'_>::drain_seed
+
+Check 159: pool::EntropyPool::<'_>::drain_seed.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/pool.rs:161:28 in function pool::EntropyPool::<'_>::drain_seed
+
+Check 160: pool::EntropyPool::<'_>::drain_seed.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/pool.rs:163:9 in function pool::EntropyPool::<'_>::drain_seed
+
+Check 161: pool::EntropyPool::<'_>::drain_seed.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/pool.rs:163:9 in function pool::EntropyPool::<'_>::drain_seed
+
+Check 162: pool::EntropyPool::<'_>::drain_seed.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:163:9 in function pool::EntropyPool::<'_>::drain_seed
+
+Check 163: pool::EntropyPool::<'_>::drain_seed.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:163:9 in function pool::EntropyPool::<'_>::drain_seed
+
+Check 164: pool::EntropyPool::<'_>::drain_seed.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/pool.rs:163:9 in function pool::EntropyPool::<'_>::drain_seed
+
+Check 165: pool::EntropyPool::<'_>::drain_seed.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/pool.rs:163:9 in function pool::EntropyPool::<'_>::drain_seed
+
+Check 166: pool::EntropyPool::<'_>::drain_seed.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/pool.rs:164:9 in function pool::EntropyPool::<'_>::drain_seed
+
+Check 167: pool::EntropyPool::<'_>::drain_seed.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/pool.rs:164:9 in function pool::EntropyPool::<'_>::drain_seed
+
+Check 168: pool::EntropyPool::<'_>::drain_seed.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:164:9 in function pool::EntropyPool::<'_>::drain_seed
+
+Check 169: pool::EntropyPool::<'_>::drain_seed.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:164:9 in function pool::EntropyPool::<'_>::drain_seed
+
+Check 170: pool::EntropyPool::<'_>::drain_seed.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/pool.rs:164:9 in function pool::EntropyPool::<'_>::drain_seed
+
+Check 171: pool::EntropyPool::<'_>::drain_seed.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/pool.rs:164:9 in function pool::EntropyPool::<'_>::drain_seed
+
+Check 172: pool::EntropyPool::<'_>::drain_seed.pointer_dereference.31
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/pool.rs:165:9 in function pool::EntropyPool::<'_>::drain_seed
+
+Check 173: pool::EntropyPool::<'_>::drain_seed.pointer_dereference.32
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/pool.rs:165:9 in function pool::EntropyPool::<'_>::drain_seed
+
+Check 174: pool::EntropyPool::<'_>::drain_seed.pointer_dereference.33
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:165:9 in function pool::EntropyPool::<'_>::drain_seed
+
+Check 175: pool::EntropyPool::<'_>::drain_seed.pointer_dereference.34
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:165:9 in function pool::EntropyPool::<'_>::drain_seed
+
+Check 176: pool::EntropyPool::<'_>::drain_seed.pointer_dereference.35
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/pool.rs:165:9 in function pool::EntropyPool::<'_>::drain_seed
+
+Check 177: pool::EntropyPool::<'_>::drain_seed.pointer_dereference.36
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/pool.rs:165:9 in function pool::EntropyPool::<'_>::drain_seed
+
+Check 178: pool::EntropyPool::<'_>::new.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/pool.rs:85:20 in function pool::EntropyPool::<'_>::new
+
+Check 179: core::panicking::assert_failed_inner.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:446:11 in function core::panicking::assert_failed_inner
+
+Check 180: proofs::proof_pool_drain_exactness.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_pool_drain_exactness
+
+Check 181: proofs::proof_pool_drain_exactness.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_pool_drain_exactness
+
+Check 182: proofs::proof_pool_drain_exactness.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_pool_drain_exactness
+
+Check 183: proofs::proof_pool_drain_exactness.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_pool_drain_exactness
+
+Check 184: proofs::proof_pool_drain_exactness.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_pool_drain_exactness
+
+Check 185: proofs::proof_pool_drain_exactness.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_pool_drain_exactness
+
+Check 186: proofs::proof_pool_drain_exactness.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_pool_drain_exactness
+
+Check 187: proofs::proof_pool_drain_exactness.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_pool_drain_exactness
+
+Check 188: proofs::proof_pool_drain_exactness.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_pool_drain_exactness
+
+Check 189: proofs::proof_pool_drain_exactness.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_pool_drain_exactness
+
+Check 190: proofs::proof_pool_drain_exactness.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_pool_drain_exactness
+
+Check 191: proofs::proof_pool_drain_exactness.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_pool_drain_exactness
+
+Check 192: proofs::proof_pool_drain_exactness.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_pool_drain_exactness
+
+Check 193: proofs::proof_pool_drain_exactness.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_pool_drain_exactness
+
+Check 194: proofs::proof_pool_drain_exactness.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_pool_drain_exactness
+
+Check 195: proofs::proof_pool_drain_exactness.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_pool_drain_exactness
+
+Check 196: proofs::proof_pool_drain_exactness.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_pool_drain_exactness
+
+Check 197: proofs::proof_pool_drain_exactness.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_pool_drain_exactness
+
+Check 198: proofs::proof_pool_drain_exactness.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_pool_drain_exactness
+
+Check 199: proofs::proof_pool_drain_exactness.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_pool_drain_exactness
+
+Check 200: proofs::proof_pool_drain_exactness.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_pool_drain_exactness
+
+Check 201: proofs::proof_pool_drain_exactness.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_pool_drain_exactness
+
+Check 202: proofs::proof_pool_drain_exactness.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_pool_drain_exactness
+
+Check 203: proofs::proof_pool_drain_exactness.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_pool_drain_exactness
+
+Check 204: proofs::proof_pool_drain_exactness.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_pool_drain_exactness
+
+Check 205: proofs::proof_pool_drain_exactness.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_pool_drain_exactness
+
+Check 206: proofs::proof_pool_drain_exactness.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_pool_drain_exactness
+
+Check 207: proofs::proof_pool_drain_exactness.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_pool_drain_exactness
+
+Check 208: proofs::proof_pool_drain_exactness.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_pool_drain_exactness
+
+Check 209: proofs::proof_pool_drain_exactness.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_pool_drain_exactness
+
+Check 210: proofs::proof_pool_drain_exactness.pointer_dereference.31
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_pool_drain_exactness
+
+Check 211: proofs::proof_pool_drain_exactness.pointer_dereference.32
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_pool_drain_exactness
+
+Check 212: proofs::proof_pool_drain_exactness.pointer_dereference.33
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_pool_drain_exactness
+
+Check 213: proofs::proof_pool_drain_exactness.pointer_dereference.34
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_pool_drain_exactness
+
+Check 214: proofs::proof_pool_drain_exactness.pointer_dereference.35
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_pool_drain_exactness
+
+Check 215: proofs::proof_pool_drain_exactness.pointer_dereference.36
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_pool_drain_exactness
+
+Check 216: proofs::proof_pool_drain_exactness.pointer_dereference.37
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_pool_drain_exactness
+
+Check 217: proofs::proof_pool_drain_exactness.pointer_dereference.38
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_pool_drain_exactness
+
+Check 218: proofs::proof_pool_drain_exactness.pointer_dereference.39
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_pool_drain_exactness
+
+Check 219: proofs::proof_pool_drain_exactness.pointer_dereference.40
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_pool_drain_exactness
+
+Check 220: proofs::proof_pool_drain_exactness.pointer_dereference.41
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_pool_drain_exactness
+
+Check 221: proofs::proof_pool_drain_exactness.pointer_dereference.42
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_pool_drain_exactness
+
+Check 222: proofs::proof_pool_drain_exactness.pointer_dereference.43
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_pool_drain_exactness
+
+Check 223: proofs::proof_pool_drain_exactness.pointer_dereference.44
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_pool_drain_exactness
+
+Check 224: proofs::proof_pool_drain_exactness.pointer_dereference.45
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_pool_drain_exactness
+
+Check 225: proofs::proof_pool_drain_exactness.pointer_dereference.46
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_pool_drain_exactness
+
+Check 226: proofs::proof_pool_drain_exactness.pointer_dereference.47
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_pool_drain_exactness
+
+Check 227: proofs::proof_pool_drain_exactness.pointer_dereference.48
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_pool_drain_exactness
+
+Check 228: proofs::proof_pool_drain_exactness.pointer_dereference.49
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_pool_drain_exactness
+
+Check 229: proofs::proof_pool_drain_exactness.pointer_dereference.50
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_pool_drain_exactness
+
+Check 230: proofs::proof_pool_drain_exactness.pointer_dereference.51
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_pool_drain_exactness
+
+Check 231: proofs::proof_pool_drain_exactness.pointer_dereference.52
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_pool_drain_exactness
+
+Check 232: proofs::proof_pool_drain_exactness.pointer_dereference.53
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_pool_drain_exactness
+
+Check 233: proofs::proof_pool_drain_exactness.pointer_dereference.54
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_pool_drain_exactness
+
+Check 234: proofs::proof_pool_drain_exactness.pointer_dereference.55
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_pool_drain_exactness
+
+Check 235: proofs::proof_pool_drain_exactness.pointer_dereference.56
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_pool_drain_exactness
+
+Check 236: proofs::proof_pool_drain_exactness.pointer_dereference.57
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_pool_drain_exactness
+
+Check 237: proofs::proof_pool_drain_exactness.pointer_dereference.58
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_pool_drain_exactness
+
+Check 238: proofs::proof_pool_drain_exactness.pointer_dereference.59
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_pool_drain_exactness
+
+Check 239: proofs::proof_pool_drain_exactness.pointer_dereference.60
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_pool_drain_exactness
+
+Check 240: proofs::proof_pool_drain_exactness.pointer_dereference.61
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_pool_drain_exactness
+
+Check 241: proofs::proof_pool_drain_exactness.pointer_dereference.62
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_pool_drain_exactness
+
+Check 242: proofs::proof_pool_drain_exactness.pointer_dereference.63
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_pool_drain_exactness
+
+Check 243: proofs::proof_pool_drain_exactness.pointer_dereference.64
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_pool_drain_exactness
+
+Check 244: proofs::proof_pool_drain_exactness.pointer_dereference.65
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_pool_drain_exactness
+
+Check 245: proofs::proof_pool_drain_exactness.pointer_dereference.66
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_pool_drain_exactness
+
+Check 246: proofs::proof_pool_drain_exactness.pointer_dereference.67
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_pool_drain_exactness
+
+Check 247: proofs::proof_pool_drain_exactness.pointer_dereference.68
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_pool_drain_exactness
+
+Check 248: proofs::proof_pool_drain_exactness.pointer_dereference.69
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_pool_drain_exactness
+
+Check 249: proofs::proof_pool_drain_exactness.pointer_dereference.70
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_pool_drain_exactness
+
+Check 250: proofs::proof_pool_drain_exactness.pointer_dereference.71
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_pool_drain_exactness
+
+Check 251: proofs::proof_pool_drain_exactness.pointer_dereference.72
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_pool_drain_exactness
+
+Check 252: proofs::proof_pool_drain_exactness.pointer_dereference.73
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_pool_drain_exactness
+
+Check 253: proofs::proof_pool_drain_exactness.pointer_dereference.74
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_pool_drain_exactness
+
+Check 254: proofs::proof_pool_drain_exactness.pointer_dereference.75
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_pool_drain_exactness
+
+Check 255: proofs::proof_pool_drain_exactness.pointer_dereference.76
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_pool_drain_exactness
+
+Check 256: proofs::proof_pool_drain_exactness.pointer_dereference.77
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_pool_drain_exactness
+
+Check 257: proofs::proof_pool_drain_exactness.pointer_dereference.78
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_pool_drain_exactness
+
+Check 258: proofs::proof_pool_drain_exactness.pointer_dereference.79
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_pool_drain_exactness
+
+Check 259: proofs::proof_pool_drain_exactness.pointer_dereference.80
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_pool_drain_exactness
+
+Check 260: proofs::proof_pool_drain_exactness.pointer_dereference.81
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_pool_drain_exactness
+
+Check 261: proofs::proof_pool_drain_exactness.pointer_dereference.82
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_pool_drain_exactness
+
+Check 262: proofs::proof_pool_drain_exactness.pointer_dereference.83
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_pool_drain_exactness
+
+Check 263: proofs::proof_pool_drain_exactness.pointer_dereference.84
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_pool_drain_exactness
+
+Check 264: proofs::proof_pool_drain_exactness.pointer_dereference.85
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_pool_drain_exactness
+
+Check 265: proofs::proof_pool_drain_exactness.pointer_dereference.86
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_pool_drain_exactness
+
+Check 266: proofs::proof_pool_drain_exactness.pointer_dereference.87
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_pool_drain_exactness
+
+Check 267: proofs::proof_pool_drain_exactness.pointer_dereference.88
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_pool_drain_exactness
+
+Check 268: proofs::proof_pool_drain_exactness.pointer_dereference.89
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_pool_drain_exactness
+
+Check 269: proofs::proof_pool_drain_exactness.pointer_dereference.90
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_pool_drain_exactness
+
+Check 270: proofs::proof_pool_drain_exactness.pointer_dereference.91
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_pool_drain_exactness
+
+Check 271: proofs::proof_pool_drain_exactness.pointer_dereference.92
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_pool_drain_exactness
+
+Check 272: proofs::proof_pool_drain_exactness.pointer_dereference.93
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_pool_drain_exactness
+
+Check 273: proofs::proof_pool_drain_exactness.pointer_dereference.94
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_pool_drain_exactness
+
+Check 274: proofs::proof_pool_drain_exactness.pointer_dereference.95
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_pool_drain_exactness
+
+Check 275: proofs::proof_pool_drain_exactness.pointer_dereference.96
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_pool_drain_exactness
+
+Check 276: proofs::proof_pool_drain_exactness.array_bounds.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-rng/src/proofs.rs:311:29 in function proofs::proof_pool_drain_exactness
+
+Check 277: proofs::proof_pool_drain_exactness.pointer_dereference.97
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_pool_drain_exactness
+
+Check 278: proofs::proof_pool_drain_exactness.pointer_dereference.98
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_pool_drain_exactness
+
+Check 279: proofs::proof_pool_drain_exactness.pointer_dereference.99
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_pool_drain_exactness
+
+Check 280: proofs::proof_pool_drain_exactness.pointer_dereference.100
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_pool_drain_exactness
+
+Check 281: proofs::proof_pool_drain_exactness.pointer_dereference.101
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_pool_drain_exactness
+
+Check 282: proofs::proof_pool_drain_exactness.pointer_dereference.102
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_pool_drain_exactness
+
+Check 283: proofs::proof_pool_drain_exactness.pointer_dereference.103
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_pool_drain_exactness
+
+Check 284: proofs::proof_pool_drain_exactness.pointer_dereference.104
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_pool_drain_exactness
+
+Check 285: proofs::proof_pool_drain_exactness.pointer_dereference.105
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_pool_drain_exactness
+
+Check 286: proofs::proof_pool_drain_exactness.pointer_dereference.106
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_pool_drain_exactness
+
+Check 287: proofs::proof_pool_drain_exactness.pointer_dereference.107
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_pool_drain_exactness
+
+Check 288: proofs::proof_pool_drain_exactness.pointer_dereference.108
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_pool_drain_exactness
+
+Check 289: proofs::proof_pool_drain_exactness.pointer_dereference.109
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:52:85 in function proofs::proof_pool_drain_exactness
+
+Check 290: proofs::proof_pool_drain_exactness.pointer_dereference.110
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:52:85 in function proofs::proof_pool_drain_exactness
+
+Check 291: proofs::proof_pool_drain_exactness.pointer_dereference.111
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:52:85 in function proofs::proof_pool_drain_exactness
+
+Check 292: proofs::proof_pool_drain_exactness.pointer_dereference.112
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:52:85 in function proofs::proof_pool_drain_exactness
+
+
+SUMMARY:
+ ** 0 of 292 failed (1 unreachable)
+
+VERIFICATION:- SUCCESSFUL
+Verification Time: 0.80224866s
+
+Manual Harness Summary:
+Complete - 1 successfully verified harnesses, 0 failures, 1 total.

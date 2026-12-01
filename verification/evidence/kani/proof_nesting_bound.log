@@ -1,0 +1,935 @@
+Kani Rust Verifier 0.68.0 (cargo plugin)
+CBMC 6.11.0
+   Compiling civ-intr v0.1.0 (/home/z/agentwork/w2-2/source/kernel/civ-intr)
+warning: unused variable: `allocator`
+   --> source/kernel/civ-intr/src/proofs.rs:243:5
+    |
+243 |     allocator: &VectorAllocator,
+    |     ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_allocator`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: use of an unstable feature
+ --> <crate attribute>:1:12
+  |
+1 | #![feature(register_tool)]
+  |            ^^^^^^^^^^^^^
+  |
+  = note: requested on the command line with `--force-warn unstable-features`
+
+warning: Found the following unsupported constructs:
+             - caller_location (1)
+             - foreign function (1)
+         
+         Verification will fail if one or more of these constructs is reachable.
+         See https://model-checking.github.io/kani/rust-feature-support.html for more details.
+
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.94s
+Checking harness proofs::proof_nesting_bound...
+CBMC 6.11.0 (cbmc-6.11.0)
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Reading GOTO program from file /home/z/agentwork/w2-2/target/kani/x86_64-unknown-linux-gnu/debug/build/civ-intr/63c525527d784028/out/civ_intr-63c525527d784028__RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.out
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 16 object bits, 48 offset bits (user-specified)
+Starting Bounded Model Checking
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<line::IrqLine, error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<line::IrqLine, error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.0 iteration 1 file source/kernel/civ-intr/src/proofs.rs line 291 column 5 function proofs::proof_nesting_bound thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.0 iteration 2 file source/kernel/civ-intr/src/proofs.rs line 291 column 5 function proofs::proof_nesting_bound thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.0 iteration 3 file source/kernel/civ-intr/src/proofs.rs line 291 column 5 function proofs::proof_nesting_bound thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.0 iteration 4 file source/kernel/civ-intr/src/proofs.rs line 291 column 5 function proofs::proof_nesting_bound thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.0 iteration 5 file source/kernel/civ-intr/src/proofs.rs line 291 column 5 function proofs::proof_nesting_bound thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.0 iteration 6 file source/kernel/civ-intr/src/proofs.rs line 291 column 5 function proofs::proof_nesting_bound thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.0 iteration 7 file source/kernel/civ-intr/src/proofs.rs line 291 column 5 function proofs::proof_nesting_bound thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.0 iteration 8 file source/kernel/civ-intr/src/proofs.rs line 291 column 5 function proofs::proof_nesting_bound thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.0 iteration 9 file source/kernel/civ-intr/src/proofs.rs line 291 column 5 function proofs::proof_nesting_bound thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.0 iteration 10 file source/kernel/civ-intr/src/proofs.rs line 291 column 5 function proofs::proof_nesting_bound thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.0 iteration 11 file source/kernel/civ-intr/src/proofs.rs line 291 column 5 function proofs::proof_nesting_bound thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.0 iteration 12 file source/kernel/civ-intr/src/proofs.rs line 291 column 5 function proofs::proof_nesting_bound thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.0 iteration 13 file source/kernel/civ-intr/src/proofs.rs line 291 column 5 function proofs::proof_nesting_bound thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.0 iteration 14 file source/kernel/civ-intr/src/proofs.rs line 291 column 5 function proofs::proof_nesting_bound thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.0 iteration 15 file source/kernel/civ-intr/src/proofs.rs line 291 column 5 function proofs::proof_nesting_bound thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.0 iteration 16 file source/kernel/civ-intr/src/proofs.rs line 291 column 5 function proofs::proof_nesting_bound thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.0 iteration 17 file source/kernel/civ-intr/src/proofs.rs line 291 column 5 function proofs::proof_nesting_bound thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.0 iteration 18 file source/kernel/civ-intr/src/proofs.rs line 291 column 5 function proofs::proof_nesting_bound thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.0 iteration 19 file source/kernel/civ-intr/src/proofs.rs line 291 column 5 function proofs::proof_nesting_bound thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.0 iteration 20 file source/kernel/civ-intr/src/proofs.rs line 291 column 5 function proofs::proof_nesting_bound thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.0 iteration 21 file source/kernel/civ-intr/src/proofs.rs line 291 column 5 function proofs::proof_nesting_bound thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.0 iteration 22 file source/kernel/civ-intr/src/proofs.rs line 291 column 5 function proofs::proof_nesting_bound thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.0 iteration 23 file source/kernel/civ-intr/src/proofs.rs line 291 column 5 function proofs::proof_nesting_bound thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.0 iteration 24 file source/kernel/civ-intr/src/proofs.rs line 291 column 5 function proofs::proof_nesting_bound thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.0 iteration 25 file source/kernel/civ-intr/src/proofs.rs line 291 column 5 function proofs::proof_nesting_bound thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.0 iteration 26 file source/kernel/civ-intr/src/proofs.rs line 291 column 5 function proofs::proof_nesting_bound thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.0 iteration 27 file source/kernel/civ-intr/src/proofs.rs line 291 column 5 function proofs::proof_nesting_bound thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.0 iteration 28 file source/kernel/civ-intr/src/proofs.rs line 291 column 5 function proofs::proof_nesting_bound thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.0 iteration 29 file source/kernel/civ-intr/src/proofs.rs line 291 column 5 function proofs::proof_nesting_bound thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.0 iteration 30 file source/kernel/civ-intr/src/proofs.rs line 291 column 5 function proofs::proof_nesting_bound thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.0 iteration 31 file source/kernel/civ-intr/src/proofs.rs line 291 column 5 function proofs::proof_nesting_bound thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.0 iteration 32 file source/kernel/civ-intr/src/proofs.rs line 291 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/lib.rs line 0 column 0 function proofs::nesting_symbolic_steps thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 121 column 27 function proofs::nesting_symbolic_steps thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 119 column 48 function proofs::nesting_symbolic_steps thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 120 column 50 function proofs::nesting_symbolic_steps thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs22nesting_symbolic_steps.0 iteration 1 file source/kernel/civ-intr/src/proofs.rs line 109 column 5 function proofs::nesting_symbolic_steps thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/lib.rs line 0 column 0 function proofs::nesting_symbolic_steps thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 121 column 27 function proofs::nesting_symbolic_steps thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 119 column 48 function proofs::nesting_symbolic_steps thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 120 column 50 function proofs::nesting_symbolic_steps thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs22nesting_symbolic_steps.0 iteration 2 file source/kernel/civ-intr/src/proofs.rs line 109 column 5 function proofs::nesting_symbolic_steps thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/lib.rs line 0 column 0 function proofs::nesting_symbolic_steps thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 121 column 27 function proofs::nesting_symbolic_steps thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 119 column 48 function proofs::nesting_symbolic_steps thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 120 column 50 function proofs::nesting_symbolic_steps thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs22nesting_symbolic_steps.0 iteration 3 file source/kernel/civ-intr/src/proofs.rs line 109 column 5 function proofs::nesting_symbolic_steps thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 128 column 9 function proofs::nesting_symbolic_steps thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u16, u16> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::nesting_symbolic_steps thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 1 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 2 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 3 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 4 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 5 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 6 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 7 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 8 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 9 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 10 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 11 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 12 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 13 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 14 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 15 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 16 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 17 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 18 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 19 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 20 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 21 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 22 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 23 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 24 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 25 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 26 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 27 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 28 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 29 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 30 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 31 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 32 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 33 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 34 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 35 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 36 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 37 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 38 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 39 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 40 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 41 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 42 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 43 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 44 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 45 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 46 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 47 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::IntrError>::unwrap thread 0
+Not unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs19proof_nesting_bound.1 iteration 48 file source/kernel/civ-intr/src/proofs.rs line 296 column 5 function proofs::proof_nesting_bound thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/lib.rs line 0 column 0 function proofs::nesting_symbolic_steps thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 121 column 27 function proofs::nesting_symbolic_steps thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 119 column 48 function proofs::nesting_symbolic_steps thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 120 column 50 function proofs::nesting_symbolic_steps thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs22nesting_symbolic_steps.0 iteration 1 file source/kernel/civ-intr/src/proofs.rs line 109 column 5 function proofs::nesting_symbolic_steps thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/lib.rs line 0 column 0 function proofs::nesting_symbolic_steps thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 121 column 27 function proofs::nesting_symbolic_steps thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 119 column 48 function proofs::nesting_symbolic_steps thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 120 column 50 function proofs::nesting_symbolic_steps thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs22nesting_symbolic_steps.0 iteration 2 file source/kernel/civ-intr/src/proofs.rs line 109 column 5 function proofs::nesting_symbolic_steps thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/lib.rs line 0 column 0 function proofs::nesting_symbolic_steps thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 121 column 27 function proofs::nesting_symbolic_steps thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 119 column 48 function proofs::nesting_symbolic_steps thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 120 column 50 function proofs::nesting_symbolic_steps thread 0
+Unwinding loop _RNvNtCskqQ2ObhYJwL_8civ_intr6proofs22nesting_symbolic_steps.0 iteration 3 file source/kernel/civ-intr/src/proofs.rs line 109 column 5 function proofs::nesting_symbolic_steps thread 0
+aborting path on assume(false) at file source/kernel/civ-intr/src/proofs.rs line 128 column 9 function proofs::nesting_symbolic_steps thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u16, u16> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::nesting_symbolic_steps thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u16, u16> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_nesting_bound thread 0
+Runtime Symex: 2.41705s
+size of program expression: 47901 steps
+slicing removed 37823 assignments
+Generated 2670 VCC(s), 436 remaining after simplification
+Runtime Postprocess Equation: 0.0714154s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.193497s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 7.828e-06s
+Solving with CaDiCaL 3.0.0
+77796 variables, 146231 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.00672678s
+Runtime decision procedure: 0.205228s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+77797 variables, 146232 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.00514304s
+Runtime decision procedure: 0.00603902s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+77798 variables, 146233 clauses
+SAT checker: instance is UNSATISFIABLE
+Runtime Solver: 0.257956s
+Runtime decision procedure: 0.258209s
+
+RESULTS:
+Check 1: core::panicking::panic_nounwind_fmt::runtime.unsupported_construct.1
+	 - Status: SUCCESS
+	 - Description: "call to foreign "Rust" function `_RNvCskSgPeDzUGbv_7___rustc17rust_begin_unwind` is not currently supported by Kani. Please post your example at https://github.com/model-checking/kani/issues/new/choose"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:110:17 in function core::panicking::panic_nounwind_fmt::runtime
+
+Check 2: core::num::<impl usize>::unchecked_add.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to compute `unchecked_add` which would overflow"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/uint_macros.rs:1013:17 in function core::num::<impl usize>::unchecked_add
+
+Check 3: proofs::nesting_symbolic_steps.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-intr/src/lib.rs:0:0 in function proofs::nesting_symbolic_steps
+
+Check 4: proofs::nesting_symbolic_steps.assertion.1
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:121:27 in function proofs::nesting_symbolic_steps
+
+Check 5: proofs::nesting_symbolic_steps.assertion.2
+	 - Status: SUCCESS
+	 - Description: "assertion failed: enter_step && before == NESTING_BOUND"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:119:48 in function proofs::nesting_symbolic_steps
+
+Check 6: proofs::nesting_symbolic_steps.assertion.3
+	 - Status: SUCCESS
+	 - Description: "assertion failed: !enter_step && before == 0"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:120:50 in function proofs::nesting_symbolic_steps
+
+Check 7: proofs::nesting_symbolic_steps.assertion.4
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:128:9 in function proofs::nesting_symbolic_steps
+
+Check 8: core::fmt::Arguments::<'_>::from_str.assertion.1
+	 - Status: UNREACHABLE
+	 - Description: "attempt to shift left with overflow"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/fmt/mod.rs:820:38 in function core::fmt::Arguments::<'_>::from_str
+
+Check 9: proofs::nesting_step_depth.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:94:9 in function proofs::nesting_step_depth
+
+Check 10: proofs::nesting_step_depth.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to subtract with overflow"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:96:9 in function proofs::nesting_step_depth
+
+Check 11: line::IrqLine::leave.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to subtract with overflow"
+	 - Location: source/kernel/civ-intr/src/line.rs:323:9 in function line::IrqLine::leave
+
+Check 12: proofs::proof_nesting_bound.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:293:9 in function proofs::proof_nesting_bound
+
+Check 13: proofs::proof_nesting_bound.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to subtract with overflow"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:298:9 in function proofs::proof_nesting_bound
+
+Check 14: core::panicking::assert_failed_inner.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-intr/src/lib.rs:0:0 in function core::panicking::assert_failed_inner
+
+Check 15: core::panicking::assert_failed_inner.assertion.1
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:447:23 in function core::panicking::assert_failed_inner
+
+Check 16: core::panicking::assert_failed_inner.assertion.2
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:452:17 in function core::panicking::assert_failed_inner
+
+Check 17: core::result::Result::<(), error::IntrError>::unwrap.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1230:15 in function core::result::Result::<(), error::IntrError>::unwrap
+
+Check 18: core::result::unwrap_failed.assertion.1
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1871:5 in function core::result::unwrap_failed
+
+Check 19: core::result::Result::<line::IrqLine, error::IntrError>::unwrap.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1230:15 in function core::result::Result::<line::IrqLine, error::IntrError>::unwrap
+
+Check 20: line::IrqLine::enter.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-intr/src/line.rs:306:9 in function line::IrqLine::enter
+
+Check 21: core::panic::Location::<'_>::caller.unsupported_construct.1
+	 - Status: SUCCESS
+	 - Description: "caller_location is not currently supported by Kani. Please post your example at https://github.com/model-checking/kani/issues/374"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panic/location.rs:181:9 in function core::panic::Location::<'_>::caller
+
+Check 22: core::result::Result::<line::IrqLine, error::IntrError>::unwrap.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1230:15 in function core::result::Result::<line::IrqLine, error::IntrError>::unwrap
+
+Check 23: core::result::Result::<(), error::IntrError>::unwrap.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1230:15 in function core::result::Result::<(), error::IntrError>::unwrap
+
+Check 24: line::IrqLine::nesting_depth.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/line.rs:201:9 in function line::IrqLine::nesting_depth
+
+Check 25: line::IrqLine::nesting_depth.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/line.rs:201:9 in function line::IrqLine::nesting_depth
+
+Check 26: line::IrqLine::nesting_depth.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/line.rs:201:9 in function line::IrqLine::nesting_depth
+
+Check 27: line::IrqLine::nesting_depth.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/line.rs:201:9 in function line::IrqLine::nesting_depth
+
+Check 28: line::IrqLine::nesting_depth.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/line.rs:201:9 in function line::IrqLine::nesting_depth
+
+Check 29: line::IrqLine::nesting_depth.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/line.rs:201:9 in function line::IrqLine::nesting_depth
+
+Check 30: line::IrqLine::new.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/line.rs:171:20 in function line::IrqLine::new
+
+Check 31: line::IrqLine::new.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/line.rs:174:20 in function line::IrqLine::new
+
+Check 32: line::IrqLine::enter.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/line.rs:303:12 in function line::IrqLine::enter
+
+Check 33: line::IrqLine::enter.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/line.rs:303:12 in function line::IrqLine::enter
+
+Check 34: line::IrqLine::enter.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/line.rs:303:12 in function line::IrqLine::enter
+
+Check 35: line::IrqLine::enter.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/line.rs:303:12 in function line::IrqLine::enter
+
+Check 36: line::IrqLine::enter.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/line.rs:303:12 in function line::IrqLine::enter
+
+Check 37: line::IrqLine::enter.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/line.rs:303:12 in function line::IrqLine::enter
+
+Check 38: pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+
+Check 39: pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+
+Check 40: pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+
+Check 41: pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+
+Check 42: pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+
+Check 43: pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+
+Check 44: line::IrqLine::enter.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/line.rs:306:9 in function line::IrqLine::enter
+
+Check 45: line::IrqLine::enter.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/line.rs:306:9 in function line::IrqLine::enter
+
+Check 46: line::IrqLine::enter.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/line.rs:306:9 in function line::IrqLine::enter
+
+Check 47: line::IrqLine::enter.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/line.rs:306:9 in function line::IrqLine::enter
+
+Check 48: line::IrqLine::enter.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/line.rs:306:9 in function line::IrqLine::enter
+
+Check 49: line::IrqLine::enter.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/line.rs:306:9 in function line::IrqLine::enter
+
+Check 50: line::IrqLine::enter.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/line.rs:307:9 in function line::IrqLine::enter
+
+Check 51: line::IrqLine::leave.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/line.rs:320:12 in function line::IrqLine::leave
+
+Check 52: line::IrqLine::leave.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/line.rs:320:12 in function line::IrqLine::leave
+
+Check 53: line::IrqLine::leave.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/line.rs:320:12 in function line::IrqLine::leave
+
+Check 54: line::IrqLine::leave.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/line.rs:320:12 in function line::IrqLine::leave
+
+Check 55: line::IrqLine::leave.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/line.rs:320:12 in function line::IrqLine::leave
+
+Check 56: line::IrqLine::leave.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/line.rs:320:12 in function line::IrqLine::leave
+
+Check 57: pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+
+Check 58: pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+
+Check 59: pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+
+Check 60: pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+
+Check 61: pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+
+Check 62: pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+
+Check 63: line::IrqLine::leave.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-intr/src/line.rs:323:9 in function line::IrqLine::leave
+
+Check 64: line::IrqLine::leave.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-intr/src/line.rs:323:9 in function line::IrqLine::leave
+
+Check 65: line::IrqLine::leave.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-intr/src/line.rs:323:9 in function line::IrqLine::leave
+
+Check 66: line::IrqLine::leave.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/line.rs:323:9 in function line::IrqLine::leave
+
+Check 67: line::IrqLine::leave.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-intr/src/line.rs:323:9 in function line::IrqLine::leave
+
+Check 68: line::IrqLine::leave.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-intr/src/line.rs:323:9 in function line::IrqLine::leave
+
+Check 69: line::IrqLine::leave.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/line.rs:324:9 in function line::IrqLine::leave
+
+Check 70: core::panicking::assert_failed_inner.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:446:11 in function core::panicking::assert_failed_inner
+
+Check 71: proofs::proof_nesting_bound.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_nesting_bound
+
+Check 72: proofs::proof_nesting_bound.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_nesting_bound
+
+Check 73: proofs::proof_nesting_bound.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_nesting_bound
+
+Check 74: proofs::proof_nesting_bound.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_nesting_bound
+
+Check 75: proofs::proof_nesting_bound.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_nesting_bound
+
+Check 76: proofs::proof_nesting_bound.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_nesting_bound
+
+Check 77: proofs::proof_nesting_bound.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_nesting_bound
+
+Check 78: proofs::proof_nesting_bound.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_nesting_bound
+
+Check 79: proofs::proof_nesting_bound.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_nesting_bound
+
+Check 80: proofs::proof_nesting_bound.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_nesting_bound
+
+Check 81: proofs::proof_nesting_bound.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_nesting_bound
+
+Check 82: proofs::proof_nesting_bound.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_nesting_bound
+
+Check 83: proofs::nesting_symbolic_steps.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:117:15 in function proofs::nesting_symbolic_steps
+
+Check 84: proofs::nesting_symbolic_steps.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::nesting_symbolic_steps
+
+Check 85: proofs::nesting_symbolic_steps.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::nesting_symbolic_steps
+
+Check 86: proofs::nesting_symbolic_steps.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::nesting_symbolic_steps
+
+Check 87: proofs::nesting_symbolic_steps.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::nesting_symbolic_steps
+
+Check 88: proofs::nesting_symbolic_steps.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::nesting_symbolic_steps
+
+Check 89: proofs::nesting_symbolic_steps.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::nesting_symbolic_steps
+
+Check 90: proofs::nesting_symbolic_steps.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::nesting_symbolic_steps
+
+Check 91: proofs::nesting_symbolic_steps.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::nesting_symbolic_steps
+
+Check 92: proofs::nesting_symbolic_steps.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::nesting_symbolic_steps
+
+Check 93: proofs::nesting_symbolic_steps.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::nesting_symbolic_steps
+
+Check 94: proofs::nesting_symbolic_steps.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::nesting_symbolic_steps
+
+Check 95: proofs::nesting_symbolic_steps.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::nesting_symbolic_steps
+
+Check 96: <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs:1101:23 in function <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next
+
+Check 97: <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs:1101:23 in function <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next
+
+Check 98: <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs:1101:23 in function <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next
+
+Check 99: <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs:1101:23 in function <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next
+
+Check 100: <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs:1101:23 in function <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next
+
+Check 101: <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs:1101:23 in function <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next
+
+Check 102: <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs:1103:13 in function <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next
+
+Check 103: <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs:1103:13 in function <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next
+
+Check 104: <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs:1103:13 in function <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next
+
+Check 105: <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs:1103:13 in function <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next
+
+Check 106: <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs:1103:13 in function <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next
+
+Check 107: <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs:1103:13 in function <core::ops::Range<usize> as core::iter::range::RangeIteratorImpl>::spec_next
+
+Check 108: core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2192:50 in function core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt
+
+Check 109: core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2192:50 in function core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt
+
+Check 110: core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2192:50 in function core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt
+
+Check 111: core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2192:50 in function core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt
+
+Check 112: core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2192:50 in function core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt
+
+Check 113: core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2192:50 in function core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt
+
+Check 114: core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2192:59 in function core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt
+
+Check 115: core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2192:59 in function core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt
+
+Check 116: core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2192:59 in function core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt
+
+Check 117: core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2192:59 in function core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt
+
+Check 118: core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2192:59 in function core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt
+
+Check 119: core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2192:59 in function core::cmp::impls::<impl core::cmp::PartialOrd for usize>::lt
+
+Check 120: proofs::proof_nesting_bound.unwind.1
+	 - Status: SUCCESS
+	 - Description: "unwinding assertion loop 1"
+	 - Location: source/kernel/civ-intr/src/proofs.rs:296:5 in function proofs::proof_nesting_bound
+
+
+SUMMARY:
+ ** 0 of 120 failed (1 unreachable)
+
+VERIFICATION:- SUCCESSFUL
+Verification Time: 4.0194077s
+
+Manual Harness Summary:
+Complete - 1 successfully verified harnesses, 0 failures, 1 total.

@@ -1,0 +1,512 @@
+Kani Rust Verifier 0.68.0 (cargo plugin)
+CBMC 6.11.0
+   Compiling civ-exn v0.1.0 (/home/z/agentwork/w2-3/source/kernel/civ-exn)
+warning: use of an unstable feature
+ --> <crate attribute>:1:12
+  |
+1 | #![feature(register_tool)]
+  |            ^^^^^^^^^^^^^
+  |
+  = note: requested on the command line with `--force-warn unstable-features`
+
+warning: Found the following unsupported constructs:
+             - caller_location (1)
+             - foreign function (1)
+         
+         Verification will fail if one or more of these constructs is reachable.
+         See https://model-checking.github.io/kani/rust-feature-support.html for more details.
+
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.37s
+Checking harness proofs::proof_policy_total_deterministic...
+CBMC 6.11.0 (cbmc-6.11.0)
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Reading GOTO program from file /home/z/agentwork/w2-3/target/kani/x86_64-unknown-linux-gnu/debug/build/civ-exn/82590706808aff2d/out/civ_exn-82590706808aff2d__RNvNtCslTSKxTqr7VC_7civ_exn6proofs32proof_policy_total_deterministic.out
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 16 object bits, 48 offset bits (user-specified)
+Starting Bounded Model Checking
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 165 column 13 function proofs::proof_policy_total_deterministic thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 164 column 13 function proofs::proof_policy_total_deterministic thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/policy.rs line 230 column 27 function policy::DeliveryPolicy::decide thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/policy.rs line 230 column 27 function policy::DeliveryPolicy::decide thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 182 column 17 function proofs::proof_policy_total_deterministic thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 188 column 17 function proofs::proof_policy_total_deterministic thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 162 column 11 function proofs::proof_policy_total_deterministic thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<policy::FaultContext, error::ExnError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<policy::FaultContext, error::ExnError>::unwrap thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 204 column 13 function proofs::proof_policy_total_deterministic thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 195 column 21 function proofs::proof_policy_total_deterministic thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 180 column 13 function proofs::proof_policy_total_deterministic thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 173 column 13 function proofs::proof_policy_total_deterministic thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 169 column 13 function proofs::proof_policy_total_deterministic thread 0
+Runtime Symex: 0.271231s
+size of program expression: 6935 steps
+slicing removed 5141 assignments
+Generated 412 VCC(s), 33 remaining after simplification
+Runtime Postprocess Equation: 0.00273912s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.0196605s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 1.8254e-05s
+Solving with CaDiCaL 3.0.0
+10951 variables, 13468 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.000398059s
+Runtime decision procedure: 0.0206508s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+10952 variables, 13469 clauses
+SAT checker: instance is UNSATISFIABLE
+Runtime Solver: 0.00292234s
+Runtime decision procedure: 0.00309935s
+
+RESULTS:
+Check 1: core::fmt::Arguments::<'_>::from_str.assertion.1
+	 - Status: UNREACHABLE
+	 - Description: "attempt to shift left with overflow"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/fmt/mod.rs:820:38 in function core::fmt::Arguments::<'_>::from_str
+
+Check 2: core::result::unwrap_failed.assertion.1
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1871:5 in function core::result::unwrap_failed
+
+Check 3: core::result::Result::<policy::FaultContext, error::ExnError>::unwrap.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1230:15 in function core::result::Result::<policy::FaultContext, error::ExnError>::unwrap
+
+Check 4: policy::DeliveryPolicy::decide.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-exn/src/policy.rs:230:27 in function policy::DeliveryPolicy::decide
+
+Check 5: class::ExceptionClass::classify.assertion.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-exn/src/class.rs:213:12 in function class::ExceptionClass::classify
+
+Check 6: proofs::proof_policy_total_deterministic.assertion.1
+	 - Status: SUCCESS
+	 - Description: "assertion failed: error == ExnError::VectorOutOfRange"
+	 - Location: source/kernel/civ-exn/src/proofs.rs:165:13 in function proofs::proof_policy_total_deterministic
+
+Check 7: proofs::proof_policy_total_deterministic.assertion.2
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-exn/src/proofs.rs:164:13 in function proofs::proof_policy_total_deterministic
+
+Check 8: proofs::proof_policy_total_deterministic.assertion.3
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-exn/src/proofs.rs:182:17 in function proofs::proof_policy_total_deterministic
+
+Check 9: proofs::proof_policy_total_deterministic.assertion.4
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-exn/src/proofs.rs:188:17 in function proofs::proof_policy_total_deterministic
+
+Check 10: proofs::proof_policy_total_deterministic.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-exn/src/proofs.rs:162:11 in function proofs::proof_policy_total_deterministic
+
+Check 11: proofs::proof_policy_total_deterministic.assertion.5
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-exn/src/proofs.rs:204:13 in function proofs::proof_policy_total_deterministic
+
+Check 12: proofs::proof_policy_total_deterministic.assertion.6
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-exn/src/proofs.rs:195:21 in function proofs::proof_policy_total_deterministic
+
+Check 13: proofs::proof_policy_total_deterministic.assertion.7
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-exn/src/proofs.rs:180:13 in function proofs::proof_policy_total_deterministic
+
+Check 14: proofs::proof_policy_total_deterministic.assertion.8
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-exn/src/proofs.rs:173:13 in function proofs::proof_policy_total_deterministic
+
+Check 15: proofs::proof_policy_total_deterministic.assertion.9
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-exn/src/proofs.rs:169:13 in function proofs::proof_policy_total_deterministic
+
+Check 16: core::result::Result::<policy::FaultContext, error::ExnError>::unwrap.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1230:15 in function core::result::Result::<policy::FaultContext, error::ExnError>::unwrap
+
+Check 17: policy::DeliveryPolicy::decide.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/policy.rs:230:52 in function policy::DeliveryPolicy::decide
+
+Check 18: policy::DeliveryPolicy::decide.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/policy.rs:230:52 in function policy::DeliveryPolicy::decide
+
+Check 19: policy::DeliveryPolicy::decide.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/policy.rs:230:52 in function policy::DeliveryPolicy::decide
+
+Check 20: policy::DeliveryPolicy::decide.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/policy.rs:230:52 in function policy::DeliveryPolicy::decide
+
+Check 21: policy::DeliveryPolicy::decide.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/policy.rs:230:52 in function policy::DeliveryPolicy::decide
+
+Check 22: policy::DeliveryPolicy::decide.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/policy.rs:230:52 in function policy::DeliveryPolicy::decide
+
+Check 23: policy::DeliveryPolicy::decide.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/policy.rs:234:12 in function policy::DeliveryPolicy::decide
+
+Check 24: policy::DeliveryPolicy::decide.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/policy.rs:234:12 in function policy::DeliveryPolicy::decide
+
+Check 25: policy::DeliveryPolicy::decide.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/policy.rs:234:12 in function policy::DeliveryPolicy::decide
+
+Check 26: policy::DeliveryPolicy::decide.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/policy.rs:234:12 in function policy::DeliveryPolicy::decide
+
+Check 27: policy::DeliveryPolicy::decide.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/policy.rs:234:12 in function policy::DeliveryPolicy::decide
+
+Check 28: policy::DeliveryPolicy::decide.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/policy.rs:234:12 in function policy::DeliveryPolicy::decide
+
+Check 29: policy::DeliveryPolicy::decide.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/policy.rs:234:53 in function policy::DeliveryPolicy::decide
+
+Check 30: policy::DeliveryPolicy::decide.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/policy.rs:234:53 in function policy::DeliveryPolicy::decide
+
+Check 31: policy::DeliveryPolicy::decide.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/policy.rs:234:53 in function policy::DeliveryPolicy::decide
+
+Check 32: policy::DeliveryPolicy::decide.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/policy.rs:234:53 in function policy::DeliveryPolicy::decide
+
+Check 33: policy::DeliveryPolicy::decide.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/policy.rs:234:53 in function policy::DeliveryPolicy::decide
+
+Check 34: policy::DeliveryPolicy::decide.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/policy.rs:234:53 in function policy::DeliveryPolicy::decide
+
+Check 35: class::ExceptionClass::classify.array_bounds.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-exn/src/class.rs:213:12 in function class::ExceptionClass::classify
+
+Check 36: policy::FaultContext::with_page_fault.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/policy.rs:148:20 in function policy::FaultContext::with_page_fault
+
+Check 37: policy::FaultContext::new.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/policy.rs:126:20 in function policy::FaultContext::new
+
+Check 38: policy::FaultContext::new.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/policy.rs:130:25 in function policy::FaultContext::new
+
+Check 39: proofs::proof_policy_total_deterministic.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/proofs.rs:162:11 in function proofs::proof_policy_total_deterministic
+
+Check 40: <class::Class as core::cmp::PartialEq>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/class.rs:42:30 in function <class::Class as core::cmp::PartialEq>::eq
+
+Check 41: <class::Class as core::cmp::PartialEq>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/class.rs:42:30 in function <class::Class as core::cmp::PartialEq>::eq
+
+Check 42: <class::Class as core::cmp::PartialEq>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/class.rs:42:30 in function <class::Class as core::cmp::PartialEq>::eq
+
+Check 43: <class::Class as core::cmp::PartialEq>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/class.rs:42:30 in function <class::Class as core::cmp::PartialEq>::eq
+
+Check 44: <class::Class as core::cmp::PartialEq>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/class.rs:42:30 in function <class::Class as core::cmp::PartialEq>::eq
+
+Check 45: <class::Class as core::cmp::PartialEq>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/class.rs:42:30 in function <class::Class as core::cmp::PartialEq>::eq
+
+Check 46: <class::Class as core::cmp::PartialEq>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/class.rs:42:30 in function <class::Class as core::cmp::PartialEq>::eq
+
+Check 47: <class::Class as core::cmp::PartialEq>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/class.rs:42:30 in function <class::Class as core::cmp::PartialEq>::eq
+
+Check 48: <class::Class as core::cmp::PartialEq>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/class.rs:42:30 in function <class::Class as core::cmp::PartialEq>::eq
+
+Check 49: <class::Class as core::cmp::PartialEq>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/class.rs:42:30 in function <class::Class as core::cmp::PartialEq>::eq
+
+Check 50: <class::Class as core::cmp::PartialEq>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/class.rs:42:30 in function <class::Class as core::cmp::PartialEq>::eq
+
+Check 51: <class::Class as core::cmp::PartialEq>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/class.rs:42:30 in function <class::Class as core::cmp::PartialEq>::eq
+
+Check 52: <error::ExnError as core::cmp::PartialEq>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/error.rs:29:30 in function <error::ExnError as core::cmp::PartialEq>::eq
+
+Check 53: <error::ExnError as core::cmp::PartialEq>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/error.rs:29:30 in function <error::ExnError as core::cmp::PartialEq>::eq
+
+Check 54: <error::ExnError as core::cmp::PartialEq>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/error.rs:29:30 in function <error::ExnError as core::cmp::PartialEq>::eq
+
+Check 55: <error::ExnError as core::cmp::PartialEq>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/error.rs:29:30 in function <error::ExnError as core::cmp::PartialEq>::eq
+
+Check 56: <error::ExnError as core::cmp::PartialEq>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/error.rs:29:30 in function <error::ExnError as core::cmp::PartialEq>::eq
+
+Check 57: <error::ExnError as core::cmp::PartialEq>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/error.rs:29:30 in function <error::ExnError as core::cmp::PartialEq>::eq
+
+Check 58: <error::ExnError as core::cmp::PartialEq>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/error.rs:29:30 in function <error::ExnError as core::cmp::PartialEq>::eq
+
+Check 59: <error::ExnError as core::cmp::PartialEq>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/error.rs:29:30 in function <error::ExnError as core::cmp::PartialEq>::eq
+
+Check 60: <error::ExnError as core::cmp::PartialEq>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/error.rs:29:30 in function <error::ExnError as core::cmp::PartialEq>::eq
+
+Check 61: <error::ExnError as core::cmp::PartialEq>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/error.rs:29:30 in function <error::ExnError as core::cmp::PartialEq>::eq
+
+Check 62: <error::ExnError as core::cmp::PartialEq>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/error.rs:29:30 in function <error::ExnError as core::cmp::PartialEq>::eq
+
+Check 63: <error::ExnError as core::cmp::PartialEq>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/error.rs:29:30 in function <error::ExnError as core::cmp::PartialEq>::eq
+
+Check 64: <policy::Mode as core::cmp::PartialEq>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/policy.rs:27:30 in function <policy::Mode as core::cmp::PartialEq>::eq
+
+Check 65: <policy::Mode as core::cmp::PartialEq>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/policy.rs:27:30 in function <policy::Mode as core::cmp::PartialEq>::eq
+
+Check 66: <policy::Mode as core::cmp::PartialEq>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/policy.rs:27:30 in function <policy::Mode as core::cmp::PartialEq>::eq
+
+Check 67: <policy::Mode as core::cmp::PartialEq>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/policy.rs:27:30 in function <policy::Mode as core::cmp::PartialEq>::eq
+
+Check 68: <policy::Mode as core::cmp::PartialEq>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/policy.rs:27:30 in function <policy::Mode as core::cmp::PartialEq>::eq
+
+Check 69: <policy::Mode as core::cmp::PartialEq>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/policy.rs:27:30 in function <policy::Mode as core::cmp::PartialEq>::eq
+
+Check 70: <policy::Mode as core::cmp::PartialEq>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/policy.rs:27:30 in function <policy::Mode as core::cmp::PartialEq>::eq
+
+Check 71: <policy::Mode as core::cmp::PartialEq>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/policy.rs:27:30 in function <policy::Mode as core::cmp::PartialEq>::eq
+
+Check 72: <policy::Mode as core::cmp::PartialEq>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/policy.rs:27:30 in function <policy::Mode as core::cmp::PartialEq>::eq
+
+Check 73: <policy::Mode as core::cmp::PartialEq>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/policy.rs:27:30 in function <policy::Mode as core::cmp::PartialEq>::eq
+
+Check 74: <policy::Mode as core::cmp::PartialEq>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/policy.rs:27:30 in function <policy::Mode as core::cmp::PartialEq>::eq
+
+Check 75: <policy::Mode as core::cmp::PartialEq>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/policy.rs:27:30 in function <policy::Mode as core::cmp::PartialEq>::eq
+
+Check 76: <policy::Verdict as core::cmp::PartialEq>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/policy.rs:55:30 in function <policy::Verdict as core::cmp::PartialEq>::eq
+
+Check 77: <policy::Verdict as core::cmp::PartialEq>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/policy.rs:55:30 in function <policy::Verdict as core::cmp::PartialEq>::eq
+
+Check 78: <policy::Verdict as core::cmp::PartialEq>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/policy.rs:55:30 in function <policy::Verdict as core::cmp::PartialEq>::eq
+
+Check 79: <policy::Verdict as core::cmp::PartialEq>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/policy.rs:55:30 in function <policy::Verdict as core::cmp::PartialEq>::eq
+
+Check 80: <policy::Verdict as core::cmp::PartialEq>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/policy.rs:55:30 in function <policy::Verdict as core::cmp::PartialEq>::eq
+
+Check 81: <policy::Verdict as core::cmp::PartialEq>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/policy.rs:55:30 in function <policy::Verdict as core::cmp::PartialEq>::eq
+
+Check 82: <policy::Verdict as core::cmp::PartialEq>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/policy.rs:55:30 in function <policy::Verdict as core::cmp::PartialEq>::eq
+
+Check 83: <policy::Verdict as core::cmp::PartialEq>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/policy.rs:55:30 in function <policy::Verdict as core::cmp::PartialEq>::eq
+
+Check 84: <policy::Verdict as core::cmp::PartialEq>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/policy.rs:55:30 in function <policy::Verdict as core::cmp::PartialEq>::eq
+
+Check 85: <policy::Verdict as core::cmp::PartialEq>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/policy.rs:55:30 in function <policy::Verdict as core::cmp::PartialEq>::eq
+
+Check 86: <policy::Verdict as core::cmp::PartialEq>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/policy.rs:55:30 in function <policy::Verdict as core::cmp::PartialEq>::eq
+
+Check 87: <policy::Verdict as core::cmp::PartialEq>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/policy.rs:55:30 in function <policy::Verdict as core::cmp::PartialEq>::eq
+
+
+SUMMARY:
+ ** 0 of 87 failed (1 unreachable)
+
+VERIFICATION:- SUCCESSFUL
+Verification Time: 0.45446938s
+
+Manual Harness Summary:
+Complete - 1 successfully verified harnesses, 0 failures, 1 total.

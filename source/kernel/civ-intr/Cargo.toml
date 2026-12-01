@@ -1,0 +1,9 @@
+[package]
+name = "civ-intr"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "CIV interrupt subsystem model: x86-64 vector allocation, IRQ line state machine, deferred work ring, and statistics (design.md 3.6)"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }

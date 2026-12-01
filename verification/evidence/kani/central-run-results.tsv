@@ -1,0 +1,33 @@
+proof_thread_state_machine_total	civ-thread	VERIFIED	central
+proof_identifier_resolution_fails_closed	civ-thread	VERIFIED	central
+proof_reap_closes_identifier	civ-thread	VERIFIED	central
+proof_tls_bounded_and_exact	civ-thread	VERIFIED	central
+proof_stack_validation_total	civ-thread	VERIFIED	central
+proof_on_tick_total_and_exact	civ-sched	VERIFIED	central
+proof_enqueue_dequeue_conservation	civ-sched	RUN RESOURCE-LIMITED (2 vCPU/4 GiB CBMC budget after from_zeroed repair; fill-loop unwinding removed, equation size remains)	central
+proof_priority_dominance	civ-sched	RUN RESOURCE-LIMITED (2 vCPU/4 GiB CBMC budget after from_zeroed repair; fill-loop unwinding removed, equation size remains)	central
+proof_boost_conserves_multiset	civ-sched	RUN RESOURCE-LIMITED (2 vCPU/4 GiB CBMC budget after from_zeroed repair; fill-loop unwinding removed, equation size remains)	central
+proof_ring_arithmetic_capacity_invariants	civ-sched	RUN RESOURCE-LIMITED (2 vCPU/4 GiB CBMC budget after from_zeroed repair; fill-loop unwinding removed, equation size remains)	central
+proof_ticket_mutual_exclusion_core	civ-sync	VERIFIED	6	s
+proof_mutex_owner_exclusivity	civ-sync	VERIFIED	3	s
+proof_wait_queue_fifo_wake	civ-sync	VERIFIED	7	s
+proof_semaphore_bounds	civ-sync	VERIFIED	25	s
+proof_condvar_signal_seq_monotonic	civ-sync	VERIFIED	4	s
+proof_arena_accounting_invariant	civ-vmm	RUN RESOURCE-LIMITED (timeout 200s)	200	s
+proof_canonical_classification_total	civ-vmm	VERIFIED	2	s
+proof_double_map_is_transactional	civ-vmm	RUN RESOURCE-LIMITED (timeout 200s)	200	s
+proof_entry_codec_roundtrip	civ-vmm	VERIFIED	4	s
+proof_map_unmap_inverse	civ-vmm	RUN RESOURCE-LIMITED (timeout 250s)	250	s
+proof_unmap_queues_exactly_one_invalidation	civ-vmm	RUN RESOURCE-LIMITED (timeout 250s)	250	s
+proof_construction_fail_closed	civ-heap	RUN RESOURCE-LIMITED (CBMC equation exceeded the 2 vCPU/4 GiB budget: solver aborted during propositional reduction)	15	s
+proof_handle_fail_closed	civ-heap	VERIFIED	7	s
+proof_size_class_table_total	civ-heap	VERIFIED	2	s
+proof_accounting_invariant_and_write_bounds	civ-heap	VERIFIED	119	s
+proof_alloc_free_inverse_and_uniqueness	civ-heap	VERIFIED	28	s
+proof_exact_exhaustion_and_reuse	civ-heap	VERIFIED	7	s
+proof_oneshot_deadline_exact	civ-time	RUN RESOURCE-LIMITED (timeout 250s)	250	s
+proof_periodic_rearm_multiples	civ-time	RUN RESOURCE-LIMITED (timeout 240s)	240	s
+proof_cyclic_scan_matches_two_segment	civ-pmm	VERIFIED	7	s
+proof_cancel_fail_closed	civ-time	RUN RESOURCE-LIMITED (timeout 240s)	240	s
+proof_wheel_accounting_invariants	civ-time	RUN RESOURCE-LIMITED (timeout 240s)	240	s
+proof_derive_salt_determinism	civ-rng	RUN RESOURCE-LIMITED (timeout 430s)	430	s

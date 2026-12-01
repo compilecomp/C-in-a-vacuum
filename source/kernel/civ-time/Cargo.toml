@@ -1,0 +1,17 @@
+[package]
+name = "civ-time"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "CIV timers and monotonic time: wraparound-safe nanosecond clock model, hierarchical timing wheel over caller-provided backing, and the scheduler tick-source policy (design.md 2.3 timer initialization, 3.4 scheduler tick source, 16.1 time measurement)"
+
+# Integration dependency (DECLARED, NOT PRESENT at this increment): the
+# hardware clock drivers (TSC, HPET, LAPIC timer; design.md 2.3 timer
+# initialization and 16.1 time measurement) are ticket CEP-116. This crate is
+# the hardware-free model: the caller supplies every tick delta, and the
+# drivers are the integration point that converts hardware counter reads into
+# the tick and nanosecond deltas this crate consumes (see src/lib.rs
+# Integration points).
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }

@@ -1,0 +1,1943 @@
+Kani Rust Verifier 0.68.0 (cargo plugin)
+CBMC 6.11.0
+   Compiling civ-exn v0.1.0 (/home/z/agentwork/w2-3/source/kernel/civ-exn)
+warning: use of an unstable feature
+ --> <crate attribute>:1:12
+  |
+1 | #![feature(register_tool)]
+  |            ^^^^^^^^^^^^^
+  |
+  = note: requested on the command line with `--force-warn unstable-features`
+
+warning: Found the following unsupported constructs:
+             - caller_location (1)
+             - foreign function (1)
+         
+         Verification will fail if one or more of these constructs is reachable.
+         See https://model-checking.github.io/kani/rust-feature-support.html for more details.
+
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.36s
+Checking harness proofs::proof_counters_bounded...
+CBMC 6.11.0 (cbmc-6.11.0)
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Reading GOTO program from file /home/z/agentwork/w2-3/target/kani/x86_64-unknown-linux-gnu/debug/build/civ-exn/200c296f44c46869/out/civ_exn-200c296f44c46869__RNvNtCslTSKxTqr7VC_7civ_exn6proofs22proof_counters_bounded.out
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 16 object bits, 48 offset bits (user-specified)
+Starting Bounded Model Checking
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters3new.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 72 column 9 function counters::ExceptionCounters::<'_>::new thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters3new.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 72 column 9 function counters::ExceptionCounters::<'_>::new thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters6record.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 99 column 9 function counters::ExceptionCounters::<'_>::record thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters6record.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 99 column 9 function counters::ExceptionCounters::<'_>::record thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvNtCslTSKxTqr7VC_7civ_exn6proofs22proof_counters_bounded.0 iteration 1 file source/kernel/civ-exn/src/proofs.rs line 236 column 5 function proofs::proof_counters_bounded thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters6record.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 99 column 9 function counters::ExceptionCounters::<'_>::record thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters6record.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 99 column 9 function counters::ExceptionCounters::<'_>::record thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters9free_slot.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 190 column 9 function counters::ExceptionCounters::<'_>::free_slot thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvNtCslTSKxTqr7VC_7civ_exn6proofs22proof_counters_bounded.0 iteration 2 file source/kernel/civ-exn/src/proofs.rs line 236 column 5 function proofs::proof_counters_bounded thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters6record.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 99 column 9 function counters::ExceptionCounters::<'_>::record thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters6record.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 99 column 9 function counters::ExceptionCounters::<'_>::record thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters9free_slot.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 190 column 9 function counters::ExceptionCounters::<'_>::free_slot thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters9free_slot.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 190 column 9 function counters::ExceptionCounters::<'_>::free_slot thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/counters.rs line 105 column 15 function counters::ExceptionCounters::<'_>::record thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 237 column 15 function proofs::proof_counters_bounded thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 240 column 17 function proofs::proof_counters_bounded thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvNtCslTSKxTqr7VC_7civ_exn6proofs22proof_counters_bounded.0 iteration 3 file source/kernel/civ-exn/src/proofs.rs line 236 column 5 function proofs::proof_counters_bounded thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters6record.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 99 column 9 function counters::ExceptionCounters::<'_>::record thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters6record.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 99 column 9 function counters::ExceptionCounters::<'_>::record thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters9free_slot.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 190 column 9 function counters::ExceptionCounters::<'_>::free_slot thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters9free_slot.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 190 column 9 function counters::ExceptionCounters::<'_>::free_slot thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/counters.rs line 105 column 15 function counters::ExceptionCounters::<'_>::record thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 237 column 15 function proofs::proof_counters_bounded thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 240 column 17 function proofs::proof_counters_bounded thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvNtCslTSKxTqr7VC_7civ_exn6proofs22proof_counters_bounded.0 iteration 4 file source/kernel/civ-exn/src/proofs.rs line 236 column 5 function proofs::proof_counters_bounded thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters6record.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 99 column 9 function counters::ExceptionCounters::<'_>::record thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters6record.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 99 column 9 function counters::ExceptionCounters::<'_>::record thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters9free_slot.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 190 column 9 function counters::ExceptionCounters::<'_>::free_slot thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters9free_slot.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 190 column 9 function counters::ExceptionCounters::<'_>::free_slot thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/counters.rs line 105 column 15 function counters::ExceptionCounters::<'_>::record thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 237 column 15 function proofs::proof_counters_bounded thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 240 column 17 function proofs::proof_counters_bounded thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvNtCslTSKxTqr7VC_7civ_exn6proofs22proof_counters_bounded.0 iteration 5 file source/kernel/civ-exn/src/proofs.rs line 236 column 5 function proofs::proof_counters_bounded thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters6record.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 99 column 9 function counters::ExceptionCounters::<'_>::record thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters6record.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 99 column 9 function counters::ExceptionCounters::<'_>::record thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters9free_slot.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 190 column 9 function counters::ExceptionCounters::<'_>::free_slot thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters9free_slot.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 190 column 9 function counters::ExceptionCounters::<'_>::free_slot thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/counters.rs line 105 column 15 function counters::ExceptionCounters::<'_>::record thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 237 column 15 function proofs::proof_counters_bounded thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 240 column 17 function proofs::proof_counters_bounded thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvNtCslTSKxTqr7VC_7civ_exn6proofs22proof_counters_bounded.0 iteration 6 file source/kernel/civ-exn/src/proofs.rs line 236 column 5 function proofs::proof_counters_bounded thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters6record.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 99 column 9 function counters::ExceptionCounters::<'_>::record thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters6record.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 99 column 9 function counters::ExceptionCounters::<'_>::record thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters9free_slot.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 190 column 9 function counters::ExceptionCounters::<'_>::free_slot thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters9free_slot.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 190 column 9 function counters::ExceptionCounters::<'_>::free_slot thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/counters.rs line 105 column 15 function counters::ExceptionCounters::<'_>::record thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 237 column 15 function proofs::proof_counters_bounded thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 240 column 17 function proofs::proof_counters_bounded thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvNtCslTSKxTqr7VC_7civ_exn6proofs22proof_counters_bounded.0 iteration 7 file source/kernel/civ-exn/src/proofs.rs line 236 column 5 function proofs::proof_counters_bounded thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters6record.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 99 column 9 function counters::ExceptionCounters::<'_>::record thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters6record.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 99 column 9 function counters::ExceptionCounters::<'_>::record thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters9free_slot.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 190 column 9 function counters::ExceptionCounters::<'_>::free_slot thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters9free_slot.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 190 column 9 function counters::ExceptionCounters::<'_>::free_slot thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/counters.rs line 105 column 15 function counters::ExceptionCounters::<'_>::record thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 237 column 15 function proofs::proof_counters_bounded thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 240 column 17 function proofs::proof_counters_bounded thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvNtCslTSKxTqr7VC_7civ_exn6proofs22proof_counters_bounded.0 iteration 8 file source/kernel/civ-exn/src/proofs.rs line 236 column 5 function proofs::proof_counters_bounded thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters6record.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 99 column 9 function counters::ExceptionCounters::<'_>::record thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters6record.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 99 column 9 function counters::ExceptionCounters::<'_>::record thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters9free_slot.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 190 column 9 function counters::ExceptionCounters::<'_>::free_slot thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters9free_slot.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 190 column 9 function counters::ExceptionCounters::<'_>::free_slot thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/counters.rs line 105 column 15 function counters::ExceptionCounters::<'_>::record thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 237 column 15 function proofs::proof_counters_bounded thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 240 column 17 function proofs::proof_counters_bounded thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvNtCslTSKxTqr7VC_7civ_exn6proofs22proof_counters_bounded.0 iteration 9 file source/kernel/civ-exn/src/proofs.rs line 236 column 5 function proofs::proof_counters_bounded thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters6record.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 99 column 9 function counters::ExceptionCounters::<'_>::record thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters6record.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 99 column 9 function counters::ExceptionCounters::<'_>::record thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters9free_slot.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 190 column 9 function counters::ExceptionCounters::<'_>::free_slot thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters9free_slot.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 190 column 9 function counters::ExceptionCounters::<'_>::free_slot thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/counters.rs line 105 column 15 function counters::ExceptionCounters::<'_>::record thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 237 column 15 function proofs::proof_counters_bounded thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 240 column 17 function proofs::proof_counters_bounded thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvNtCslTSKxTqr7VC_7civ_exn6proofs22proof_counters_bounded.0 iteration 10 file source/kernel/civ-exn/src/proofs.rs line 236 column 5 function proofs::proof_counters_bounded thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters6record.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 99 column 9 function counters::ExceptionCounters::<'_>::record thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters6record.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 99 column 9 function counters::ExceptionCounters::<'_>::record thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters9free_slot.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 190 column 9 function counters::ExceptionCounters::<'_>::free_slot thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters9free_slot.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 190 column 9 function counters::ExceptionCounters::<'_>::free_slot thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/counters.rs line 105 column 15 function counters::ExceptionCounters::<'_>::record thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 237 column 15 function proofs::proof_counters_bounded thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 240 column 17 function proofs::proof_counters_bounded thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvNtCslTSKxTqr7VC_7civ_exn6proofs22proof_counters_bounded.0 iteration 11 file source/kernel/civ-exn/src/proofs.rs line 236 column 5 function proofs::proof_counters_bounded thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters6record.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 99 column 9 function counters::ExceptionCounters::<'_>::record thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters6record.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 99 column 9 function counters::ExceptionCounters::<'_>::record thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters9free_slot.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 190 column 9 function counters::ExceptionCounters::<'_>::free_slot thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters9free_slot.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 190 column 9 function counters::ExceptionCounters::<'_>::free_slot thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/counters.rs line 105 column 15 function counters::ExceptionCounters::<'_>::record thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 237 column 15 function proofs::proof_counters_bounded thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 240 column 17 function proofs::proof_counters_bounded thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvNtCslTSKxTqr7VC_7civ_exn6proofs22proof_counters_bounded.0 iteration 12 file source/kernel/civ-exn/src/proofs.rs line 236 column 5 function proofs::proof_counters_bounded thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters6record.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 99 column 9 function counters::ExceptionCounters::<'_>::record thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters6record.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 99 column 9 function counters::ExceptionCounters::<'_>::record thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters9free_slot.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 190 column 9 function counters::ExceptionCounters::<'_>::free_slot thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters9free_slot.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 190 column 9 function counters::ExceptionCounters::<'_>::free_slot thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/counters.rs line 105 column 15 function counters::ExceptionCounters::<'_>::record thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 237 column 15 function proofs::proof_counters_bounded thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 240 column 17 function proofs::proof_counters_bounded thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvNtCslTSKxTqr7VC_7civ_exn6proofs22proof_counters_bounded.0 iteration 13 file source/kernel/civ-exn/src/proofs.rs line 236 column 5 function proofs::proof_counters_bounded thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters6record.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 99 column 9 function counters::ExceptionCounters::<'_>::record thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters6record.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 99 column 9 function counters::ExceptionCounters::<'_>::record thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters9free_slot.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 190 column 9 function counters::ExceptionCounters::<'_>::free_slot thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters9free_slot.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 190 column 9 function counters::ExceptionCounters::<'_>::free_slot thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/counters.rs line 105 column 15 function counters::ExceptionCounters::<'_>::record thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 237 column 15 function proofs::proof_counters_bounded thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 240 column 17 function proofs::proof_counters_bounded thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvNtCslTSKxTqr7VC_7civ_exn6proofs22proof_counters_bounded.0 iteration 14 file source/kernel/civ-exn/src/proofs.rs line 236 column 5 function proofs::proof_counters_bounded thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters6record.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 99 column 9 function counters::ExceptionCounters::<'_>::record thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters6record.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 99 column 9 function counters::ExceptionCounters::<'_>::record thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters9free_slot.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 190 column 9 function counters::ExceptionCounters::<'_>::free_slot thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters9free_slot.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 190 column 9 function counters::ExceptionCounters::<'_>::free_slot thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/counters.rs line 105 column 15 function counters::ExceptionCounters::<'_>::record thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 237 column 15 function proofs::proof_counters_bounded thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 240 column 17 function proofs::proof_counters_bounded thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvNtCslTSKxTqr7VC_7civ_exn6proofs22proof_counters_bounded.0 iteration 15 file source/kernel/civ-exn/src/proofs.rs line 236 column 5 function proofs::proof_counters_bounded thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters6record.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 99 column 9 function counters::ExceptionCounters::<'_>::record thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters6record.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 99 column 9 function counters::ExceptionCounters::<'_>::record thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters9free_slot.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 190 column 9 function counters::ExceptionCounters::<'_>::free_slot thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters9free_slot.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 190 column 9 function counters::ExceptionCounters::<'_>::free_slot thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/counters.rs line 105 column 15 function counters::ExceptionCounters::<'_>::record thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 237 column 15 function proofs::proof_counters_bounded thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 240 column 17 function proofs::proof_counters_bounded thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvNtCslTSKxTqr7VC_7civ_exn6proofs22proof_counters_bounded.0 iteration 16 file source/kernel/civ-exn/src/proofs.rs line 236 column 5 function proofs::proof_counters_bounded thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters6record.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 99 column 9 function counters::ExceptionCounters::<'_>::record thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters6record.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 99 column 9 function counters::ExceptionCounters::<'_>::record thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters9free_slot.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 190 column 9 function counters::ExceptionCounters::<'_>::free_slot thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters9free_slot.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 190 column 9 function counters::ExceptionCounters::<'_>::free_slot thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/counters.rs line 105 column 15 function counters::ExceptionCounters::<'_>::record thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 237 column 15 function proofs::proof_counters_bounded thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 240 column 17 function proofs::proof_counters_bounded thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvNtCslTSKxTqr7VC_7civ_exn6proofs22proof_counters_bounded.0 iteration 17 file source/kernel/civ-exn/src/proofs.rs line 236 column 5 function proofs::proof_counters_bounded thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 247 column 9 function proofs::proof_counters_bounded thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters6record.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 99 column 9 function counters::ExceptionCounters::<'_>::record thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters6record.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 99 column 9 function counters::ExceptionCounters::<'_>::record thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters9free_slot.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 190 column 9 function counters::ExceptionCounters::<'_>::free_slot thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters9free_slot.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 190 column 9 function counters::ExceptionCounters::<'_>::free_slot thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/counters.rs line 105 column 15 function counters::ExceptionCounters::<'_>::record thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 594 column 5 function core::result::Result::<(), error::ExnError>::is_ok thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5reset.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 152 column 9 function counters::ExceptionCounters::<'_>::reset thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5reset.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 152 column 9 function counters::ExceptionCounters::<'_>::reset thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 594 column 5 function core::result::Result::<(), error::ExnError>::is_ok thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters6record.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 99 column 9 function counters::ExceptionCounters::<'_>::record thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters6record.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 99 column 9 function counters::ExceptionCounters::<'_>::record thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters9free_slot.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 190 column 9 function counters::ExceptionCounters::<'_>::free_slot thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters9free_slot.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 190 column 9 function counters::ExceptionCounters::<'_>::free_slot thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/counters.rs line 105 column 15 function counters::ExceptionCounters::<'_>::record thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 594 column 5 function core::result::Result::<(), error::ExnError>::is_ok thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 1 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+Unwinding loop _RNvMNtCslTSKxTqr7VC_7civ_exn8countersNtB2_17ExceptionCounters5count.0 iteration 2 file source/kernel/civ-exn/src/counters.rs line 127 column 9 function counters::ExceptionCounters::<'_>::count thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 265 column 5 function proofs::proof_counters_bounded thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 264 column 5 function proofs::proof_counters_bounded thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 263 column 5 function proofs::proof_counters_bounded thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 262 column 5 function proofs::proof_counters_bounded thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 258 column 5 function proofs::proof_counters_bounded thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 257 column 5 function proofs::proof_counters_bounded thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 254 column 5 function proofs::proof_counters_bounded thread 0
+aborting path on assume(false) at file source/kernel/civ-exn/src/proofs.rs line 253 column 5 function proofs::proof_counters_bounded thread 0
+Runtime Symex: 1.54475s
+size of program expression: 32569 steps
+slicing removed 26460 assignments
+Generated 9350 VCC(s), 756 remaining after simplification
+Runtime Postprocess Equation: 0.0270417s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.114787s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 1.917e-05s
+Solving with CaDiCaL 3.0.0
+49739 variables, 125861 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.00185936s
+Runtime decision procedure: 0.120259s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+49740 variables, 125862 clauses
+SAT checker: instance is UNSATISFIABLE
+Runtime Solver: 6.7289e-05s
+Runtime decision procedure: 0.000637681s
+
+RESULTS:
+Check 1: core::result::Result::<counters::ExceptionCounters<'_>, error::ExnError>::unwrap.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1230:15 in function core::result::Result::<counters::ExceptionCounters<'_>, error::ExnError>::unwrap
+
+Check 2: counters::ExceptionCounters::<'_>::new.assertion.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-exn/src/counters.rs:73:13 in function counters::ExceptionCounters::<'_>::new
+
+Check 3: counters::ExceptionCounters::<'_>::new.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-exn/src/counters.rs:74:13 in function counters::ExceptionCounters::<'_>::new
+
+Check 4: core::fmt::Arguments::<'_>::from_str.assertion.1
+	 - Status: UNREACHABLE
+	 - Description: "attempt to shift left with overflow"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/fmt/mod.rs:820:38 in function core::fmt::Arguments::<'_>::from_str
+
+Check 5: counters::ExceptionCounters::<'_>::reset.assertion.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-exn/src/counters.rs:153:16 in function counters::ExceptionCounters::<'_>::reset
+
+Check 6: counters::ExceptionCounters::<'_>::reset.assertion.2
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-exn/src/counters.rs:153:42 in function counters::ExceptionCounters::<'_>::reset
+
+Check 7: counters::ExceptionCounters::<'_>::reset.assertion.3
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-exn/src/counters.rs:154:17 in function counters::ExceptionCounters::<'_>::reset
+
+Check 8: counters::ExceptionCounters::<'_>::reset.assertion.4
+	 - Status: UNREACHABLE
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-exn/src/counters.rs:157:13 in function counters::ExceptionCounters::<'_>::reset
+
+Check 9: counters::ExceptionCounters::<'_>::free_slot.assertion.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-exn/src/counters.rs:191:16 in function counters::ExceptionCounters::<'_>::free_slot
+
+Check 10: counters::ExceptionCounters::<'_>::free_slot.assertion.2
+	 - Status: UNREACHABLE
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-exn/src/counters.rs:194:13 in function counters::ExceptionCounters::<'_>::free_slot
+
+Check 11: core::result::unwrap_failed.assertion.1
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1871:5 in function core::result::unwrap_failed
+
+Check 12: counters::ExceptionCounters::<'_>::bump.assertion.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-exn/src/counters.rs:172:12 in function counters::ExceptionCounters::<'_>::bump
+
+Check 13: counters::ExceptionCounters::<'_>::bump.assertion.2
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-exn/src/counters.rs:175:9 in function counters::ExceptionCounters::<'_>::bump
+
+Check 14: counters::ExceptionCounters::<'_>::bump.assertion.3
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-exn/src/counters.rs:175:9 in function counters::ExceptionCounters::<'_>::bump
+
+Check 15: counters::ExceptionCounters::<'_>::record.assertion.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-exn/src/counters.rs:100:16 in function counters::ExceptionCounters::<'_>::record
+
+Check 16: counters::ExceptionCounters::<'_>::record.assertion.2
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-exn/src/counters.rs:100:42 in function counters::ExceptionCounters::<'_>::record
+
+Check 17: counters::ExceptionCounters::<'_>::record.assertion.3
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-exn/src/counters.rs:103:13 in function counters::ExceptionCounters::<'_>::record
+
+Check 18: counters::ExceptionCounters::<'_>::record.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-exn/src/counters.rs:105:15 in function counters::ExceptionCounters::<'_>::record
+
+Check 19: counters::ExceptionCounters::<'_>::record.assertion.4
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-exn/src/counters.rs:107:17 in function counters::ExceptionCounters::<'_>::record
+
+Check 20: counters::ExceptionCounters::<'_>::record.assertion.5
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-exn/src/counters.rs:108:17 in function counters::ExceptionCounters::<'_>::record
+
+Check 21: proofs::proof_counters_bounded.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-exn/src/proofs.rs:237:15 in function proofs::proof_counters_bounded
+
+Check 22: proofs::proof_counters_bounded.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-exn/src/proofs.rs:244:17 in function proofs::proof_counters_bounded
+
+Check 23: proofs::proof_counters_bounded.assertion.2
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-exn/src/proofs.rs:240:17 in function proofs::proof_counters_bounded
+
+Check 24: proofs::proof_counters_bounded.assertion.3
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-exn/src/proofs.rs:251:9 in function proofs::proof_counters_bounded
+
+Check 25: proofs::proof_counters_bounded.assertion.4
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-exn/src/proofs.rs:247:9 in function proofs::proof_counters_bounded
+
+Check 26: proofs::proof_counters_bounded.assertion.5
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-exn/src/proofs.rs:265:5 in function proofs::proof_counters_bounded
+
+Check 27: proofs::proof_counters_bounded.assertion.6
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-exn/src/proofs.rs:264:5 in function proofs::proof_counters_bounded
+
+Check 28: proofs::proof_counters_bounded.assertion.7
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-exn/src/proofs.rs:263:5 in function proofs::proof_counters_bounded
+
+Check 29: proofs::proof_counters_bounded.assertion.8
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-exn/src/proofs.rs:262:5 in function proofs::proof_counters_bounded
+
+Check 30: proofs::proof_counters_bounded.assertion.9
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-exn/src/proofs.rs:258:5 in function proofs::proof_counters_bounded
+
+Check 31: proofs::proof_counters_bounded.assertion.10
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-exn/src/proofs.rs:257:5 in function proofs::proof_counters_bounded
+
+Check 32: proofs::proof_counters_bounded.assertion.11
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-exn/src/proofs.rs:254:5 in function proofs::proof_counters_bounded
+
+Check 33: proofs::proof_counters_bounded.assertion.12
+	 - Status: SUCCESS
+	 - Description: "assertion failed: registry.count(token) == EXCEPTION_LIMIT"
+	 - Location: source/kernel/civ-exn/src/proofs.rs:253:5 in function proofs::proof_counters_bounded
+
+Check 34: counters::ExceptionCounters::<'_>::count.assertion.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-exn/src/counters.rs:128:16 in function counters::ExceptionCounters::<'_>::count
+
+Check 35: counters::ExceptionCounters::<'_>::count.assertion.2
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-exn/src/counters.rs:128:42 in function counters::ExceptionCounters::<'_>::count
+
+Check 36: counters::ExceptionCounters::<'_>::count.assertion.3
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-exn/src/counters.rs:129:24 in function counters::ExceptionCounters::<'_>::count
+
+Check 37: counters::ExceptionCounters::<'_>::count.assertion.4
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-exn/src/counters.rs:131:13 in function counters::ExceptionCounters::<'_>::count
+
+Check 38: core::result::Result::<(), error::ExnError>::is_ok.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:594:5 in function core::result::Result::<(), error::ExnError>::is_ok
+
+Check 39: core::result::Result::<counters::ExceptionCounters<'_>, error::ExnError>::unwrap.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1230:15 in function core::result::Result::<counters::ExceptionCounters<'_>, error::ExnError>::unwrap
+
+Check 40: core::result::Result::<(), error::ExnError>::is_ok.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:595:18 in function core::result::Result::<(), error::ExnError>::is_ok
+
+Check 41: core::result::Result::<(), error::ExnError>::is_ok.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:595:18 in function core::result::Result::<(), error::ExnError>::is_ok
+
+Check 42: core::result::Result::<(), error::ExnError>::is_ok.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:595:18 in function core::result::Result::<(), error::ExnError>::is_ok
+
+Check 43: core::result::Result::<(), error::ExnError>::is_ok.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:595:18 in function core::result::Result::<(), error::ExnError>::is_ok
+
+Check 44: core::result::Result::<(), error::ExnError>::is_ok.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:595:18 in function core::result::Result::<(), error::ExnError>::is_ok
+
+Check 45: core::result::Result::<(), error::ExnError>::is_ok.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:595:18 in function core::result::Result::<(), error::ExnError>::is_ok
+
+Check 46: counters::ExceptionCounters::<'_>::new.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:69:20 in function counters::ExceptionCounters::<'_>::new
+
+Check 47: counters::ExceptionCounters::<'_>::new.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:73:13 in function counters::ExceptionCounters::<'_>::new
+
+Check 48: counters::ExceptionCounters::<'_>::new.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:73:13 in function counters::ExceptionCounters::<'_>::new
+
+Check 49: counters::ExceptionCounters::<'_>::new.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:73:13 in function counters::ExceptionCounters::<'_>::new
+
+Check 50: counters::ExceptionCounters::<'_>::new.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:73:13 in function counters::ExceptionCounters::<'_>::new
+
+Check 51: counters::ExceptionCounters::<'_>::new.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:73:13 in function counters::ExceptionCounters::<'_>::new
+
+Check 52: counters::ExceptionCounters::<'_>::new.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:73:13 in function counters::ExceptionCounters::<'_>::new
+
+Check 53: counters::ExceptionCounters::<'_>::bump.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:172:12 in function counters::ExceptionCounters::<'_>::bump
+
+Check 54: counters::ExceptionCounters::<'_>::bump.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:172:12 in function counters::ExceptionCounters::<'_>::bump
+
+Check 55: counters::ExceptionCounters::<'_>::bump.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:172:12 in function counters::ExceptionCounters::<'_>::bump
+
+Check 56: counters::ExceptionCounters::<'_>::bump.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:172:12 in function counters::ExceptionCounters::<'_>::bump
+
+Check 57: counters::ExceptionCounters::<'_>::bump.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:172:12 in function counters::ExceptionCounters::<'_>::bump
+
+Check 58: counters::ExceptionCounters::<'_>::bump.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:172:12 in function counters::ExceptionCounters::<'_>::bump
+
+Check 59: counters::ExceptionCounters::<'_>::bump.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:172:12 in function counters::ExceptionCounters::<'_>::bump
+
+Check 60: counters::ExceptionCounters::<'_>::bump.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:172:12 in function counters::ExceptionCounters::<'_>::bump
+
+Check 61: counters::ExceptionCounters::<'_>::bump.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:172:12 in function counters::ExceptionCounters::<'_>::bump
+
+Check 62: counters::ExceptionCounters::<'_>::bump.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:172:12 in function counters::ExceptionCounters::<'_>::bump
+
+Check 63: counters::ExceptionCounters::<'_>::bump.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:172:12 in function counters::ExceptionCounters::<'_>::bump
+
+Check 64: counters::ExceptionCounters::<'_>::bump.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:172:12 in function counters::ExceptionCounters::<'_>::bump
+
+Check 65: counters::ExceptionCounters::<'_>::bump.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:172:12 in function counters::ExceptionCounters::<'_>::bump
+
+Check 66: counters::ExceptionCounters::<'_>::bump.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:172:12 in function counters::ExceptionCounters::<'_>::bump
+
+Check 67: counters::ExceptionCounters::<'_>::bump.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:172:12 in function counters::ExceptionCounters::<'_>::bump
+
+Check 68: counters::ExceptionCounters::<'_>::bump.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:172:12 in function counters::ExceptionCounters::<'_>::bump
+
+Check 69: counters::ExceptionCounters::<'_>::bump.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:172:12 in function counters::ExceptionCounters::<'_>::bump
+
+Check 70: counters::ExceptionCounters::<'_>::bump.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:172:12 in function counters::ExceptionCounters::<'_>::bump
+
+Check 71: counters::ExceptionCounters::<'_>::bump.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:175:9 in function counters::ExceptionCounters::<'_>::bump
+
+Check 72: counters::ExceptionCounters::<'_>::bump.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:175:9 in function counters::ExceptionCounters::<'_>::bump
+
+Check 73: counters::ExceptionCounters::<'_>::bump.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:175:9 in function counters::ExceptionCounters::<'_>::bump
+
+Check 74: counters::ExceptionCounters::<'_>::bump.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:175:9 in function counters::ExceptionCounters::<'_>::bump
+
+Check 75: counters::ExceptionCounters::<'_>::bump.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:175:9 in function counters::ExceptionCounters::<'_>::bump
+
+Check 76: counters::ExceptionCounters::<'_>::bump.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:175:9 in function counters::ExceptionCounters::<'_>::bump
+
+Check 77: counters::ExceptionCounters::<'_>::bump.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:175:9 in function counters::ExceptionCounters::<'_>::bump
+
+Check 78: counters::ExceptionCounters::<'_>::bump.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:175:9 in function counters::ExceptionCounters::<'_>::bump
+
+Check 79: counters::ExceptionCounters::<'_>::bump.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:175:9 in function counters::ExceptionCounters::<'_>::bump
+
+Check 80: counters::ExceptionCounters::<'_>::bump.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:175:9 in function counters::ExceptionCounters::<'_>::bump
+
+Check 81: counters::ExceptionCounters::<'_>::bump.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:175:9 in function counters::ExceptionCounters::<'_>::bump
+
+Check 82: counters::ExceptionCounters::<'_>::bump.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:175:9 in function counters::ExceptionCounters::<'_>::bump
+
+Check 83: pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+
+Check 84: pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+
+Check 85: pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+
+Check 86: pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+
+Check 87: pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+
+Check 88: pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+
+Check 89: counters::ExceptionCounters::<'_>::bump.pointer_dereference.31
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:175:9 in function counters::ExceptionCounters::<'_>::bump
+
+Check 90: counters::ExceptionCounters::<'_>::bump.pointer_dereference.32
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:175:9 in function counters::ExceptionCounters::<'_>::bump
+
+Check 91: counters::ExceptionCounters::<'_>::bump.pointer_dereference.33
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:175:9 in function counters::ExceptionCounters::<'_>::bump
+
+Check 92: counters::ExceptionCounters::<'_>::bump.pointer_dereference.34
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:175:9 in function counters::ExceptionCounters::<'_>::bump
+
+Check 93: counters::ExceptionCounters::<'_>::bump.pointer_dereference.35
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:175:9 in function counters::ExceptionCounters::<'_>::bump
+
+Check 94: counters::ExceptionCounters::<'_>::bump.pointer_dereference.36
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:175:9 in function counters::ExceptionCounters::<'_>::bump
+
+Check 95: counters::ExceptionCounters::<'_>::bump.pointer_dereference.37
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:175:9 in function counters::ExceptionCounters::<'_>::bump
+
+Check 96: counters::ExceptionCounters::<'_>::bump.pointer_dereference.38
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:175:9 in function counters::ExceptionCounters::<'_>::bump
+
+Check 97: counters::ExceptionCounters::<'_>::bump.pointer_dereference.39
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:175:9 in function counters::ExceptionCounters::<'_>::bump
+
+Check 98: counters::ExceptionCounters::<'_>::bump.pointer_dereference.40
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:175:9 in function counters::ExceptionCounters::<'_>::bump
+
+Check 99: counters::ExceptionCounters::<'_>::bump.pointer_dereference.41
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:175:9 in function counters::ExceptionCounters::<'_>::bump
+
+Check 100: counters::ExceptionCounters::<'_>::bump.pointer_dereference.42
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:175:9 in function counters::ExceptionCounters::<'_>::bump
+
+Check 101: counters::ExceptionCounters::<'_>::bump.pointer_dereference.43
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:176:9 in function counters::ExceptionCounters::<'_>::bump
+
+Check 102: counters::ExceptionCounters::<'_>::count.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:127:23 in function counters::ExceptionCounters::<'_>::count
+
+Check 103: counters::ExceptionCounters::<'_>::count.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:127:23 in function counters::ExceptionCounters::<'_>::count
+
+Check 104: counters::ExceptionCounters::<'_>::count.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:127:23 in function counters::ExceptionCounters::<'_>::count
+
+Check 105: counters::ExceptionCounters::<'_>::count.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:127:23 in function counters::ExceptionCounters::<'_>::count
+
+Check 106: counters::ExceptionCounters::<'_>::count.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:127:23 in function counters::ExceptionCounters::<'_>::count
+
+Check 107: counters::ExceptionCounters::<'_>::count.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:127:23 in function counters::ExceptionCounters::<'_>::count
+
+Check 108: counters::ExceptionCounters::<'_>::count.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:128:16 in function counters::ExceptionCounters::<'_>::count
+
+Check 109: counters::ExceptionCounters::<'_>::count.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:128:16 in function counters::ExceptionCounters::<'_>::count
+
+Check 110: counters::ExceptionCounters::<'_>::count.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:128:16 in function counters::ExceptionCounters::<'_>::count
+
+Check 111: counters::ExceptionCounters::<'_>::count.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:128:16 in function counters::ExceptionCounters::<'_>::count
+
+Check 112: counters::ExceptionCounters::<'_>::count.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:128:16 in function counters::ExceptionCounters::<'_>::count
+
+Check 113: counters::ExceptionCounters::<'_>::count.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:128:16 in function counters::ExceptionCounters::<'_>::count
+
+Check 114: counters::ExceptionCounters::<'_>::count.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:128:16 in function counters::ExceptionCounters::<'_>::count
+
+Check 115: counters::ExceptionCounters::<'_>::count.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:128:16 in function counters::ExceptionCounters::<'_>::count
+
+Check 116: counters::ExceptionCounters::<'_>::count.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:128:16 in function counters::ExceptionCounters::<'_>::count
+
+Check 117: counters::ExceptionCounters::<'_>::count.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:128:16 in function counters::ExceptionCounters::<'_>::count
+
+Check 118: counters::ExceptionCounters::<'_>::count.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:128:16 in function counters::ExceptionCounters::<'_>::count
+
+Check 119: counters::ExceptionCounters::<'_>::count.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:128:16 in function counters::ExceptionCounters::<'_>::count
+
+Check 120: counters::ExceptionCounters::<'_>::count.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:128:16 in function counters::ExceptionCounters::<'_>::count
+
+Check 121: counters::ExceptionCounters::<'_>::count.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:128:16 in function counters::ExceptionCounters::<'_>::count
+
+Check 122: counters::ExceptionCounters::<'_>::count.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:128:16 in function counters::ExceptionCounters::<'_>::count
+
+Check 123: counters::ExceptionCounters::<'_>::count.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:128:16 in function counters::ExceptionCounters::<'_>::count
+
+Check 124: counters::ExceptionCounters::<'_>::count.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:128:16 in function counters::ExceptionCounters::<'_>::count
+
+Check 125: counters::ExceptionCounters::<'_>::count.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:128:16 in function counters::ExceptionCounters::<'_>::count
+
+Check 126: counters::ExceptionCounters::<'_>::count.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:128:42 in function counters::ExceptionCounters::<'_>::count
+
+Check 127: counters::ExceptionCounters::<'_>::count.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:128:42 in function counters::ExceptionCounters::<'_>::count
+
+Check 128: counters::ExceptionCounters::<'_>::count.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:128:42 in function counters::ExceptionCounters::<'_>::count
+
+Check 129: counters::ExceptionCounters::<'_>::count.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:128:42 in function counters::ExceptionCounters::<'_>::count
+
+Check 130: counters::ExceptionCounters::<'_>::count.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:128:42 in function counters::ExceptionCounters::<'_>::count
+
+Check 131: counters::ExceptionCounters::<'_>::count.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:128:42 in function counters::ExceptionCounters::<'_>::count
+
+Check 132: counters::ExceptionCounters::<'_>::count.pointer_dereference.31
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:128:42 in function counters::ExceptionCounters::<'_>::count
+
+Check 133: counters::ExceptionCounters::<'_>::count.pointer_dereference.32
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:128:42 in function counters::ExceptionCounters::<'_>::count
+
+Check 134: counters::ExceptionCounters::<'_>::count.pointer_dereference.33
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:128:42 in function counters::ExceptionCounters::<'_>::count
+
+Check 135: counters::ExceptionCounters::<'_>::count.pointer_dereference.34
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:128:42 in function counters::ExceptionCounters::<'_>::count
+
+Check 136: counters::ExceptionCounters::<'_>::count.pointer_dereference.35
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:128:42 in function counters::ExceptionCounters::<'_>::count
+
+Check 137: counters::ExceptionCounters::<'_>::count.pointer_dereference.36
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:128:42 in function counters::ExceptionCounters::<'_>::count
+
+Check 138: counters::ExceptionCounters::<'_>::count.pointer_dereference.37
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:128:42 in function counters::ExceptionCounters::<'_>::count
+
+Check 139: counters::ExceptionCounters::<'_>::count.pointer_dereference.38
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:128:42 in function counters::ExceptionCounters::<'_>::count
+
+Check 140: counters::ExceptionCounters::<'_>::count.pointer_dereference.39
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:128:42 in function counters::ExceptionCounters::<'_>::count
+
+Check 141: counters::ExceptionCounters::<'_>::count.pointer_dereference.40
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:128:42 in function counters::ExceptionCounters::<'_>::count
+
+Check 142: counters::ExceptionCounters::<'_>::count.pointer_dereference.41
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:128:42 in function counters::ExceptionCounters::<'_>::count
+
+Check 143: counters::ExceptionCounters::<'_>::count.pointer_dereference.42
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:128:42 in function counters::ExceptionCounters::<'_>::count
+
+Check 144: counters::ExceptionCounters::<'_>::count.pointer_dereference.43
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:129:24 in function counters::ExceptionCounters::<'_>::count
+
+Check 145: counters::ExceptionCounters::<'_>::count.pointer_dereference.44
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:129:24 in function counters::ExceptionCounters::<'_>::count
+
+Check 146: counters::ExceptionCounters::<'_>::count.pointer_dereference.45
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:129:24 in function counters::ExceptionCounters::<'_>::count
+
+Check 147: counters::ExceptionCounters::<'_>::count.pointer_dereference.46
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:129:24 in function counters::ExceptionCounters::<'_>::count
+
+Check 148: counters::ExceptionCounters::<'_>::count.pointer_dereference.47
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:129:24 in function counters::ExceptionCounters::<'_>::count
+
+Check 149: counters::ExceptionCounters::<'_>::count.pointer_dereference.48
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:129:24 in function counters::ExceptionCounters::<'_>::count
+
+Check 150: counters::ExceptionCounters::<'_>::count.pointer_dereference.49
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:129:24 in function counters::ExceptionCounters::<'_>::count
+
+Check 151: counters::ExceptionCounters::<'_>::count.pointer_dereference.50
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:129:24 in function counters::ExceptionCounters::<'_>::count
+
+Check 152: counters::ExceptionCounters::<'_>::count.pointer_dereference.51
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:129:24 in function counters::ExceptionCounters::<'_>::count
+
+Check 153: counters::ExceptionCounters::<'_>::count.pointer_dereference.52
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:129:24 in function counters::ExceptionCounters::<'_>::count
+
+Check 154: counters::ExceptionCounters::<'_>::count.pointer_dereference.53
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:129:24 in function counters::ExceptionCounters::<'_>::count
+
+Check 155: counters::ExceptionCounters::<'_>::count.pointer_dereference.54
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:129:24 in function counters::ExceptionCounters::<'_>::count
+
+Check 156: counters::ExceptionCounters::<'_>::count.pointer_dereference.55
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:129:24 in function counters::ExceptionCounters::<'_>::count
+
+Check 157: counters::ExceptionCounters::<'_>::count.pointer_dereference.56
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:129:24 in function counters::ExceptionCounters::<'_>::count
+
+Check 158: counters::ExceptionCounters::<'_>::count.pointer_dereference.57
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:129:24 in function counters::ExceptionCounters::<'_>::count
+
+Check 159: counters::ExceptionCounters::<'_>::count.pointer_dereference.58
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:129:24 in function counters::ExceptionCounters::<'_>::count
+
+Check 160: counters::ExceptionCounters::<'_>::count.pointer_dereference.59
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:129:24 in function counters::ExceptionCounters::<'_>::count
+
+Check 161: counters::ExceptionCounters::<'_>::count.pointer_dereference.60
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:129:24 in function counters::ExceptionCounters::<'_>::count
+
+Check 162: counters::ExceptionCounters::<'_>::reset.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:152:23 in function counters::ExceptionCounters::<'_>::reset
+
+Check 163: counters::ExceptionCounters::<'_>::reset.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:152:23 in function counters::ExceptionCounters::<'_>::reset
+
+Check 164: counters::ExceptionCounters::<'_>::reset.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:152:23 in function counters::ExceptionCounters::<'_>::reset
+
+Check 165: counters::ExceptionCounters::<'_>::reset.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:152:23 in function counters::ExceptionCounters::<'_>::reset
+
+Check 166: counters::ExceptionCounters::<'_>::reset.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:152:23 in function counters::ExceptionCounters::<'_>::reset
+
+Check 167: counters::ExceptionCounters::<'_>::reset.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:152:23 in function counters::ExceptionCounters::<'_>::reset
+
+Check 168: counters::ExceptionCounters::<'_>::reset.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:153:16 in function counters::ExceptionCounters::<'_>::reset
+
+Check 169: counters::ExceptionCounters::<'_>::reset.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:153:16 in function counters::ExceptionCounters::<'_>::reset
+
+Check 170: counters::ExceptionCounters::<'_>::reset.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:153:16 in function counters::ExceptionCounters::<'_>::reset
+
+Check 171: counters::ExceptionCounters::<'_>::reset.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:153:16 in function counters::ExceptionCounters::<'_>::reset
+
+Check 172: counters::ExceptionCounters::<'_>::reset.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:153:16 in function counters::ExceptionCounters::<'_>::reset
+
+Check 173: counters::ExceptionCounters::<'_>::reset.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:153:16 in function counters::ExceptionCounters::<'_>::reset
+
+Check 174: counters::ExceptionCounters::<'_>::reset.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:153:16 in function counters::ExceptionCounters::<'_>::reset
+
+Check 175: counters::ExceptionCounters::<'_>::reset.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:153:16 in function counters::ExceptionCounters::<'_>::reset
+
+Check 176: counters::ExceptionCounters::<'_>::reset.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:153:16 in function counters::ExceptionCounters::<'_>::reset
+
+Check 177: counters::ExceptionCounters::<'_>::reset.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:153:16 in function counters::ExceptionCounters::<'_>::reset
+
+Check 178: counters::ExceptionCounters::<'_>::reset.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:153:16 in function counters::ExceptionCounters::<'_>::reset
+
+Check 179: counters::ExceptionCounters::<'_>::reset.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:153:16 in function counters::ExceptionCounters::<'_>::reset
+
+Check 180: counters::ExceptionCounters::<'_>::reset.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:153:16 in function counters::ExceptionCounters::<'_>::reset
+
+Check 181: counters::ExceptionCounters::<'_>::reset.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:153:16 in function counters::ExceptionCounters::<'_>::reset
+
+Check 182: counters::ExceptionCounters::<'_>::reset.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:153:16 in function counters::ExceptionCounters::<'_>::reset
+
+Check 183: counters::ExceptionCounters::<'_>::reset.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:153:16 in function counters::ExceptionCounters::<'_>::reset
+
+Check 184: counters::ExceptionCounters::<'_>::reset.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:153:16 in function counters::ExceptionCounters::<'_>::reset
+
+Check 185: counters::ExceptionCounters::<'_>::reset.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:153:16 in function counters::ExceptionCounters::<'_>::reset
+
+Check 186: counters::ExceptionCounters::<'_>::reset.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:153:42 in function counters::ExceptionCounters::<'_>::reset
+
+Check 187: counters::ExceptionCounters::<'_>::reset.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:153:42 in function counters::ExceptionCounters::<'_>::reset
+
+Check 188: counters::ExceptionCounters::<'_>::reset.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:153:42 in function counters::ExceptionCounters::<'_>::reset
+
+Check 189: counters::ExceptionCounters::<'_>::reset.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:153:42 in function counters::ExceptionCounters::<'_>::reset
+
+Check 190: counters::ExceptionCounters::<'_>::reset.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:153:42 in function counters::ExceptionCounters::<'_>::reset
+
+Check 191: counters::ExceptionCounters::<'_>::reset.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:153:42 in function counters::ExceptionCounters::<'_>::reset
+
+Check 192: counters::ExceptionCounters::<'_>::reset.pointer_dereference.31
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:153:42 in function counters::ExceptionCounters::<'_>::reset
+
+Check 193: counters::ExceptionCounters::<'_>::reset.pointer_dereference.32
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:153:42 in function counters::ExceptionCounters::<'_>::reset
+
+Check 194: counters::ExceptionCounters::<'_>::reset.pointer_dereference.33
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:153:42 in function counters::ExceptionCounters::<'_>::reset
+
+Check 195: counters::ExceptionCounters::<'_>::reset.pointer_dereference.34
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:153:42 in function counters::ExceptionCounters::<'_>::reset
+
+Check 196: counters::ExceptionCounters::<'_>::reset.pointer_dereference.35
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:153:42 in function counters::ExceptionCounters::<'_>::reset
+
+Check 197: counters::ExceptionCounters::<'_>::reset.pointer_dereference.36
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:153:42 in function counters::ExceptionCounters::<'_>::reset
+
+Check 198: counters::ExceptionCounters::<'_>::reset.pointer_dereference.37
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:153:42 in function counters::ExceptionCounters::<'_>::reset
+
+Check 199: counters::ExceptionCounters::<'_>::reset.pointer_dereference.38
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:153:42 in function counters::ExceptionCounters::<'_>::reset
+
+Check 200: counters::ExceptionCounters::<'_>::reset.pointer_dereference.39
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:153:42 in function counters::ExceptionCounters::<'_>::reset
+
+Check 201: counters::ExceptionCounters::<'_>::reset.pointer_dereference.40
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:153:42 in function counters::ExceptionCounters::<'_>::reset
+
+Check 202: counters::ExceptionCounters::<'_>::reset.pointer_dereference.41
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:153:42 in function counters::ExceptionCounters::<'_>::reset
+
+Check 203: counters::ExceptionCounters::<'_>::reset.pointer_dereference.42
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:153:42 in function counters::ExceptionCounters::<'_>::reset
+
+Check 204: counters::ExceptionCounters::<'_>::reset.pointer_dereference.43
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:154:17 in function counters::ExceptionCounters::<'_>::reset
+
+Check 205: counters::ExceptionCounters::<'_>::reset.pointer_dereference.44
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:154:17 in function counters::ExceptionCounters::<'_>::reset
+
+Check 206: counters::ExceptionCounters::<'_>::reset.pointer_dereference.45
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:154:17 in function counters::ExceptionCounters::<'_>::reset
+
+Check 207: counters::ExceptionCounters::<'_>::reset.pointer_dereference.46
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:154:17 in function counters::ExceptionCounters::<'_>::reset
+
+Check 208: counters::ExceptionCounters::<'_>::reset.pointer_dereference.47
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:154:17 in function counters::ExceptionCounters::<'_>::reset
+
+Check 209: counters::ExceptionCounters::<'_>::reset.pointer_dereference.48
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:154:17 in function counters::ExceptionCounters::<'_>::reset
+
+Check 210: counters::ExceptionCounters::<'_>::reset.pointer_dereference.49
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:154:17 in function counters::ExceptionCounters::<'_>::reset
+
+Check 211: counters::ExceptionCounters::<'_>::reset.pointer_dereference.50
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:154:17 in function counters::ExceptionCounters::<'_>::reset
+
+Check 212: counters::ExceptionCounters::<'_>::reset.pointer_dereference.51
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:154:17 in function counters::ExceptionCounters::<'_>::reset
+
+Check 213: counters::ExceptionCounters::<'_>::reset.pointer_dereference.52
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:154:17 in function counters::ExceptionCounters::<'_>::reset
+
+Check 214: counters::ExceptionCounters::<'_>::reset.pointer_dereference.53
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:154:17 in function counters::ExceptionCounters::<'_>::reset
+
+Check 215: counters::ExceptionCounters::<'_>::reset.pointer_dereference.54
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:154:17 in function counters::ExceptionCounters::<'_>::reset
+
+Check 216: counters::ExceptionCounters::<'_>::reset.pointer_dereference.55
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:154:17 in function counters::ExceptionCounters::<'_>::reset
+
+Check 217: counters::ExceptionCounters::<'_>::reset.pointer_dereference.56
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:154:17 in function counters::ExceptionCounters::<'_>::reset
+
+Check 218: counters::ExceptionCounters::<'_>::reset.pointer_dereference.57
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:154:17 in function counters::ExceptionCounters::<'_>::reset
+
+Check 219: counters::ExceptionCounters::<'_>::reset.pointer_dereference.58
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:154:17 in function counters::ExceptionCounters::<'_>::reset
+
+Check 220: counters::ExceptionCounters::<'_>::reset.pointer_dereference.59
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:154:17 in function counters::ExceptionCounters::<'_>::reset
+
+Check 221: counters::ExceptionCounters::<'_>::reset.pointer_dereference.60
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:154:17 in function counters::ExceptionCounters::<'_>::reset
+
+Check 222: counters::ExceptionCounters::<'_>::reset.pointer_dereference.61
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:155:24 in function counters::ExceptionCounters::<'_>::reset
+
+Check 223: counters::ExceptionCounters::<'_>::record.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:99:23 in function counters::ExceptionCounters::<'_>::record
+
+Check 224: counters::ExceptionCounters::<'_>::record.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:99:23 in function counters::ExceptionCounters::<'_>::record
+
+Check 225: counters::ExceptionCounters::<'_>::record.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:99:23 in function counters::ExceptionCounters::<'_>::record
+
+Check 226: counters::ExceptionCounters::<'_>::record.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:99:23 in function counters::ExceptionCounters::<'_>::record
+
+Check 227: counters::ExceptionCounters::<'_>::record.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:99:23 in function counters::ExceptionCounters::<'_>::record
+
+Check 228: counters::ExceptionCounters::<'_>::record.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:99:23 in function counters::ExceptionCounters::<'_>::record
+
+Check 229: counters::ExceptionCounters::<'_>::record.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:100:16 in function counters::ExceptionCounters::<'_>::record
+
+Check 230: counters::ExceptionCounters::<'_>::record.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:100:16 in function counters::ExceptionCounters::<'_>::record
+
+Check 231: counters::ExceptionCounters::<'_>::record.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:100:16 in function counters::ExceptionCounters::<'_>::record
+
+Check 232: counters::ExceptionCounters::<'_>::record.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:100:16 in function counters::ExceptionCounters::<'_>::record
+
+Check 233: counters::ExceptionCounters::<'_>::record.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:100:16 in function counters::ExceptionCounters::<'_>::record
+
+Check 234: counters::ExceptionCounters::<'_>::record.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:100:16 in function counters::ExceptionCounters::<'_>::record
+
+Check 235: counters::ExceptionCounters::<'_>::record.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:100:16 in function counters::ExceptionCounters::<'_>::record
+
+Check 236: counters::ExceptionCounters::<'_>::record.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:100:16 in function counters::ExceptionCounters::<'_>::record
+
+Check 237: counters::ExceptionCounters::<'_>::record.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:100:16 in function counters::ExceptionCounters::<'_>::record
+
+Check 238: counters::ExceptionCounters::<'_>::record.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:100:16 in function counters::ExceptionCounters::<'_>::record
+
+Check 239: counters::ExceptionCounters::<'_>::record.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:100:16 in function counters::ExceptionCounters::<'_>::record
+
+Check 240: counters::ExceptionCounters::<'_>::record.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:100:16 in function counters::ExceptionCounters::<'_>::record
+
+Check 241: counters::ExceptionCounters::<'_>::record.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:100:16 in function counters::ExceptionCounters::<'_>::record
+
+Check 242: counters::ExceptionCounters::<'_>::record.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:100:16 in function counters::ExceptionCounters::<'_>::record
+
+Check 243: counters::ExceptionCounters::<'_>::record.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:100:16 in function counters::ExceptionCounters::<'_>::record
+
+Check 244: counters::ExceptionCounters::<'_>::record.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:100:16 in function counters::ExceptionCounters::<'_>::record
+
+Check 245: counters::ExceptionCounters::<'_>::record.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:100:16 in function counters::ExceptionCounters::<'_>::record
+
+Check 246: counters::ExceptionCounters::<'_>::record.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:100:16 in function counters::ExceptionCounters::<'_>::record
+
+Check 247: counters::ExceptionCounters::<'_>::record.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:100:42 in function counters::ExceptionCounters::<'_>::record
+
+Check 248: counters::ExceptionCounters::<'_>::record.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:100:42 in function counters::ExceptionCounters::<'_>::record
+
+Check 249: counters::ExceptionCounters::<'_>::record.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:100:42 in function counters::ExceptionCounters::<'_>::record
+
+Check 250: counters::ExceptionCounters::<'_>::record.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:100:42 in function counters::ExceptionCounters::<'_>::record
+
+Check 251: counters::ExceptionCounters::<'_>::record.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:100:42 in function counters::ExceptionCounters::<'_>::record
+
+Check 252: counters::ExceptionCounters::<'_>::record.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:100:42 in function counters::ExceptionCounters::<'_>::record
+
+Check 253: counters::ExceptionCounters::<'_>::record.pointer_dereference.31
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:100:42 in function counters::ExceptionCounters::<'_>::record
+
+Check 254: counters::ExceptionCounters::<'_>::record.pointer_dereference.32
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:100:42 in function counters::ExceptionCounters::<'_>::record
+
+Check 255: counters::ExceptionCounters::<'_>::record.pointer_dereference.33
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:100:42 in function counters::ExceptionCounters::<'_>::record
+
+Check 256: counters::ExceptionCounters::<'_>::record.pointer_dereference.34
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:100:42 in function counters::ExceptionCounters::<'_>::record
+
+Check 257: counters::ExceptionCounters::<'_>::record.pointer_dereference.35
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:100:42 in function counters::ExceptionCounters::<'_>::record
+
+Check 258: counters::ExceptionCounters::<'_>::record.pointer_dereference.36
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:100:42 in function counters::ExceptionCounters::<'_>::record
+
+Check 259: counters::ExceptionCounters::<'_>::record.pointer_dereference.37
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:100:42 in function counters::ExceptionCounters::<'_>::record
+
+Check 260: counters::ExceptionCounters::<'_>::record.pointer_dereference.38
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:100:42 in function counters::ExceptionCounters::<'_>::record
+
+Check 261: counters::ExceptionCounters::<'_>::record.pointer_dereference.39
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:100:42 in function counters::ExceptionCounters::<'_>::record
+
+Check 262: counters::ExceptionCounters::<'_>::record.pointer_dereference.40
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:100:42 in function counters::ExceptionCounters::<'_>::record
+
+Check 263: counters::ExceptionCounters::<'_>::record.pointer_dereference.41
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:100:42 in function counters::ExceptionCounters::<'_>::record
+
+Check 264: counters::ExceptionCounters::<'_>::record.pointer_dereference.42
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:100:42 in function counters::ExceptionCounters::<'_>::record
+
+Check 265: counters::ExceptionCounters::<'_>::record.pointer_dereference.43
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:107:17 in function counters::ExceptionCounters::<'_>::record
+
+Check 266: counters::ExceptionCounters::<'_>::record.pointer_dereference.44
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:107:17 in function counters::ExceptionCounters::<'_>::record
+
+Check 267: counters::ExceptionCounters::<'_>::record.pointer_dereference.45
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:107:17 in function counters::ExceptionCounters::<'_>::record
+
+Check 268: counters::ExceptionCounters::<'_>::record.pointer_dereference.46
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:107:17 in function counters::ExceptionCounters::<'_>::record
+
+Check 269: counters::ExceptionCounters::<'_>::record.pointer_dereference.47
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:107:17 in function counters::ExceptionCounters::<'_>::record
+
+Check 270: counters::ExceptionCounters::<'_>::record.pointer_dereference.48
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:107:17 in function counters::ExceptionCounters::<'_>::record
+
+Check 271: counters::ExceptionCounters::<'_>::record.pointer_dereference.49
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:107:17 in function counters::ExceptionCounters::<'_>::record
+
+Check 272: counters::ExceptionCounters::<'_>::record.pointer_dereference.50
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:107:17 in function counters::ExceptionCounters::<'_>::record
+
+Check 273: counters::ExceptionCounters::<'_>::record.pointer_dereference.51
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:107:17 in function counters::ExceptionCounters::<'_>::record
+
+Check 274: counters::ExceptionCounters::<'_>::record.pointer_dereference.52
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:107:17 in function counters::ExceptionCounters::<'_>::record
+
+Check 275: counters::ExceptionCounters::<'_>::record.pointer_dereference.53
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:107:17 in function counters::ExceptionCounters::<'_>::record
+
+Check 276: counters::ExceptionCounters::<'_>::record.pointer_dereference.54
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:107:17 in function counters::ExceptionCounters::<'_>::record
+
+Check 277: counters::ExceptionCounters::<'_>::record.pointer_dereference.55
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:107:17 in function counters::ExceptionCounters::<'_>::record
+
+Check 278: counters::ExceptionCounters::<'_>::record.pointer_dereference.56
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:107:17 in function counters::ExceptionCounters::<'_>::record
+
+Check 279: counters::ExceptionCounters::<'_>::record.pointer_dereference.57
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:107:17 in function counters::ExceptionCounters::<'_>::record
+
+Check 280: counters::ExceptionCounters::<'_>::record.pointer_dereference.58
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:107:17 in function counters::ExceptionCounters::<'_>::record
+
+Check 281: counters::ExceptionCounters::<'_>::record.pointer_dereference.59
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:107:17 in function counters::ExceptionCounters::<'_>::record
+
+Check 282: counters::ExceptionCounters::<'_>::record.pointer_dereference.60
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:107:17 in function counters::ExceptionCounters::<'_>::record
+
+Check 283: counters::ExceptionCounters::<'_>::record.pointer_dereference.61
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:108:17 in function counters::ExceptionCounters::<'_>::record
+
+Check 284: counters::ExceptionCounters::<'_>::record.pointer_dereference.62
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:108:17 in function counters::ExceptionCounters::<'_>::record
+
+Check 285: counters::ExceptionCounters::<'_>::record.pointer_dereference.63
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:108:17 in function counters::ExceptionCounters::<'_>::record
+
+Check 286: counters::ExceptionCounters::<'_>::record.pointer_dereference.64
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:108:17 in function counters::ExceptionCounters::<'_>::record
+
+Check 287: counters::ExceptionCounters::<'_>::record.pointer_dereference.65
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:108:17 in function counters::ExceptionCounters::<'_>::record
+
+Check 288: counters::ExceptionCounters::<'_>::record.pointer_dereference.66
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:108:17 in function counters::ExceptionCounters::<'_>::record
+
+Check 289: counters::ExceptionCounters::<'_>::record.pointer_dereference.67
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:108:17 in function counters::ExceptionCounters::<'_>::record
+
+Check 290: counters::ExceptionCounters::<'_>::record.pointer_dereference.68
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:108:17 in function counters::ExceptionCounters::<'_>::record
+
+Check 291: counters::ExceptionCounters::<'_>::record.pointer_dereference.69
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:108:17 in function counters::ExceptionCounters::<'_>::record
+
+Check 292: counters::ExceptionCounters::<'_>::record.pointer_dereference.70
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:108:17 in function counters::ExceptionCounters::<'_>::record
+
+Check 293: counters::ExceptionCounters::<'_>::record.pointer_dereference.71
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:108:17 in function counters::ExceptionCounters::<'_>::record
+
+Check 294: counters::ExceptionCounters::<'_>::record.pointer_dereference.72
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:108:17 in function counters::ExceptionCounters::<'_>::record
+
+Check 295: counters::ExceptionCounters::<'_>::record.pointer_dereference.73
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:108:17 in function counters::ExceptionCounters::<'_>::record
+
+Check 296: counters::ExceptionCounters::<'_>::record.pointer_dereference.74
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:108:17 in function counters::ExceptionCounters::<'_>::record
+
+Check 297: counters::ExceptionCounters::<'_>::record.pointer_dereference.75
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:108:17 in function counters::ExceptionCounters::<'_>::record
+
+Check 298: counters::ExceptionCounters::<'_>::record.pointer_dereference.76
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:108:17 in function counters::ExceptionCounters::<'_>::record
+
+Check 299: counters::ExceptionCounters::<'_>::record.pointer_dereference.77
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:108:17 in function counters::ExceptionCounters::<'_>::record
+
+Check 300: counters::ExceptionCounters::<'_>::record.pointer_dereference.78
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:108:17 in function counters::ExceptionCounters::<'_>::record
+
+Check 301: counters::ExceptionCounters::<'_>::record.pointer_dereference.79
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:109:17 in function counters::ExceptionCounters::<'_>::record
+
+Check 302: counters::ExceptionCounters::<'_>::free_slot.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:190:23 in function counters::ExceptionCounters::<'_>::free_slot
+
+Check 303: counters::ExceptionCounters::<'_>::free_slot.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:190:23 in function counters::ExceptionCounters::<'_>::free_slot
+
+Check 304: counters::ExceptionCounters::<'_>::free_slot.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:190:23 in function counters::ExceptionCounters::<'_>::free_slot
+
+Check 305: counters::ExceptionCounters::<'_>::free_slot.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:190:23 in function counters::ExceptionCounters::<'_>::free_slot
+
+Check 306: counters::ExceptionCounters::<'_>::free_slot.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:190:23 in function counters::ExceptionCounters::<'_>::free_slot
+
+Check 307: counters::ExceptionCounters::<'_>::free_slot.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:190:23 in function counters::ExceptionCounters::<'_>::free_slot
+
+Check 308: counters::ExceptionCounters::<'_>::free_slot.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:191:16 in function counters::ExceptionCounters::<'_>::free_slot
+
+Check 309: counters::ExceptionCounters::<'_>::free_slot.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:191:16 in function counters::ExceptionCounters::<'_>::free_slot
+
+Check 310: counters::ExceptionCounters::<'_>::free_slot.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:191:16 in function counters::ExceptionCounters::<'_>::free_slot
+
+Check 311: counters::ExceptionCounters::<'_>::free_slot.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:191:16 in function counters::ExceptionCounters::<'_>::free_slot
+
+Check 312: counters::ExceptionCounters::<'_>::free_slot.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:191:16 in function counters::ExceptionCounters::<'_>::free_slot
+
+Check 313: counters::ExceptionCounters::<'_>::free_slot.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:191:16 in function counters::ExceptionCounters::<'_>::free_slot
+
+Check 314: counters::ExceptionCounters::<'_>::free_slot.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:191:16 in function counters::ExceptionCounters::<'_>::free_slot
+
+Check 315: counters::ExceptionCounters::<'_>::free_slot.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:191:16 in function counters::ExceptionCounters::<'_>::free_slot
+
+Check 316: counters::ExceptionCounters::<'_>::free_slot.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:191:16 in function counters::ExceptionCounters::<'_>::free_slot
+
+Check 317: counters::ExceptionCounters::<'_>::free_slot.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:191:16 in function counters::ExceptionCounters::<'_>::free_slot
+
+Check 318: counters::ExceptionCounters::<'_>::free_slot.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:191:16 in function counters::ExceptionCounters::<'_>::free_slot
+
+Check 319: counters::ExceptionCounters::<'_>::free_slot.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:191:16 in function counters::ExceptionCounters::<'_>::free_slot
+
+Check 320: counters::ExceptionCounters::<'_>::free_slot.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/counters.rs:191:16 in function counters::ExceptionCounters::<'_>::free_slot
+
+Check 321: counters::ExceptionCounters::<'_>::free_slot.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/counters.rs:191:16 in function counters::ExceptionCounters::<'_>::free_slot
+
+Check 322: counters::ExceptionCounters::<'_>::free_slot.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:191:16 in function counters::ExceptionCounters::<'_>::free_slot
+
+Check 323: counters::ExceptionCounters::<'_>::free_slot.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/counters.rs:191:16 in function counters::ExceptionCounters::<'_>::free_slot
+
+Check 324: counters::ExceptionCounters::<'_>::free_slot.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/counters.rs:191:16 in function counters::ExceptionCounters::<'_>::free_slot
+
+Check 325: counters::ExceptionCounters::<'_>::free_slot.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/counters.rs:191:16 in function counters::ExceptionCounters::<'_>::free_slot
+
+Check 326: proofs::proof_counters_bounded.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/proofs.rs:237:15 in function proofs::proof_counters_bounded
+
+Check 327: <error::ExnError as core::cmp::PartialEq>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/error.rs:29:30 in function <error::ExnError as core::cmp::PartialEq>::eq
+
+Check 328: <error::ExnError as core::cmp::PartialEq>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/error.rs:29:30 in function <error::ExnError as core::cmp::PartialEq>::eq
+
+Check 329: <error::ExnError as core::cmp::PartialEq>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/error.rs:29:30 in function <error::ExnError as core::cmp::PartialEq>::eq
+
+Check 330: <error::ExnError as core::cmp::PartialEq>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/error.rs:29:30 in function <error::ExnError as core::cmp::PartialEq>::eq
+
+Check 331: <error::ExnError as core::cmp::PartialEq>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/error.rs:29:30 in function <error::ExnError as core::cmp::PartialEq>::eq
+
+Check 332: <error::ExnError as core::cmp::PartialEq>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/error.rs:29:30 in function <error::ExnError as core::cmp::PartialEq>::eq
+
+Check 333: <error::ExnError as core::cmp::PartialEq>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-exn/src/error.rs:29:30 in function <error::ExnError as core::cmp::PartialEq>::eq
+
+Check 334: <error::ExnError as core::cmp::PartialEq>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-exn/src/error.rs:29:30 in function <error::ExnError as core::cmp::PartialEq>::eq
+
+Check 335: <error::ExnError as core::cmp::PartialEq>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-exn/src/error.rs:29:30 in function <error::ExnError as core::cmp::PartialEq>::eq
+
+Check 336: <error::ExnError as core::cmp::PartialEq>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-exn/src/error.rs:29:30 in function <error::ExnError as core::cmp::PartialEq>::eq
+
+Check 337: <error::ExnError as core::cmp::PartialEq>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-exn/src/error.rs:29:30 in function <error::ExnError as core::cmp::PartialEq>::eq
+
+Check 338: <error::ExnError as core::cmp::PartialEq>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-exn/src/error.rs:29:30 in function <error::ExnError as core::cmp::PartialEq>::eq
+
+
+SUMMARY:
+ ** 0 of 338 failed (3 unreachable)
+
+VERIFICATION:- SUCCESSFUL
+Verification Time: 2.8952603s
+
+Manual Harness Summary:
+Complete - 1 successfully verified harnesses, 0 failures, 1 total.

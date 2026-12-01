@@ -62,6 +62,6 @@ and residual risk. Entries are versioned; a change to any field is a registry up
 |---|---|---|
 | CIV-1 | Verification tree population in progress: Kani proofs are UNVERIFIED until a recorded cargo kani run exists; tracked as the verification-tree ticket cited by threat-model and README headers | CIV-1 |
 | CIV-2 (superseded by CIV-3's narrowed scope) | Capability handle entropy: encoding-level isolation landed with civ-proc (exact XOR-cancellation proof); the hardware RNG that seeds salts (design.md 1.1.26) and per-process capability slot windows remain | CIV-3 |
-| CIV-3 | Per-commit Hunt Receipt infrastructure (standards 65) requires a CI runner with a signing key | CEP-90 |
+| CEP-90 | Per-commit Hunt Receipt infrastructure (standards 65) requires a CI runner with a signing key | CEP-90 |
 | CIV-4 | PMC-backed benchmark receipts (standards 69) require isolated, frequency-locked hardware | CEP-91 |
 | CIV-5 (closed) | Cascading revocation implemented as CapabilityTable::revoke_subtree with caller-scratch worklist; closure pinned by Kani harness CS-b05 and the cascade test matrix | CIV-5 |

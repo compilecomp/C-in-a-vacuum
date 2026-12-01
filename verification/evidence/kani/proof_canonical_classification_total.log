@@ -1,0 +1,319 @@
+Kani Rust Verifier 0.68.0 (cargo plugin)
+CBMC 6.11.0
+   Compiling civ-vmm v0.1.0 (/home/z/my-project/C-in-a-vacuum/source/kernel/civ-vmm)
+warning: use of an unstable feature
+ --> <crate attribute>:1:12
+  |
+1 | #![feature(register_tool)]
+  |            ^^^^^^^^^^^^^
+  |
+  = note: requested on the command line with `--force-warn unstable-features`
+
+warning: Found the following unsupported constructs:
+             - caller_location (1)
+             - foreign function (1)
+         
+         Verification will fail if one or more of these constructs is reachable.
+         See https://model-checking.github.io/kani/rust-feature-support.html for more details.
+
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.61s
+Checking harness proofs::proof_canonical_classification_total...
+CBMC 6.11.0 (cbmc-6.11.0)
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Reading GOTO program from file /home/z/my-project/C-in-a-vacuum/target/kani/x86_64-unknown-linux-gnu/debug/build/civ-vmm/095bc439e1851191/out/civ_vmm-095bc439e1851191__RNvNtCs2KfQWYYyUAB_7civ_vmm6proofs36proof_canonical_classification_total.out
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 16 object bits, 48 offset bits (user-specified)
+Starting Bounded Model Checking
+Unwinding loop _RNvNtCs2KfQWYYyUAB_7civ_vmm6proofs36proof_canonical_classification_total.0 iteration 1 file source/kernel/civ-vmm/src/proofs.rs line 130 column 5 function proofs::proof_canonical_classification_total thread 0
+Unwinding loop _RNvNtCs2KfQWYYyUAB_7civ_vmm6proofs36proof_canonical_classification_total.0 iteration 2 file source/kernel/civ-vmm/src/proofs.rs line 130 column 5 function proofs::proof_canonical_classification_total thread 0
+Unwinding loop _RNvNtCs2KfQWYYyUAB_7civ_vmm6proofs36proof_canonical_classification_total.0 iteration 3 file source/kernel/civ-vmm/src/proofs.rs line 130 column 5 function proofs::proof_canonical_classification_total thread 0
+Unwinding loop _RNvNtCs2KfQWYYyUAB_7civ_vmm6proofs36proof_canonical_classification_total.0 iteration 4 file source/kernel/civ-vmm/src/proofs.rs line 130 column 5 function proofs::proof_canonical_classification_total thread 0
+Unwinding loop _RNvNtCs2KfQWYYyUAB_7civ_vmm6proofs36proof_canonical_classification_total.0 iteration 5 file source/kernel/civ-vmm/src/proofs.rs line 130 column 5 function proofs::proof_canonical_classification_total thread 0
+Unwinding loop _RNvNtCs2KfQWYYyUAB_7civ_vmm6proofs36proof_canonical_classification_total.0 iteration 6 file source/kernel/civ-vmm/src/proofs.rs line 130 column 5 function proofs::proof_canonical_classification_total thread 0
+Unwinding loop _RNvNtCs2KfQWYYyUAB_7civ_vmm6proofs36proof_canonical_classification_total.0 iteration 7 file source/kernel/civ-vmm/src/proofs.rs line 130 column 5 function proofs::proof_canonical_classification_total thread 0
+Unwinding loop _RNvNtCs2KfQWYYyUAB_7civ_vmm6proofs36proof_canonical_classification_total.0 iteration 8 file source/kernel/civ-vmm/src/proofs.rs line 130 column 5 function proofs::proof_canonical_classification_total thread 0
+Unwinding loop _RNvNtCs2KfQWYYyUAB_7civ_vmm6proofs36proof_canonical_classification_total.0 iteration 9 file source/kernel/civ-vmm/src/proofs.rs line 130 column 5 function proofs::proof_canonical_classification_total thread 0
+Unwinding loop _RNvNtCs2KfQWYYyUAB_7civ_vmm6proofs36proof_canonical_classification_total.0 iteration 10 file source/kernel/civ-vmm/src/proofs.rs line 130 column 5 function proofs::proof_canonical_classification_total thread 0
+Unwinding loop _RNvNtCs2KfQWYYyUAB_7civ_vmm6proofs36proof_canonical_classification_total.0 iteration 11 file source/kernel/civ-vmm/src/proofs.rs line 130 column 5 function proofs::proof_canonical_classification_total thread 0
+Unwinding loop _RNvNtCs2KfQWYYyUAB_7civ_vmm6proofs36proof_canonical_classification_total.0 iteration 12 file source/kernel/civ-vmm/src/proofs.rs line 130 column 5 function proofs::proof_canonical_classification_total thread 0
+Unwinding loop _RNvNtCs2KfQWYYyUAB_7civ_vmm6proofs36proof_canonical_classification_total.0 iteration 13 file source/kernel/civ-vmm/src/proofs.rs line 130 column 5 function proofs::proof_canonical_classification_total thread 0
+Unwinding loop _RNvNtCs2KfQWYYyUAB_7civ_vmm6proofs36proof_canonical_classification_total.0 iteration 14 file source/kernel/civ-vmm/src/proofs.rs line 130 column 5 function proofs::proof_canonical_classification_total thread 0
+Unwinding loop _RNvNtCs2KfQWYYyUAB_7civ_vmm6proofs36proof_canonical_classification_total.0 iteration 15 file source/kernel/civ-vmm/src/proofs.rs line 130 column 5 function proofs::proof_canonical_classification_total thread 0
+Unwinding loop _RNvNtCs2KfQWYYyUAB_7civ_vmm6proofs36proof_canonical_classification_total.0 iteration 16 file source/kernel/civ-vmm/src/proofs.rs line 130 column 5 function proofs::proof_canonical_classification_total thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_canonical_classification_total thread 0
+aborting path on assume(false) at file source/kernel/civ-vmm/src/proofs.rs line 145 column 5 function proofs::proof_canonical_classification_total thread 0
+aborting path on assume(false) at file source/kernel/civ-vmm/src/proofs.rs line 144 column 5 function proofs::proof_canonical_classification_total thread 0
+aborting path on assume(false) at file source/kernel/civ-vmm/src/proofs.rs line 143 column 5 function proofs::proof_canonical_classification_total thread 0
+aborting path on assume(false) at file source/kernel/civ-vmm/src/proofs.rs line 142 column 5 function proofs::proof_canonical_classification_total thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<bool, bool> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_canonical_classification_total thread 0
+Runtime Symex: 0.075882s
+size of program expression: 4002 steps
+slicing removed 2510 assignments
+Generated 124 VCC(s), 49 remaining after simplification
+Runtime Postprocess Equation: 0.000972906s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.00660981s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 6.688e-06s
+Solving with CaDiCaL 3.0.0
+4609 variables, 5364 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.000237801s
+Runtime decision procedure: 0.00712904s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+4610 variables, 5365 clauses
+SAT checker: instance is UNSATISFIABLE
+Runtime Solver: 0.000504752s
+Runtime decision procedure: 0.000605505s
+
+RESULTS:
+Check 1: addr::is_canonical.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to shift right with overflow"
+	 - Location: source/kernel/civ-vmm/src/addr.rs:148:16 in function addr::is_canonical
+
+Check 2: addr::VaIndex::from_va.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to shift right with overflow"
+	 - Location: source/kernel/civ-vmm/src/addr.rs:198:20 in function addr::VaIndex::from_va
+
+Check 3: addr::VaIndex::from_va.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to shift right with overflow"
+	 - Location: source/kernel/civ-vmm/src/addr.rs:199:20 in function addr::VaIndex::from_va
+
+Check 4: addr::VaIndex::from_va.assertion.3
+	 - Status: SUCCESS
+	 - Description: "attempt to shift right with overflow"
+	 - Location: source/kernel/civ-vmm/src/addr.rs:200:18 in function addr::VaIndex::from_va
+
+Check 5: addr::VaIndex::from_va.assertion.4
+	 - Status: SUCCESS
+	 - Description: "attempt to shift right with overflow"
+	 - Location: source/kernel/civ-vmm/src/addr.rs:201:18 in function addr::VaIndex::from_va
+
+Check 6: core::fmt::Arguments::<'_>::from_str.assertion.1
+	 - Status: UNREACHABLE
+	 - Description: "attempt to shift left with overflow"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/fmt/mod.rs:820:38 in function core::fmt::Arguments::<'_>::from_str
+
+Check 7: core::panicking::assert_failed_inner.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-vmm/src/lib.rs:0:0 in function core::panicking::assert_failed_inner
+
+Check 8: core::panicking::assert_failed_inner.assertion.1
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:447:23 in function core::panicking::assert_failed_inner
+
+Check 9: core::panicking::assert_failed_inner.assertion.2
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:452:17 in function core::panicking::assert_failed_inner
+
+Check 10: addr::VaIndex::to_va.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to shift left with overflow"
+	 - Location: source/kernel/civ-vmm/src/addr.rs:219:9 in function addr::VaIndex::to_va
+
+Check 11: addr::VaIndex::to_va.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to shift left with overflow"
+	 - Location: source/kernel/civ-vmm/src/addr.rs:220:15 in function addr::VaIndex::to_va
+
+Check 12: addr::VaIndex::to_va.assertion.3
+	 - Status: SUCCESS
+	 - Description: "attempt to shift left with overflow"
+	 - Location: source/kernel/civ-vmm/src/addr.rs:221:15 in function addr::VaIndex::to_va
+
+Check 13: addr::VaIndex::to_va.assertion.4
+	 - Status: SUCCESS
+	 - Description: "attempt to shift left with overflow"
+	 - Location: source/kernel/civ-vmm/src/addr.rs:222:15 in function addr::VaIndex::to_va
+
+Check 14: proofs::proof_canonical_classification_total.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to shift right with overflow"
+	 - Location: source/kernel/civ-vmm/src/proofs.rs:127:16 in function proofs::proof_canonical_classification_total
+
+Check 15: proofs::proof_canonical_classification_total.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to shift right with overflow"
+	 - Location: source/kernel/civ-vmm/src/proofs.rs:131:13 in function proofs::proof_canonical_classification_total
+
+Check 16: proofs::proof_canonical_classification_total.assertion.3
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-vmm/src/proofs.rs:134:9 in function proofs::proof_canonical_classification_total
+
+Check 17: proofs::proof_canonical_classification_total.assertion.4
+	 - Status: SUCCESS
+	 - Description: "assertion failed: (decomposed.pt as u64) < ENTRIES_PER_TABLE as u64"
+	 - Location: source/kernel/civ-vmm/src/proofs.rs:145:5 in function proofs::proof_canonical_classification_total
+
+Check 18: proofs::proof_canonical_classification_total.assertion.5
+	 - Status: SUCCESS
+	 - Description: "assertion failed: (decomposed.pd as u64) < ENTRIES_PER_TABLE as u64"
+	 - Location: source/kernel/civ-vmm/src/proofs.rs:144:5 in function proofs::proof_canonical_classification_total
+
+Check 19: proofs::proof_canonical_classification_total.assertion.6
+	 - Status: SUCCESS
+	 - Description: "assertion failed: (decomposed.pdpt as u64) < ENTRIES_PER_TABLE as u64"
+	 - Location: source/kernel/civ-vmm/src/proofs.rs:143:5 in function proofs::proof_canonical_classification_total
+
+Check 20: proofs::proof_canonical_classification_total.assertion.7
+	 - Status: SUCCESS
+	 - Description: "assertion failed: (decomposed.pml4 as u64) < ENTRIES_PER_TABLE as u64"
+	 - Location: source/kernel/civ-vmm/src/proofs.rs:142:5 in function proofs::proof_canonical_classification_total
+
+Check 21: proofs::proof_canonical_classification_total.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_canonical_classification_total
+
+Check 22: proofs::proof_canonical_classification_total.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_canonical_classification_total
+
+Check 23: proofs::proof_canonical_classification_total.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_canonical_classification_total
+
+Check 24: proofs::proof_canonical_classification_total.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_canonical_classification_total
+
+Check 25: proofs::proof_canonical_classification_total.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_canonical_classification_total
+
+Check 26: proofs::proof_canonical_classification_total.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_canonical_classification_total
+
+Check 27: proofs::proof_canonical_classification_total.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_canonical_classification_total
+
+Check 28: proofs::proof_canonical_classification_total.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_canonical_classification_total
+
+Check 29: proofs::proof_canonical_classification_total.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_canonical_classification_total
+
+Check 30: proofs::proof_canonical_classification_total.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_canonical_classification_total
+
+Check 31: proofs::proof_canonical_classification_total.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_canonical_classification_total
+
+Check 32: proofs::proof_canonical_classification_total.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_canonical_classification_total
+
+Check 33: proofs::proof_canonical_classification_total.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_canonical_classification_total
+
+Check 34: proofs::proof_canonical_classification_total.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_canonical_classification_total
+
+Check 35: proofs::proof_canonical_classification_total.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_canonical_classification_total
+
+Check 36: proofs::proof_canonical_classification_total.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_canonical_classification_total
+
+Check 37: proofs::proof_canonical_classification_total.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_canonical_classification_total
+
+Check 38: proofs::proof_canonical_classification_total.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_canonical_classification_total
+
+Check 39: proofs::proof_canonical_classification_total.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_canonical_classification_total
+
+Check 40: proofs::proof_canonical_classification_total.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_canonical_classification_total
+
+Check 41: proofs::proof_canonical_classification_total.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_canonical_classification_total
+
+Check 42: proofs::proof_canonical_classification_total.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_canonical_classification_total
+
+Check 43: proofs::proof_canonical_classification_total.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_canonical_classification_total
+
+Check 44: proofs::proof_canonical_classification_total.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_canonical_classification_total
+
+Check 45: proofs::proof_canonical_classification_total.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:52:85 in function proofs::proof_canonical_classification_total
+
+Check 46: core::panicking::assert_failed_inner.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:446:11 in function core::panicking::assert_failed_inner
+
+
+SUMMARY:
+ ** 0 of 46 failed (1 unreachable)
+
+VERIFICATION:- SUCCESSFUL
+Verification Time: 0.2818534s
+
+Manual Harness Summary:
+Complete - 1 successfully verified harnesses, 0 failures, 1 total.

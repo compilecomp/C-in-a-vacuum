@@ -1,0 +1,11 @@
+[package]
+name = "civ-heap"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "CIV kernel heap: slab allocator with generational slot handles and the size-class table (design.md 4.3)"
+
+[dependencies]
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }

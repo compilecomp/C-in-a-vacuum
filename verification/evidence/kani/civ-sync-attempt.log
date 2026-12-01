@@ -1,0 +1,24 @@
+$ cargo kani --version
+error: no such command: `kani`
+
+help: a command with a similar name exists: `yank`
+
+help: view all installed commands with `cargo --list`
+help: find a package to install `kani` with `cargo search cargo-kani`
+$ cargo kani -p civ-sync
+error: no such command: `kani`
+
+help: a command with a similar name exists: `yank`
+
+help: view all installed commands with `cargo --list`
+help: find a package to install `kani` with `cargo search cargo-kani`
+exit status: 101
+
+Recorded 2026-12-02 by agent W1-3: cargo-kani is not installed in this
+build environment, so the five registered civ-sync harnesses (CS-b22 through
+CS-b26, source/kernel/civ-sync/src/proofs.rs) have no recorded run. Their
+proof-registry entries are UNVERIFIED (harness registered; cargo kani run
+pending) per verification/README.md; no result is claimed. Install Kani
+(cargo install --locked kani-verifier && cargo kani setup) and run
+cargo kani -p civ-sync to discharge, then record tool versions in
+verification/evidence/toolchain.json before updating results.

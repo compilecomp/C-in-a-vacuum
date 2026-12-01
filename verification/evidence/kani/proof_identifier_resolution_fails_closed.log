@@ -1,0 +1,2994 @@
+Kani Rust Verifier 0.68.0 (cargo plugin)
+CBMC 6.11.0
+   Compiling civ-thread v0.1.0 (/home/z/my-project/C-in-a-vacuum/source/kernel/civ-thread)
+warning: use of an unstable feature
+ --> <crate attribute>:1:12
+  |
+1 | #![feature(register_tool)]
+  |            ^^^^^^^^^^^^^
+  |
+  = note: requested on the command line with `--force-warn unstable-features`
+
+warning: Found the following unsupported constructs:
+             - caller_location (1)
+             - foreign function (1)
+         
+         Verification will fail if one or more of these constructs is reachable.
+         See https://model-checking.github.io/kani/rust-feature-support.html for more details.
+
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.59s
+Checking harness proofs::proof_identifier_resolution_fails_closed...
+CBMC 6.11.0 (cbmc-6.11.0)
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Reading GOTO program from file /home/z/my-project/C-in-a-vacuum/target/kani/x86_64-unknown-linux-gnu/debug/build/civ-thread/021f0c4680f8489f/out/civ_thread-021f0c4680f8489f__RNvNtCsfuBBFa2avNU_10civ_thread6proofs40proof_identifier_resolution_fails_closed.out
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 16 object bits, 48 offset bits (user-specified)
+Starting Bounded Model Checking
+Unwinding loop _RNvMNtCsfuBBFa2avNU_10civ_thread5tableNtB2_11ThreadTable3new.0 iteration 1 file source/kernel/civ-thread/src/table.rs line 74 column 9 function table::ThreadTable::<'_>::new thread 0
+Unwinding loop _RNvMNtCsfuBBFa2avNU_10civ_thread5tableNtB2_11ThreadTable3new.0 iteration 2 file source/kernel/civ-thread/src/table.rs line 74 column 9 function table::ThreadTable::<'_>::new thread 0
+Unwinding loop _RNvMNtCsfuBBFa2avNU_10civ_thread5tableNtB2_11ThreadTable3new.0 iteration 3 file source/kernel/civ-thread/src/table.rs line 74 column 9 function table::ThreadTable::<'_>::new thread 0
+Unwinding loop _RNvMNtCsfuBBFa2avNU_10civ_thread5tableNtB2_11ThreadTable3new.0 iteration 4 file source/kernel/civ-thread/src/table.rs line 74 column 9 function table::ThreadTable::<'_>::new thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<usize, error::ThreadError> as core::ops::Try>::branch thread 0
+aborting path on assume(false) at file source/kernel/civ-thread/src/table.rs line 137 column 21 function table::ThreadTable::<'_>::lookup thread 0
+aborting path on assume(false) at file source/kernel/civ-thread/src/proofs.rs line 167 column 11 function proofs::proof_identifier_resolution_fails_closed thread 0
+aborting path on assume(false) at file source/kernel/civ-thread/src/proofs.rs line 176 column 21 function proofs::proof_identifier_resolution_fails_closed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<usize, error::ThreadError> as core::ops::Try>::branch thread 0
+aborting path on assume(false) at file source/kernel/civ-thread/src/table.rs line 276 column 21 function table::ThreadTable::<'_>::exit thread 0
+aborting path on assume(false) at file source/kernel/civ-thread/src/state.rs line 92 column 5 function state::ThreadState::can_transition thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<(), error::ThreadError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<(), error::ThreadError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<usize, error::ThreadError> as core::ops::Try>::branch thread 0
+aborting path on assume(false) at file source/kernel/civ-thread/src/table.rs line 391 column 21 function table::ThreadTable::<'_>::exit_code thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1230 column 15 function core::result::Result::<u64, error::ThreadError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1871 column 5 function core::result::unwrap_failed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 1232 column 23 function core::result::Result::<u64, error::ThreadError>::unwrap thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_identifier_resolution_fails_closed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<usize, error::ThreadError> as core::ops::Try>::branch thread 0
+aborting path on assume(false) at file source/kernel/civ-thread/src/table.rs line 276 column 21 function table::ThreadTable::<'_>::exit thread 0
+aborting path on assume(false) at file source/kernel/civ-thread/src/state.rs line 92 column 5 function state::ThreadState::can_transition thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 594 column 5 function core::result::Result::<(), error::ThreadError>::is_ok thread 0
+aborting path on assume(false) at file source/kernel/civ-thread/src/proofs.rs line 189 column 9 function proofs::proof_identifier_resolution_fails_closed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<state::ThreadState, state::ThreadState> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_identifier_resolution_fails_closed thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<id::ThreadId, id::ThreadId> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_identifier_resolution_fails_closed thread 0
+Runtime Symex: 0.683854s
+size of program expression: 20951 steps
+slicing removed 14979 assignments
+Generated 1047 VCC(s), 120 remaining after simplification
+Runtime Postprocess Equation: 0.0213105s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.127431s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 0.00499516s
+Solving with CaDiCaL 3.0.0
+118852 variables, 356333 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.0270366s
+Runtime decision procedure: 0.158142s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+118853 variables, 356334 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.0478328s
+Runtime decision procedure: 0.0496259s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+118854 variables, 356335 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.0529255s
+Runtime decision procedure: 0.0547379s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+118855 variables, 356336 clauses
+SAT checker: instance is UNSATISFIABLE
+Runtime Solver: 4.3307e-05s
+Runtime decision procedure: 0.00139063s
+
+RESULTS:
+Check 1: table::ThreadTable::<'_>::exit.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-thread/src/table.rs:276:21 in function table::ThreadTable::<'_>::exit
+
+Check 2: table::ThreadTable::<'_>::exit.assertion.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-thread/src/table.rs:278:13 in function table::ThreadTable::<'_>::exit
+
+Check 3: table::ThreadTable::<'_>::exit.assertion.2
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-thread/src/table.rs:281:25 in function table::ThreadTable::<'_>::exit
+
+Check 4: <core::result::Result<u64, error::ThreadError> as core::ops::FromResidual<core::result::Result<core::convert::Infallible, error::ThreadError>>>::from_residual.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:2192:15 in function <core::result::Result<u64, error::ThreadError> as core::ops::FromResidual<core::result::Result<core::convert::Infallible, error::ThreadError>>>::from_residual
+
+Check 5: table::ThreadTable::<'_>::new.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-thread/src/table.rs:74:30 in function table::ThreadTable::<'_>::new
+
+Check 6: <core::result::Result<id::ThreadId, error::ThreadError> as core::ops::FromResidual<core::result::Result<core::convert::Infallible, error::ThreadError>>>::from_residual.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:2192:15 in function <core::result::Result<id::ThreadId, error::ThreadError> as core::ops::FromResidual<core::result::Result<core::convert::Infallible, error::ThreadError>>>::from_residual
+
+Check 7: core::result::Result::<table::ThreadTable<'_>, error::ThreadError>::unwrap.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1230:15 in function core::result::Result::<table::ThreadTable<'_>, error::ThreadError>::unwrap
+
+Check 8: core::panicking::assert_failed_inner.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-thread/src/lib.rs:0:0 in function core::panicking::assert_failed_inner
+
+Check 9: core::panicking::assert_failed_inner.assertion.1
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:447:23 in function core::panicking::assert_failed_inner
+
+Check 10: core::panicking::assert_failed_inner.assertion.2
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:452:17 in function core::panicking::assert_failed_inner
+
+Check 11: <core::option::Option<&mut entry::ThreadEntry> as core::ops::Try>::branch.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2869:15 in function <core::option::Option<&mut entry::ThreadEntry> as core::ops::Try>::branch
+
+Check 12: <core::result::Result<usize, error::ThreadError> as core::ops::Try>::branch.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:2177:15 in function <core::result::Result<usize, error::ThreadError> as core::ops::Try>::branch
+
+Check 13: <core::iter::Enumerate<core::slice::IterMut<'_, entry::ThreadEntry>> as core::iter::DoubleEndedIterator>::next_back.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/adapters/enumerate.rs:181:17 in function <core::iter::Enumerate<core::slice::IterMut<'_, entry::ThreadEntry>> as core::iter::DoubleEndedIterator>::next_back
+
+Check 14: <core::iter::Enumerate<core::slice::IterMut<'_, entry::ThreadEntry>> as core::iter::DoubleEndedIterator>::next_back.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/adapters/enumerate.rs:185:15 in function <core::iter::Enumerate<core::slice::IterMut<'_, entry::ThreadEntry>> as core::iter::DoubleEndedIterator>::next_back
+
+Check 15: core::num::<impl u64>::checked_add.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to compute `unchecked_add` which would overflow"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/uint_macros.rs:942:31 in function core::num::<impl u64>::checked_add
+
+Check 16: <usize as kani::rustc_intrinsics::ToISize>::to_isize.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: library/kani_core/src/models.rs:203:17 in function <usize as kani::rustc_intrinsics::ToISize>::to_isize
+
+Check 17: <usize as kani::rustc_intrinsics::ToISize>::to_isize.safety_check.1
+	 - Status: SUCCESS
+	 - Description: "Offset value overflows isize"
+	 - Location: library/kani/src/lib.rs:57:1 in function <usize as kani::rustc_intrinsics::ToISize>::to_isize
+
+Check 18: <usize as kani::rustc_intrinsics::ToISize>::to_isize.assertion.1
+	 - Status: SUCCESS
+	 - Description: "internal error: entered unreachable code"
+	 - Location: library/kani/src/lib.rs:57:1 in function <usize as kani::rustc_intrinsics::ToISize>::to_isize
+
+Check 19: kani::rustc_intrinsics::ptr_offset_from::<entry::ThreadEntry>.assertion.1
+	 - Status: SUCCESS
+	 - Description: "Cannot compute offset of a ZST"
+	 - Location: library/kani/src/lib.rs:57:1 in function kani::rustc_intrinsics::ptr_offset_from::<entry::ThreadEntry>
+
+Check 20: kani::rustc_intrinsics::ptr_offset_from::<entry::ThreadEntry>.safety_check.1
+	 - Status: SUCCESS
+	 - Description: "Offset result and original pointer should point to the same allocation"
+	 - Location: library/kani/src/lib.rs:57:1 in function kani::rustc_intrinsics::ptr_offset_from::<entry::ThreadEntry>
+
+Check 21: kani::rustc_intrinsics::ptr_offset_from::<entry::ThreadEntry>.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: library/kani_core/src/models.rs:93:25 in function kani::rustc_intrinsics::ptr_offset_from::<entry::ThreadEntry>
+
+Check 22: kani::rustc_intrinsics::ptr_offset_from::<entry::ThreadEntry>.assertion.3
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with overflow"
+	 - Location: library/kani_core/src/models.rs:93:25 in function kani::rustc_intrinsics::ptr_offset_from::<entry::ThreadEntry>
+
+Check 23: kani::rustc_intrinsics::ptr_offset_from::<entry::ThreadEntry>.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with overflow"
+	 - Location: library/kani_core/src/models.rs:93:25 in function kani::rustc_intrinsics::ptr_offset_from::<entry::ThreadEntry>
+
+Check 24: kani::rustc_intrinsics::ptr_offset_from::<entry::ThreadEntry>.arithmetic_overflow.2
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: library/kani_core/src/models.rs:93:25 in function kani::rustc_intrinsics::ptr_offset_from::<entry::ThreadEntry>
+
+Check 25: kani::rustc_intrinsics::ptr_offset_from::<entry::ThreadEntry>.safety_check.2
+	 - Status: SUCCESS
+	 - Description: "Expected the distance between the pointers, in bytes, to be a
+                        multiple of the size of `T`"
+	 - Location: library/kani/src/lib.rs:57:1 in function kani::rustc_intrinsics::ptr_offset_from::<entry::ThreadEntry>
+
+Check 26: kani::rustc_intrinsics::ptr_offset_from::<entry::ThreadEntry>.assertion.4
+	 - Status: SUCCESS
+	 - Description: "attempt to divide by zero"
+	 - Location: library/kani_core/src/models.rs:97:21 in function kani::rustc_intrinsics::ptr_offset_from::<entry::ThreadEntry>
+
+Check 27: kani::rustc_intrinsics::ptr_offset_from::<entry::ThreadEntry>.assertion.5
+	 - Status: SUCCESS
+	 - Description: "attempt to divide with overflow"
+	 - Location: library/kani_core/src/models.rs:97:21 in function kani::rustc_intrinsics::ptr_offset_from::<entry::ThreadEntry>
+
+Check 28: kani::rustc_intrinsics::ptr_offset_from::<entry::ThreadEntry>.arithmetic_overflow.3
+	 - Status: SUCCESS
+	 - Description: "attempt to divide with overflow"
+	 - Location: library/kani_core/src/models.rs:97:21 in function kani::rustc_intrinsics::ptr_offset_from::<entry::ThreadEntry>
+
+Check 29: kani::rustc_intrinsics::ptr_offset_from::<entry::ThreadEntry>.arithmetic_overflow.4
+	 - Status: SUCCESS
+	 - Description: "attempt to divide by zero"
+	 - Location: library/kani_core/src/models.rs:97:21 in function kani::rustc_intrinsics::ptr_offset_from::<entry::ThreadEntry>
+
+Check 30: proofs::proof_identifier_resolution_fails_closed.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-thread/src/proofs.rs:167:11 in function proofs::proof_identifier_resolution_fails_closed
+
+Check 31: proofs::proof_identifier_resolution_fails_closed.assertion.1
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-thread/src/proofs.rs:176:21 in function proofs::proof_identifier_resolution_fails_closed
+
+Check 32: proofs::proof_identifier_resolution_fails_closed.assertion.2
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-thread/src/proofs.rs:189:9 in function proofs::proof_identifier_resolution_fails_closed
+
+Check 33: core::result::Result::<u64, error::ThreadError>::unwrap.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1230:15 in function core::result::Result::<u64, error::ThreadError>::unwrap
+
+Check 34: core::panicking::panic_nounwind_fmt::runtime.unsupported_construct.1
+	 - Status: SUCCESS
+	 - Description: "call to foreign "Rust" function `_RNvCskSgPeDzUGbv_7___rustc17rust_begin_unwind` is not currently supported by Kani. Please post your example at https://github.com/model-checking/kani/issues/new/choose"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:110:17 in function core::panicking::panic_nounwind_fmt::runtime
+
+Check 35: state::ThreadState::can_transition.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-thread/src/state.rs:92:5 in function state::ThreadState::can_transition
+
+Check 36: core::ptr::NonNull::<entry::ThreadEntry>::as_mut::<'_>.safety_check.1
+	 - Status: SUCCESS
+	 - Description: "misaligned pointer to reference cast: address must be a multiple of its type's alignment"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:491:18 in function core::ptr::NonNull::<entry::ThreadEntry>::as_mut::<'_>
+
+Check 37: core::ptr::NonNull::<entry::ThreadEntry>::as_mut::<'_>.safety_check.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:491:18 in function core::ptr::NonNull::<entry::ThreadEntry>::as_mut::<'_>
+
+Check 38: table::ThreadTable::<'_>::pop_free.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-thread/src/table.rs:496:27 in function table::ThreadTable::<'_>::pop_free
+
+Check 39: table::ThreadTable::<'_>::pop_free.assertion.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-thread/src/table.rs:500:26 in function table::ThreadTable::<'_>::pop_free
+
+Check 40: core::panic::Location::<'_>::caller.unsupported_construct.1
+	 - Status: SUCCESS
+	 - Description: "caller_location is not currently supported by Kani. Please post your example at https://github.com/model-checking/kani/issues/374"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panic/location.rs:181:9 in function core::panic::Location::<'_>::caller
+
+Check 41: kani::mem::cbmc::same_allocation.unsupported_construct.1
+	 - Status: SUCCESS
+	 - Description: "Kani does not support reasoning about pointer to unallocated memory"
+	 - Location: library/kani/src/lib.rs:57:1 in function kani::mem::cbmc::same_allocation
+
+Check 42: core::result::Result::<(), error::ThreadError>::unwrap.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1230:15 in function core::result::Result::<(), error::ThreadError>::unwrap
+
+Check 43: table::ThreadTable::<'_>::lookup.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-thread/src/table.rs:137:21 in function table::ThreadTable::<'_>::lookup
+
+Check 44: table::ThreadTable::<'_>::lookup.assertion.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-thread/src/table.rs:138:12 in function table::ThreadTable::<'_>::lookup
+
+Check 45: core::result::Result::<(), error::ThreadError>::is_ok.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:594:5 in function core::result::Result::<(), error::ThreadError>::is_ok
+
+Check 46: core::result::unwrap_failed.assertion.1
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1871:5 in function core::result::unwrap_failed
+
+Check 47: core::num::<impl isize>::unchecked_neg.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to compute `unchecked_sub` which would overflow"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/int_macros.rs:1372:17 in function core::num::<impl isize>::unchecked_neg
+
+Check 48: core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end.safety_check.1
+	 - Status: SUCCESS
+	 - Description: "misaligned pointer to reference cast: address must be a multiple of its type's alignment"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:17:33 in function core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end
+
+Check 49: core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end.safety_check.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:17:33 in function core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end
+
+Check 50: core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to compute `unchecked_sub` which would overflow"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:125:32 in function core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end
+
+Check 51: core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end.safety_check.3
+	 - Status: SUCCESS
+	 - Description: "misaligned pointer to reference cast: address must be a multiple of its type's alignment"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:21:33 in function core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end
+
+Check 52: core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end.safety_check.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:21:33 in function core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end
+
+Check 53: <core::result::Result<(), error::ThreadError> as core::ops::FromResidual<core::result::Result<core::convert::Infallible, error::ThreadError>>>::from_residual.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:2192:15 in function <core::result::Result<(), error::ThreadError> as core::ops::FromResidual<core::result::Result<core::convert::Infallible, error::ThreadError>>>::from_residual
+
+Check 54: core::num::<impl isize>::overflowing_neg.assertion.1
+	 - Status: UNREACHABLE
+	 - Description: "attempt to negate with overflow"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/int_macros.rs:2978:18 in function core::num::<impl isize>::overflowing_neg
+
+Check 55: kani::rustc_intrinsics::offset::<entry::ThreadEntry, *mut entry::ThreadEntry, isize>.safety_check.1
+	 - Status: SUCCESS
+	 - Description: "Offset in bytes overflows isize"
+	 - Location: library/kani/src/lib.rs:57:1 in function kani::rustc_intrinsics::offset::<entry::ThreadEntry, *mut entry::ThreadEntry, isize>
+
+Check 56: kani::rustc_intrinsics::offset::<entry::ThreadEntry, *mut entry::ThreadEntry, isize>.safety_check.2
+	 - Status: SUCCESS
+	 - Description: "Offset result address must equal original pointer address plus offset"
+	 - Location: library/kani/src/lib.rs:57:1 in function kani::rustc_intrinsics::offset::<entry::ThreadEntry, *mut entry::ThreadEntry, isize>
+
+Check 57: kani::rustc_intrinsics::offset::<entry::ThreadEntry, *mut entry::ThreadEntry, isize>.safety_check.3
+	 - Status: SUCCESS
+	 - Description: "Offset result and original pointer must point to the same allocation"
+	 - Location: library/kani/src/lib.rs:57:1 in function kani::rustc_intrinsics::offset::<entry::ThreadEntry, *mut entry::ThreadEntry, isize>
+
+Check 58: table::ThreadTable::<'_>::exit_code.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-thread/src/table.rs:391:21 in function table::ThreadTable::<'_>::exit_code
+
+Check 59: table::ThreadTable::<'_>::exit_code.assertion.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-thread/src/table.rs:392:15 in function table::ThreadTable::<'_>::exit_code
+
+Check 60: kani::rustc_intrinsics::ptr_offset_from_unsigned::<entry::ThreadEntry>.safety_check.1
+	 - Status: SUCCESS
+	 - Description: "Expected non-negative distance between pointers"
+	 - Location: library/kani/src/lib.rs:57:1 in function kani::rustc_intrinsics::ptr_offset_from_unsigned::<entry::ThreadEntry>
+
+Check 61: table::ThreadTable::<'_>::resolve.assertion.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-thread/src/table.rs:373:13 in function table::ThreadTable::<'_>::resolve
+
+Check 62: table::ThreadTable::<'_>::resolve.assertion.2
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-thread/src/table.rs:376:12 in function table::ThreadTable::<'_>::resolve
+
+Check 63: core::result::Result::<stack::ThreadStack, error::ThreadError>::unwrap.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1230:15 in function core::result::Result::<stack::ThreadStack, error::ThreadError>::unwrap
+
+Check 64: core::num::<impl u64>::is_multiple_of.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/uint_macros.rs:3875:22 in function core::num::<impl u64>::is_multiple_of
+
+Check 65: core::num::<impl u64>::is_multiple_of.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/uint_macros.rs:3875:22 in function core::num::<impl u64>::is_multiple_of
+
+Check 66: core::fmt::Arguments::<'_>::from_str.assertion.1
+	 - Status: UNREACHABLE
+	 - Description: "attempt to shift left with overflow"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/fmt/mod.rs:820:38 in function core::fmt::Arguments::<'_>::from_str
+
+Check 67: <core::result::Result<state::ThreadState, error::ThreadError> as core::ops::FromResidual<core::result::Result<core::convert::Infallible, error::ThreadError>>>::from_residual.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:2192:15 in function <core::result::Result<state::ThreadState, error::ThreadError> as core::ops::FromResidual<core::result::Result<core::convert::Infallible, error::ThreadError>>>::from_residual
+
+Check 68: kani::rustc_intrinsics::offset::<entry::ThreadEntry, *mut entry::ThreadEntry, usize>.safety_check.1
+	 - Status: SUCCESS
+	 - Description: "Offset in bytes overflows isize"
+	 - Location: library/kani/src/lib.rs:57:1 in function kani::rustc_intrinsics::offset::<entry::ThreadEntry, *mut entry::ThreadEntry, usize>
+
+Check 69: kani::rustc_intrinsics::offset::<entry::ThreadEntry, *mut entry::ThreadEntry, usize>.safety_check.2
+	 - Status: SUCCESS
+	 - Description: "Offset result address must equal original pointer address plus offset"
+	 - Location: library/kani/src/lib.rs:57:1 in function kani::rustc_intrinsics::offset::<entry::ThreadEntry, *mut entry::ThreadEntry, usize>
+
+Check 70: kani::rustc_intrinsics::offset::<entry::ThreadEntry, *mut entry::ThreadEntry, usize>.safety_check.3
+	 - Status: SUCCESS
+	 - Description: "Offset result and original pointer must point to the same allocation"
+	 - Location: library/kani/src/lib.rs:57:1 in function kani::rustc_intrinsics::offset::<entry::ThreadEntry, *mut entry::ThreadEntry, usize>
+
+Check 71: <core::result::Result<u16, error::ThreadError> as core::ops::Try>::branch.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:2177:15 in function <core::result::Result<u16, error::ThreadError> as core::ops::Try>::branch
+
+Check 72: stack::ThreadStack::new.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-thread/src/stack.rs:77:25 in function stack::ThreadStack::new
+
+Check 73: core::ptr::const_ptr::<impl *const entry::ThreadEntry>::offset_from_unsigned.assertion.1
+	 - Status: SUCCESS
+	 - Description: "assertion failed: 0 < pointee_size && pointee_size <= isize::MAX as usize"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/const_ptr.rs:731:9 in function core::ptr::const_ptr::<impl *const entry::ThreadEntry>::offset_from_unsigned
+
+Check 74: core::result::Result::<id::ThreadId, error::ThreadError>::unwrap.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1230:15 in function core::result::Result::<id::ThreadId, error::ThreadError>::unwrap
+
+Check 75: id::ThreadId::pack.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to shift left with overflow"
+	 - Location: source/kernel/civ-thread/src/id.rs:91:14 in function id::ThreadId::pack
+
+Check 76: <core::option::Option<(usize, &mut entry::ThreadEntry)> as core::ops::FromResidual<core::option::Option<core::convert::Infallible>>>::from_residual.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2883:15 in function <core::option::Option<(usize, &mut entry::ThreadEntry)> as core::ops::FromResidual<core::option::Option<core::convert::Infallible>>>::from_residual
+
+Check 77: table::ThreadTable::<'_>::spawn.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-thread/src/table.rs:110:21 in function table::ThreadTable::<'_>::spawn
+
+Check 78: table::ThreadTable::<'_>::spawn.assertion.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-thread/src/table.rs:111:25 in function table::ThreadTable::<'_>::spawn
+
+Check 79: table::ThreadTable::<'_>::spawn.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-thread/src/table.rs:122:9 in function table::ThreadTable::<'_>::spawn
+
+Check 80: id::ThreadId::generation.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to shift right with overflow"
+	 - Location: source/kernel/civ-thread/src/id.rs:143:9 in function id::ThreadId::generation
+
+Check 81: kani::rustc_intrinsics::ptr_offset_from::<entry::ThreadEntry>.division-by-zero.1
+	 - Status: SUCCESS
+	 - Description: "division by zero"
+	 - Location: library/kani_core/src/models.rs:93:25 in function kani::rustc_intrinsics::ptr_offset_from::<entry::ThreadEntry>
+
+Check 82: kani::rustc_intrinsics::ptr_offset_from::<entry::ThreadEntry>.division-by-zero.2
+	 - Status: SUCCESS
+	 - Description: "division by zero"
+	 - Location: library/kani_core/src/models.rs:97:21 in function kani::rustc_intrinsics::ptr_offset_from::<entry::ThreadEntry>
+
+Check 83: core::result::Result::<table::ThreadTable<'_>, error::ThreadError>::unwrap.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1230:15 in function core::result::Result::<table::ThreadTable<'_>, error::ThreadError>::unwrap
+
+Check 84: core::result::Result::<(), error::ThreadError>::is_ok.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:595:18 in function core::result::Result::<(), error::ThreadError>::is_ok
+
+Check 85: core::result::Result::<(), error::ThreadError>::is_ok.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:595:18 in function core::result::Result::<(), error::ThreadError>::is_ok
+
+Check 86: core::result::Result::<(), error::ThreadError>::is_ok.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:595:18 in function core::result::Result::<(), error::ThreadError>::is_ok
+
+Check 87: core::result::Result::<(), error::ThreadError>::is_ok.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:595:18 in function core::result::Result::<(), error::ThreadError>::is_ok
+
+Check 88: core::result::Result::<(), error::ThreadError>::is_ok.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:595:18 in function core::result::Result::<(), error::ThreadError>::is_ok
+
+Check 89: core::result::Result::<(), error::ThreadError>::is_ok.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:595:18 in function core::result::Result::<(), error::ThreadError>::is_ok
+
+Check 90: core::result::Result::<(), error::ThreadError>::unwrap.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1230:15 in function core::result::Result::<(), error::ThreadError>::unwrap
+
+Check 91: table::ThreadTable::<'_>::allocated_count.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:471:9 in function table::ThreadTable::<'_>::allocated_count
+
+Check 92: table::ThreadTable::<'_>::allocated_count.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:471:9 in function table::ThreadTable::<'_>::allocated_count
+
+Check 93: table::ThreadTable::<'_>::allocated_count.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:471:9 in function table::ThreadTable::<'_>::allocated_count
+
+Check 94: table::ThreadTable::<'_>::allocated_count.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:471:9 in function table::ThreadTable::<'_>::allocated_count
+
+Check 95: table::ThreadTable::<'_>::allocated_count.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:471:9 in function table::ThreadTable::<'_>::allocated_count
+
+Check 96: table::ThreadTable::<'_>::allocated_count.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:471:9 in function table::ThreadTable::<'_>::allocated_count
+
+Check 97: table::ThreadTable::<'_>::new.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:71:20 in function table::ThreadTable::<'_>::new
+
+Check 98: table::ThreadTable::<'_>::new.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:74:30 in function table::ThreadTable::<'_>::new
+
+Check 99: table::ThreadTable::<'_>::new.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:75:13 in function table::ThreadTable::<'_>::new
+
+Check 100: table::ThreadTable::<'_>::new.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:75:13 in function table::ThreadTable::<'_>::new
+
+Check 101: table::ThreadTable::<'_>::new.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:75:13 in function table::ThreadTable::<'_>::new
+
+Check 102: table::ThreadTable::<'_>::new.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:75:13 in function table::ThreadTable::<'_>::new
+
+Check 103: table::ThreadTable::<'_>::new.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:75:13 in function table::ThreadTable::<'_>::new
+
+Check 104: table::ThreadTable::<'_>::new.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:75:13 in function table::ThreadTable::<'_>::new
+
+Check 105: table::ThreadTable::<'_>::new.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:76:13 in function table::ThreadTable::<'_>::new
+
+Check 106: table::ThreadTable::<'_>::new.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:76:13 in function table::ThreadTable::<'_>::new
+
+Check 107: table::ThreadTable::<'_>::new.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:76:13 in function table::ThreadTable::<'_>::new
+
+Check 108: table::ThreadTable::<'_>::new.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:76:13 in function table::ThreadTable::<'_>::new
+
+Check 109: table::ThreadTable::<'_>::new.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:76:13 in function table::ThreadTable::<'_>::new
+
+Check 110: table::ThreadTable::<'_>::new.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:76:13 in function table::ThreadTable::<'_>::new
+
+Check 111: table::ThreadTable::<'_>::exit.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:278:13 in function table::ThreadTable::<'_>::exit
+
+Check 112: table::ThreadTable::<'_>::exit.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:278:13 in function table::ThreadTable::<'_>::exit
+
+Check 113: table::ThreadTable::<'_>::exit.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:278:13 in function table::ThreadTable::<'_>::exit
+
+Check 114: table::ThreadTable::<'_>::exit.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:278:13 in function table::ThreadTable::<'_>::exit
+
+Check 115: table::ThreadTable::<'_>::exit.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:278:13 in function table::ThreadTable::<'_>::exit
+
+Check 116: table::ThreadTable::<'_>::exit.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:278:13 in function table::ThreadTable::<'_>::exit
+
+Check 117: table::ThreadTable::<'_>::exit.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:278:13 in function table::ThreadTable::<'_>::exit
+
+Check 118: table::ThreadTable::<'_>::exit.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:278:13 in function table::ThreadTable::<'_>::exit
+
+Check 119: table::ThreadTable::<'_>::exit.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:278:13 in function table::ThreadTable::<'_>::exit
+
+Check 120: table::ThreadTable::<'_>::exit.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:278:13 in function table::ThreadTable::<'_>::exit
+
+Check 121: table::ThreadTable::<'_>::exit.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:278:13 in function table::ThreadTable::<'_>::exit
+
+Check 122: table::ThreadTable::<'_>::exit.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:278:13 in function table::ThreadTable::<'_>::exit
+
+Check 123: table::ThreadTable::<'_>::exit.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:278:13 in function table::ThreadTable::<'_>::exit
+
+Check 124: table::ThreadTable::<'_>::exit.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:278:13 in function table::ThreadTable::<'_>::exit
+
+Check 125: table::ThreadTable::<'_>::exit.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:278:13 in function table::ThreadTable::<'_>::exit
+
+Check 126: table::ThreadTable::<'_>::exit.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:278:13 in function table::ThreadTable::<'_>::exit
+
+Check 127: table::ThreadTable::<'_>::exit.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:278:13 in function table::ThreadTable::<'_>::exit
+
+Check 128: table::ThreadTable::<'_>::exit.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:278:13 in function table::ThreadTable::<'_>::exit
+
+Check 129: table::ThreadTable::<'_>::exit.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:281:25 in function table::ThreadTable::<'_>::exit
+
+Check 130: table::ThreadTable::<'_>::exit.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:281:25 in function table::ThreadTable::<'_>::exit
+
+Check 131: table::ThreadTable::<'_>::exit.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:281:25 in function table::ThreadTable::<'_>::exit
+
+Check 132: table::ThreadTable::<'_>::exit.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:281:25 in function table::ThreadTable::<'_>::exit
+
+Check 133: table::ThreadTable::<'_>::exit.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:281:25 in function table::ThreadTable::<'_>::exit
+
+Check 134: table::ThreadTable::<'_>::exit.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:281:25 in function table::ThreadTable::<'_>::exit
+
+Check 135: table::ThreadTable::<'_>::exit.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:281:20 in function table::ThreadTable::<'_>::exit
+
+Check 136: table::ThreadTable::<'_>::exit.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:281:20 in function table::ThreadTable::<'_>::exit
+
+Check 137: table::ThreadTable::<'_>::exit.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:281:20 in function table::ThreadTable::<'_>::exit
+
+Check 138: table::ThreadTable::<'_>::exit.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:281:20 in function table::ThreadTable::<'_>::exit
+
+Check 139: table::ThreadTable::<'_>::exit.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:281:20 in function table::ThreadTable::<'_>::exit
+
+Check 140: table::ThreadTable::<'_>::exit.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:281:20 in function table::ThreadTable::<'_>::exit
+
+Check 141: table::ThreadTable::<'_>::exit.pointer_dereference.31
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:282:9 in function table::ThreadTable::<'_>::exit
+
+Check 142: table::ThreadTable::<'_>::exit.pointer_dereference.32
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:282:9 in function table::ThreadTable::<'_>::exit
+
+Check 143: table::ThreadTable::<'_>::exit.pointer_dereference.33
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:282:9 in function table::ThreadTable::<'_>::exit
+
+Check 144: table::ThreadTable::<'_>::exit.pointer_dereference.34
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:282:9 in function table::ThreadTable::<'_>::exit
+
+Check 145: table::ThreadTable::<'_>::exit.pointer_dereference.35
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:282:9 in function table::ThreadTable::<'_>::exit
+
+Check 146: table::ThreadTable::<'_>::exit.pointer_dereference.36
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:282:9 in function table::ThreadTable::<'_>::exit
+
+Check 147: table::ThreadTable::<'_>::exit.pointer_dereference.37
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:283:9 in function table::ThreadTable::<'_>::exit
+
+Check 148: table::ThreadTable::<'_>::exit.pointer_dereference.38
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:283:9 in function table::ThreadTable::<'_>::exit
+
+Check 149: table::ThreadTable::<'_>::exit.pointer_dereference.39
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:283:9 in function table::ThreadTable::<'_>::exit
+
+Check 150: table::ThreadTable::<'_>::exit.pointer_dereference.40
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:283:9 in function table::ThreadTable::<'_>::exit
+
+Check 151: table::ThreadTable::<'_>::exit.pointer_dereference.41
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:283:9 in function table::ThreadTable::<'_>::exit
+
+Check 152: table::ThreadTable::<'_>::exit.pointer_dereference.42
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:283:9 in function table::ThreadTable::<'_>::exit
+
+Check 153: table::ThreadTable::<'_>::exit.pointer_dereference.43
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:284:9 in function table::ThreadTable::<'_>::exit
+
+Check 154: table::ThreadTable::<'_>::spawn.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:111:25 in function table::ThreadTable::<'_>::spawn
+
+Check 155: table::ThreadTable::<'_>::spawn.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:111:25 in function table::ThreadTable::<'_>::spawn
+
+Check 156: table::ThreadTable::<'_>::spawn.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:111:25 in function table::ThreadTable::<'_>::spawn
+
+Check 157: table::ThreadTable::<'_>::spawn.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:111:25 in function table::ThreadTable::<'_>::spawn
+
+Check 158: table::ThreadTable::<'_>::spawn.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:111:25 in function table::ThreadTable::<'_>::spawn
+
+Check 159: table::ThreadTable::<'_>::spawn.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:111:25 in function table::ThreadTable::<'_>::spawn
+
+Check 160: table::ThreadTable::<'_>::spawn.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:111:20 in function table::ThreadTable::<'_>::spawn
+
+Check 161: table::ThreadTable::<'_>::spawn.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:111:20 in function table::ThreadTable::<'_>::spawn
+
+Check 162: table::ThreadTable::<'_>::spawn.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:111:20 in function table::ThreadTable::<'_>::spawn
+
+Check 163: table::ThreadTable::<'_>::spawn.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:111:20 in function table::ThreadTable::<'_>::spawn
+
+Check 164: table::ThreadTable::<'_>::spawn.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:111:20 in function table::ThreadTable::<'_>::spawn
+
+Check 165: table::ThreadTable::<'_>::spawn.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:111:20 in function table::ThreadTable::<'_>::spawn
+
+Check 166: table::ThreadTable::<'_>::spawn.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:112:9 in function table::ThreadTable::<'_>::spawn
+
+Check 167: table::ThreadTable::<'_>::spawn.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:112:9 in function table::ThreadTable::<'_>::spawn
+
+Check 168: table::ThreadTable::<'_>::spawn.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:112:9 in function table::ThreadTable::<'_>::spawn
+
+Check 169: table::ThreadTable::<'_>::spawn.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:112:9 in function table::ThreadTable::<'_>::spawn
+
+Check 170: table::ThreadTable::<'_>::spawn.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:112:9 in function table::ThreadTable::<'_>::spawn
+
+Check 171: table::ThreadTable::<'_>::spawn.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:112:9 in function table::ThreadTable::<'_>::spawn
+
+Check 172: table::ThreadTable::<'_>::spawn.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:113:9 in function table::ThreadTable::<'_>::spawn
+
+Check 173: table::ThreadTable::<'_>::spawn.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:113:9 in function table::ThreadTable::<'_>::spawn
+
+Check 174: table::ThreadTable::<'_>::spawn.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:113:9 in function table::ThreadTable::<'_>::spawn
+
+Check 175: table::ThreadTable::<'_>::spawn.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:113:9 in function table::ThreadTable::<'_>::spawn
+
+Check 176: table::ThreadTable::<'_>::spawn.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:113:9 in function table::ThreadTable::<'_>::spawn
+
+Check 177: table::ThreadTable::<'_>::spawn.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:113:9 in function table::ThreadTable::<'_>::spawn
+
+Check 178: table::ThreadTable::<'_>::spawn.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:114:9 in function table::ThreadTable::<'_>::spawn
+
+Check 179: table::ThreadTable::<'_>::spawn.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:114:9 in function table::ThreadTable::<'_>::spawn
+
+Check 180: table::ThreadTable::<'_>::spawn.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:114:9 in function table::ThreadTable::<'_>::spawn
+
+Check 181: table::ThreadTable::<'_>::spawn.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:114:9 in function table::ThreadTable::<'_>::spawn
+
+Check 182: table::ThreadTable::<'_>::spawn.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:114:9 in function table::ThreadTable::<'_>::spawn
+
+Check 183: table::ThreadTable::<'_>::spawn.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:114:9 in function table::ThreadTable::<'_>::spawn
+
+Check 184: table::ThreadTable::<'_>::spawn.pointer_dereference.31
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:115:9 in function table::ThreadTable::<'_>::spawn
+
+Check 185: table::ThreadTable::<'_>::spawn.pointer_dereference.32
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:115:9 in function table::ThreadTable::<'_>::spawn
+
+Check 186: table::ThreadTable::<'_>::spawn.pointer_dereference.33
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:115:9 in function table::ThreadTable::<'_>::spawn
+
+Check 187: table::ThreadTable::<'_>::spawn.pointer_dereference.34
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:115:9 in function table::ThreadTable::<'_>::spawn
+
+Check 188: table::ThreadTable::<'_>::spawn.pointer_dereference.35
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:115:9 in function table::ThreadTable::<'_>::spawn
+
+Check 189: table::ThreadTable::<'_>::spawn.pointer_dereference.36
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:115:9 in function table::ThreadTable::<'_>::spawn
+
+Check 190: table::ThreadTable::<'_>::spawn.pointer_dereference.37
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:116:9 in function table::ThreadTable::<'_>::spawn
+
+Check 191: table::ThreadTable::<'_>::spawn.pointer_dereference.38
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:116:9 in function table::ThreadTable::<'_>::spawn
+
+Check 192: table::ThreadTable::<'_>::spawn.pointer_dereference.39
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:116:9 in function table::ThreadTable::<'_>::spawn
+
+Check 193: table::ThreadTable::<'_>::spawn.pointer_dereference.40
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:116:9 in function table::ThreadTable::<'_>::spawn
+
+Check 194: table::ThreadTable::<'_>::spawn.pointer_dereference.41
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:116:9 in function table::ThreadTable::<'_>::spawn
+
+Check 195: table::ThreadTable::<'_>::spawn.pointer_dereference.42
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:116:9 in function table::ThreadTable::<'_>::spawn
+
+Check 196: table::ThreadTable::<'_>::spawn.pointer_dereference.43
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:117:9 in function table::ThreadTable::<'_>::spawn
+
+Check 197: table::ThreadTable::<'_>::spawn.pointer_dereference.44
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:117:9 in function table::ThreadTable::<'_>::spawn
+
+Check 198: table::ThreadTable::<'_>::spawn.pointer_dereference.45
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:117:9 in function table::ThreadTable::<'_>::spawn
+
+Check 199: table::ThreadTable::<'_>::spawn.pointer_dereference.46
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:117:9 in function table::ThreadTable::<'_>::spawn
+
+Check 200: table::ThreadTable::<'_>::spawn.pointer_dereference.47
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:117:9 in function table::ThreadTable::<'_>::spawn
+
+Check 201: table::ThreadTable::<'_>::spawn.pointer_dereference.48
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:117:9 in function table::ThreadTable::<'_>::spawn
+
+Check 202: table::ThreadTable::<'_>::spawn.pointer_dereference.49
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:118:9 in function table::ThreadTable::<'_>::spawn
+
+Check 203: table::ThreadTable::<'_>::spawn.pointer_dereference.50
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:118:9 in function table::ThreadTable::<'_>::spawn
+
+Check 204: table::ThreadTable::<'_>::spawn.pointer_dereference.51
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:118:9 in function table::ThreadTable::<'_>::spawn
+
+Check 205: table::ThreadTable::<'_>::spawn.pointer_dereference.52
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:118:9 in function table::ThreadTable::<'_>::spawn
+
+Check 206: table::ThreadTable::<'_>::spawn.pointer_dereference.53
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:118:9 in function table::ThreadTable::<'_>::spawn
+
+Check 207: table::ThreadTable::<'_>::spawn.pointer_dereference.54
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:118:9 in function table::ThreadTable::<'_>::spawn
+
+Check 208: table::ThreadTable::<'_>::spawn.pointer_dereference.55
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:119:9 in function table::ThreadTable::<'_>::spawn
+
+Check 209: table::ThreadTable::<'_>::spawn.pointer_dereference.56
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:119:9 in function table::ThreadTable::<'_>::spawn
+
+Check 210: table::ThreadTable::<'_>::spawn.pointer_dereference.57
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:119:9 in function table::ThreadTable::<'_>::spawn
+
+Check 211: table::ThreadTable::<'_>::spawn.pointer_dereference.58
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:119:9 in function table::ThreadTable::<'_>::spawn
+
+Check 212: table::ThreadTable::<'_>::spawn.pointer_dereference.59
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:119:9 in function table::ThreadTable::<'_>::spawn
+
+Check 213: table::ThreadTable::<'_>::spawn.pointer_dereference.60
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:119:9 in function table::ThreadTable::<'_>::spawn
+
+Check 214: table::ThreadTable::<'_>::spawn.pointer_dereference.61
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:120:9 in function table::ThreadTable::<'_>::spawn
+
+Check 215: table::ThreadTable::<'_>::spawn.pointer_dereference.62
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:120:9 in function table::ThreadTable::<'_>::spawn
+
+Check 216: table::ThreadTable::<'_>::spawn.pointer_dereference.63
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:120:9 in function table::ThreadTable::<'_>::spawn
+
+Check 217: table::ThreadTable::<'_>::spawn.pointer_dereference.64
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:120:9 in function table::ThreadTable::<'_>::spawn
+
+Check 218: table::ThreadTable::<'_>::spawn.pointer_dereference.65
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:120:9 in function table::ThreadTable::<'_>::spawn
+
+Check 219: table::ThreadTable::<'_>::spawn.pointer_dereference.66
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:120:9 in function table::ThreadTable::<'_>::spawn
+
+Check 220: table::ThreadTable::<'_>::spawn.pointer_dereference.67
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:121:9 in function table::ThreadTable::<'_>::spawn
+
+Check 221: table::ThreadTable::<'_>::spawn.pointer_dereference.68
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:121:9 in function table::ThreadTable::<'_>::spawn
+
+Check 222: table::ThreadTable::<'_>::spawn.pointer_dereference.69
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:121:9 in function table::ThreadTable::<'_>::spawn
+
+Check 223: table::ThreadTable::<'_>::spawn.pointer_dereference.70
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:121:9 in function table::ThreadTable::<'_>::spawn
+
+Check 224: table::ThreadTable::<'_>::spawn.pointer_dereference.71
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:121:9 in function table::ThreadTable::<'_>::spawn
+
+Check 225: table::ThreadTable::<'_>::spawn.pointer_dereference.72
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:121:9 in function table::ThreadTable::<'_>::spawn
+
+Check 226: pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+
+Check 227: pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+
+Check 228: pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+
+Check 229: pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+
+Check 230: pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+
+Check 231: pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+
+Check 232: table::ThreadTable::<'_>::spawn.pointer_dereference.73
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:122:9 in function table::ThreadTable::<'_>::spawn
+
+Check 233: table::ThreadTable::<'_>::spawn.pointer_dereference.74
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:122:9 in function table::ThreadTable::<'_>::spawn
+
+Check 234: table::ThreadTable::<'_>::spawn.pointer_dereference.75
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:122:9 in function table::ThreadTable::<'_>::spawn
+
+Check 235: table::ThreadTable::<'_>::spawn.pointer_dereference.76
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:122:9 in function table::ThreadTable::<'_>::spawn
+
+Check 236: table::ThreadTable::<'_>::spawn.pointer_dereference.77
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:122:9 in function table::ThreadTable::<'_>::spawn
+
+Check 237: table::ThreadTable::<'_>::spawn.pointer_dereference.78
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:122:9 in function table::ThreadTable::<'_>::spawn
+
+Check 238: table::ThreadTable::<'_>::spawn.pointer_dereference.79
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:123:34 in function table::ThreadTable::<'_>::spawn
+
+Check 239: table::ThreadTable::<'_>::spawn.pointer_dereference.80
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:123:34 in function table::ThreadTable::<'_>::spawn
+
+Check 240: table::ThreadTable::<'_>::spawn.pointer_dereference.81
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:123:34 in function table::ThreadTable::<'_>::spawn
+
+Check 241: table::ThreadTable::<'_>::spawn.pointer_dereference.82
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:123:34 in function table::ThreadTable::<'_>::spawn
+
+Check 242: table::ThreadTable::<'_>::spawn.pointer_dereference.83
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:123:34 in function table::ThreadTable::<'_>::spawn
+
+Check 243: table::ThreadTable::<'_>::spawn.pointer_dereference.84
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:123:34 in function table::ThreadTable::<'_>::spawn
+
+Check 244: table::ThreadTable::<'_>::lookup.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:138:12 in function table::ThreadTable::<'_>::lookup
+
+Check 245: table::ThreadTable::<'_>::lookup.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:138:12 in function table::ThreadTable::<'_>::lookup
+
+Check 246: table::ThreadTable::<'_>::lookup.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:138:12 in function table::ThreadTable::<'_>::lookup
+
+Check 247: table::ThreadTable::<'_>::lookup.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:138:12 in function table::ThreadTable::<'_>::lookup
+
+Check 248: table::ThreadTable::<'_>::lookup.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:138:12 in function table::ThreadTable::<'_>::lookup
+
+Check 249: table::ThreadTable::<'_>::lookup.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:138:12 in function table::ThreadTable::<'_>::lookup
+
+Check 250: table::ThreadTable::<'_>::lookup.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:138:12 in function table::ThreadTable::<'_>::lookup
+
+Check 251: table::ThreadTable::<'_>::lookup.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:138:12 in function table::ThreadTable::<'_>::lookup
+
+Check 252: table::ThreadTable::<'_>::lookup.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:138:12 in function table::ThreadTable::<'_>::lookup
+
+Check 253: table::ThreadTable::<'_>::lookup.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:138:12 in function table::ThreadTable::<'_>::lookup
+
+Check 254: table::ThreadTable::<'_>::lookup.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:138:12 in function table::ThreadTable::<'_>::lookup
+
+Check 255: table::ThreadTable::<'_>::lookup.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:138:12 in function table::ThreadTable::<'_>::lookup
+
+Check 256: table::ThreadTable::<'_>::lookup.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:138:12 in function table::ThreadTable::<'_>::lookup
+
+Check 257: table::ThreadTable::<'_>::lookup.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:138:12 in function table::ThreadTable::<'_>::lookup
+
+Check 258: table::ThreadTable::<'_>::lookup.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:138:12 in function table::ThreadTable::<'_>::lookup
+
+Check 259: table::ThreadTable::<'_>::lookup.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:138:12 in function table::ThreadTable::<'_>::lookup
+
+Check 260: table::ThreadTable::<'_>::lookup.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:138:12 in function table::ThreadTable::<'_>::lookup
+
+Check 261: table::ThreadTable::<'_>::lookup.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:138:12 in function table::ThreadTable::<'_>::lookup
+
+Check 262: table::ThreadTable::<'_>::resolve.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:370:21 in function table::ThreadTable::<'_>::resolve
+
+Check 263: table::ThreadTable::<'_>::resolve.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:370:21 in function table::ThreadTable::<'_>::resolve
+
+Check 264: table::ThreadTable::<'_>::resolve.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:370:21 in function table::ThreadTable::<'_>::resolve
+
+Check 265: table::ThreadTable::<'_>::resolve.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:370:21 in function table::ThreadTable::<'_>::resolve
+
+Check 266: table::ThreadTable::<'_>::resolve.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:370:21 in function table::ThreadTable::<'_>::resolve
+
+Check 267: table::ThreadTable::<'_>::resolve.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:370:21 in function table::ThreadTable::<'_>::resolve
+
+Check 268: table::ThreadTable::<'_>::resolve.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:373:13 in function table::ThreadTable::<'_>::resolve
+
+Check 269: table::ThreadTable::<'_>::resolve.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:373:13 in function table::ThreadTable::<'_>::resolve
+
+Check 270: table::ThreadTable::<'_>::resolve.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:373:13 in function table::ThreadTable::<'_>::resolve
+
+Check 271: table::ThreadTable::<'_>::resolve.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:373:13 in function table::ThreadTable::<'_>::resolve
+
+Check 272: table::ThreadTable::<'_>::resolve.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:373:13 in function table::ThreadTable::<'_>::resolve
+
+Check 273: table::ThreadTable::<'_>::resolve.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:373:13 in function table::ThreadTable::<'_>::resolve
+
+Check 274: table::ThreadTable::<'_>::resolve.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:373:13 in function table::ThreadTable::<'_>::resolve
+
+Check 275: table::ThreadTable::<'_>::resolve.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:373:13 in function table::ThreadTable::<'_>::resolve
+
+Check 276: table::ThreadTable::<'_>::resolve.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:373:13 in function table::ThreadTable::<'_>::resolve
+
+Check 277: table::ThreadTable::<'_>::resolve.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:373:13 in function table::ThreadTable::<'_>::resolve
+
+Check 278: table::ThreadTable::<'_>::resolve.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:373:13 in function table::ThreadTable::<'_>::resolve
+
+Check 279: table::ThreadTable::<'_>::resolve.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:373:13 in function table::ThreadTable::<'_>::resolve
+
+Check 280: table::ThreadTable::<'_>::resolve.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:373:13 in function table::ThreadTable::<'_>::resolve
+
+Check 281: table::ThreadTable::<'_>::resolve.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:373:13 in function table::ThreadTable::<'_>::resolve
+
+Check 282: table::ThreadTable::<'_>::resolve.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:373:13 in function table::ThreadTable::<'_>::resolve
+
+Check 283: table::ThreadTable::<'_>::resolve.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:373:13 in function table::ThreadTable::<'_>::resolve
+
+Check 284: table::ThreadTable::<'_>::resolve.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:373:13 in function table::ThreadTable::<'_>::resolve
+
+Check 285: table::ThreadTable::<'_>::resolve.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:373:13 in function table::ThreadTable::<'_>::resolve
+
+Check 286: table::ThreadTable::<'_>::resolve.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:376:12 in function table::ThreadTable::<'_>::resolve
+
+Check 287: table::ThreadTable::<'_>::resolve.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:376:12 in function table::ThreadTable::<'_>::resolve
+
+Check 288: table::ThreadTable::<'_>::resolve.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:376:12 in function table::ThreadTable::<'_>::resolve
+
+Check 289: table::ThreadTable::<'_>::resolve.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:376:12 in function table::ThreadTable::<'_>::resolve
+
+Check 290: table::ThreadTable::<'_>::resolve.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:376:12 in function table::ThreadTable::<'_>::resolve
+
+Check 291: table::ThreadTable::<'_>::resolve.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:376:12 in function table::ThreadTable::<'_>::resolve
+
+Check 292: table::ThreadTable::<'_>::resolve.pointer_dereference.31
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:376:12 in function table::ThreadTable::<'_>::resolve
+
+Check 293: table::ThreadTable::<'_>::resolve.pointer_dereference.32
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:376:12 in function table::ThreadTable::<'_>::resolve
+
+Check 294: table::ThreadTable::<'_>::resolve.pointer_dereference.33
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:376:12 in function table::ThreadTable::<'_>::resolve
+
+Check 295: table::ThreadTable::<'_>::resolve.pointer_dereference.34
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:376:12 in function table::ThreadTable::<'_>::resolve
+
+Check 296: table::ThreadTable::<'_>::resolve.pointer_dereference.35
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:376:12 in function table::ThreadTable::<'_>::resolve
+
+Check 297: table::ThreadTable::<'_>::resolve.pointer_dereference.36
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:376:12 in function table::ThreadTable::<'_>::resolve
+
+Check 298: table::ThreadTable::<'_>::resolve.pointer_dereference.37
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:376:12 in function table::ThreadTable::<'_>::resolve
+
+Check 299: table::ThreadTable::<'_>::resolve.pointer_dereference.38
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:376:12 in function table::ThreadTable::<'_>::resolve
+
+Check 300: table::ThreadTable::<'_>::resolve.pointer_dereference.39
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:376:12 in function table::ThreadTable::<'_>::resolve
+
+Check 301: table::ThreadTable::<'_>::resolve.pointer_dereference.40
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:376:12 in function table::ThreadTable::<'_>::resolve
+
+Check 302: table::ThreadTable::<'_>::resolve.pointer_dereference.41
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:376:12 in function table::ThreadTable::<'_>::resolve
+
+Check 303: table::ThreadTable::<'_>::resolve.pointer_dereference.42
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:376:12 in function table::ThreadTable::<'_>::resolve
+
+Check 304: table::ThreadTable::<'_>::pop_free.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:496:27 in function table::ThreadTable::<'_>::pop_free
+
+Check 305: table::ThreadTable::<'_>::pop_free.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:496:27 in function table::ThreadTable::<'_>::pop_free
+
+Check 306: table::ThreadTable::<'_>::pop_free.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:496:27 in function table::ThreadTable::<'_>::pop_free
+
+Check 307: table::ThreadTable::<'_>::pop_free.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:496:27 in function table::ThreadTable::<'_>::pop_free
+
+Check 308: table::ThreadTable::<'_>::pop_free.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:496:27 in function table::ThreadTable::<'_>::pop_free
+
+Check 309: table::ThreadTable::<'_>::pop_free.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:496:27 in function table::ThreadTable::<'_>::pop_free
+
+Check 310: table::ThreadTable::<'_>::pop_free.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:497:18 in function table::ThreadTable::<'_>::pop_free
+
+Check 311: table::ThreadTable::<'_>::pop_free.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:497:18 in function table::ThreadTable::<'_>::pop_free
+
+Check 312: table::ThreadTable::<'_>::pop_free.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:497:18 in function table::ThreadTable::<'_>::pop_free
+
+Check 313: table::ThreadTable::<'_>::pop_free.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:497:18 in function table::ThreadTable::<'_>::pop_free
+
+Check 314: table::ThreadTable::<'_>::pop_free.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:497:18 in function table::ThreadTable::<'_>::pop_free
+
+Check 315: table::ThreadTable::<'_>::pop_free.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:497:18 in function table::ThreadTable::<'_>::pop_free
+
+Check 316: table::ThreadTable::<'_>::pop_free.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:500:26 in function table::ThreadTable::<'_>::pop_free
+
+Check 317: table::ThreadTable::<'_>::pop_free.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:500:26 in function table::ThreadTable::<'_>::pop_free
+
+Check 318: table::ThreadTable::<'_>::pop_free.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:500:26 in function table::ThreadTable::<'_>::pop_free
+
+Check 319: table::ThreadTable::<'_>::pop_free.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:500:26 in function table::ThreadTable::<'_>::pop_free
+
+Check 320: table::ThreadTable::<'_>::pop_free.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:500:26 in function table::ThreadTable::<'_>::pop_free
+
+Check 321: table::ThreadTable::<'_>::pop_free.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:500:26 in function table::ThreadTable::<'_>::pop_free
+
+Check 322: table::ThreadTable::<'_>::pop_free.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:500:26 in function table::ThreadTable::<'_>::pop_free
+
+Check 323: table::ThreadTable::<'_>::pop_free.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:500:26 in function table::ThreadTable::<'_>::pop_free
+
+Check 324: table::ThreadTable::<'_>::pop_free.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:500:26 in function table::ThreadTable::<'_>::pop_free
+
+Check 325: table::ThreadTable::<'_>::pop_free.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:500:26 in function table::ThreadTable::<'_>::pop_free
+
+Check 326: table::ThreadTable::<'_>::pop_free.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:500:26 in function table::ThreadTable::<'_>::pop_free
+
+Check 327: table::ThreadTable::<'_>::pop_free.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:500:26 in function table::ThreadTable::<'_>::pop_free
+
+Check 328: table::ThreadTable::<'_>::pop_free.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:500:26 in function table::ThreadTable::<'_>::pop_free
+
+Check 329: table::ThreadTable::<'_>::pop_free.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:500:26 in function table::ThreadTable::<'_>::pop_free
+
+Check 330: table::ThreadTable::<'_>::pop_free.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:500:26 in function table::ThreadTable::<'_>::pop_free
+
+Check 331: table::ThreadTable::<'_>::pop_free.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:500:26 in function table::ThreadTable::<'_>::pop_free
+
+Check 332: table::ThreadTable::<'_>::pop_free.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:500:26 in function table::ThreadTable::<'_>::pop_free
+
+Check 333: table::ThreadTable::<'_>::pop_free.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:500:26 in function table::ThreadTable::<'_>::pop_free
+
+Check 334: table::ThreadTable::<'_>::pop_free.pointer_dereference.31
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:500:9 in function table::ThreadTable::<'_>::pop_free
+
+Check 335: table::ThreadTable::<'_>::pop_free.pointer_dereference.32
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:500:9 in function table::ThreadTable::<'_>::pop_free
+
+Check 336: table::ThreadTable::<'_>::pop_free.pointer_dereference.33
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:500:9 in function table::ThreadTable::<'_>::pop_free
+
+Check 337: table::ThreadTable::<'_>::pop_free.pointer_dereference.34
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:500:9 in function table::ThreadTable::<'_>::pop_free
+
+Check 338: table::ThreadTable::<'_>::pop_free.pointer_dereference.35
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:500:9 in function table::ThreadTable::<'_>::pop_free
+
+Check 339: table::ThreadTable::<'_>::pop_free.pointer_dereference.36
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:500:9 in function table::ThreadTable::<'_>::pop_free
+
+Check 340: table::ThreadTable::<'_>::exit_code.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:392:15 in function table::ThreadTable::<'_>::exit_code
+
+Check 341: table::ThreadTable::<'_>::exit_code.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:392:15 in function table::ThreadTable::<'_>::exit_code
+
+Check 342: table::ThreadTable::<'_>::exit_code.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:392:15 in function table::ThreadTable::<'_>::exit_code
+
+Check 343: table::ThreadTable::<'_>::exit_code.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:392:15 in function table::ThreadTable::<'_>::exit_code
+
+Check 344: table::ThreadTable::<'_>::exit_code.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:392:15 in function table::ThreadTable::<'_>::exit_code
+
+Check 345: table::ThreadTable::<'_>::exit_code.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:392:15 in function table::ThreadTable::<'_>::exit_code
+
+Check 346: table::ThreadTable::<'_>::exit_code.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:392:15 in function table::ThreadTable::<'_>::exit_code
+
+Check 347: table::ThreadTable::<'_>::exit_code.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:392:15 in function table::ThreadTable::<'_>::exit_code
+
+Check 348: table::ThreadTable::<'_>::exit_code.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:392:15 in function table::ThreadTable::<'_>::exit_code
+
+Check 349: table::ThreadTable::<'_>::exit_code.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:392:15 in function table::ThreadTable::<'_>::exit_code
+
+Check 350: table::ThreadTable::<'_>::exit_code.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:392:15 in function table::ThreadTable::<'_>::exit_code
+
+Check 351: table::ThreadTable::<'_>::exit_code.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:392:15 in function table::ThreadTable::<'_>::exit_code
+
+Check 352: table::ThreadTable::<'_>::exit_code.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:392:15 in function table::ThreadTable::<'_>::exit_code
+
+Check 353: table::ThreadTable::<'_>::exit_code.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:392:15 in function table::ThreadTable::<'_>::exit_code
+
+Check 354: table::ThreadTable::<'_>::exit_code.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:392:15 in function table::ThreadTable::<'_>::exit_code
+
+Check 355: table::ThreadTable::<'_>::exit_code.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:392:15 in function table::ThreadTable::<'_>::exit_code
+
+Check 356: table::ThreadTable::<'_>::exit_code.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:392:15 in function table::ThreadTable::<'_>::exit_code
+
+Check 357: table::ThreadTable::<'_>::exit_code.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:392:15 in function table::ThreadTable::<'_>::exit_code
+
+Check 358: table::ThreadTable::<'_>::exit_code.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:393:35 in function table::ThreadTable::<'_>::exit_code
+
+Check 359: table::ThreadTable::<'_>::exit_code.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:393:35 in function table::ThreadTable::<'_>::exit_code
+
+Check 360: table::ThreadTable::<'_>::exit_code.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:393:35 in function table::ThreadTable::<'_>::exit_code
+
+Check 361: table::ThreadTable::<'_>::exit_code.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:393:35 in function table::ThreadTable::<'_>::exit_code
+
+Check 362: table::ThreadTable::<'_>::exit_code.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:393:35 in function table::ThreadTable::<'_>::exit_code
+
+Check 363: table::ThreadTable::<'_>::exit_code.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:393:35 in function table::ThreadTable::<'_>::exit_code
+
+Check 364: table::ThreadTable::<'_>::exit_code.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/table.rs:393:35 in function table::ThreadTable::<'_>::exit_code
+
+Check 365: table::ThreadTable::<'_>::exit_code.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/table.rs:393:35 in function table::ThreadTable::<'_>::exit_code
+
+Check 366: table::ThreadTable::<'_>::exit_code.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/table.rs:393:35 in function table::ThreadTable::<'_>::exit_code
+
+Check 367: table::ThreadTable::<'_>::exit_code.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/table.rs:393:35 in function table::ThreadTable::<'_>::exit_code
+
+Check 368: table::ThreadTable::<'_>::exit_code.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/table.rs:393:35 in function table::ThreadTable::<'_>::exit_code
+
+Check 369: table::ThreadTable::<'_>::exit_code.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/table.rs:393:35 in function table::ThreadTable::<'_>::exit_code
+
+Check 370: core::ptr::NonNull::<entry::ThreadEntry>::as_mut::<'_>.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:491:24 in function core::ptr::NonNull::<entry::ThreadEntry>::as_mut::<'_>
+
+Check 371: core::ptr::NonNull::<entry::ThreadEntry>::as_mut::<'_>.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:491:24 in function core::ptr::NonNull::<entry::ThreadEntry>::as_mut::<'_>
+
+Check 372: core::ptr::NonNull::<entry::ThreadEntry>::as_mut::<'_>.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:491:24 in function core::ptr::NonNull::<entry::ThreadEntry>::as_mut::<'_>
+
+Check 373: core::ptr::NonNull::<entry::ThreadEntry>::as_mut::<'_>.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:491:24 in function core::ptr::NonNull::<entry::ThreadEntry>::as_mut::<'_>
+
+Check 374: core::ptr::NonNull::<entry::ThreadEntry>::as_mut::<'_>.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:491:24 in function core::ptr::NonNull::<entry::ThreadEntry>::as_mut::<'_>
+
+Check 375: core::ptr::NonNull::<entry::ThreadEntry>::as_mut::<'_>.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:491:24 in function core::ptr::NonNull::<entry::ThreadEntry>::as_mut::<'_>
+
+Check 376: core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:125:65 in function core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end
+
+Check 377: core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:125:65 in function core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end
+
+Check 378: core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:125:65 in function core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end
+
+Check 379: core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:125:65 in function core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end
+
+Check 380: core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:125:65 in function core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end
+
+Check 381: core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:125:65 in function core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end
+
+Check 382: core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:126:25 in function core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end
+
+Check 383: core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:126:25 in function core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end
+
+Check 384: core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:126:25 in function core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end
+
+Check 385: core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:126:25 in function core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end
+
+Check 386: core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:126:25 in function core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end
+
+Check 387: core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:126:25 in function core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end
+
+Check 388: core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:132:32 in function core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end
+
+Check 389: core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:132:32 in function core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end
+
+Check 390: core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:132:32 in function core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end
+
+Check 391: core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:132:32 in function core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end
+
+Check 392: core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:132:32 in function core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end
+
+Check 393: core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:132:32 in function core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end
+
+Check 394: core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:132:25 in function core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end
+
+Check 395: core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:132:25 in function core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end
+
+Check 396: core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:132:25 in function core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end
+
+Check 397: core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:132:25 in function core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end
+
+Check 398: core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:132:25 in function core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end
+
+Check 399: core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:132:25 in function core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end
+
+Check 400: core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:133:25 in function core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end
+
+Check 401: core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:133:25 in function core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end
+
+Check 402: core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:133:25 in function core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end
+
+Check 403: core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:133:25 in function core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end
+
+Check 404: core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:133:25 in function core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end
+
+Check 405: core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:133:25 in function core::slice::IterMut::<'_, entry::ThreadEntry>::pre_dec_end
+
+Check 406: core::num::<impl u64>::is_multiple_of.division-by-zero.1
+	 - Status: SUCCESS
+	 - Description: "division by zero"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/uint_macros.rs:3875:22 in function core::num::<impl u64>::is_multiple_of
+
+Check 407: core::panicking::assert_failed_inner.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:446:11 in function core::panicking::assert_failed_inner
+
+Check 408: proofs::proof_identifier_resolution_fails_closed.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/proofs.rs:167:11 in function proofs::proof_identifier_resolution_fails_closed
+
+Check 409: proofs::proof_identifier_resolution_fails_closed.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_identifier_resolution_fails_closed
+
+Check 410: proofs::proof_identifier_resolution_fails_closed.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_identifier_resolution_fails_closed
+
+Check 411: proofs::proof_identifier_resolution_fails_closed.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_identifier_resolution_fails_closed
+
+Check 412: proofs::proof_identifier_resolution_fails_closed.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_identifier_resolution_fails_closed
+
+Check 413: proofs::proof_identifier_resolution_fails_closed.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_identifier_resolution_fails_closed
+
+Check 414: proofs::proof_identifier_resolution_fails_closed.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_identifier_resolution_fails_closed
+
+Check 415: proofs::proof_identifier_resolution_fails_closed.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_identifier_resolution_fails_closed
+
+Check 416: proofs::proof_identifier_resolution_fails_closed.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_identifier_resolution_fails_closed
+
+Check 417: proofs::proof_identifier_resolution_fails_closed.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_identifier_resolution_fails_closed
+
+Check 418: proofs::proof_identifier_resolution_fails_closed.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_identifier_resolution_fails_closed
+
+Check 419: proofs::proof_identifier_resolution_fails_closed.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_identifier_resolution_fails_closed
+
+Check 420: proofs::proof_identifier_resolution_fails_closed.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_identifier_resolution_fails_closed
+
+Check 421: proofs::proof_identifier_resolution_fails_closed.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:52:85 in function proofs::proof_identifier_resolution_fails_closed
+
+Check 422: proofs::proof_identifier_resolution_fails_closed.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_identifier_resolution_fails_closed
+
+Check 423: proofs::proof_identifier_resolution_fails_closed.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_identifier_resolution_fails_closed
+
+Check 424: proofs::proof_identifier_resolution_fails_closed.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_identifier_resolution_fails_closed
+
+Check 425: proofs::proof_identifier_resolution_fails_closed.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_identifier_resolution_fails_closed
+
+Check 426: proofs::proof_identifier_resolution_fails_closed.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_identifier_resolution_fails_closed
+
+Check 427: proofs::proof_identifier_resolution_fails_closed.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_identifier_resolution_fails_closed
+
+Check 428: proofs::proof_identifier_resolution_fails_closed.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_identifier_resolution_fails_closed
+
+Check 429: proofs::proof_identifier_resolution_fails_closed.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_identifier_resolution_fails_closed
+
+Check 430: proofs::proof_identifier_resolution_fails_closed.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_identifier_resolution_fails_closed
+
+Check 431: proofs::proof_identifier_resolution_fails_closed.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_identifier_resolution_fails_closed
+
+Check 432: proofs::proof_identifier_resolution_fails_closed.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_identifier_resolution_fails_closed
+
+Check 433: proofs::proof_identifier_resolution_fails_closed.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_identifier_resolution_fails_closed
+
+Check 434: core::ptr::const_ptr::<impl *const T>::offset_from_unsigned::runtime_ptr_ge::runtime.pointer.1
+	 - Status: SUCCESS
+	 - Description: "same object violation in this >= origin"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/const_ptr.rs:716:21 in function core::ptr::const_ptr::<impl *const T>::offset_from_unsigned::runtime_ptr_ge::runtime
+
+Check 435: <core::iter::Enumerate<core::slice::IterMut<'_, entry::ThreadEntry>> as core::iter::DoubleEndedIterator>::next_back.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/adapters/enumerate.rs:181:17 in function <core::iter::Enumerate<core::slice::IterMut<'_, entry::ThreadEntry>> as core::iter::DoubleEndedIterator>::next_back
+
+Check 436: <core::iter::Enumerate<core::slice::IterMut<'_, entry::ThreadEntry>> as core::iter::DoubleEndedIterator>::next_back.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/adapters/enumerate.rs:185:15 in function <core::iter::Enumerate<core::slice::IterMut<'_, entry::ThreadEntry>> as core::iter::DoubleEndedIterator>::next_back
+
+Check 437: <core::iter::Enumerate<core::slice::IterMut<'_, entry::ThreadEntry>> as core::iter::DoubleEndedIterator>::next_back.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/adapters/enumerate.rs:185:15 in function <core::iter::Enumerate<core::slice::IterMut<'_, entry::ThreadEntry>> as core::iter::DoubleEndedIterator>::next_back
+
+Check 438: <core::iter::Enumerate<core::slice::IterMut<'_, entry::ThreadEntry>> as core::iter::DoubleEndedIterator>::next_back.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/adapters/enumerate.rs:185:15 in function <core::iter::Enumerate<core::slice::IterMut<'_, entry::ThreadEntry>> as core::iter::DoubleEndedIterator>::next_back
+
+Check 439: <core::iter::Enumerate<core::slice::IterMut<'_, entry::ThreadEntry>> as core::iter::DoubleEndedIterator>::next_back.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/adapters/enumerate.rs:185:15 in function <core::iter::Enumerate<core::slice::IterMut<'_, entry::ThreadEntry>> as core::iter::DoubleEndedIterator>::next_back
+
+Check 440: <core::iter::Enumerate<core::slice::IterMut<'_, entry::ThreadEntry>> as core::iter::DoubleEndedIterator>::next_back.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/adapters/enumerate.rs:185:15 in function <core::iter::Enumerate<core::slice::IterMut<'_, entry::ThreadEntry>> as core::iter::DoubleEndedIterator>::next_back
+
+Check 441: <core::iter::Enumerate<core::slice::IterMut<'_, entry::ThreadEntry>> as core::iter::DoubleEndedIterator>::next_back.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/adapters/enumerate.rs:185:15 in function <core::iter::Enumerate<core::slice::IterMut<'_, entry::ThreadEntry>> as core::iter::DoubleEndedIterator>::next_back
+
+Check 442: <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::ExactSizeIterator>::len.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:29:24 in function <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::ExactSizeIterator>::len
+
+Check 443: <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::ExactSizeIterator>::len.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:29:24 in function <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::ExactSizeIterator>::len
+
+Check 444: <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::ExactSizeIterator>::len.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:29:24 in function <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::ExactSizeIterator>::len
+
+Check 445: <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::ExactSizeIterator>::len.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:29:24 in function <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::ExactSizeIterator>::len
+
+Check 446: <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::ExactSizeIterator>::len.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:29:24 in function <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::ExactSizeIterator>::len
+
+Check 447: <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::ExactSizeIterator>::len.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:29:24 in function <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::ExactSizeIterator>::len
+
+Check 448: <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::ExactSizeIterator>::len.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:33:72 in function <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::ExactSizeIterator>::len
+
+Check 449: <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::ExactSizeIterator>::len.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:33:72 in function <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::ExactSizeIterator>::len
+
+Check 450: <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::ExactSizeIterator>::len.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:33:72 in function <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::ExactSizeIterator>::len
+
+Check 451: <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::ExactSizeIterator>::len.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:33:72 in function <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::ExactSizeIterator>::len
+
+Check 452: <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::ExactSizeIterator>::len.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:33:72 in function <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::ExactSizeIterator>::len
+
+Check 453: <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::ExactSizeIterator>::len.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:33:72 in function <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::ExactSizeIterator>::len
+
+Check 454: <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::ExactSizeIterator>::len.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:57:51 in function <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::ExactSizeIterator>::len
+
+Check 455: <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::ExactSizeIterator>::len.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:57:51 in function <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::ExactSizeIterator>::len
+
+Check 456: <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::ExactSizeIterator>::len.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:57:51 in function <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::ExactSizeIterator>::len
+
+Check 457: <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::ExactSizeIterator>::len.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:57:51 in function <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::ExactSizeIterator>::len
+
+Check 458: <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::ExactSizeIterator>::len.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:57:51 in function <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::ExactSizeIterator>::len
+
+Check 459: <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::ExactSizeIterator>::len.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:57:51 in function <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::ExactSizeIterator>::len
+
+Check 460: <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::DoubleEndedIterator>::next_back.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:29:24 in function <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::DoubleEndedIterator>::next_back
+
+Check 461: <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::DoubleEndedIterator>::next_back.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:29:24 in function <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::DoubleEndedIterator>::next_back
+
+Check 462: <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::DoubleEndedIterator>::next_back.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:29:24 in function <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::DoubleEndedIterator>::next_back
+
+Check 463: <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::DoubleEndedIterator>::next_back.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:29:24 in function <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::DoubleEndedIterator>::next_back
+
+Check 464: <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::DoubleEndedIterator>::next_back.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:29:24 in function <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::DoubleEndedIterator>::next_back
+
+Check 465: <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::DoubleEndedIterator>::next_back.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:29:24 in function <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::DoubleEndedIterator>::next_back
+
+Check 466: <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::DoubleEndedIterator>::next_back.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:33:72 in function <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::DoubleEndedIterator>::next_back
+
+Check 467: <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::DoubleEndedIterator>::next_back.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:33:72 in function <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::DoubleEndedIterator>::next_back
+
+Check 468: <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::DoubleEndedIterator>::next_back.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:33:72 in function <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::DoubleEndedIterator>::next_back
+
+Check 469: <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::DoubleEndedIterator>::next_back.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:33:72 in function <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::DoubleEndedIterator>::next_back
+
+Check 470: <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::DoubleEndedIterator>::next_back.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:33:72 in function <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::DoubleEndedIterator>::next_back
+
+Check 471: <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::DoubleEndedIterator>::next_back.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:33:72 in function <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::DoubleEndedIterator>::next_back
+
+Check 472: <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::DoubleEndedIterator>::next_back.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/iter/macros.rs:440:25 in function <core::slice::IterMut<'_, entry::ThreadEntry> as core::iter::DoubleEndedIterator>::next_back
+
+Check 473: <id::ThreadId as core::cmp::PartialEq>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/id.rs:75:21 in function <id::ThreadId as core::cmp::PartialEq>::eq
+
+Check 474: <id::ThreadId as core::cmp::PartialEq>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/id.rs:75:21 in function <id::ThreadId as core::cmp::PartialEq>::eq
+
+Check 475: <id::ThreadId as core::cmp::PartialEq>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/id.rs:75:21 in function <id::ThreadId as core::cmp::PartialEq>::eq
+
+Check 476: <id::ThreadId as core::cmp::PartialEq>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/id.rs:75:21 in function <id::ThreadId as core::cmp::PartialEq>::eq
+
+Check 477: <id::ThreadId as core::cmp::PartialEq>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/id.rs:75:21 in function <id::ThreadId as core::cmp::PartialEq>::eq
+
+Check 478: <id::ThreadId as core::cmp::PartialEq>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/id.rs:75:21 in function <id::ThreadId as core::cmp::PartialEq>::eq
+
+Check 479: <id::ThreadId as core::cmp::PartialEq>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/id.rs:75:21 in function <id::ThreadId as core::cmp::PartialEq>::eq
+
+Check 480: <id::ThreadId as core::cmp::PartialEq>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/id.rs:75:21 in function <id::ThreadId as core::cmp::PartialEq>::eq
+
+Check 481: <id::ThreadId as core::cmp::PartialEq>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/id.rs:75:21 in function <id::ThreadId as core::cmp::PartialEq>::eq
+
+Check 482: <id::ThreadId as core::cmp::PartialEq>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/id.rs:75:21 in function <id::ThreadId as core::cmp::PartialEq>::eq
+
+Check 483: <id::ThreadId as core::cmp::PartialEq>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/id.rs:75:21 in function <id::ThreadId as core::cmp::PartialEq>::eq
+
+Check 484: <id::ThreadId as core::cmp::PartialEq>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/id.rs:75:21 in function <id::ThreadId as core::cmp::PartialEq>::eq
+
+Check 485: <block::BlockReason as core::cmp::PartialEq>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/block.rs:26:30 in function <block::BlockReason as core::cmp::PartialEq>::eq
+
+Check 486: <block::BlockReason as core::cmp::PartialEq>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/block.rs:26:30 in function <block::BlockReason as core::cmp::PartialEq>::eq
+
+Check 487: <block::BlockReason as core::cmp::PartialEq>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/block.rs:26:30 in function <block::BlockReason as core::cmp::PartialEq>::eq
+
+Check 488: <block::BlockReason as core::cmp::PartialEq>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/block.rs:26:30 in function <block::BlockReason as core::cmp::PartialEq>::eq
+
+Check 489: <block::BlockReason as core::cmp::PartialEq>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/block.rs:26:30 in function <block::BlockReason as core::cmp::PartialEq>::eq
+
+Check 490: <block::BlockReason as core::cmp::PartialEq>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/block.rs:26:30 in function <block::BlockReason as core::cmp::PartialEq>::eq
+
+Check 491: <block::BlockReason as core::cmp::PartialEq>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/block.rs:26:30 in function <block::BlockReason as core::cmp::PartialEq>::eq
+
+Check 492: <block::BlockReason as core::cmp::PartialEq>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/block.rs:26:30 in function <block::BlockReason as core::cmp::PartialEq>::eq
+
+Check 493: <block::BlockReason as core::cmp::PartialEq>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/block.rs:26:30 in function <block::BlockReason as core::cmp::PartialEq>::eq
+
+Check 494: <block::BlockReason as core::cmp::PartialEq>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/block.rs:26:30 in function <block::BlockReason as core::cmp::PartialEq>::eq
+
+Check 495: <block::BlockReason as core::cmp::PartialEq>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/block.rs:26:30 in function <block::BlockReason as core::cmp::PartialEq>::eq
+
+Check 496: <block::BlockReason as core::cmp::PartialEq>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/block.rs:26:30 in function <block::BlockReason as core::cmp::PartialEq>::eq
+
+Check 497: <state::ThreadState as core::cmp::PartialEq>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/state.rs:34:30 in function <state::ThreadState as core::cmp::PartialEq>::eq
+
+Check 498: <state::ThreadState as core::cmp::PartialEq>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/state.rs:34:30 in function <state::ThreadState as core::cmp::PartialEq>::eq
+
+Check 499: <state::ThreadState as core::cmp::PartialEq>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/state.rs:34:30 in function <state::ThreadState as core::cmp::PartialEq>::eq
+
+Check 500: <state::ThreadState as core::cmp::PartialEq>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/state.rs:34:30 in function <state::ThreadState as core::cmp::PartialEq>::eq
+
+Check 501: <state::ThreadState as core::cmp::PartialEq>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/state.rs:34:30 in function <state::ThreadState as core::cmp::PartialEq>::eq
+
+Check 502: <state::ThreadState as core::cmp::PartialEq>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/state.rs:34:30 in function <state::ThreadState as core::cmp::PartialEq>::eq
+
+Check 503: <state::ThreadState as core::cmp::PartialEq>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/state.rs:34:30 in function <state::ThreadState as core::cmp::PartialEq>::eq
+
+Check 504: <state::ThreadState as core::cmp::PartialEq>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/state.rs:34:30 in function <state::ThreadState as core::cmp::PartialEq>::eq
+
+Check 505: <state::ThreadState as core::cmp::PartialEq>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/state.rs:34:30 in function <state::ThreadState as core::cmp::PartialEq>::eq
+
+Check 506: <state::ThreadState as core::cmp::PartialEq>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/state.rs:34:30 in function <state::ThreadState as core::cmp::PartialEq>::eq
+
+Check 507: <state::ThreadState as core::cmp::PartialEq>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/state.rs:34:30 in function <state::ThreadState as core::cmp::PartialEq>::eq
+
+Check 508: <state::ThreadState as core::cmp::PartialEq>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/state.rs:34:30 in function <state::ThreadState as core::cmp::PartialEq>::eq
+
+Check 509: <state::ThreadState as core::cmp::PartialEq>::eq.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/state.rs:34:30 in function <state::ThreadState as core::cmp::PartialEq>::eq
+
+Check 510: <state::ThreadState as core::cmp::PartialEq>::eq.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/state.rs:34:30 in function <state::ThreadState as core::cmp::PartialEq>::eq
+
+Check 511: <state::ThreadState as core::cmp::PartialEq>::eq.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/state.rs:34:30 in function <state::ThreadState as core::cmp::PartialEq>::eq
+
+Check 512: <state::ThreadState as core::cmp::PartialEq>::eq.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/state.rs:34:30 in function <state::ThreadState as core::cmp::PartialEq>::eq
+
+Check 513: <state::ThreadState as core::cmp::PartialEq>::eq.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/state.rs:34:30 in function <state::ThreadState as core::cmp::PartialEq>::eq
+
+Check 514: <state::ThreadState as core::cmp::PartialEq>::eq.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/state.rs:34:30 in function <state::ThreadState as core::cmp::PartialEq>::eq
+
+Check 515: <state::ThreadState as core::cmp::PartialEq>::eq.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/state.rs:34:30 in function <state::ThreadState as core::cmp::PartialEq>::eq
+
+Check 516: <state::ThreadState as core::cmp::PartialEq>::eq.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/state.rs:34:30 in function <state::ThreadState as core::cmp::PartialEq>::eq
+
+Check 517: <state::ThreadState as core::cmp::PartialEq>::eq.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/state.rs:34:30 in function <state::ThreadState as core::cmp::PartialEq>::eq
+
+Check 518: <state::ThreadState as core::cmp::PartialEq>::eq.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/state.rs:34:30 in function <state::ThreadState as core::cmp::PartialEq>::eq
+
+Check 519: <state::ThreadState as core::cmp::PartialEq>::eq.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/state.rs:34:30 in function <state::ThreadState as core::cmp::PartialEq>::eq
+
+Check 520: <state::ThreadState as core::cmp::PartialEq>::eq.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/state.rs:34:30 in function <state::ThreadState as core::cmp::PartialEq>::eq
+
+Check 521: <state::ThreadState as core::cmp::PartialEq>::eq.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-thread/src/state.rs:34:30 in function <state::ThreadState as core::cmp::PartialEq>::eq
+
+Check 522: <state::ThreadState as core::cmp::PartialEq>::eq.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-thread/src/state.rs:34:30 in function <state::ThreadState as core::cmp::PartialEq>::eq
+
+Check 523: <state::ThreadState as core::cmp::PartialEq>::eq.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-thread/src/state.rs:34:30 in function <state::ThreadState as core::cmp::PartialEq>::eq
+
+Check 524: <state::ThreadState as core::cmp::PartialEq>::eq.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-thread/src/state.rs:34:30 in function <state::ThreadState as core::cmp::PartialEq>::eq
+
+Check 525: <state::ThreadState as core::cmp::PartialEq>::eq.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-thread/src/state.rs:34:30 in function <state::ThreadState as core::cmp::PartialEq>::eq
+
+Check 526: <state::ThreadState as core::cmp::PartialEq>::eq.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-thread/src/state.rs:34:30 in function <state::ThreadState as core::cmp::PartialEq>::eq
+
+Check 527: core::cmp::impls::<impl core::cmp::PartialEq for &block::BlockReason>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &block::BlockReason>::eq
+
+Check 528: core::cmp::impls::<impl core::cmp::PartialEq for &block::BlockReason>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &block::BlockReason>::eq
+
+Check 529: core::cmp::impls::<impl core::cmp::PartialEq for &block::BlockReason>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &block::BlockReason>::eq
+
+Check 530: core::cmp::impls::<impl core::cmp::PartialEq for &block::BlockReason>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &block::BlockReason>::eq
+
+Check 531: core::cmp::impls::<impl core::cmp::PartialEq for &block::BlockReason>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &block::BlockReason>::eq
+
+Check 532: core::cmp::impls::<impl core::cmp::PartialEq for &block::BlockReason>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &block::BlockReason>::eq
+
+Check 533: core::cmp::impls::<impl core::cmp::PartialEq for &block::BlockReason>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &block::BlockReason>::eq
+
+Check 534: core::cmp::impls::<impl core::cmp::PartialEq for &block::BlockReason>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &block::BlockReason>::eq
+
+Check 535: core::cmp::impls::<impl core::cmp::PartialEq for &block::BlockReason>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &block::BlockReason>::eq
+
+Check 536: core::cmp::impls::<impl core::cmp::PartialEq for &block::BlockReason>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &block::BlockReason>::eq
+
+Check 537: core::cmp::impls::<impl core::cmp::PartialEq for &block::BlockReason>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &block::BlockReason>::eq
+
+Check 538: core::cmp::impls::<impl core::cmp::PartialEq for &block::BlockReason>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &block::BlockReason>::eq
+
+Check 539: core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq
+
+Check 540: core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq
+
+Check 541: core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq
+
+Check 542: core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq
+
+Check 543: core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq
+
+Check 544: core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq
+
+Check 545: core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq
+
+Check 546: core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq
+
+Check 547: core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq
+
+Check 548: core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq
+
+Check 549: core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq
+
+Check 550: core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq
+
+Check 551: <core::option::Option<&mut entry::ThreadEntry> as core::ops::Try>::branch.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2869:15 in function <core::option::Option<&mut entry::ThreadEntry> as core::ops::Try>::branch
+
+Check 552: <core::option::Option<&mut entry::ThreadEntry> as core::ops::Try>::branch.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2871:21 in function <core::option::Option<&mut entry::ThreadEntry> as core::ops::Try>::branch
+
+Check 553: <core::option::Option<(usize, &mut entry::ThreadEntry)> as core::ops::FromResidual<core::option::Option<core::convert::Infallible>>>::from_residual.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2884:21 in function <core::option::Option<(usize, &mut entry::ThreadEntry)> as core::ops::FromResidual<core::option::Option<core::convert::Infallible>>>::from_residual
+
+Check 554: <core::ptr::NonNull<entry::ThreadEntry> as core::cmp::PartialEq>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:1663:9 in function <core::ptr::NonNull<entry::ThreadEntry> as core::cmp::PartialEq>::eq
+
+Check 555: <core::ptr::NonNull<entry::ThreadEntry> as core::cmp::PartialEq>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:1663:9 in function <core::ptr::NonNull<entry::ThreadEntry> as core::cmp::PartialEq>::eq
+
+Check 556: <core::ptr::NonNull<entry::ThreadEntry> as core::cmp::PartialEq>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:1663:9 in function <core::ptr::NonNull<entry::ThreadEntry> as core::cmp::PartialEq>::eq
+
+Check 557: <core::ptr::NonNull<entry::ThreadEntry> as core::cmp::PartialEq>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:1663:9 in function <core::ptr::NonNull<entry::ThreadEntry> as core::cmp::PartialEq>::eq
+
+Check 558: <core::ptr::NonNull<entry::ThreadEntry> as core::cmp::PartialEq>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:1663:9 in function <core::ptr::NonNull<entry::ThreadEntry> as core::cmp::PartialEq>::eq
+
+Check 559: <core::ptr::NonNull<entry::ThreadEntry> as core::cmp::PartialEq>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:1663:9 in function <core::ptr::NonNull<entry::ThreadEntry> as core::cmp::PartialEq>::eq
+
+Check 560: <core::ptr::NonNull<entry::ThreadEntry> as core::cmp::PartialEq>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:1663:26 in function <core::ptr::NonNull<entry::ThreadEntry> as core::cmp::PartialEq>::eq
+
+Check 561: <core::ptr::NonNull<entry::ThreadEntry> as core::cmp::PartialEq>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:1663:26 in function <core::ptr::NonNull<entry::ThreadEntry> as core::cmp::PartialEq>::eq
+
+Check 562: <core::ptr::NonNull<entry::ThreadEntry> as core::cmp::PartialEq>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:1663:26 in function <core::ptr::NonNull<entry::ThreadEntry> as core::cmp::PartialEq>::eq
+
+Check 563: <core::ptr::NonNull<entry::ThreadEntry> as core::cmp::PartialEq>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:1663:26 in function <core::ptr::NonNull<entry::ThreadEntry> as core::cmp::PartialEq>::eq
+
+Check 564: <core::ptr::NonNull<entry::ThreadEntry> as core::cmp::PartialEq>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:1663:26 in function <core::ptr::NonNull<entry::ThreadEntry> as core::cmp::PartialEq>::eq
+
+Check 565: <core::ptr::NonNull<entry::ThreadEntry> as core::cmp::PartialEq>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ptr/non_null.rs:1663:26 in function <core::ptr::NonNull<entry::ThreadEntry> as core::cmp::PartialEq>::eq
+
+Check 566: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 567: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 568: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 569: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 570: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 571: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 572: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 573: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 574: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 575: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 576: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 577: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 578: <core::result::Result<state::ThreadState, error::ThreadError> as core::ops::FromResidual<core::result::Result<core::convert::Infallible, error::ThreadError>>>::from_residual.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:2193:23 in function <core::result::Result<state::ThreadState, error::ThreadError> as core::ops::FromResidual<core::result::Result<core::convert::Infallible, error::ThreadError>>>::from_residual
+
+
+SUMMARY:
+ ** 0 of 578 failed (2 unreachable)
+
+VERIFICATION:- SUCCESSFUL
+Verification Time: 2.2496734s
+
+Manual Harness Summary:
+Complete - 1 successfully verified harnesses, 0 failures, 1 total.

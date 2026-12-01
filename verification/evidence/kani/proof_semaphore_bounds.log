@@ -1,0 +1,2239 @@
+Kani Rust Verifier 0.68.0 (cargo plugin)
+CBMC 6.11.0
+   Compiling civ-sync v0.1.0 (/home/z/my-project/C-in-a-vacuum/source/kernel/civ-sync)
+warning: use of an unstable feature
+ --> <crate attribute>:1:12
+  |
+1 | #![feature(register_tool)]
+  |            ^^^^^^^^^^^^^
+  |
+  = note: requested on the command line with `--force-warn unstable-features`
+
+warning: Found the following unsupported constructs:
+             - caller_location (1)
+             - foreign function (1)
+         
+         Verification will fail if one or more of these constructs is reachable.
+         See https://model-checking.github.io/kani/rust-feature-support.html for more details.
+
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.54s
+Checking harness proofs::proof_semaphore_bounds...
+CBMC 6.11.0 (cbmc-6.11.0)
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Reading GOTO program from file /home/z/my-project/C-in-a-vacuum/target/kani/x86_64-unknown-linux-gnu/debug/build/civ-sync/edeb789961ef013a/out/civ_sync-edeb789961ef013a__RNvNtCs8t5XBQdv209_8civ_sync6proofs22proof_semaphore_bounds.out
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 16 object bits, 48 offset bits (user-specified)
+Starting Bounded Model Checking
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 256 column 21 function proofs::proof_semaphore_bounds thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 1 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 2 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 3 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 4 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 5 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 6 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 7 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 8 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 9 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 10 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 11 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Not unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 12 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<(), error::SyncError> as core::ops::Try>::branch thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/semaphore.rs line 152 column 9 function semaphore::Semaphore::<'_>::acquire thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<(i32, usize), (i32, usize)> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 275 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<i32, i32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 267 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<usize, usize> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<i32, i32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/semaphore.rs line 173 column 5 function semaphore::Semaphore::<'_>::release thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<(i32, usize), (i32, usize)> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<i32, i32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 297 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/lib.rs line 0 column 0 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<i32, i32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<usize, usize> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 288 column 21 function proofs::proof_semaphore_bounds thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs22proof_semaphore_bounds.0 iteration 1 file source/kernel/civ-sync/src/proofs.rs line 259 column 5 function proofs::proof_semaphore_bounds thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 1 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 2 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 3 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 4 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 5 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 6 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 7 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 8 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 9 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 10 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 11 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Not unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 12 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<(), error::SyncError> as core::ops::Try>::branch thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/semaphore.rs line 152 column 9 function semaphore::Semaphore::<'_>::acquire thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<(i32, usize), (i32, usize)> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 275 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<i32, i32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 267 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<usize, usize> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<i32, i32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/semaphore.rs line 173 column 5 function semaphore::Semaphore::<'_>::release thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<(i32, usize), (i32, usize)> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<i32, i32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 297 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/lib.rs line 0 column 0 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<i32, i32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<usize, usize> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 288 column 21 function proofs::proof_semaphore_bounds thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs22proof_semaphore_bounds.0 iteration 2 file source/kernel/civ-sync/src/proofs.rs line 259 column 5 function proofs::proof_semaphore_bounds thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 1 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 2 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 3 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 4 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 5 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 6 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 7 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 8 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 9 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 10 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 11 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Not unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 12 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<(), error::SyncError> as core::ops::Try>::branch thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/semaphore.rs line 152 column 9 function semaphore::Semaphore::<'_>::acquire thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<(i32, usize), (i32, usize)> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 275 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<i32, i32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 267 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<usize, usize> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<i32, i32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/semaphore.rs line 173 column 5 function semaphore::Semaphore::<'_>::release thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<(i32, usize), (i32, usize)> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<i32, i32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 297 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/lib.rs line 0 column 0 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<i32, i32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<usize, usize> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 288 column 21 function proofs::proof_semaphore_bounds thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs22proof_semaphore_bounds.0 iteration 3 file source/kernel/civ-sync/src/proofs.rs line 259 column 5 function proofs::proof_semaphore_bounds thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 1 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 2 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 3 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 4 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 5 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 6 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 7 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 8 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 9 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 10 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 11 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Not unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 12 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<(), error::SyncError> as core::ops::Try>::branch thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/semaphore.rs line 152 column 9 function semaphore::Semaphore::<'_>::acquire thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<(i32, usize), (i32, usize)> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 275 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<i32, i32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 267 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<usize, usize> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<i32, i32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/semaphore.rs line 173 column 5 function semaphore::Semaphore::<'_>::release thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<(i32, usize), (i32, usize)> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<i32, i32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 297 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/lib.rs line 0 column 0 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<i32, i32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<usize, usize> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 288 column 21 function proofs::proof_semaphore_bounds thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs22proof_semaphore_bounds.0 iteration 4 file source/kernel/civ-sync/src/proofs.rs line 259 column 5 function proofs::proof_semaphore_bounds thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 1 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 2 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 3 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 4 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 5 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 6 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 7 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 8 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 9 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 10 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 11 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Not unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 12 file source/kernel/civ-sync/src/wait_queue.rs line 217 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<(), error::SyncError> as core::ops::Try>::branch thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/semaphore.rs line 152 column 9 function semaphore::Semaphore::<'_>::acquire thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<(i32, usize), (i32, usize)> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 275 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<i32, i32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 267 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<usize, usize> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<i32, i32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/semaphore.rs line 173 column 5 function semaphore::Semaphore::<'_>::release thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<(i32, usize), (i32, usize)> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<i32, i32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 297 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/lib.rs line 0 column 0 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<i32, i32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<usize, usize> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 288 column 21 function proofs::proof_semaphore_bounds thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync6proofs22proof_semaphore_bounds.0 iteration 5 file source/kernel/civ-sync/src/proofs.rs line 259 column 5 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 312 column 9 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 308 column 9 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 307 column 9 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/proofs.rs line 306 column 9 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<i32, i32> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_semaphore_bounds thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<usize, usize> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 52 column 21 function proofs::proof_semaphore_bounds thread 0
+Runtime Symex: 5.27833s
+size of program expression: 57572 steps
+slicing removed 44585 assignments
+Generated 5174 VCC(s), 1226 remaining after simplification
+Runtime Postprocess Equation: 0.108143s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.826561s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 0.0924617s
+Solving with CaDiCaL 3.0.0
+749117 variables, 3259558 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.316719s
+Runtime decision procedure: 1.1595s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+749118 variables, 3259559 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 4.80043s
+Runtime decision procedure: 4.814s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+749119 variables, 3259560 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 2.39628s
+Runtime decision procedure: 2.41092s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+749120 variables, 3259561 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 1.09507s
+Runtime decision procedure: 1.10904s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+749121 variables, 3259562 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.193119s
+Runtime decision procedure: 0.200897s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+749122 variables, 3259563 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.321769s
+Runtime decision procedure: 0.32911s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+749123 variables, 3259564 clauses
+SAT checker: instance is UNSATISFIABLE
+Runtime Solver: 5.6655s
+Runtime decision procedure: 5.67003s
+
+RESULTS:
+Check 1: wait_queue::WaitQueue::<'_>::push.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:20 in function wait_queue::WaitQueue::<'_>::push
+
+Check 2: wait_queue::WaitQueue::<'_>::push.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:20 in function wait_queue::WaitQueue::<'_>::push
+
+Check 3: wait_queue::WaitQueue::<'_>::push.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:20 in function wait_queue::WaitQueue::<'_>::push
+
+Check 4: wait_queue::WaitQueue::<'_>::push.assertion.3
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 5: wait_queue::WaitQueue::<'_>::push.assertion.4
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:118:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 6: wait_queue::WaitQueue::<'_>::take_front.assertion.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 7: wait_queue::WaitQueue::<'_>::take_front.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:21 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 8: wait_queue::WaitQueue::<'_>::take_front.assertion.3
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:21 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 9: wait_queue::WaitQueue::<'_>::take_front.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 10: wait_queue::WaitQueue::<'_>::take_front.assertion.4
+	 - Status: SUCCESS
+	 - Description: "attempt to subtract with overflow"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:237:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 11: semaphore::Semaphore::<'_>::release.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-sync/src/semaphore.rs:173:5 in function semaphore::Semaphore::<'_>::release
+
+Check 12: semaphore::Semaphore::<'_>::release.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/semaphore.rs:180:9 in function semaphore::Semaphore::<'_>::release
+
+Check 13: wait_queue::WaitQueue::<'_>::contains_id.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:218:24 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 14: wait_queue::WaitQueue::<'_>::contains_id.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:218:24 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 15: wait_queue::WaitQueue::<'_>::contains_id.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:218:24 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 16: wait_queue::WaitQueue::<'_>::contains_id.assertion.3
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:219:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 17: wait_queue::WaitQueue::<'_>::contains_id.assertion.4
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:222:13 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 18: proofs::proof_semaphore_bounds.assertion.1
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:256:21 in function proofs::proof_semaphore_bounds
+
+Check 19: proofs::proof_semaphore_bounds.assertion.2
+	 - Status: SUCCESS
+	 - Description: "assertion failed: matches!(class, SyncError::QueueFull | SyncError::DuplicateWaiter)"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:275:21 in function proofs::proof_semaphore_bounds
+
+Check 20: proofs::proof_semaphore_bounds.assertion.3
+	 - Status: SUCCESS
+	 - Description: "attempt to subtract with overflow"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:268:51 in function proofs::proof_semaphore_bounds
+
+Check 21: proofs::proof_semaphore_bounds.assertion.4
+	 - Status: SUCCESS
+	 - Description: "assertion failed: count_before > 0"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:267:21 in function proofs::proof_semaphore_bounds
+
+Check 22: proofs::proof_semaphore_bounds.assertion.5
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:272:53 in function proofs::proof_semaphore_bounds
+
+Check 23: proofs::proof_semaphore_bounds.assertion.6
+	 - Status: SUCCESS
+	 - Description: "assertion failed: matches!(class, SyncError::SemaphoreMax)"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:297:21 in function proofs::proof_semaphore_bounds
+
+Check 24: proofs::proof_semaphore_bounds.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-sync/src/lib.rs:0:0 in function proofs::proof_semaphore_bounds
+
+Check 25: proofs::proof_semaphore_bounds.assertion.7
+	 - Status: SUCCESS
+	 - Description: "attempt to subtract with overflow"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:289:53 in function proofs::proof_semaphore_bounds
+
+Check 26: proofs::proof_semaphore_bounds.assertion.8
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:288:21 in function proofs::proof_semaphore_bounds
+
+Check 27: proofs::proof_semaphore_bounds.assertion.9
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:294:51 in function proofs::proof_semaphore_bounds
+
+Check 28: proofs::proof_semaphore_bounds.assertion.10
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:313:9 in function proofs::proof_semaphore_bounds
+
+Check 29: proofs::proof_semaphore_bounds.assertion.11
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:312:9 in function proofs::proof_semaphore_bounds
+
+Check 30: proofs::proof_semaphore_bounds.assertion.12
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:308:9 in function proofs::proof_semaphore_bounds
+
+Check 31: proofs::proof_semaphore_bounds.assertion.13
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:307:9 in function proofs::proof_semaphore_bounds
+
+Check 32: proofs::proof_semaphore_bounds.assertion.14
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:306:9 in function proofs::proof_semaphore_bounds
+
+Check 33: <core::result::Result<bool, error::SyncError> as core::ops::FromResidual<core::result::Result<core::convert::Infallible, error::SyncError>>>::from_residual.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:2192:15 in function <core::result::Result<bool, error::SyncError> as core::ops::FromResidual<core::result::Result<core::convert::Infallible, error::SyncError>>>::from_residual
+
+Check 34: semaphore::Semaphore::<'_>::acquire.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to subtract with overflow"
+	 - Location: source/kernel/civ-sync/src/semaphore.rs:149:13 in function semaphore::Semaphore::<'_>::acquire
+
+Check 35: semaphore::Semaphore::<'_>::acquire.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-sync/src/semaphore.rs:152:9 in function semaphore::Semaphore::<'_>::acquire
+
+Check 36: core::fmt::Arguments::<'_>::from_str.assertion.1
+	 - Status: UNREACHABLE
+	 - Description: "attempt to shift left with overflow"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/fmt/mod.rs:820:38 in function core::fmt::Arguments::<'_>::from_str
+
+Check 37: <core::result::Result<(), error::SyncError> as core::ops::Try>::branch.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:2177:15 in function <core::result::Result<(), error::SyncError> as core::ops::Try>::branch
+
+Check 38: core::panicking::assert_failed_inner.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-sync/src/lib.rs:0:0 in function core::panicking::assert_failed_inner
+
+Check 39: core::panicking::assert_failed_inner.assertion.1
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:447:23 in function core::panicking::assert_failed_inner
+
+Check 40: core::panicking::assert_failed_inner.assertion.2
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:452:17 in function core::panicking::assert_failed_inner
+
+Check 41: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:31 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 42: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:31 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 43: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:31 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 44: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:31 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 45: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:31 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 46: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:31 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 47: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 48: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 49: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 50: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 51: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 52: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 53: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 54: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 55: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 56: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 57: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 58: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 59: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 60: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 61: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 62: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 63: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 64: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 65: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:22 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 66: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:22 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 67: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:22 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 68: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:22 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 69: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:22 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 70: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:22 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 71: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.31
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:39 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 72: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.32
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:39 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 73: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.33
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:39 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 74: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.34
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:39 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 75: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.35
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:39 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 76: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.36
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:39 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 77: wait_queue::WaitQueue::<'_>::take_front.division-by-zero.1
+	 - Status: SUCCESS
+	 - Description: "division by zero"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 78: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.37
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 79: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.38
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 80: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.39
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 81: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.40
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 82: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.41
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 83: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.42
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 84: pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+
+Check 85: pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+
+Check 86: pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+
+Check 87: pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+
+Check 88: pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+
+Check 89: pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+
+Check 90: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.43
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:237:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 91: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.44
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:237:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 92: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.45
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:237:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 93: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.46
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:237:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 94: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.47
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:237:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 95: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.48
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:237:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 96: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:217:23 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 97: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:217:23 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 98: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:217:23 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 99: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:217:23 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 100: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:217:23 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 101: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:217:23 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 102: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:218:25 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 103: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:218:25 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 104: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:218:25 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 105: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:218:25 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 106: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:218:25 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 107: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:218:25 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 108: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:218:46 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 109: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:218:46 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 110: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:218:46 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 111: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:218:46 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 112: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:218:46 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 113: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:218:46 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 114: wait_queue::WaitQueue::<'_>::contains_id.division-by-zero.1
+	 - Status: SUCCESS
+	 - Description: "division by zero"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:218:24 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 115: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:219:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 116: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:219:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 117: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:219:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 118: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:219:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 119: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:219:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 120: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:219:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 121: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:219:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 122: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:219:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 123: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:219:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 124: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:219:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 125: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:219:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 126: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:219:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 127: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.31
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:219:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 128: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.32
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:219:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 129: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.33
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:219:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 130: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.34
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:219:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 131: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.35
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:219:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 132: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.36
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:219:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 133: wait_queue::WaitQueue::<'_>::len.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:179:9 in function wait_queue::WaitQueue::<'_>::len
+
+Check 134: wait_queue::WaitQueue::<'_>::len.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:179:9 in function wait_queue::WaitQueue::<'_>::len
+
+Check 135: wait_queue::WaitQueue::<'_>::len.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:179:9 in function wait_queue::WaitQueue::<'_>::len
+
+Check 136: wait_queue::WaitQueue::<'_>::len.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:179:9 in function wait_queue::WaitQueue::<'_>::len
+
+Check 137: wait_queue::WaitQueue::<'_>::len.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:179:9 in function wait_queue::WaitQueue::<'_>::len
+
+Check 138: wait_queue::WaitQueue::<'_>::len.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:179:9 in function wait_queue::WaitQueue::<'_>::len
+
+Check 139: wait_queue::WaitQueue::<'_>::push.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:113:12 in function wait_queue::WaitQueue::<'_>::push
+
+Check 140: wait_queue::WaitQueue::<'_>::push.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:113:12 in function wait_queue::WaitQueue::<'_>::push
+
+Check 141: wait_queue::WaitQueue::<'_>::push.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:113:12 in function wait_queue::WaitQueue::<'_>::push
+
+Check 142: wait_queue::WaitQueue::<'_>::push.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:113:12 in function wait_queue::WaitQueue::<'_>::push
+
+Check 143: wait_queue::WaitQueue::<'_>::push.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:113:12 in function wait_queue::WaitQueue::<'_>::push
+
+Check 144: wait_queue::WaitQueue::<'_>::push.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:113:12 in function wait_queue::WaitQueue::<'_>::push
+
+Check 145: wait_queue::WaitQueue::<'_>::push.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:113:26 in function wait_queue::WaitQueue::<'_>::push
+
+Check 146: wait_queue::WaitQueue::<'_>::push.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:113:26 in function wait_queue::WaitQueue::<'_>::push
+
+Check 147: wait_queue::WaitQueue::<'_>::push.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:113:26 in function wait_queue::WaitQueue::<'_>::push
+
+Check 148: wait_queue::WaitQueue::<'_>::push.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:113:26 in function wait_queue::WaitQueue::<'_>::push
+
+Check 149: wait_queue::WaitQueue::<'_>::push.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:113:26 in function wait_queue::WaitQueue::<'_>::push
+
+Check 150: wait_queue::WaitQueue::<'_>::push.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:113:26 in function wait_queue::WaitQueue::<'_>::push
+
+Check 151: wait_queue::WaitQueue::<'_>::push.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:21 in function wait_queue::WaitQueue::<'_>::push
+
+Check 152: wait_queue::WaitQueue::<'_>::push.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:21 in function wait_queue::WaitQueue::<'_>::push
+
+Check 153: wait_queue::WaitQueue::<'_>::push.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:21 in function wait_queue::WaitQueue::<'_>::push
+
+Check 154: wait_queue::WaitQueue::<'_>::push.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:21 in function wait_queue::WaitQueue::<'_>::push
+
+Check 155: wait_queue::WaitQueue::<'_>::push.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:21 in function wait_queue::WaitQueue::<'_>::push
+
+Check 156: wait_queue::WaitQueue::<'_>::push.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:21 in function wait_queue::WaitQueue::<'_>::push
+
+Check 157: wait_queue::WaitQueue::<'_>::push.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:33 in function wait_queue::WaitQueue::<'_>::push
+
+Check 158: wait_queue::WaitQueue::<'_>::push.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:33 in function wait_queue::WaitQueue::<'_>::push
+
+Check 159: wait_queue::WaitQueue::<'_>::push.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:33 in function wait_queue::WaitQueue::<'_>::push
+
+Check 160: wait_queue::WaitQueue::<'_>::push.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:33 in function wait_queue::WaitQueue::<'_>::push
+
+Check 161: wait_queue::WaitQueue::<'_>::push.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:33 in function wait_queue::WaitQueue::<'_>::push
+
+Check 162: wait_queue::WaitQueue::<'_>::push.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:33 in function wait_queue::WaitQueue::<'_>::push
+
+Check 163: wait_queue::WaitQueue::<'_>::push.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:47 in function wait_queue::WaitQueue::<'_>::push
+
+Check 164: wait_queue::WaitQueue::<'_>::push.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:47 in function wait_queue::WaitQueue::<'_>::push
+
+Check 165: wait_queue::WaitQueue::<'_>::push.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:47 in function wait_queue::WaitQueue::<'_>::push
+
+Check 166: wait_queue::WaitQueue::<'_>::push.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:47 in function wait_queue::WaitQueue::<'_>::push
+
+Check 167: wait_queue::WaitQueue::<'_>::push.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:47 in function wait_queue::WaitQueue::<'_>::push
+
+Check 168: wait_queue::WaitQueue::<'_>::push.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:47 in function wait_queue::WaitQueue::<'_>::push
+
+Check 169: wait_queue::WaitQueue::<'_>::push.division-by-zero.1
+	 - Status: SUCCESS
+	 - Description: "division by zero"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:20 in function wait_queue::WaitQueue::<'_>::push
+
+Check 170: wait_queue::WaitQueue::<'_>::push.pointer_dereference.31
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 171: wait_queue::WaitQueue::<'_>::push.pointer_dereference.32
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 172: wait_queue::WaitQueue::<'_>::push.pointer_dereference.33
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 173: wait_queue::WaitQueue::<'_>::push.pointer_dereference.34
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 174: wait_queue::WaitQueue::<'_>::push.pointer_dereference.35
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 175: wait_queue::WaitQueue::<'_>::push.pointer_dereference.36
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 176: wait_queue::WaitQueue::<'_>::push.pointer_dereference.37
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 177: wait_queue::WaitQueue::<'_>::push.pointer_dereference.38
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 178: wait_queue::WaitQueue::<'_>::push.pointer_dereference.39
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 179: wait_queue::WaitQueue::<'_>::push.pointer_dereference.40
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 180: wait_queue::WaitQueue::<'_>::push.pointer_dereference.41
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 181: wait_queue::WaitQueue::<'_>::push.pointer_dereference.42
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 182: wait_queue::WaitQueue::<'_>::push.pointer_dereference.43
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 183: wait_queue::WaitQueue::<'_>::push.pointer_dereference.44
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 184: wait_queue::WaitQueue::<'_>::push.pointer_dereference.45
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 185: wait_queue::WaitQueue::<'_>::push.pointer_dereference.46
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 186: wait_queue::WaitQueue::<'_>::push.pointer_dereference.47
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 187: wait_queue::WaitQueue::<'_>::push.pointer_dereference.48
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 188: pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+
+Check 189: pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+
+Check 190: pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+
+Check 191: pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+
+Check 192: pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+
+Check 193: pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+
+Check 194: wait_queue::WaitQueue::<'_>::push.pointer_dereference.49
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:118:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 195: wait_queue::WaitQueue::<'_>::push.pointer_dereference.50
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:118:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 196: wait_queue::WaitQueue::<'_>::push.pointer_dereference.51
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:118:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 197: wait_queue::WaitQueue::<'_>::push.pointer_dereference.52
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:118:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 198: wait_queue::WaitQueue::<'_>::push.pointer_dereference.53
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:118:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 199: wait_queue::WaitQueue::<'_>::push.pointer_dereference.54
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:118:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 200: wait_queue::WaitQueue::<'_>::push.pointer_dereference.55
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:119:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 201: wait_queue::WaitQueue::<'_>::pop_front.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:133:12 in function wait_queue::WaitQueue::<'_>::pop_front
+
+Check 202: wait_queue::WaitQueue::<'_>::pop_front.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:133:12 in function wait_queue::WaitQueue::<'_>::pop_front
+
+Check 203: wait_queue::WaitQueue::<'_>::pop_front.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:133:12 in function wait_queue::WaitQueue::<'_>::pop_front
+
+Check 204: wait_queue::WaitQueue::<'_>::pop_front.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:133:12 in function wait_queue::WaitQueue::<'_>::pop_front
+
+Check 205: wait_queue::WaitQueue::<'_>::pop_front.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:133:12 in function wait_queue::WaitQueue::<'_>::pop_front
+
+Check 206: wait_queue::WaitQueue::<'_>::pop_front.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:133:12 in function wait_queue::WaitQueue::<'_>::pop_front
+
+Check 207: semaphore::Semaphore::<'_>::new.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/semaphore.rs:122:20 in function semaphore::Semaphore::<'_>::new
+
+Check 208: semaphore::Semaphore::<'_>::count.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/semaphore.rs:194:9 in function semaphore::Semaphore::<'_>::count
+
+Check 209: semaphore::Semaphore::<'_>::count.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/semaphore.rs:194:9 in function semaphore::Semaphore::<'_>::count
+
+Check 210: semaphore::Semaphore::<'_>::count.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/semaphore.rs:194:9 in function semaphore::Semaphore::<'_>::count
+
+Check 211: semaphore::Semaphore::<'_>::count.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/semaphore.rs:194:9 in function semaphore::Semaphore::<'_>::count
+
+Check 212: semaphore::Semaphore::<'_>::count.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/semaphore.rs:194:9 in function semaphore::Semaphore::<'_>::count
+
+Check 213: semaphore::Semaphore::<'_>::count.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/semaphore.rs:194:9 in function semaphore::Semaphore::<'_>::count
+
+Check 214: semaphore::Semaphore::<'_>::acquire.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/semaphore.rs:148:12 in function semaphore::Semaphore::<'_>::acquire
+
+Check 215: semaphore::Semaphore::<'_>::acquire.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/semaphore.rs:148:12 in function semaphore::Semaphore::<'_>::acquire
+
+Check 216: semaphore::Semaphore::<'_>::acquire.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/semaphore.rs:148:12 in function semaphore::Semaphore::<'_>::acquire
+
+Check 217: semaphore::Semaphore::<'_>::acquire.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/semaphore.rs:148:12 in function semaphore::Semaphore::<'_>::acquire
+
+Check 218: semaphore::Semaphore::<'_>::acquire.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/semaphore.rs:148:12 in function semaphore::Semaphore::<'_>::acquire
+
+Check 219: semaphore::Semaphore::<'_>::acquire.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/semaphore.rs:148:12 in function semaphore::Semaphore::<'_>::acquire
+
+Check 220: pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+
+Check 221: pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+
+Check 222: pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+
+Check 223: pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+
+Check 224: pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+
+Check 225: pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+
+Check 226: semaphore::Semaphore::<'_>::acquire.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/semaphore.rs:149:13 in function semaphore::Semaphore::<'_>::acquire
+
+Check 227: semaphore::Semaphore::<'_>::acquire.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/semaphore.rs:149:13 in function semaphore::Semaphore::<'_>::acquire
+
+Check 228: semaphore::Semaphore::<'_>::acquire.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/semaphore.rs:149:13 in function semaphore::Semaphore::<'_>::acquire
+
+Check 229: semaphore::Semaphore::<'_>::acquire.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/semaphore.rs:149:13 in function semaphore::Semaphore::<'_>::acquire
+
+Check 230: semaphore::Semaphore::<'_>::acquire.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/semaphore.rs:149:13 in function semaphore::Semaphore::<'_>::acquire
+
+Check 231: semaphore::Semaphore::<'_>::acquire.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/semaphore.rs:149:13 in function semaphore::Semaphore::<'_>::acquire
+
+Check 232: semaphore::Semaphore::<'_>::acquire.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/semaphore.rs:152:9 in function semaphore::Semaphore::<'_>::acquire
+
+Check 233: semaphore::Semaphore::<'_>::release.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/semaphore.rs:177:12 in function semaphore::Semaphore::<'_>::release
+
+Check 234: semaphore::Semaphore::<'_>::release.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/semaphore.rs:177:12 in function semaphore::Semaphore::<'_>::release
+
+Check 235: semaphore::Semaphore::<'_>::release.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/semaphore.rs:177:12 in function semaphore::Semaphore::<'_>::release
+
+Check 236: semaphore::Semaphore::<'_>::release.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/semaphore.rs:177:12 in function semaphore::Semaphore::<'_>::release
+
+Check 237: semaphore::Semaphore::<'_>::release.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/semaphore.rs:177:12 in function semaphore::Semaphore::<'_>::release
+
+Check 238: semaphore::Semaphore::<'_>::release.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/semaphore.rs:177:12 in function semaphore::Semaphore::<'_>::release
+
+Check 239: semaphore::Semaphore::<'_>::release.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/semaphore.rs:178:20 in function semaphore::Semaphore::<'_>::release
+
+Check 240: pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+
+Check 241: pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+
+Check 242: pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+
+Check 243: pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+
+Check 244: pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+
+Check 245: pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+
+Check 246: semaphore::Semaphore::<'_>::release.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/semaphore.rs:180:9 in function semaphore::Semaphore::<'_>::release
+
+Check 247: semaphore::Semaphore::<'_>::release.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/semaphore.rs:180:9 in function semaphore::Semaphore::<'_>::release
+
+Check 248: semaphore::Semaphore::<'_>::release.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/semaphore.rs:180:9 in function semaphore::Semaphore::<'_>::release
+
+Check 249: semaphore::Semaphore::<'_>::release.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/semaphore.rs:180:9 in function semaphore::Semaphore::<'_>::release
+
+Check 250: semaphore::Semaphore::<'_>::release.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/semaphore.rs:180:9 in function semaphore::Semaphore::<'_>::release
+
+Check 251: semaphore::Semaphore::<'_>::release.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/semaphore.rs:180:9 in function semaphore::Semaphore::<'_>::release
+
+Check 252: proofs::proof_semaphore_bounds.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:254:31 in function proofs::proof_semaphore_bounds
+
+Check 253: proofs::proof_semaphore_bounds.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:52:85 in function proofs::proof_semaphore_bounds
+
+Check 254: proofs::proof_semaphore_bounds.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 255: proofs::proof_semaphore_bounds.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 256: proofs::proof_semaphore_bounds.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 257: proofs::proof_semaphore_bounds.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 258: proofs::proof_semaphore_bounds.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 259: proofs::proof_semaphore_bounds.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 260: proofs::proof_semaphore_bounds.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 261: proofs::proof_semaphore_bounds.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 262: proofs::proof_semaphore_bounds.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 263: proofs::proof_semaphore_bounds.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 264: proofs::proof_semaphore_bounds.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 265: proofs::proof_semaphore_bounds.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 266: proofs::proof_semaphore_bounds.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:52:85 in function proofs::proof_semaphore_bounds
+
+Check 267: proofs::proof_semaphore_bounds.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 268: proofs::proof_semaphore_bounds.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 269: proofs::proof_semaphore_bounds.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 270: proofs::proof_semaphore_bounds.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 271: proofs::proof_semaphore_bounds.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 272: proofs::proof_semaphore_bounds.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 273: proofs::proof_semaphore_bounds.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 274: proofs::proof_semaphore_bounds.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 275: proofs::proof_semaphore_bounds.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 276: proofs::proof_semaphore_bounds.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 277: proofs::proof_semaphore_bounds.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 278: proofs::proof_semaphore_bounds.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 279: proofs::proof_semaphore_bounds.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 280: proofs::proof_semaphore_bounds.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 281: proofs::proof_semaphore_bounds.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 282: proofs::proof_semaphore_bounds.pointer_dereference.31
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 283: proofs::proof_semaphore_bounds.pointer_dereference.32
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 284: proofs::proof_semaphore_bounds.pointer_dereference.33
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 285: proofs::proof_semaphore_bounds.pointer_dereference.34
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 286: proofs::proof_semaphore_bounds.pointer_dereference.35
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 287: proofs::proof_semaphore_bounds.pointer_dereference.36
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 288: proofs::proof_semaphore_bounds.pointer_dereference.37
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 289: proofs::proof_semaphore_bounds.pointer_dereference.38
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 290: proofs::proof_semaphore_bounds.pointer_dereference.39
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 291: proofs::proof_semaphore_bounds.pointer_dereference.40
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:52:85 in function proofs::proof_semaphore_bounds
+
+Check 292: proofs::proof_semaphore_bounds.pointer_dereference.41
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:52:85 in function proofs::proof_semaphore_bounds
+
+Check 293: proofs::proof_semaphore_bounds.pointer_dereference.42
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/proofs.rs:286:19 in function proofs::proof_semaphore_bounds
+
+Check 294: proofs::proof_semaphore_bounds.pointer_dereference.43
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_semaphore_bounds
+
+Check 295: proofs::proof_semaphore_bounds.pointer_dereference.44
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_semaphore_bounds
+
+Check 296: proofs::proof_semaphore_bounds.pointer_dereference.45
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_semaphore_bounds
+
+Check 297: proofs::proof_semaphore_bounds.pointer_dereference.46
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_semaphore_bounds
+
+Check 298: proofs::proof_semaphore_bounds.pointer_dereference.47
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_semaphore_bounds
+
+Check 299: proofs::proof_semaphore_bounds.pointer_dereference.48
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs::proof_semaphore_bounds
+
+Check 300: proofs::proof_semaphore_bounds.pointer_dereference.49
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_semaphore_bounds
+
+Check 301: proofs::proof_semaphore_bounds.pointer_dereference.50
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_semaphore_bounds
+
+Check 302: proofs::proof_semaphore_bounds.pointer_dereference.51
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_semaphore_bounds
+
+Check 303: proofs::proof_semaphore_bounds.pointer_dereference.52
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_semaphore_bounds
+
+Check 304: proofs::proof_semaphore_bounds.pointer_dereference.53
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_semaphore_bounds
+
+Check 305: proofs::proof_semaphore_bounds.pointer_dereference.54
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs::proof_semaphore_bounds
+
+Check 306: proofs::proof_semaphore_bounds.pointer_dereference.55
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:52:85 in function proofs::proof_semaphore_bounds
+
+Check 307: proofs::proof_semaphore_bounds.pointer_dereference.56
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 308: proofs::proof_semaphore_bounds.pointer_dereference.57
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 309: proofs::proof_semaphore_bounds.pointer_dereference.58
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 310: proofs::proof_semaphore_bounds.pointer_dereference.59
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 311: proofs::proof_semaphore_bounds.pointer_dereference.60
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 312: proofs::proof_semaphore_bounds.pointer_dereference.61
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 313: proofs::proof_semaphore_bounds.pointer_dereference.62
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 314: proofs::proof_semaphore_bounds.pointer_dereference.63
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 315: proofs::proof_semaphore_bounds.pointer_dereference.64
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 316: proofs::proof_semaphore_bounds.pointer_dereference.65
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 317: proofs::proof_semaphore_bounds.pointer_dereference.66
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 318: proofs::proof_semaphore_bounds.pointer_dereference.67
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 319: proofs::proof_semaphore_bounds.pointer_dereference.68
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 320: proofs::proof_semaphore_bounds.pointer_dereference.69
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 321: proofs::proof_semaphore_bounds.pointer_dereference.70
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 322: proofs::proof_semaphore_bounds.pointer_dereference.71
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 323: proofs::proof_semaphore_bounds.pointer_dereference.72
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 324: proofs::proof_semaphore_bounds.pointer_dereference.73
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 325: proofs::proof_semaphore_bounds.pointer_dereference.74
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 326: proofs::proof_semaphore_bounds.pointer_dereference.75
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 327: proofs::proof_semaphore_bounds.pointer_dereference.76
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 328: proofs::proof_semaphore_bounds.pointer_dereference.77
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 329: proofs::proof_semaphore_bounds.pointer_dereference.78
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 330: proofs::proof_semaphore_bounds.pointer_dereference.79
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 331: proofs::proof_semaphore_bounds.pointer_dereference.80
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:52:85 in function proofs::proof_semaphore_bounds
+
+Check 332: proofs::proof_semaphore_bounds.pointer_dereference.81
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:52:85 in function proofs::proof_semaphore_bounds
+
+Check 333: proofs::proof_semaphore_bounds.pointer_dereference.82
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 334: proofs::proof_semaphore_bounds.pointer_dereference.83
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 335: proofs::proof_semaphore_bounds.pointer_dereference.84
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 336: proofs::proof_semaphore_bounds.pointer_dereference.85
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 337: proofs::proof_semaphore_bounds.pointer_dereference.86
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 338: proofs::proof_semaphore_bounds.pointer_dereference.87
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 339: proofs::proof_semaphore_bounds.pointer_dereference.88
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 340: proofs::proof_semaphore_bounds.pointer_dereference.89
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 341: proofs::proof_semaphore_bounds.pointer_dereference.90
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 342: proofs::proof_semaphore_bounds.pointer_dereference.91
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 343: proofs::proof_semaphore_bounds.pointer_dereference.92
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 344: proofs::proof_semaphore_bounds.pointer_dereference.93
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 345: proofs::proof_semaphore_bounds.pointer_dereference.94
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 346: proofs::proof_semaphore_bounds.pointer_dereference.95
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 347: proofs::proof_semaphore_bounds.pointer_dereference.96
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 348: proofs::proof_semaphore_bounds.pointer_dereference.97
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 349: proofs::proof_semaphore_bounds.pointer_dereference.98
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 350: proofs::proof_semaphore_bounds.pointer_dereference.99
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:22 in function proofs::proof_semaphore_bounds
+
+Check 351: proofs::proof_semaphore_bounds.pointer_dereference.100
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 352: proofs::proof_semaphore_bounds.pointer_dereference.101
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 353: proofs::proof_semaphore_bounds.pointer_dereference.102
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 354: proofs::proof_semaphore_bounds.pointer_dereference.103
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 355: proofs::proof_semaphore_bounds.pointer_dereference.104
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 356: proofs::proof_semaphore_bounds.pointer_dereference.105
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:47:35 in function proofs::proof_semaphore_bounds
+
+Check 357: proofs::proof_semaphore_bounds.pointer_dereference.106
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:52:85 in function proofs::proof_semaphore_bounds
+
+Check 358: proofs::proof_semaphore_bounds.pointer_dereference.107
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:52:85 in function proofs::proof_semaphore_bounds
+
+Check 359: core::panicking::assert_failed_inner.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:446:11 in function core::panicking::assert_failed_inner
+
+Check 360: core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq
+
+Check 361: core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq
+
+Check 362: core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq
+
+Check 363: core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq
+
+Check 364: core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq
+
+Check 365: core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq
+
+Check 366: core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq
+
+Check 367: core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq
+
+Check 368: core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq
+
+Check 369: core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq
+
+Check 370: core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq
+
+Check 371: core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for usize>::eq
+
+Check 372: <core::result::Result<(), error::SyncError> as core::ops::Try>::branch.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:2177:15 in function <core::result::Result<(), error::SyncError> as core::ops::Try>::branch
+
+Check 373: <core::result::Result<(), error::SyncError> as core::ops::Try>::branch.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:2178:22 in function <core::result::Result<(), error::SyncError> as core::ops::Try>::branch
+
+Check 374: core::cmp::impls::<impl core::cmp::PartialEq for i32>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for i32>::eq
+
+Check 375: core::cmp::impls::<impl core::cmp::PartialEq for i32>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for i32>::eq
+
+Check 376: core::cmp::impls::<impl core::cmp::PartialEq for i32>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for i32>::eq
+
+Check 377: core::cmp::impls::<impl core::cmp::PartialEq for i32>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for i32>::eq
+
+Check 378: core::cmp::impls::<impl core::cmp::PartialEq for i32>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for i32>::eq
+
+Check 379: core::cmp::impls::<impl core::cmp::PartialEq for i32>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for i32>::eq
+
+Check 380: core::cmp::impls::<impl core::cmp::PartialEq for i32>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for i32>::eq
+
+Check 381: core::cmp::impls::<impl core::cmp::PartialEq for i32>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for i32>::eq
+
+Check 382: core::cmp::impls::<impl core::cmp::PartialEq for i32>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for i32>::eq
+
+Check 383: core::cmp::impls::<impl core::cmp::PartialEq for i32>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for i32>::eq
+
+Check 384: core::cmp::impls::<impl core::cmp::PartialEq for i32>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for i32>::eq
+
+Check 385: core::cmp::impls::<impl core::cmp::PartialEq for i32>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for i32>::eq
+
+Check 386: wait_queue::WaitQueue::<'_>::contains_id.unwind.0
+	 - Status: SUCCESS
+	 - Description: "unwinding assertion loop 0"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:217:9 in function wait_queue::WaitQueue::<'_>::contains_id
+
+
+SUMMARY:
+ ** 0 of 386 failed (1 unreachable)
+
+VERIFICATION:- SUCCESSFUL
+Verification Time: 22.437952s
+
+Manual Harness Summary:
+Complete - 1 successfully verified harnesses, 0 failures, 1 total.

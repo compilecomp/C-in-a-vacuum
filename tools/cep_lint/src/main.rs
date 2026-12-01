@@ -17,7 +17,7 @@ use cep_lint_config::{config, function, regexlite, report};
 
 use std::process::ExitCode;
 
-const VERSION_LINE: &str = "cep_lint 0.5.0 (CEP&CC 0.4)";
+const VERSION_LINE: &str = "cep_lint 0.5.1 (CEP&CC 0.4)";
 
 // CEP:WHAT: Parses options, dispatches to help, version, self-test, or the scan pipeline, and maps outcomes to process exit codes.
 // CEP:WHY: 50.1 invocation and exit-code contract.
