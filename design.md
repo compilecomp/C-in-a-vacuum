@@ -2308,3 +2308,2599 @@ The performance side needs separate benchmarks:
 - Fair-class service while G-EDF workloads execute.
 
 The EEVDF model itself is not a proof that CIV's implementation is correct. CIV needs its own executable scheduler model, invariant checks, and refinement argument from the model to the Rust implementation.
+
+
+
+# CIV-MASTER-001
+# PERFORMANCE, PLATFORM TRUST, SECURITY, AND SYSTEM INTEGRITY EXPANSION
+
+**Proposed revision:** 1.3  
+**Document status:** Architectural expansion; implementation, detailed proofs, and hardware qualification remain open.  
+**Architecture:** x86-64 monolithic kernel; Rust primary implementation; x86-64 assembly for narrowly defined low-level paths.  
+**Scheduling:** Global EDF for Deadline class; hierarchical EEVDF for Fair class; Idle class when neither can execute.  
+**Graphics:** Vulkan.  
+**Formal foundation:** Lean 4, supplemented by TLA+, SMT, SAT, TQBF, structural modeling, machine-code analysis, and hardware testing.
+
+---
+
+# 26. ARCHITECTURAL SCOPE AND SYSTEM-WIDE DESIGN PRINCIPLES
+
+## 26.1 Purpose
+
+This expansion introduces additional architectural requirements for performance optimization, platform trust, security enforcement, information protection, memory integrity, asynchronous execution, storage reliability, and recovery.
+
+The objective is to make CIV a high-performance operating system whose security and reliability properties are enforced throughout its architecture.
+
+This expansion extends the existing CIV-MASTER-001 design.
+
+It MUST NOT silently replace:
+
+- The monolithic-kernel architecture.
+- The existing memory manager.
+- The Real-Time and Isolation Framework (RTIF).
+- Global EDF for the Deadline class.
+- Hierarchical EEVDF for the Fair class.
+- The existing capability authority model.
+- The IOMMU/DMA ownership model.
+- The Vulkan graphics architecture.
+- The Lean-based formal verification strategy.
+
+Existing subsystem ownership MUST remain intact.
+
+The purpose of this expansion is to add the missing contracts and establish stronger relationships between existing subsystems.
+
+## 26.2 Architectural design principles
+
+CIV MUST follow these system-wide principles.
+
+**1. Authority precedes access.**
+
+Every protected operation MUST have a defined authorization path.
+
+**2. Resource ownership precedes execution.**
+
+An asynchronous operation MUST NOT execute against resources whose lifetime or ownership is undefined.
+
+**3. Security boundaries MUST be enforceable.**
+
+A logical module boundary MUST NOT be represented as hardware-enforced isolation unless an actual enforcement mechanism exists.
+
+**4. Locality is the default performance strategy.**
+
+CPU-local, NUMA-local, device-local, and queue-local operations SHOULD be preferred when doing so does not violate stronger scheduling, consistency, or security requirements.
+
+**5. Global coordination MUST remain exceptional.**
+
+Global locks, centralized allocators, and globally serialized completion paths SHOULD NOT be placed on ordinary high-frequency operations without justification.
+
+**6. Failure MUST have a defined outcome.**
+
+Every subsystem MUST specify whether a failure causes rejection, retry, cancellation, containment, degradation, or recovery.
+
+**7. Security MUST survive optimization.**
+
+No performance optimization MAY bypass capability validation, memory ownership, DMA authorization, or another mandatory security property.
+
+**8. Verification MUST match the implementation.**
+
+A proof MUST identify the exact abstraction boundary and assumptions. Abstract correctness MUST NOT be presented as machine-level or hardware-level correctness.
+
+**9. Hardware support MUST be discovered.**
+
+Optional CPU, chipset, IOMMU, GPU, and device features MUST be discovered at runtime and validated against their supported hardware profile.
+
+**10. Unsupported guarantees MUST be visible.**
+
+CIV MUST expose unavailable security and performance mechanisms rather than silently claiming that they are active.
+
+## 26.3 Normative language
+
+- MUST: mandatory requirement.
+- MUST NOT: prohibited behavior.
+- SHOULD: recommended behavior unless a documented reason justifies an alternative.
+- SHOULD NOT: discouraged behavior.
+- MAY: permitted optional behavior.
+
+---
+
+# 27. UNIFIED EXECUTION, AUTHORITY, RESOURCE, AND LIFETIME MODEL
+
+**Component:** `CIV-CORE-001`  
+**Priority:** Critical  
+**Dependencies:** RTIF, scheduler, capability authority, memory manager, DMA manager, IOMMU manager, GPU manager, process manager.
+
+## 27.1 Purpose
+
+CIV SHALL introduce a unified conceptual model for describing protected operations throughout the operating system.
+
+The objective is to ensure that scheduling, authority, resource accounting, ownership, isolation, and recovery follow compatible semantics.
+
+This model does not create a centralized execution manager.
+
+Each subsystem retains its own implementation and responsibility.
+
+The unified model defines the contracts connecting them.
+
+## 27.2 Managed entities
+
+The system model MUST identify the following entity classes:
+
+| Entity | Responsibility |
+|---|---|
+| Process | Execution and security identity |
+| Thread | Independently schedulable execution |
+| Security domain | Authority and information-flow boundary |
+| Kernel subsystem | Privileged system functionality |
+| Driver | Hardware-specific functionality |
+| Device | Physical or virtual hardware resource |
+| Memory object | Backing storage and mapping ownership |
+| I/O operation | Asynchronous or synchronous operation |
+| Execution queue | Ordered submission and completion |
+| Scheduling group | CPU-service allocation |
+| Resource reservation | Authorized resource consumption |
+| Capability | Explicit operation authority |
+
+Every entity MUST have a defined identity, ownership model, lifetime, and destruction protocol.
+
+## 27.3 Operation contract
+
+Every protected system operation SHOULD be representable through the following conceptual structure:
+
+```text
+OperationContract {
+    requester_identity
+    security_domain
+    object_identity
+    capability_requirements
+    mandatory_policy
+    resource_requirements
+    execution_requirements
+    lifetime_requirements
+    isolation_requirements
+    completion_semantics
+    cancellation_semantics
+    recovery_policy
+    audit_requirements
+}
+```
+
+The structure is a conceptual contract. Its physical representation MUST be specialized for each subsystem.
+
+A general-purpose dynamic object MUST NOT be allocated for every kernel operation merely to satisfy this model.
+
+## 27.4 Operation lifecycle
+
+Every operation involving externally visible state or asynchronously accessed resources MUST define its lifecycle.
+
+The reference lifecycle is:
+
+1. Requested.
+2. Identified.
+3. Authorized.
+4. Resources reserved.
+5. References acquired.
+6. Submitted or executed.
+7. Completed, rejected, or cancellation requested.
+8. Completion reconciled.
+9. Resources released.
+10. Audit and accounting finalized.
+
+A subsystem MAY combine implementation stages when the equivalent safety properties are preserved.
+
+An operation MUST NOT release memory, device ownership, or resource references while an authorized asynchronous consumer can still access them.
+
+## 27.5 Authority and resource separation
+
+Authority and resource availability MUST be treated as separate concerns.
+
+A capability may authorize access to a GPU queue, but it does not automatically grant unlimited GPU time.
+
+Similarly:
+
+- A process may possess a memory-object capability but still be subject to memory quotas.
+- A thread may possess a real-time scheduling capability but still require admission.
+- A driver may possess DMA authority but remain constrained by its authorized mapping ranges.
+- An application may possess network authority but remain subject to queue and bandwidth limits.
+
+The system MUST distinguish:
+
+`Authorized(x)` from `Admitted(x)` and `ResourcesAvailable(x)`.
+
+All three conditions MUST be satisfied where applicable.
+
+## 27.6 Resource vector
+
+CIV SHOULD represent resource requirements as a collection of independently accounted dimensions.
+
+| Resource | Accounting unit |
+|---|---|
+| CPU | Execution time |
+| CPU reservation | Capacity and eligibility |
+| Physical memory | Bytes or pages |
+| Virtual memory | Address-space range |
+| Pinned memory | Bytes or pages and pin duration |
+| DMA access | Authorized mapping range |
+| GPU execution | Device-specific execution budget |
+| GPU memory | Bytes or allocations |
+| Storage | Queue slots and I/O volume |
+| Network | Queue capacity and traffic budget |
+| Interrupt processing | Execution budget |
+| IPC | Message and queue capacity |
+
+Resource units MUST be meaningful for the resource being controlled.
+
+CIV MUST NOT combine incomparable resources into one scalar utilization number and present it as a complete resource-feasibility analysis.
+
+## 27.7 System-wide invariants
+
+The following invariants are mandatory:
+
+**CORE-001:** No operation can access an object without the required authority.
+
+**CORE-002:** No resource can be allocated beyond its enforced ownership and accounting rules.
+
+**CORE-003:** An object cannot be destroyed while permitted references remain active.
+
+**CORE-004:** A revoked capability cannot authorize a new operation.
+
+**CORE-005:** An in-flight operation follows its documented revocation and cancellation semantics.
+
+**CORE-006:** Resource consumption is attributed to the correct security and scheduling domain.
+
+**CORE-007:** Resource release occurs exactly once logically, even when physical completion is delayed or duplicated by a device.
+
+**CORE-008:** A subsystem cannot silently elevate its own resource priority.
+
+**CORE-009:** Recovery invalidates obsolete ownership and generation references.
+
+**CORE-010:** Every guarantee has explicit assumptions and a verifiable boundary.
+
+---
+
+# 28. HARDWARE TRUST, SECURE BOOT, AND PLATFORM INTEGRITY
+
+**Component:** `CIV-TRUST-001`  
+**Priority:** Critical  
+**Dependencies:** Bootloader, platform discovery, cryptography, key management, kernel loader, update manager.
+
+## 28.1 Purpose
+
+CIV SHALL establish a verifiable chain of trust from the platform boot environment to the running operating system.
+
+The objective is to prevent unauthorized boot components, kernel images, privileged modules, and system configurations from being accepted.
+
+The architecture MUST distinguish authorization from measurement.
+
+Secure boot determines whether an image is authorized under the active signing policy.
+
+Measured boot records measurements of the boot sequence for subsequent inspection and attestation.
+
+Neither mechanism alone proves that the running system remains uncompromised.
+
+## 28.2 Trust chain
+
+The reference boot chain is:
+
+```text
+Platform Root of Trust
+        |
+        v
+Firmware Verification
+        |
+        v
+Boot Manager Verification
+        |
+        v
+Bootloader Verification
+        |
+        v
+Kernel Image Verification
+        |
+        v
+Initial System Image Verification
+        |
+        v
+Privileged Module Verification
+        |
+        v
+Runtime Policy Initialization
+        |
+        v
+CIV Operational State
+```
+
+Each stage MUST identify:
+
+- The component being verified.
+- The authority responsible for verification.
+- The cryptographic algorithm.
+- The verification result.
+- The next authorized component.
+- The measurement recorded, where applicable.
+- The failure policy.
+
+The chain MUST NOT accept an unsigned privileged component merely because an earlier stage was verified.
+
+## 28.3 Secure boot requirements
+
+CIV MUST support authenticated loading of:
+
+- Kernel images.
+- Initial system images.
+- Privileged drivers.
+- Privileged kernel modules, if supported.
+- Security-critical configuration.
+- Recovery images.
+- Update metadata.
+
+Verification MUST include the relevant image metadata, identity, version, and signing policy.
+
+The signing format MUST support unambiguous parsing and reject malformed or ambiguous encodings.
+
+## 28.4 Measured boot
+
+Where a TPM or equivalent platform trust mechanism is available, CIV SHOULD measure relevant boot stages.
+
+Measurements SHOULD include:
+
+- Firmware configuration.
+- Boot manager.
+- Bootloader.
+- Kernel image.
+- Initial system image.
+- Privileged modules.
+- Security policy.
+- Relevant boot configuration.
+
+The system SHOULD support remote attestation where an authorized platform trust mechanism is available.
+
+Attestation MUST identify what was measured and the policy under which the measurements are interpreted.
+
+An attestation result MUST NOT claim that an entire machine is secure merely because its boot measurements match an approved list.
+
+## 28.5 Trust key hierarchy
+
+CIV MUST define separated signing authorities.
+
+The architecture SHOULD distinguish:
+
+- Root signing authority.
+- Boot component signing authority.
+- Kernel and module signing authority.
+- System update signing authority.
+- Recovery image signing authority.
+- Device-local identity keys.
+- Runtime application signing authority.
+
+Compromise of an application signing key MUST NOT grant kernel signing authority.
+
+Compromise of a runtime service MUST NOT allow modification of the trusted boot root.
+
+Key rotation and revocation MUST be specified.
+
+## 28.6 Rollback prevention
+
+CIV MUST support anti-rollback policies for security-critical boot and update components.
+
+Version validation MUST use an authenticated monotonic state mechanism where available.
+
+The design MUST distinguish:
+
+- Software version.
+- Security epoch.
+- Signing key generation.
+- Compatibility version.
+
+A legitimate recovery image MUST be permitted through a separately authorized recovery policy rather than unrestricted acceptance of older images.
+
+## 28.7 Boot failure behavior
+
+Boot verification failures MUST follow an explicit security policy.
+
+The high-assurance profile MUST fail closed for unauthorized executable components.
+
+Recovery MUST be possible only through an independently authorized recovery path.
+
+CIV MUST expose:
+
+- Failed component identity.
+- Verification stage.
+- Failure reason.
+- Relevant signature metadata.
+- Recovery action.
+- Measurement and audit records.
+
+---
+
+# 29. FIRMWARE TRUST AND HARDWARE ATTACK SURFACE
+
+**Component:** `CIV-TRUST-002`  
+**Priority:** Critical  
+**Dependencies:** Platform discovery, device manager, ACPI, PCIe, IOMMU, secure boot, cryptography.
+
+## 29.1 Purpose
+
+CIV MUST explicitly define its relationship with firmware and platform-controlled execution environments.
+
+Firmware MUST be treated as a security dependency, not an invisible implementation detail.
+
+The operating system MUST identify which platform components it trusts and which components it can independently validate.
+
+## 29.2 Firmware inventory
+
+CIV SHOULD maintain an inventory of:
+
+- UEFI firmware.
+- ACPI tables.
+- System Management Mode configuration.
+- CPU microcode.
+- PCIe option ROMs.
+- Storage controller firmware.
+- GPU firmware.
+- Wireless controller firmware.
+- Bluetooth controller firmware.
+- Embedded controller firmware.
+- Management-engine or equivalent platform components.
+- Device-specific configuration.
+
+Each discovered component SHOULD have:
+
+```text
+FirmwareIdentity {
+    hardware_identity
+    vendor
+    version
+    revision
+    firmware_type
+    trust_class
+    measurement_status
+    signature_status
+    update_capability
+    known_limitations
+}
+```
+
+## 29.3 Firmware parsing
+
+ACPI tables and other firmware-provided structures MUST be treated as untrusted external input.
+
+Parsers MUST enforce:
+
+- Length validation.
+- Alignment validation.
+- Address-range validation.
+- Structure-version validation.
+- Checksum validation where applicable.
+- Integer-overflow protection.
+- Recursion and nesting limits.
+- Bounds on allocated memory.
+- Bounds on table counts.
+- Safe rejection of malformed structures.
+
+Firmware MUST NOT be permitted to cause arbitrary kernel memory access through an unchecked table field.
+
+## 29.4 Firmware execution boundaries
+
+CIV MUST document execution environments that may operate outside normal kernel control.
+
+System Management Mode is a particularly important example.
+
+CIV MUST NOT claim complete runtime control over execution that remains outside the operating system's visibility and enforcement.
+
+The platform security profile MUST record:
+
+- Known firmware-controlled execution environments.
+- Available attestation.
+- Known isolation mechanisms.
+- Relevant configuration.
+- Residual trust assumptions.
+
+## 29.5 Device firmware trust
+
+Devices MUST NOT be trusted merely because they are enumerated successfully.
+
+Device initialization SHOULD require:
+
+1. Device identity discovery.
+2. Hardware capability validation.
+3. Driver compatibility validation.
+4. DMA authorization.
+5. Interrupt configuration.
+6. Device-specific security checks.
+7. Firmware verification where supported.
+8. Successful reset and initialization.
+9. Registration under an authorized device object.
+
+If device firmware cannot be authenticated, CIV MUST record that limitation.
+
+It MUST NOT invent or imply device attestation where the hardware provides none.
+
+## 29.6 Device trust levels
+
+CIV SHOULD distinguish:
+
+- Hardware-verified device.
+- Authenticated firmware device.
+- Identified but unauthenticated device.
+- Restricted device.
+- Quarantined device.
+- Failed device.
+
+The device manager MUST NOT allow a quarantined device to acquire unrestricted DMA access.
+
+---
+
+# 30. KERNEL PROTECTION DOMAINS AND TRUSTED COMPUTING BASE
+
+**Component:** `CIV-SEC-005`  
+**Priority:** Critical  
+**Dependencies:** Kernel memory manager, CPU protection mechanisms, driver manager, capability authority, RTIF.
+
+## 30.1 Purpose
+
+CIV SHALL minimize the amount of code and state that must be trusted for the system to remain secure.
+
+The design MUST preserve the monolithic kernel while defining stronger boundaries between kernel subsystems and device drivers where technically enforceable.
+
+The goal is not to transform CIV into a microkernel.
+
+The goal is to prevent every kernel component from automatically inheriting unrestricted authority over every other component.
+
+## 30.2 Trust classification
+
+CIV MUST classify privileged components into trust categories.
+
+| Category | Description |
+|---|---|
+| K0 | Trusted kernel core |
+| K1 | Trusted privileged subsystem |
+| K2 | Restricted or isolated subsystem |
+| K3 | Untrusted or externally supplied component |
+
+The classification MUST describe actual enforcement, not just source-code organization.
+
+## 30.3 Kernel core
+
+K0 SHOULD contain only the minimum necessary foundational functionality:
+
+- Interrupt entry and exit.
+- Core memory-management mechanisms.
+- Scheduler enforcement.
+- Address-space management.
+- Capability validation.
+- Essential synchronization primitives.
+- Privilege transition handling.
+- Critical exception handling.
+- Platform protection configuration.
+
+The exact membership MUST be justified by the security architecture.
+
+## 30.4 Internal subsystem isolation
+
+CIV SHOULD investigate the following isolation mechanisms:
+
+- Protected address-space boundaries.
+- Restricted supervisor memory mappings.
+- Hardware-supported supervisor access controls.
+- Software fault isolation.
+- Verified entry and exit interfaces.
+- Restricted system-call exposure.
+- Explicit memory ownership.
+- Restricted register and device access.
+
+Available mechanisms MUST be discovered and tested for each supported CPU profile.
+
+A component MUST NOT be described as isolated from malicious kernel-mode code when that code retains unrestricted CPL0 access to the same privilege controls and physical resources.
+
+For stronger separation, potentially unsafe driver execution SHOULD occur in a lower-privilege driver host or another genuinely enforced domain.
+
+## 30.5 Driver isolation profiles
+
+CIV SHOULD support multiple driver trust profiles.
+
+**Profile A: Trusted in-kernel driver**
+
+Used for carefully reviewed drivers where direct execution is justified.
+
+Requirements:
+
+- Rust memory-safety review.
+- Restricted unsafe regions.
+- DMA mediation.
+- Interrupt ownership.
+- Device lifecycle contracts.
+- Formal or model-based testing where appropriate.
+
+**Profile B: Restricted driver**
+
+Used where the platform can enforce meaningful memory and operation restrictions.
+
+Requirements:
+
+- Explicit resource authority.
+- Restricted device access.
+- Defined call interface.
+- Memory ownership validation.
+- Bounded execution.
+- Fault reporting.
+
+**Profile C: Isolated driver host**
+
+Used for untrusted, experimental, or especially complex drivers.
+
+Requirements:
+
+- Separate execution domain.
+- Restricted IPC interface.
+- Capability-limited device access.
+- Per-driver quotas.
+- Explicit DMA mappings.
+- Crash detection.
+- Restart or quarantine behavior.
+- Stale-handle invalidation after restart.
+
+The default driver profile MUST be based on actual enforcement capability and a documented threat assessment.
+
+## 30.6 Trusted computing base registry
+
+CIV MUST maintain a TCB registry.
+
+Each entry MUST record:
+
+- Component identity.
+- Source repository location.
+- Privilege level.
+- Memory access scope.
+- Device access scope.
+- Authority requirements.
+- Dependencies.
+- Compiler and build configuration.
+- Verification status.
+- Known unsafe boundaries.
+- Known vulnerabilities.
+- Residual assumptions.
+
+The registry MUST be updated when privileged functionality changes.
+
+## 30.7 Failure containment
+
+Where a component has a genuine isolation boundary, failure SHOULD be contained to that boundary.
+
+For an in-kernel privileged component without an enforceable isolation boundary, CIV MUST NOT claim that it can safely restart the component while assuming its previous memory modifications are harmless.
+
+Such failures MAY require broader kernel recovery or system reboot.
+
+---
+
+# 31. INFORMATION FLOW CONTROL AND DATA PROVENANCE
+
+**Component:** `CIV-SEC-006`  
+**Priority:** Critical  
+**Dependencies:** Capability authority, IPC, filesystem, networking, application sandbox, cryptography.
+
+## 31.1 Purpose
+
+CIV SHALL implement an information-flow policy capable of restricting how sensitive and untrusted information moves through the system.
+
+Traditional permissions determine whether an entity may access an object.
+
+Information-flow control additionally governs what may happen to the information after access.
+
+## 31.2 Security labels
+
+Each protected information object MAY carry a security label.
+
+The label SHOULD distinguish at least:
+
+- Confidentiality.
+- Integrity.
+- Compartments.
+- Origin or provenance.
+- Applicable retention restrictions.
+
+Confidentiality and integrity MUST be treated as separate policy dimensions.
+
+A single numerical sensitivity value MUST NOT be assumed to capture every information-flow policy.
+
+## 31.3 Confidentiality rules
+
+CIV MUST define permitted information flows through a confidentiality lattice or equivalent formally specified policy.
+
+The baseline security objective is:
+
+Sensitive information MUST NOT flow into a destination that is not authorized to receive it.
+
+Exceptions MUST require explicit declassification authority.
+
+## 31.4 Integrity rules
+
+CIV MUST define how untrusted inputs influence trusted objects and decisions.
+
+The baseline integrity objective is:
+
+Untrusted input MUST NOT silently acquire trusted status merely because it passed through an authorized service.
+
+Endorsement MUST be explicit.
+
+## 31.5 Propagation
+
+Information-flow metadata MUST propagate through:
+
+- Process memory.
+- Shared memory.
+- IPC messages.
+- Filesystem objects.
+- Network buffers.
+- Device input.
+- GPU resources where applicable.
+- Asynchronous I/O.
+- Logs and diagnostic records.
+
+The implementation MAY use static labels, dynamic taint tracking, provenance metadata, or combinations of these.
+
+The selected model MUST define propagation semantics for copying, mapping, transformation, aggregation, and serialization.
+
+## 31.6 Declassification
+
+Declassification MUST be an explicit authorized operation.
+
+It MUST identify:
+
+- Source information.
+- Destination.
+- Responsible authority.
+- Permitted transformation.
+- Applicable policy.
+- Audit requirement.
+- Resulting label.
+
+A general-purpose application MUST NOT be allowed to silently remove security labels.
+
+## 31.7 Controlled performance overhead
+
+Information-flow enforcement MUST avoid unnecessary global tracking.
+
+CIV SHOULD use:
+
+- Immutable policy metadata.
+- Efficient label representations.
+- Per-domain policy caches.
+- Bounded provenance records.
+- Fast-path policy checks.
+- Batch propagation where semantics permit.
+
+Any cached decision MUST be invalidated when relevant authority, object generation, or policy state changes.
+
+## 31.8 Required invariant
+
+`Flow(s, d) -> PolicyAllowsFlow(Label(s), Label(d), Operation)`
+
+Every permitted exception MUST have a recorded declassification or endorsement operation.
+
+---
+
+# 32. MEMORY SAFETY AND UNSAFE-CODE ASSURANCE
+
+**Component:** `CIV-MEM-003`  
+**Priority:** Critical  
+**Dependencies:** Rust compiler, memory manager, DMA manager, driver framework, assembly interfaces, FFI.
+
+## 32.1 Purpose
+
+CIV MUST treat memory safety as a system-wide engineering requirement.
+
+Rust ownership and borrowing are important foundations, but they do not automatically verify every hardware, concurrency, assembly, and FFI boundary.
+
+CIV MUST maintain an explicit assurance system for unsafe implementation regions.
+
+## 32.2 Unsafe-code registry
+
+Every unsafe region MUST be registered or covered by a documented registry mechanism.
+
+Each entry MUST contain:
+
+```text
+UnsafeContract {
+    component
+    source_location
+    purpose
+    preconditions
+    postconditions
+    ownership_invariants
+    aliasing_assumptions
+    lifetime_assumptions
+    memory_ordering
+    concurrency_assumptions
+    hardware_assumptions
+    failure_behavior
+    verification_evidence
+}
+```
+
+The documentation MUST be kept synchronized with the implementation.
+
+## 32.3 Unsafe categories
+
+The registry MUST distinguish:
+
+- Raw-pointer manipulation.
+- Manual allocation and deallocation.
+- Inline assembly.
+- Interrupt entry and exit.
+- Context switching.
+- MMIO.
+- DMA buffers.
+- FFI.
+- Page-table manipulation.
+- Atomic implementation primitives.
+- Device register access.
+- Memory mapping.
+- Compiler and ABI boundaries.
+
+Different categories require different verification techniques.
+
+## 32.4 Safe wrapper architecture
+
+Unsafe functionality SHOULD be encapsulated behind safe APIs.
+
+A safe wrapper MUST establish all invariants needed for its callers.
+
+It MUST NOT claim safety while exposing unvalidated raw pointers or allowing callers to violate internal lifetime requirements.
+
+## 32.5 DMA-specific memory safety
+
+CPU ownership and device ownership MUST be tracked independently.
+
+A buffer MUST NOT be modified by a CPU while a device has exclusive write access to it unless the DMA contract explicitly permits that concurrency.
+
+The system MUST define:
+
+- Device ownership transfer.
+- CPU ownership restoration.
+- Cache coherency.
+- Buffer pinning.
+- DMA completion.
+- Mapping revocation.
+- Object destruction.
+
+## 32.6 Memory defense mechanisms
+
+CIV SHOULD support:
+
+- Guard pages.
+- Stack protection.
+- Heap integrity checks.
+- Use-after-free detection.
+- Double-free detection.
+- Bounds checking.
+- Hardened allocator metadata.
+- Address-space randomization.
+- Kernel address disclosure controls.
+- W^X enforcement.
+- NX.
+- SMEP and SMAP where supported.
+- Control-flow protection where supported.
+- Shadow-stack protection where supported.
+
+Hardware-specific protections MUST be discovered at runtime.
+
+No single mitigation MUST be treated as sufficient by itself.
+
+## 32.7 Development and verification tooling
+
+CIV SHOULD use appropriate combinations of:
+
+- Static analysis.
+- Rust compiler diagnostics.
+- Model checking.
+- Miri where the applicable code model supports it.
+- Concurrency testing.
+- Sanitizer instrumentation where supported.
+- Fuzzing.
+- Property-based testing.
+- Machine-code inspection.
+- Hardware testing.
+
+The toolchain MUST document unsupported operations and blind spots.
+
+## 32.8 Required invariant
+
+Every memory access MUST satisfy the applicable:
+
+- Address validity.
+- Allocation lifetime.
+- Ownership.
+- Bounds.
+- Alignment.
+- Permission.
+- Aliasing.
+- Concurrency.
+- Device ownership.
+
+---
+
+# 33. APPLICATION SANDBOXING AND PROCESS SECURITY
+
+**Component:** `CIV-SEC-007`  
+**Priority:** Critical  
+**Dependencies:** Process manager, capability authority, IPC, information-flow control, resource accounting.
+
+## 33.1 Purpose
+
+CIV SHALL provide application isolation through capability-controlled resource access and restricted process authority.
+
+Applications MUST NOT receive unrestricted system authority merely because they are installed or launched.
+
+## 33.2 Application security manifest
+
+Each application SHOULD have an authenticated security manifest.
+
+The manifest MUST identify:
+
+- Application identity.
+- Signing identity.
+- Required capabilities.
+- Optional capabilities.
+- Device requirements.
+- Filesystem access.
+- Network access.
+- IPC endpoints.
+- GPU access.
+- Audio and input access.
+- Memory quota.
+- CPU policy.
+- Process limits.
+- Child-process policy.
+
+The runtime MUST validate the manifest against system policy before granting requested authority.
+
+## 33.3 Default-deny policy
+
+Application authority MUST default to the minimum necessary set.
+
+The application SHOULD request additional capabilities when needed.
+
+The authorization system MUST distinguish:
+
+- Granted.
+- Denied.
+- Temporarily granted.
+- Revoked.
+- Restricted.
+- Unsupported.
+
+User consent MUST NOT override mandatory security policy.
+
+## 33.4 Filesystem isolation
+
+CIV SHOULD support filesystem namespaces or equivalent scoped views.
+
+An application MUST NOT gain access to unrelated files merely because its process belongs to the same user account.
+
+Access MUST be mediated by capabilities and applicable mandatory policy.
+
+## 33.5 Device isolation
+
+Device capabilities SHOULD be scoped to:
+
+- Device identity.
+- Supported operations.
+- Specific interfaces.
+- Time period, where applicable.
+- Permitted data direction.
+- Associated security policy.
+
+Pairing a Bluetooth device MUST NOT automatically authorize arbitrary system access.
+
+Likewise, opening an input device MUST NOT grant permission to inspect unrelated application input.
+
+## 33.6 Network isolation
+
+CIV SHOULD support:
+
+- Network endpoint capabilities.
+- Per-application traffic policies.
+- Port and protocol restrictions.
+- Traffic quotas.
+- Network namespace separation.
+- Connection ownership.
+- Revocation.
+- Auditable network-policy decisions.
+
+## 33.7 Application resource limits
+
+Each application MUST be subject to configurable limits for:
+
+- CPU service.
+- Memory consumption.
+- Pinned memory.
+- Process count.
+- Thread count.
+- IPC queue capacity.
+- File descriptors or handles.
+- GPU allocations.
+- GPU execution.
+- Network buffers.
+- Storage requests.
+
+Resource exhaustion MUST NOT allow one application to indefinitely deny essential kernel services.
+
+## 33.8 Capability brokers
+
+CIV MAY implement system services that provide narrowly scoped capabilities on behalf of applications.
+
+Examples include:
+
+- File selection.
+- Device selection.
+- Network configuration.
+- Audio-device selection.
+- Display capture.
+- Camera access.
+- Notification delivery.
+
+A broker MUST NOT give an application a broader capability than the operation actually requires.
+
+---
+
+# 34. CRYPTOGRAPHIC INFRASTRUCTURE AND KEY MANAGEMENT
+
+**Component:** `CIV-CRYPTO-001`  
+**Priority:** Critical  
+**Dependencies:** Hardware entropy, boot integrity, secure storage, application sandbox, network security.
+
+## 34.1 Purpose
+
+CIV SHALL provide a unified cryptographic infrastructure.
+
+Cryptographic implementation, algorithm selection, key lifecycle, and authorization MUST be specified separately.
+
+A cryptographic API MUST NOT automatically imply that every implementation using that API is constant-time or physically leakage-resistant.
+
+Those claims remain subject to the assurance requirements in §9.9.
+
+## 34.2 Cryptographic services
+
+The infrastructure MUST support appropriately selected implementations of:
+
+- Cryptographically secure random generation.
+- Hashing.
+- Message authentication.
+- Authenticated encryption.
+- Digital signatures.
+- Key derivation.
+- Key agreement.
+- Certificate validation.
+- Secure session establishment.
+
+Supported algorithms and parameter sets MUST be defined through versioned security profiles.
+
+Deprecated or compromised algorithms MUST be rejectable through policy.
+
+## 34.3 Randomness architecture
+
+CIV MUST provide a cryptographically secure random-number generator.
+
+The entropy subsystem MUST define:
+
+- Entropy source discovery.
+- Source health assessment.
+- Conditioning.
+- Generator initialization.
+- Reseeding.
+- Entropy-source failure behavior.
+- Early-boot behavior.
+- Per-domain access.
+- Randomness quality reporting.
+
+Hardware random instructions MAY contribute entropy.
+
+They MUST NOT be blindly treated as infallible or used as the only security foundation without an explicit trust analysis.
+
+## 34.4 Key lifecycle
+
+The key-management subsystem MUST define:
+
+1. Key generation.
+2. Key identification.
+3. Key storage.
+4. Key access.
+5. Key use.
+6. Key rotation.
+7. Key revocation.
+8. Key destruction.
+9. Backup and recovery, where applicable.
+
+Sensitive private key material SHOULD remain inside protected key-management boundaries.
+
+Applications SHOULD receive constrained operations over keys rather than unrestricted raw key material.
+
+## 34.5 Separation of authorities
+
+The system MUST distinguish:
+
+- Boot signing keys.
+- Update signing keys.
+- Application signing keys.
+- Filesystem encryption keys.
+- Device identity keys.
+- Network session keys.
+- User credential keys.
+
+Compromise of one authority MUST NOT automatically compromise unrelated authorities.
+
+## 34.6 Constant-time integration
+
+The cryptographic registry MUST reference the constant-time assurance process in §9.9.
+
+It MUST identify the exact implementation, compiler, target architecture, binary, and relevant test evidence.
+
+---
+
+# 35. SECURE UPDATES, RECOVERY, AND SYSTEM ROLLBACK PROTECTION
+
+**Component:** `CIV-UPDATE-001`  
+**Priority:** Critical  
+**Dependencies:** Secure boot, cryptography, storage, firmware management, system integrity.
+
+## 35.1 Purpose
+
+CIV SHALL provide authenticated, crash-safe, and recoverable system updates.
+
+An update mechanism is part of the security architecture.
+
+A system that cannot safely deploy patches cannot reliably maintain its security guarantees.
+
+## 35.2 Update metadata
+
+Every system update MUST have authenticated metadata containing:
+
+- Update identity.
+- Target system.
+- Version.
+- Security epoch.
+- Required predecessor version or compatibility range.
+- Component list.
+- Component hashes.
+- Signature policy.
+- Installation requirements.
+- Recovery requirements.
+- Dependency information.
+
+All metadata MUST be validated before privileged installation.
+
+## 35.3 Update lifecycle
+
+The reference lifecycle is:
+
+```text
+Available
+    |
+    v
+Metadata Verified
+    |
+    v
+Payload Verified
+    |
+    v
+Compatibility Checked
+    |
+    v
+Resources Reserved
+    |
+    v
+Installation Staged
+    |
+    v
+Consistency Verified
+    |
+    v
+Activation Authorized
+    |
+    v
+Boot Verification
+    |
+    v
+Health Evaluation
+    |
+    v
+Committed
+```
+
+Any stage MUST have a defined failure transition.
+
+## 35.4 Atomicity
+
+System activation MUST be transactional.
+
+CIV SHOULD use A/B system slots or an equivalent mechanism.
+
+The previous known-good image MUST remain available until the new image has successfully completed the required verification and health checks.
+
+Updates MUST NOT leave the system in an ambiguous state where both images are partially installed or neither image is recoverable.
+
+## 35.5 Anti-rollback
+
+CIV MUST distinguish ordinary rollback from security downgrade.
+
+A failed new update MAY require returning to an older known-good image.
+
+However, rollback MUST NOT silently restore vulnerable security policy or bypass an enforced security epoch.
+
+The rollback mechanism MUST define authorized recovery exceptions.
+
+## 35.6 Signing authority
+
+Runtime applications MUST NOT possess authority to authorize kernel updates.
+
+Update signing keys MUST be separated from ordinary process authority.
+
+System updates MUST be rejected when:
+
+- Signatures are invalid.
+- Component hashes mismatch.
+- Metadata is malformed.
+- The target system does not match.
+- Required security policy is violated.
+- The update attempts an unauthorized downgrade.
+
+## 35.7 Recovery environment
+
+CIV MUST provide an independently verified recovery environment.
+
+The recovery environment SHOULD support:
+
+- Boot repair.
+- Filesystem inspection.
+- Update repair.
+- Security metadata inspection.
+- Authorized rollback.
+- Key rotation.
+- Device firmware repair where supported.
+- Configuration recovery.
+- System image restoration.
+
+Recovery tools MUST operate with narrowly scoped authority.
+
+The recovery environment MUST NOT automatically inherit unrestricted authority from a compromised normal runtime.
+
+## 35.8 Compromise recovery
+
+CIV MUST define procedures for suspected compromise of:
+
+- Application signing keys.
+- Update signing keys.
+- Device credentials.
+- User credentials.
+- Filesystem keys.
+- Boot policy.
+- Privileged drivers.
+
+Revocation MUST propagate to relevant trust decisions.
+
+A compromised component MUST NOT be permitted to authorize its own replacement.
+
+---
+
+# 36. STORAGE INTEGRITY AND CRASH CONSISTENCY
+
+**Component:** `CIV-STORAGE-001`  
+**Priority:** High  
+**Dependencies:** Block I/O, DMA, memory manager, cryptography, recovery, capability authority.
+
+## 36.1 Purpose
+
+CIV SHALL provide a storage architecture with explicit guarantees for consistency, integrity, ownership, and recovery.
+
+Storage operations MUST distinguish:
+
+- Operation acceptance.
+- Data transfer.
+- Device completion.
+- Durable persistence.
+- Metadata commitment.
+- Recovery visibility.
+
+A successful write submission MUST NOT automatically be reported as durable storage.
+
+## 36.2 Storage architecture
+
+The reference storage pipeline is:
+
+```text
+Application
+    |
+    v
+Filesystem Interface
+    |
+    v
+Filesystem Transaction Manager
+    |
+    v
+Block I/O Scheduler
+    |
+    v
+NVMe / Storage Driver
+    |
+    v
+DMA and IOMMU
+    |
+    v
+Storage Device
+```
+
+Each stage MUST define ownership and completion semantics.
+
+## 36.3 Crash consistency
+
+The filesystem MUST specify its crash-consistency model.
+
+Candidate mechanisms include:
+
+- Journaling.
+- Copy-on-write.
+- Transactional metadata updates.
+- Write-ahead logging.
+- Atomic metadata replacement.
+
+The final design MAY use different mechanisms for different storage implementations.
+
+The specification MUST define which operations are atomic from the filesystem's perspective.
+
+It MUST also identify the ordering and flush requirements needed to make those claims valid on the storage hardware.
+
+## 36.4 Data and metadata integrity
+
+CIV SHOULD support:
+
+- Metadata checksums.
+- Data checksums where appropriate.
+- Filesystem consistency verification.
+- Background integrity scanning.
+- Detection of incomplete writes.
+- Corruption reporting.
+- Recovery from interrupted transactions.
+
+A checksum detects accidental corruption with an appropriate probability model. It does not independently authenticate data against an attacker who can rewrite both data and checksum.
+
+Cryptographic authentication MUST be used where adversarial tampering is in scope.
+
+## 36.5 Snapshot and rollback
+
+CIV SHOULD support snapshots through a copy-on-write or equivalent mechanism.
+
+Snapshot semantics MUST define:
+
+- Snapshot consistency point.
+- Object lifetime.
+- Reference management.
+- Storage reclamation.
+- Cross-volume consistency, if supported.
+- Authorization.
+- Recovery behavior.
+
+Rollback MUST NOT bypass secure update anti-rollback policy.
+
+## 36.6 NVMe and queue architecture
+
+CIV SHOULD exploit NVMe queue-pair parallelism.
+
+The implementation SHOULD provide:
+
+- Per-CPU or per-domain submission queues.
+- Completion polling or interrupt processing according to workload.
+- Bounded batching.
+- NUMA-aware queue placement.
+- DMA-safe buffers.
+- Explicit queue ownership.
+- I/O priority classes.
+- Cancellation semantics.
+- Device reset containment.
+
+Queue depth MUST be constrained by resource policy.
+
+An application MUST NOT gain unlimited storage submission capacity.
+
+## 36.7 Storage invariants
+
+**STORAGE-001:** A completed write has a documented completion meaning.
+
+**STORAGE-002:** Durable writes satisfy the declared persistence ordering.
+
+**STORAGE-003:** Metadata recovery produces a valid filesystem state or an explicit failure.
+
+**STORAGE-004:** A failed transaction does not expose an undefined partial state.
+
+**STORAGE-005:** Storage buffers remain valid for the full DMA lifetime.
+
+**STORAGE-006:** Unauthorized processes cannot modify protected storage objects.
+
+---
+
+# 37. ADVANCED MEMORY MANAGEMENT AND TLB ARCHITECTURE
+
+**Component:** `CIV-MEM-004`  
+**Priority:** High  
+**Dependencies:** Existing memory manager, CPU topology, NUMA manager, scheduler, IOMMU, process manager.
+
+## 37.1 Purpose
+
+CIV MUST optimize the complete memory lifecycle, not merely allocation speed.
+
+The design MUST account for:
+
+- Physical memory placement.
+- Virtual address management.
+- Allocation and deallocation.
+- Translation caching.
+- Page faults.
+- Memory reclamation.
+- Device mappings.
+- DMA pinning.
+- Memory pressure.
+- Security boundaries.
+
+## 37.2 Physical allocator hierarchy
+
+The physical memory architecture SHOULD use:
+
+- NUMA-aware physical memory regions.
+- A buddy allocator or equivalent page-frame allocator.
+- Per-CPU allocation caches.
+- Per-node free-page accounting.
+- Specialized DMA-capable memory pools where required.
+- Memory-type-specific allocation policies.
+
+The allocator MUST distinguish:
+
+- Normal RAM.
+- Reserved firmware memory.
+- Device memory.
+- DMA-constrained memory.
+- Persistent memory, where supported.
+- Memory reserved for critical kernel operation.
+
+A normal allocation MUST NOT accidentally include reserved or inaccessible physical memory.
+
+## 37.3 Kernel object allocation
+
+Small kernel objects SHOULD use slab-style allocators.
+
+The implementation SHOULD provide:
+
+- Per-CPU caches.
+- Per-node backing slabs.
+- Size-class specialization.
+- Object lifetime validation.
+- Freed-object poisoning in development configurations.
+- Metadata integrity.
+- Allocation statistics.
+- Quarantine for selected sensitive objects.
+
+The allocator MUST NOT introduce an unbounded global lock into common allocation and deallocation paths.
+
+## 37.4 NUMA locality
+
+The memory manager MUST expose locality information to the scheduler and resource manager.
+
+Placement SHOULD prioritize:
+
+1. Security and accessibility constraints.
+2. Required device or DMA compatibility.
+3. Node-local memory.
+4. Cache locality.
+5. Capacity and pressure.
+6. Remote allocation where required.
+
+Memory locality MUST NOT override an isolation boundary.
+
+A process MUST NOT receive a page from a memory domain that its address space is not authorized to access.
+
+## 37.5 Huge pages
+
+CIV SHOULD support huge pages where hardware and workload behavior justify them.
+
+The system MUST define:
+
+- Supported page sizes.
+- Promotion conditions.
+- Demotion conditions.
+- Fragmentation behavior.
+- NUMA placement.
+- Permission changes.
+- COW interactions.
+- DMA interactions.
+- TLB effects.
+
+Huge-page allocation MUST NOT create unacceptable memory fragmentation or defeat fine-grained security isolation.
+
+## 37.6 Page-fault architecture
+
+The fault handler MUST distinguish:
+
+- Valid demand allocation.
+- Copy-on-write.
+- Stack growth.
+- Memory-mapped file faults.
+- Device-memory faults.
+- Protection violations.
+- Invalid addresses.
+- Resource exhaustion.
+- Hardware memory errors.
+
+Fault handling MUST be bounded where required by admitted real-time contracts.
+
+Operations that may block or allocate extensively MUST be deferred to an appropriate context.
+
+## 37.7 TLB management
+
+TLB invalidation is a critical performance and correctness boundary.
+
+CIV MUST define:
+
+- Per-address invalidation.
+- Address-space invalidation.
+- Global invalidation.
+- Cross-CPU shootdown.
+- Process-context switching.
+- Address-space identifier allocation.
+- Generation tracking.
+- Invalidation completion.
+- CPU hotplug interaction.
+
+PCID and INVPCID MAY be used where supported.
+
+The implementation MUST discover and validate hardware support.
+
+## 37.8 TLB shootdown optimization
+
+CIV SHOULD support:
+
+- Batched invalidation.
+- Targeted CPU invalidation.
+- Address-space-specific invalidation.
+- Avoidance of unnecessary broadcast invalidations.
+- Safe lazy invalidation for operations where delayed invalidation is proven harmless.
+
+Permission revocation and page reuse MUST NOT proceed while a stale translation can still authorize an otherwise forbidden access.
+
+A memory page MUST NOT be recycled until every required translation invalidation has completed.
+
+## 37.9 Memory reclamation
+
+Memory reclamation SHOULD be separated into:
+
+- Background reclamation.
+- Demand reclamation.
+- Emergency reclamation.
+- Per-domain reclaim.
+- NUMA-local reclaim.
+- Kernel reserve protection.
+
+The reclaim system MUST define how it handles pinned pages, active DMA, huge pages, file-backed memory, anonymous memory, and critical kernel allocations.
+
+Pinned memory MUST have explicit limits and accounting.
+
+An application MUST NOT exhaust the system's reclaimable memory merely by creating unlimited long-lived pins.
+
+## 37.10 Memory pressure behavior
+
+Memory pressure MUST trigger a documented policy.
+
+The system SHOULD progressively apply:
+
+1. Background reclaim.
+2. Cache and buffer reduction.
+3. Application allocation throttling.
+4. Per-domain memory reclamation.
+5. Controlled process termination where policy allows.
+6. Emergency reserve use.
+
+The kernel MUST preserve sufficient memory for essential recovery and system operation.
+
+Uncontrolled allocation failure MUST NOT result in silent memory corruption or unbounded reclaim loops.
+
+## 37.11 Required invariants
+
+- No stale TLB translation may authorize a revoked mapping.
+- No page may be reused while authorized references remain.
+- No CPU may execute using an invalid address-space generation.
+- No device may access reclaimed DMA memory.
+- Memory accounting remains consistent across migration and COW.
+- Resource isolation remains valid during memory pressure.
+
+---
+
+# 38. ASYNCHRONOUS I/O AND COMPLETION ARCHITECTURE
+
+**Component:** `CIV-IO-001`  
+**Priority:** High  
+**Dependencies:** Memory manager, DMA, capability authority, storage, networking, GPU, RTIF.
+
+## 38.1 Purpose
+
+CIV SHALL provide a unified asynchronous I/O framework.
+
+The framework provides common lifecycle semantics without forcing every device or protocol into identical behavior.
+
+Its primary objective is to reduce unnecessary blocking, context switching, copying, and synchronization.
+
+## 38.2 Submission and completion model
+
+The reference architecture is:
+
+```text
+Application or Kernel Service
+          |
+          v
+Capability Validation
+          |
+          v
+I/O Submission Interface
+          |
+          v
+Resource and Buffer Validation
+          |
+          v
+Device or Service Queue
+          |
+          v
+Hardware / Subsystem Execution
+          |
+          v
+Completion Processing
+          |
+          v
+Completion Queue
+          |
+          v
+Authorized Consumer
+```
+
+Each submission MUST identify:
+
+- Operation type.
+- Requester.
+- Capability.
+- Target object.
+- Buffer ownership.
+- Buffer lifetime.
+- Resource budget.
+- Completion destination.
+- Cancellation semantics.
+- Timeout semantics.
+
+## 38.3 Queue types
+
+CIV SHOULD support:
+
+- Submission queues.
+- Completion queues.
+- Event queues.
+- Notification queues.
+- Device-specific completion rings.
+
+Queue topology MUST be explicit.
+
+Where suitable, specialized SPSC or MPSC structures SHOULD be preferred over general MPMC structures.
+
+Queue capacity MUST be bounded or governed by an explicit resource quota.
+
+## 38.4 Request lifecycle
+
+An I/O operation SHOULD follow:
+
+```text
+CREATED
+   |
+   v
+VALIDATED
+   |
+   v
+QUEUED
+   |
+   v
+SUBMITTED
+   |
+   +------> CANCEL REQUESTED
+   |                 |
+   v                 v
+COMPLETED <------ CANCELLED
+   |
+   v
+REAPED
+```
+
+The actual state machine MUST distinguish cancellation requested from cancellation completed.
+
+A cancellation request MUST NOT imply that the device has stopped accessing the buffer.
+
+The buffer MUST remain valid until the device operation is known to be complete or safely contained.
+
+## 38.5 Registered buffers
+
+CIV MAY support registered buffers for repeated high-frequency I/O.
+
+A registered buffer MUST record:
+
+- Owner.
+- Memory object identity.
+- Mapping.
+- Permissions.
+- Pinning state.
+- DMA eligibility.
+- Active operations.
+- Generation.
+- Revocation state.
+
+Registration MUST require appropriate authority.
+
+Long-lived pinned memory MUST be limited and accounted.
+
+## 38.6 Zero-copy requirements
+
+Zero-copy MAY be used when it reduces memory traffic.
+
+It MUST NOT bypass:
+
+- Memory ownership.
+- Capability validation.
+- DMA authorization.
+- Cache coherency.
+- Buffer lifetime.
+- Queue synchronization.
+- Cancellation semantics.
+
+Zero-copy MUST NOT be treated as unrestricted access to application memory.
+
+## 38.7 Backpressure
+
+Every queue MUST define what occurs when capacity is exhausted.
+
+Possible behaviors include:
+
+- Submission rejection.
+- Producer blocking.
+- Producer throttling.
+- Deferred retry.
+- Drop according to explicit loss policy.
+- Lower-priority queue servicing.
+
+Critical traffic MUST NOT be allowed to exhaust resources reserved for other admitted domains.
+
+## 38.8 Completion semantics
+
+The completion framework MUST define:
+
+- Completion identity.
+- Sequence numbers.
+- Error reporting.
+- Partial completion.
+- Timeout behavior.
+- Duplicate hardware notification handling.
+- Cancellation races.
+- Late completion handling.
+- Device reset behavior.
+- Object generation validation.
+
+Completion notification MUST NOT expose stale object references or authorize access after revocation.
+
+## 38.9 Scheduling integration
+
+CIV MUST distinguish periodic work from asynchronous event processing.
+
+- Periodic processing SHOULD use explicit periodic contracts.
+- Sporadic event workloads SHOULD use admitted sporadic servers or an equivalent budgeted model.
+- General asynchronous I/O SHOULD use Fair scheduling when no deadline contract exists.
+- Background work SHOULD remain subject to normal resource limits.
+
+G-EDF MUST schedule admitted CPU work, not pretend to control external device execution time.
+
+---
+
+# 39. KERNEL FAST-PATH AND SYSTEM-CALL ARCHITECTURE
+
+**Component:** `CIV-PERF-002`  
+**Priority:** High  
+**Dependencies:** Syscall ABI, capability authority, scheduler, memory manager, IPC, asynchronous I/O.
+
+## 39.1 Purpose
+
+CIV MUST define and optimize its high-frequency kernel execution paths.
+
+Every important fast path MUST have a correctness contract, authorization contract, expected complexity, measurement methodology, and fallback path.
+
+## 39.2 System-call entry
+
+The syscall architecture SHOULD minimize unnecessary work during entry and exit.
+
+The specification MUST define:
+
+- Entry instructions.
+- Register preservation.
+- User/kernel state transitions.
+- Stack selection.
+- Per-thread kernel state.
+- Interrupt interaction.
+- Validation.
+- Error handling.
+- Return-state validation.
+
+Assembly SHOULD be used only where it is required for correctness or performance.
+
+All assembly MUST have documented ABI and register invariants.
+
+## 39.3 Syscall dispatch
+
+CIV SHOULD provide:
+
+- Stable syscall identifiers.
+- Versioned interfaces.
+- Explicit argument validation.
+- Capability requirements.
+- Bounded dispatch overhead.
+- Efficient error reporting.
+- Per-call accounting.
+
+High-frequency syscalls SHOULD avoid unnecessary dynamic allocation and global locking.
+
+## 39.4 Capability-validation fast path
+
+The authority system MAY use cached validation metadata.
+
+A valid cache key SHOULD include:
+
+- Capability slot identity.
+- Capability generation.
+- Object generation.
+- Policy generation.
+- Relevant domain identity.
+
+Cached authorization MUST be invalidated when relevant authority or policy changes.
+
+A stale cached authorization MUST NOT permit access after revocation.
+
+The cache design MUST define generation wraparound and reuse behavior.
+
+## 39.5 Batching
+
+CIV SHOULD support batching when multiple operations can share validation, dispatch, or completion overhead.
+
+Candidate uses include:
+
+- I/O submission.
+- I/O completion.
+- IPC.
+- Network packet processing.
+- Timer delivery.
+- Device completion handling.
+
+Batches MUST be bounded.
+
+Batch processing MUST yield or be rescheduled when its execution budget or maximum work limit is reached.
+
+## 39.6 IPC fast paths
+
+CIV SHOULD optimize common IPC patterns through:
+
+- Shared memory.
+- Fixed-size message formats.
+- SPSC or MPSC queues.
+- Direct notification.
+- Capability handles.
+- Avoidance of unnecessary copies.
+
+Shared-memory operations MUST retain authorization and lifetime checks.
+
+## 39.7 Fast-path classification
+
+CIV SHOULD classify critical paths:
+
+| Class | Description |
+|---|---|
+| F0 | Constant-time or tightly bounded architectural operation |
+| F1 | Bounded ordinary kernel operation |
+| F2 | Potentially blocking or resource-dependent operation |
+| F3 | Background or deferred operation |
+
+The classification MUST be based on the actual algorithm and assumptions.
+
+A fast-path label MUST NOT be used as a substitute for a complexity or timing analysis.
+
+## 39.8 Fast-path registry
+
+Every optimized path MUST record:
+
+- Operation.
+- Expected complexity.
+- Allocation behavior.
+- Locking behavior.
+- Authorization steps.
+- Memory access pattern.
+- Expected cache behavior.
+- Failure fallback.
+- Benchmark.
+- Correctness evidence.
+- Security assumptions.
+
+## 39.9 Mandatory constraint
+
+A fast path MUST produce the same authorized observable result as the full reference path under equivalent inputs and state.
+
+Security validation MUST NOT be removed merely because it is expensive.
+
+---
+
+# 40. GPU SCHEDULING, RESOURCE ISOLATION, AND DEVICE RECOVERY
+
+**Component:** `CIV-GPU-003`  
+**Priority:** High  
+**Dependencies:** Vulkan, existing GPU manager, DMA, IOMMU, capability authority, display manager, RTIF.
+
+## 40.1 Purpose
+
+CIV SHALL provide GPU scheduling and resource management that minimize avoidable CPU overhead while preserving per-domain resource isolation.
+
+The existing Vulkan submission and direct-scanout architecture remains authoritative.
+
+This section expands GPU execution scheduling, resource accounting, and fault containment.
+
+## 40.2 GPU entities
+
+The GPU manager MUST identify:
+
+- Physical GPU.
+- GPU address space.
+- Process or security domain.
+- Queue.
+- Command buffer.
+- Resource object.
+- Memory allocation.
+- Synchronization object.
+- In-flight execution.
+- Completion record.
+
+Each entity MUST have an ownership and lifetime contract.
+
+## 40.3 Queue scheduling
+
+The GPU manager SHOULD support workload classes appropriate to the device.
+
+Candidate classes include:
+
+- Latency-sensitive graphics.
+- General graphics.
+- Compute.
+- Background compute.
+- Transfer and copy operations.
+- System display operations.
+
+Actual queue scheduling MUST respect hardware queue capabilities.
+
+CIV MUST NOT claim GPU preemption if the hardware cannot provide the required preemption behavior.
+
+## 40.4 GPU resource accounting
+
+Each authorized GPU domain SHOULD have configurable limits for:
+
+- GPU memory.
+- Active allocations.
+- Submission queue depth.
+- In-flight commands.
+- Queue count.
+- GPU execution budget where measurable.
+- Resource residency.
+- Command-buffer size.
+
+The system MUST distinguish allocated GPU memory from resident GPU memory where those concepts differ.
+
+## 40.5 GPU command validation
+
+User-space command construction MAY be used for performance.
+
+However, submission MUST remain inside an authenticated and authorized device interface.
+
+The kernel or trusted driver MUST validate all metadata and resource references that cross the security boundary.
+
+A command buffer MUST NOT gain access to another process's resources through unchecked GPU virtual addresses.
+
+## 40.6 GPU resource lifetime
+
+GPU resources MUST remain valid while any in-flight command may reference them.
+
+Destruction MUST:
+
+- Wait for completion.
+- Request cancellation where supported.
+- Retire the relevant queue work.
+- Or contain/reset the device when required.
+
+The selected behavior MUST be explicit.
+
+## 40.7 GPU reset and device loss
+
+The GPU manager MUST define recovery behavior for:
+
+- Command timeout.
+- GPU hang.
+- Device loss.
+- Firmware failure.
+- PCIe reset.
+- Hot removal.
+- IOMMU fault.
+- Invalid command submission.
+
+Reset MUST invalidate obsolete queue and resource generations.
+
+An application MUST NOT retain authority through a stale queue handle after GPU recovery.
+
+## 40.8 Display security
+
+Display buffers MUST remain subject to ownership and authorization.
+
+Direct scanout MUST NOT bypass surface access policy.
+
+Protected content MUST follow the applicable display-path restrictions.
+
+If direct scanout becomes unsafe or unsupported after a display configuration change, CIV MUST transition to the correct fallback path.
+
+---
+
+# 41. ADAPTIVE RESOURCE MANAGEMENT AND SYSTEM-WIDE CONTROL
+
+**Component:** `CIV-RTIF-002`  
+**Priority:** High  
+**Dependencies:** RTIF, scheduler, memory manager, topology manager, GPU manager, device manager, telemetry.
+
+## 41.1 Purpose
+
+CIV SHALL provide adaptive resource management that responds to actual system conditions.
+
+The objective is to improve performance, fairness, stability, and resource utilization without violating admission contracts or isolation boundaries.
+
+## 41.2 Observed resource dimensions
+
+CIV SHOULD observe:
+
+- CPU utilization.
+- CPU capacity and frequency.
+- Cache pressure.
+- TLB pressure.
+- Memory bandwidth.
+- Memory occupancy.
+- NUMA-remote traffic.
+- Interrupt load.
+- Scheduling delay.
+- Storage queue depth.
+- Network queue depth.
+- GPU utilization.
+- GPU memory pressure.
+- Thermal conditions.
+- Power consumption.
+- Device latency.
+
+Measurement availability MUST be recorded per hardware profile.
+
+## 41.3 Adaptive actions
+
+The resource manager MAY adjust:
+
+- CPU placement preferences.
+- Background work distribution.
+- NUMA allocation preferences.
+- Memory reclaim activity.
+- Batch sizes.
+- I/O queue allocation.
+- Network queue limits.
+- GPU queue priorities where supported.
+- Background process throttling.
+- CPU idle and power policies.
+
+It MUST NOT independently redefine G-EDF deadlines or invalidate admitted execution guarantees.
+
+It MUST respect the strict Deadline, Fair, Idle class model.
+
+## 41.4 Control-loop architecture
+
+Adaptive behavior SHOULD follow:
+
+1. Sample metrics.
+2. Validate measurements.
+3. Estimate current system state.
+4. Identify resource contention.
+5. Determine policy-allowed actions.
+6. Calculate expected effects.
+7. Apply bounded changes.
+8. Measure resulting behavior.
+9. Revert or adjust when necessary.
+
+Every control loop MUST define its sampling period, actuation delay, maximum adjustment, and stability requirements.
+
+## 41.5 Stability
+
+The system MUST guard against oscillation.
+
+Candidate mechanisms include:
+
+- Hysteresis.
+- Rate-limited adjustments.
+- Minimum hold times.
+- Smoothing.
+- Bounded control gains.
+- Explicit cooldown periods.
+- Policy priorities.
+
+An adaptation MUST NOT repeatedly move work between NUMA nodes simply because two measurements fluctuate around the same threshold.
+
+## 41.6 Security constraints
+
+Adaptive policies MUST NOT weaken:
+
+- Capability restrictions.
+- DMA isolation.
+- Memory permissions.
+- Process quotas.
+- Security-domain isolation.
+- Mandatory scheduling contracts.
+
+Applications MUST NOT be able to manipulate telemetry to obtain unauthorized resource priority.
+
+Measurements originating from untrusted devices MUST be treated accordingly.
+
+---
+
+# 42. SYSTEM-WIDE OBSERVABILITY AND PERFORMANCE ATTRIBUTION
+
+**Component:** `CIV-PERF-003`  
+**Priority:** High  
+**Dependencies:** Scheduler, RTIF, memory manager, device manager, GPU manager, security audit subsystem.
+
+## 42.1 Purpose
+
+CIV SHALL provide unified observability for performance, resource consumption, failures, and security-relevant events.
+
+The purpose is to identify the actual subsystem responsible for latency, resource exhaustion, interference, or failure.
+
+## 42.2 Event model
+
+Performance and diagnostic records SHOULD identify:
+
+- Timestamp.
+- Clock source.
+- CPU.
+- NUMA node.
+- Process.
+- Thread.
+- Security domain.
+- Component.
+- Operation.
+- Resource.
+- Result.
+- Duration.
+- Queue identity.
+- Relevant generation identifiers.
+
+The event format MUST be versioned.
+
+## 42.3 Per-CPU telemetry
+
+High-frequency telemetry SHOULD use per-CPU buffers.
+
+The implementation MUST minimize contention and avoid global serialization.
+
+Telemetry buffer overflow MUST have defined behavior.
+
+The system MUST distinguish:
+
+- No events occurred.
+- Events were dropped.
+- Events could not be recorded.
+- Telemetry was disabled.
+- Measurement was unavailable.
+
+Missing telemetry MUST NOT be interpreted as evidence that an event did not happen.
+
+## 42.4 Performance attribution
+
+For every major critical path, CIV SHOULD identify where time was spent.
+
+Examples:
+
+- Syscall entry.
+- Capability validation.
+- Scheduler wait.
+- Lock contention.
+- Memory allocation.
+- TLB invalidation.
+- DMA submission.
+- Device processing.
+- Queue wait.
+- GPU execution.
+- Presentation.
+- Audio processing.
+- Network processing.
+
+Latency measurements SHOULD identify the responsible subsystem whenever the available instrumentation permits.
+
+## 42.5 Clock model
+
+CIV MUST specify the clock sources used for performance and event ordering.
+
+The system SHOULD distinguish:
+
+- Wall-clock time.
+- Monotonic time.
+- High-resolution measurement time.
+- CPU-local counter time.
+- Device clock time.
+
+Cross-CPU and cross-device timestamp comparisons MUST account for clock synchronization and known uncertainty.
+
+## 42.6 Audit separation
+
+Performance telemetry and security audit records MUST be separate logical categories.
+
+Performance telemetry SHOULD be lightweight and high-volume.
+
+Security auditing MAY require stronger integrity and retention guarantees.
+
+A process authorized to inspect its own performance data MUST NOT automatically receive information about unrelated security domains.
+
+## 42.7 Telemetry integrity
+
+Security audit records SHOULD use protected storage or authenticated integrity mechanisms appropriate to their threat model.
+
+The design MUST identify whether audit records are:
+
+- Volatile.
+- Persistent.
+- Authenticated.
+- Tamper-evident.
+- Remotely exported.
+
+CIV MUST NOT describe ordinary kernel logs as tamper-proof.
+
+## 42.8 Performance regression system
+
+Every significant kernel change SHOULD be associated with benchmark results.
+
+CIV SHOULD maintain benchmark categories for:
+
+- Syscalls.
+- Context switching.
+- Scheduling.
+- Memory allocation.
+- Page faults.
+- TLB operations.
+- IPC.
+- Filesystem.
+- Block I/O.
+- Networking.
+- GPU submission.
+- Graphics presentation.
+- Audio.
+- Input.
+- Power consumption.
+- Security overhead.
+
+Regression thresholds MUST be workload-specific.
+
+---
+
+# 43. ADDITIONAL FORMAL VERIFICATION OBLIGATIONS
+
+The existing verification framework remains authoritative.
+
+This section adds properties for the new architectural regions.
+
+## 43.1 Unified operation model
+
+Lean 4 SHOULD specify:
+
+- Operation identity.
+- Capability requirements.
+- Resource requirements.
+- Lifetime transitions.
+- Completion semantics.
+- Revocation semantics.
+- Recovery transitions.
+
+Required properties:
+
+- Unauthorized operations cannot reach protected execution.
+- Resource reservation cannot exceed policy.
+- Resource release occurs exactly once logically.
+- Object destruction requires the absence of permitted references.
+- Completion cannot revive stale authority.
+
+## 43.2 Boot and update verification
+
+Models MUST cover:
+
+- Boot-stage authorization.
+- Signature validation.
+- Component identity.
+- Version policy.
+- Rollback protection.
+- Update interruption.
+- Update activation.
+- Recovery authorization.
+- Key rotation and revocation.
+
+The model MUST distinguish signature validity from the correctness of the signed program.
+
+## 43.3 Information-flow verification
+
+Models SHOULD verify:
+
+- Label propagation.
+- Confidentiality restrictions.
+- Integrity restrictions.
+- Declassification authority.
+- Unauthorized cross-domain flow rejection.
+- Information-flow behavior through IPC.
+- Information-flow behavior through persistent storage.
+
+## 43.4 Memory and lifetime verification
+
+Models MUST cover:
+
+- Allocation.
+- Mapping.
+- Permission changes.
+- COW.
+- DMA pinning.
+- TLB invalidation.
+- Object destruction.
+- Concurrent references.
+- Memory reclamation.
+- Generation reuse.
+
+## 43.5 Asynchronous I/O verification
+
+Models MUST cover:
+
+- Submission.
+- Authorization.
+- Queue ownership.
+- Completion.
+- Cancellation.
+- Late completion.
+- Device reset.
+- Object destruction.
+- Buffer ownership transfer.
+
+## 43.6 Secure recovery verification
+
+Models SHOULD demonstrate that:
+
+- A failed update cannot activate an unverified image.
+- A stale system slot cannot bypass anti-rollback policy.
+- A compromised application cannot authorize kernel replacement.
+- Recovery cannot inherit unauthorized runtime capabilities.
+- Old device and queue generations are invalidated following reset.
+
+## 43.7 Evidence boundaries
+
+Every verification result MUST be labeled as one of:
+
+- Mathematical proof.
+- Formal model result.
+- Bounded model result.
+- Static analysis result.
+- Machine-code analysis result.
+- Dynamic test result.
+- Hardware measurement.
+- Physical security experiment.
+
+The system MUST NOT present these categories as interchangeable.
+
+---
+
+# 44. COMPONENT REGISTRY ADDITIONS
+
+The following component identifiers are proposed.
+
+| Component ID | Component |
+|---|---|
+| CIV-CORE-001 | Unified Execution, Authority, Resource, and Lifetime Model |
+| CIV-TRUST-001 | Hardware Trust and Secure Boot |
+| CIV-TRUST-002 | Firmware and Device Trust Manager |
+| CIV-SEC-005 | Kernel Protection Domains and TCB Registry |
+| CIV-SEC-006 | Information Flow and Data Provenance |
+| CIV-SEC-007 | Application Sandboxing |
+| CIV-MEM-003 | Unsafe-Code Assurance Registry |
+| CIV-MEM-004 | Advanced Memory and TLB Management |
+| CIV-CRYPTO-001 | Cryptographic Infrastructure and Key Management |
+| CIV-UPDATE-001 | Secure Updates and Recovery |
+| CIV-STORAGE-001 | Storage Integrity and Crash Consistency |
+| CIV-IO-001 | Asynchronous I/O and Completion Framework |
+| CIV-PERF-002 | Kernel Fast-Path Architecture |
+| CIV-GPU-003 | GPU Scheduling and Resource Isolation |
+| CIV-RTIF-002 | Adaptive Resource Management |
+| CIV-PERF-003 | System-Wide Observability and Performance Attribution |
+
+Each component MUST satisfy the existing CIV component-completeness rule.
+
+A component is not complete merely because an implementation exists.
+
+Its specification, ownership, interfaces, invariants, failure behavior, complexity analysis, tests, and verification evidence MUST be documented.
+
+---
+
+# 45. IMPLEMENTATION DEPENDENCIES AND PHASING
+
+The following sequence is a planning baseline.
+
+Parallel development is permitted when dependencies and interfaces are stable.
+
+## Phase F: Platform trust and threat boundaries
+
+- Define the TCB.
+- Define secure boot policy.
+- Define measured boot.
+- Define firmware trust profiles.
+- Define device identity.
+- Define privileged component trust classifications.
+- Define secure recovery architecture.
+
+**Exit condition:** The platform trust chain, residual trust assumptions, and privileged execution boundaries are documented and testable.
+
+## Phase G: Unified authority and isolation
+
+- Define unified operation contracts.
+- Extend capability semantics to new object classes.
+- Define information-flow labels.
+- Define application security manifests.
+- Implement the initial application sandbox.
+- Define kernel protection profiles.
+- Extend the security audit model.
+
+**Exit condition:** Unauthorized resource and information access are rejected under the implemented policy and the relevant security properties have model-based evidence.
+
+## Phase H: Memory and asynchronous execution
+
+- Implement the unsafe-code registry.
+- Extend allocator locality.
+- Implement TLB optimization.
+- Implement safe asynchronous operation lifetimes.
+- Implement submission and completion queues.
+- Integrate DMA and IOMMU ownership.
+- Add cancellation and reset handling.
+
+**Exit condition:** Memory lifetime, completion, cancellation, and revocation tests pass. Required invariants are verified for the implemented subset.
+
+## Phase I: Storage and update integrity
+
+- Define filesystem crash-consistency semantics.
+- Implement authenticated update metadata.
+- Implement staged installation.
+- Implement atomic activation.
+- Implement rollback protection.
+- Implement the recovery environment.
+- Add integrity verification and corruption reporting.
+
+**Exit condition:** Power-loss, interrupted-update, rollback, and recovery tests establish the documented behavior.
+
+## Phase J: Performance engineering
+
+- Implement fast-path instrumentation.
+- Optimize syscall handling.
+- Optimize memory allocation.
+- Optimize TLB invalidation.
+- Optimize asynchronous queues.
+- Implement resource telemetry.
+- Implement adaptive resource controls.
+- Extend GPU scheduling and accounting.
+
+**Exit condition:** Reproducible benchmarks demonstrate improvement without violating existing security or correctness contracts.
+
+## Phase K: Full assurance and hardware qualification
+
+- Complete formal models.
+- Validate implementation refinement where feasible.
+- Inspect critical machine code.
+- Run adversarial testing.
+- Run firmware and device fault testing.
+- Test hardware isolation mechanisms.
+- Test thermal and contention behavior.
+- Establish release-specific evidence.
+
+**Exit condition:** The release manifest accurately identifies the implementation, hardware profile, active security mechanisms, demonstrated guarantees, and residual limitations.
+
+---
+
+# 46. OPEN DESIGN DECISIONS
+
+The following questions MUST remain open until supported by architecture analysis and implementation evidence.
+
+| ID | Decision | Required evaluation |
+|---|---|---|
+| 016 | Exact boot trust root | Supported firmware and TPM profiles |
+| 017 | Secure boot key hierarchy | Signing, rotation, revocation, recovery |
+| 018 | Measured boot format | Measurement coverage and attestation |
+| 019 | Driver isolation architecture | Hardware-enforced isolation and performance |
+| 020 | Internal kernel protection | Supported CPU mechanisms and threat model |
+| 021 | Information-flow representation | Label lattice, cost, and propagation |
+| 022 | Taint tracking strategy | Static, dynamic, or hybrid |
+| 023 | Unsafe-code evidence policy | Required evidence per unsafe category |
+| 024 | Application manifest format | Identity, capabilities, versioning |
+| 025 | Key-management backend | Hardware-backed and software-backed profiles |
+| 026 | Secure update format | Metadata, signatures, activation |
+| 027 | Rollback state storage | Monotonic state and recovery compatibility |
+| 028 | Filesystem consistency model | Journaling, COW, transactional metadata |
+| 029 | Data integrity mechanisms | Checksums, authentication, background checking |
+| 030 | Registered I/O buffers | Pinning limits and revocation |
+| 031 | Completion queue architecture | SPSC, MPSC, or specialized alternatives |
+| 032 | TLB invalidation architecture | Per-CPU, batched, generation-based |
+| 033 | Memory reclaim policy | NUMA, pressure, pinned memory |
+| 034 | Capability-validation caching | Generation and policy invalidation |
+| 035 | GPU preemption policy | Hardware-specific capabilities |
+| 036 | GPU resource accounting | Fairness and execution measurement |
+| 037 | Adaptive control algorithms | Stability, overhead, safety |
+| 038 | Telemetry architecture | Per-CPU buffering and persistence |
+| 039 | Performance attribution | Clock and tracing precision |
+| 040 | Release assurance format | Source, compiler, binary, hardware evidence |
+
+An open decision MUST have an owner, decision criteria, dependencies, and a recorded resolution.
+
+A proposed implementation MUST NOT be described as a universal requirement while its architectural decision remains open.
+
+---
+
+# 47. SYSTEM-WIDE ACCEPTANCE REQUIREMENTS
+
+A CIV release claiming support for this expansion MUST demonstrate:
+
+1. Verified boot policy for the supported platform profile.
+2. Documented measured-boot coverage where supported.
+3. Documented firmware and device trust assumptions.
+4. A current TCB registry.
+5. Accurate classification of kernel and driver isolation boundaries.
+6. An operational capability-based application sandbox.
+7. Information-flow enforcement for the supported information classes.
+8. An unsafe-code inventory with documented safety contracts.
+9. Defined cryptographic key lifecycle.
+10. Authenticated and recoverable system updates.
+11. Defined anti-rollback semantics.
+12. A verified recovery environment.
+13. Filesystem crash-consistency evidence.
+14. DMA-safe asynchronous I/O lifetimes.
+15. Correct TLB invalidation and memory reclamation.
+16. Reproducible syscall and kernel fast-path benchmarks.
+17. GPU queue and resource isolation.
+18. Resource accounting across CPU, memory, storage, and GPU.
+19. System-wide performance attribution.
+20. Explicit reporting of unsupported hardware features.
+21. Regression tests for every resolved security-critical design decision.
+22. Release evidence bound to the exact source revision, compiler, binary, configuration, and hardware profile.
+
+A release MAY implement only a subset.
+
+The release MUST explicitly identify which capabilities are implemented, which are unavailable, and which remain experimental.
+
+---
+
+# 48. FINAL ARCHITECTURAL REQUIREMENT
+
+CIV SHALL be designed around the principle that performance, security, correctness, resource ownership, and recovery are mutually dependent properties.
+
+No subsystem SHOULD be optimized in isolation when its behavior affects another subsystem's guarantees.
+
+In particular:
+
+- Scheduling MUST understand execution budgets and resource interference.
+- Memory management MUST understand authority and asynchronous ownership.
+- DMA MUST understand device identity and memory lifetime.
+- GPU scheduling MUST understand security domains and resource accounting.
+- Storage MUST understand crash consistency and authenticated updates.
+- Networking MUST understand application authority and bounded resource consumption.
+- Information-flow control MUST understand IPC, storage, and device transfers.
+- Cryptography MUST understand key ownership and lifecycle.
+- Recovery MUST understand object generations, revocation, and trust state.
+- Formal verification MUST connect specifications to the implementation and its assumptions.
+- Performance engineering MUST preserve all required security and correctness invariants.
+
+The unified architecture MUST preserve specialized subsystem ownership while ensuring that their contracts compose correctly.
+
+**CIV's central engineering objective is to achieve high useful-work throughput, low end-to-end latency, predictable scheduling, strong isolation, verifiable authority, controlled failure, and recoverability without relying on undocumented assumptions or bypassing mandatory security boundaries.**
