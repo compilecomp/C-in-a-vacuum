@@ -1,0 +1,21 @@
+[package]
+name = "civ-block"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "CIV block I/O layer model: request validation, bounded submission and completion rings with generation-stamped request identifiers, the adjacency-merge I/O scheduler, flush ordering barriers, and the device timeout manager over caller-provided backing (design.md 6.1 block layer, 5.3 driver implementation rules, 6.4 storage security)"
+
+# Integration dependency (DECLARED, NOT PRESENT at this increment): the
+# NVMe-class driver port that turns this model into real submission and
+# completion queue rings with doorbells and DMA (design.md 1.6 storage
+# hardware) is ticket CEP-132; the DMA mapping integration that binds
+# request buffers to the IOMMU/vmm mappings (design.md 4.5, 5.3) is
+# ticket CEP-133; and the deadline source that feeds the timeout scan
+# from the civ-time clock and the scheduler tick instead of a
+# caller-supplied now (design.md 3.4, 16.1) is ticket CEP-134. This
+# crate is the hardware-free model: the device is an interrupt and
+# completion injector modeled by the caller (see src/lib.rs Integration
+# points).
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }

@@ -7,11 +7,31 @@ name = "cep_lint"
 version = "0.1.0"
 
 [[package]]
+name = "civ-ac"
+version = "0.1.0"
+
+[[package]]
+name = "civ-acpi"
+version = "0.1.0"
+
+[[package]]
+name = "civ-block"
+version = "0.1.0"
+
+[[package]]
+name = "civ-boot"
+version = "0.1.0"
+
+[[package]]
 name = "civ-capability"
 version = "0.1.0"
 
 [[package]]
 name = "civ-exn"
+version = "0.1.0"
+
+[[package]]
+name = "civ-fs"
 version = "0.1.0"
 
 [[package]]
@@ -23,7 +43,19 @@ name = "civ-intr"
 version = "0.1.0"
 
 [[package]]
+name = "civ-ipc"
+version = "0.1.0"
+
+[[package]]
 name = "civ-klog"
+version = "0.1.0"
+
+[[package]]
+name = "civ-net"
+version = "0.1.0"
+
+[[package]]
+name = "civ-pci"
 version = "0.1.0"
 
 [[package]]
@@ -50,11 +82,19 @@ name = "civ-sync"
 version = "0.1.0"
 
 [[package]]
+name = "civ-syscall"
+version = "0.1.0"
+
+[[package]]
 name = "civ-thread"
 version = "0.1.0"
 
 [[package]]
 name = "civ-time"
+version = "0.1.0"
+
+[[package]]
+name = "civ-vfs"
 version = "0.1.0"
 
 [[package]]

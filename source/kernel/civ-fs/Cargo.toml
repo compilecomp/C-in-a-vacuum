@@ -1,0 +1,25 @@
+[package]
+name = "civ-fs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "CIV initial native filesystem (CIVFS) model: checksummed superblock, block allocation bitmap, fixed inode table with extents, one-block linear directories, and a write-ahead journal with crash-consistent replay over caller-provided backing (design.md 6.3 initial filesystem implementation, 6.4 storage security)"
+
+# Integration dependencies (DECLARED, NOT PRESENT at this increment):
+# - CEP-138 (block-device integration): the real storage adapter that turns the
+#   caller-provided u8 backing of this model into persistent blocks served
+#   through the civ-block layer (design.md 5.3 block layer, 6.1, 6.3). This
+#   crate is the on-disk-format and semantics model; persistence of the backing
+#   store across power loss is assumed by the crash-recovery model and is only
+#   real once the block device lands.
+# - CEP-139 (growth and scale bounds): multi-block directories, subdirectories
+#   and path resolution, quotas, journal wraparound, mount-transactional
+#   shadow paging, and grow/shrink of fixed geometry beyond the model bounds.
+# - CEP-140 (storage security integration): encryption at rest, key lifecycle,
+#   and secure-deletion limits (design.md 6.4); the model checksum is a
+#   corruption detector, not a cryptographic integrity boundary.
+# - CEP-141 (second compatibility filesystem per design.md 6.3 last
+#   paragraph); CIVFS is the first native filesystem only.
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }

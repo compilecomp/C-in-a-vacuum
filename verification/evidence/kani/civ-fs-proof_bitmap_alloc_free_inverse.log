@@ -1,0 +1,26 @@
+$ cargo kani -p civ-fs --harness proof_bitmap_alloc_free_inverse
+[rc=0 elapsed=27s]
+Kani Rust Verifier 0.68.0 (cargo plugin)
+CBMC 6.11.0
+warning: constant `PROOF_MIN_RECORDS` is never used
+  --> source/kernel/civ-fs/src/proofs_superblock.rs:36:18
+   |
+36 | pub(crate) const PROOF_MIN_RECORDS: u64 = 3;
+   |                  ^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+warning: use of an unstable feature
+ --> <crate attribute>:1:12
+  |
+
+[... trimmed: per-path exploration detail omitted per the directory convention ...]
+
+RESULTS:
+SUMMARY:
+ ** 0 of 341 failed (1 unreachable)
+VERIFICATION:- SUCCESSFUL
+Verification Time: 24.480404s
+Manual Harness Summary:
+Complete - 1 successfully verified harnesses, 0 failures, 1 total.
+   Compiling civ-fs v0.1.0 (/home/z/my-project/C-in-a-vacuum/source/kernel/civ-fs)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.84s

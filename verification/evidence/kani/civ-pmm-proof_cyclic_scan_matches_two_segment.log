@@ -1,0 +1,122 @@
+$ cargo kani -p civ-pmm --harness proof_cyclic_scan_matches_two_segment
+[rc=0 elapsed=9s evidence-capture run 2026-12-02; closes the 2026-12-01 no-preserved-log gap recorded in the README]
+
+Kani Rust Verifier 0.68.0 (cargo plugin)
+CBMC 6.11.0
+   Compiling civ-pmm v0.1.0 (/home/z/my-project/C-in-a-vacuum/source/kernel/civ-pmm)
+warning: use of an unstable feature
+ --> <crate attribute>:1:12
+  |
+1 | #![feature(register_tool)]
+  |            ^^^^^^^^^^^^^
+  |
+  = note: requested on the command line with `--force-warn unstable-features`
+warning: Found the following unsupported constructs:
+             - caller_location (1)
+             - foreign function (1)
+         Verification will fail if one or more of these constructs is reachable.
+         See https://model-checking.github.io/kani/rust-feature-support.html for more details.
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.20s
+Checking harness proofs_consistency::proof_cyclic_scan_matches_two_segment...
+CBMC 6.11.0 (cbmc-6.11.0)
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Reading GOTO program from file /home/z/my-project/C-in-a-vacuum/target/kani/x86_64-unknown-linux-gnu/debug/build/civ-pmm/058113f7e3540b7c/out/civ_pmm-058113f7e3540b7c__RNvNtCshhTDr3JfkG9_7civ_pmm18proofs_consistency37proof_cyclic_scan_matches_two_segment.out
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 16 object bits, 48 offset bits (user-specified)
+Starting Bounded Model Checking
+Runtime Symex: 0.785816s
+size of program expression: 23184 steps
+slicing removed 17677 assignments
+Generated 1297 VCC(s), 488 remaining after simplification
+Runtime Postprocess Equation: 0.0131347s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.243853s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 2.0475e-05s
+Solving with CaDiCaL 3.0.0
+119875 variables, 411134 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 1.10788s
+Runtime decision procedure: 1.36034s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+119876 variables, 411135 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.399081s
+Runtime decision procedure: 0.40394s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+119877 variables, 411136 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.429623s
+Runtime decision procedure: 0.432832s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+119878 variables, 411137 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.498925s
+Runtime decision procedure: 0.50161s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+119879 variables, 411138 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.0134438s
+Runtime decision procedure: 0.0157607s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+119880 variables, 411139 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.00605744s
+Runtime decision procedure: 0.00835904s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+119881 variables, 411140 clauses
+SAT checker: instance is UNSATISFIABLE
+Runtime Solver: 1.46169s
+Runtime decision procedure: 1.46229s
+RESULTS:
+Check 1: core::panicking::assert_failed_inner.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-pmm/src/lib.rs:0:0 in function core::panicking::assert_failed_inner
+Check 2: core::panicking::assert_failed_inner.assertion.1
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:447:23 in function core::panicking::assert_failed_inner
+Check 3: core::panicking::assert_failed_inner.assertion.2
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:452:17 in function core::panicking::assert_failed_inner
+Check 4: core::num::<impl u64>::saturating_mul.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/uint_macros.rs:2585:19 in function core::num::<impl u64>::saturating_mul
+Check 5: core::result::unwrap_failed.assertion.1
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1871:5 in function core::result::unwrap_failed
+Check 6: core::fmt::Arguments::<'_>::from_str.assertion.1
+	 - Status: UNREACHABLE
+	 - Description: "attempt to shift left with overflow"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/fmt/mod.rs:820:38 in function core::fmt::Arguments::<'_>::from_str
+Check 7: <core::option::Option<u64> as core::cmp::PartialEq>::eq.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u64> as core::cmp::PartialEq>::eq
+Check 8: bitmap::Bitmap::<'_>::find_zero.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to divide by zero"
+	 - Location: source/kernel/civ-pmm/src/bitmap.rs:166:30 in function bitmap::Bitmap::<'_>::find_zero
+Check 9: bitmap::Bitmap::<'_>::find_zero.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to divide by zero"
+	 - Location: source/kernel/civ-pmm/src/bitmap.rs:166:30 in function bitmap::Bitmap::<'_>::find_zero
+Check 10: bitmap::Bitmap::<'_>::find_zero.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor 
+[... trimmed: per-path exploration detail omitted per the directory convention ...]

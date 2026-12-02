@@ -31,3 +31,75 @@ proof_cyclic_scan_matches_two_segment	civ-pmm	VERIFIED	7	s
 proof_cancel_fail_closed	civ-time	RUN RESOURCE-LIMITED (timeout 240s)	240	s
 proof_wheel_accounting_invariants	civ-time	RUN RESOURCE-LIMITED (timeout 240s)	240	s
 proof_derive_salt_determinism	civ-rng	RUN RESOURCE-LIMITED (timeout 430s)	430	s
+proof_audit_fifo_bounded	civ-ac	VERIFIED	5	s	wave-C-central 2026-12-02
+proof_cache_invalidation_fail_closed	civ-ac	VERIFIED	5	s	post-repair re-verification 2026-12-02
+proof_evaluate_default_deny	civ-ac	VERIFIED	5	s	wave-C-central 2026-12-02
+proof_label_dominance_exact	civ-ac	VERIFIED	2	s	wave-C-central 2026-12-02
+proof_transition_no_escalation_without_rule	civ-ac	RUN RESOURCE-LIMITED (timeout 330s in the 2 vCPU/3 GiB central environment)	330	s	wave-C-central 2026-12-02
+proof_checksum_total	civ-acpi	VERIFIED	5	s	wave-C-central 2026-12-02
+proof_ioapic_entries_decoded	civ-acpi	RUN RESOURCE-LIMITED (timeout 330s in the 2 vCPU/3 GiB central environment)	330	s	wave-C-central 2026-12-02
+proof_madt_walk_terminates_exact	civ-acpi	RUN RESOURCE-LIMITED (timeout 330s in the 2 vCPU/3 GiB central environment)	330	s	wave-C-central 2026-12-02
+proof_rsdp_validation_fail_closed	civ-acpi	VERIFIED	6	s	wave-C-central 2026-12-02
+proof_tabledir_parse_bounded	civ-acpi	RUN RESOURCE-LIMITED (timeout 330s in the 2 vCPU/3 GiB central environment)	330	s	wave-C-central 2026-12-02
+proof_completion_validation_fail_closed	civ-block	VERIFIED	27	s	wave-C-central 2026-12-02
+proof_enqueue_dequeue_conservation	civ-block	VERIFIED	18	s	wave-C-central 2026-12-02
+proof_flush_barrier_order	civ-block	VERIFIED	13	s	wave-C-central 2026-12-02
+proof_merge_adjacent_exact	civ-block	VERIFIED	20	s	wave-C-central 2026-12-02
+proof_timeout_fire_exactness	civ-block	VERIFIED	14	s	wave-C-central 2026-12-02
+proof_boot_info_regions_valid	civ-boot	VERIFIED	11	s	wave-C-central 2026-12-02
+proof_elf_header_validation_total	civ-boot	VERIFIED	5	s	wave-C-central 2026-12-02
+proof_page_plan_wx_and_overlap	civ-boot	VERIFIED	10	s	wave-C-central 2026-12-02
+proof_relocation_batch_transactional	civ-boot	RUN RESOURCE-LIMITED (timeout 330s in the 2 vCPU/3 GiB central environment)	330	s	wave-C-central 2026-12-02
+proof_segment_load_transactional	civ-boot	RUN RESOURCE-LIMITED (timeout 330s in the 2 vCPU/3 GiB central environment)	330	s	wave-C-central 2026-12-02
+proof_bitmap_alloc_free_inverse	civ-fs	VERIFIED	27	s	wave-C-central 2026-12-02
+proof_dir_lookup_insert_exact	civ-fs	VERIFIED	291	s	post-repair re-verification 2026-12-02
+proof_inode_extents_validated	civ-fs	VERIFIED	33	s	wave-C-central 2026-12-02
+proof_journal_replay_crash_consistent	civ-fs	RUN RESOURCE-LIMITED (timeout 330s in the 2 vCPU/3 GiB central environment)	330	s	wave-C-central 2026-12-02
+proof_superblock_validation_fail_closed	civ-fs	VERIFIED	114	s	wave-C-central 2026-12-02
+proof_construction_fail_closed	civ-heap	RUN RESOURCE-LIMITED (CBMC memory budget exceeded in the 2 vCPU/3 GiB central environment)	15	s	wave-C-central 2026-12-02
+proof_capability_gate_enforced	civ-ipc	VERIFIED	5	s	post-repair re-verification 2026-12-02
+proof_capacity_exactness	civ-ipc	VERIFIED	5	s	wave-C-central 2026-12-02
+proof_endpoint_generation_isolation	civ-ipc	VERIFIED	3	s	wave-C-central 2026-12-02
+proof_message_transfer_once	civ-ipc	VERIFIED	6	s	wave-C-central 2026-12-02
+proof_send_recv_fifo_conservation	civ-ipc	VERIFIED	22	s	wave-C-central 2026-12-02
+proof_arp_layout_exact	civ-net	VERIFIED	5	s	wave-C-central 2026-12-02
+proof_checksum_fold_exact	civ-net	VERIFIED	28	s	wave-C-central 2026-12-02
+proof_ethernet_round_trip_fail_closed	civ-net	VERIFIED	3	s	wave-C-central 2026-12-02
+proof_icmp_echo_transform_exact	civ-net	RUN RESOURCE-LIMITED (timeout 330s in the 2 vCPU/3 GiB central environment)	330	s	wave-C-central 2026-12-02
+proof_ipv4_parse_fail_closed	civ-net	VERIFIED	52	s	wave-C-central 2026-12-02
+proof_bar_size_decode_exact	civ-pci	VERIFIED	3	s	wave-C-central 2026-12-02
+proof_bridge_window_containment	civ-pci	VERIFIED	3	s	wave-C-central 2026-12-02
+proof_msix_table_fits_bar	civ-pci	VERIFIED	1	s	wave-C-central 2026-12-02
+proof_presence_classification_total	civ-pci	VERIFIED	1	s	wave-C-central 2026-12-02
+proof_registry_bdf_unique	civ-pci	VERIFIED	7	s	post-repair re-verification 2026-12-02
+proof_alloc_exhaustion_and_uniqueness	civ-pmm	RUN RESOURCE-LIMITED (CBMC memory budget exceeded in the 2 vCPU/3 GiB central environment)	145	s	wave-C-central 2026-12-02
+proof_bitmap_run_search_consistent	civ-pmm	RUN RESOURCE-LIMITED (timeout 330s in the 2 vCPU/3 GiB central environment)	330	s	wave-C-central 2026-12-02
+proof_bitmap_set_run_bounds	civ-pmm	RUN RESOURCE-LIMITED (timeout 330s in the 2 vCPU/3 GiB central environment)	330	s	wave-C-central 2026-12-02
+proof_contiguous_bounds_and_disjoint	civ-pmm	RUN RESOURCE-LIMITED (timeout 330s in the 2 vCPU/3 GiB central environment)	330	s	wave-C-central 2026-12-02
+proof_fused_run_matches_reference	civ-pmm	RUN RESOURCE-LIMITED (CBMC memory budget exceeded in the 2 vCPU/3 GiB central environment)	111	s	wave-C-central 2026-12-02
+proof_operations_are_transactional	civ-pmm	RUN RESOURCE-LIMITED (timeout 330s in the 2 vCPU/3 GiB central environment)	330	s	wave-C-central 2026-12-02
+proof_reserve_conflict_is_atomic	civ-pmm	RUN RESOURCE-LIMITED (CBMC memory budget exceeded in the 2 vCPU/3 GiB central environment)	111	s	wave-C-central 2026-12-02
+proof_derive_salt_determinism	civ-rng	RUN RESOURCE-LIMITED (timeout 330s in the 2 vCPU/3 GiB central environment)	330	s	wave-C-central 2026-12-02
+proof_boost_conserves_multiset	civ-sched	RUN RESOURCE-LIMITED (CBMC memory budget exceeded in the 2 vCPU/3 GiB central environment)	49	s	wave-C-central 2026-12-02
+proof_enqueue_dequeue_conservation	civ-sched	RUN RESOURCE-LIMITED (CBMC memory budget exceeded in the 2 vCPU/3 GiB central environment)	396	s	wave-C-central 2026-12-02
+proof_priority_dominance	civ-sched	RUN RESOURCE-LIMITED (CBMC memory budget exceeded in the 2 vCPU/3 GiB central environment)	59	s	wave-C-central 2026-12-02
+proof_ring_arithmetic_capacity_invariants	civ-sched	RUN RESOURCE-LIMITED (CBMC memory budget exceeded in the 2 vCPU/3 GiB central environment)	15	s	wave-C-central 2026-12-02
+proof_audit_counter_saturates	civ-syscall	VERIFIED	5	s	wave-C-central 2026-12-02
+proof_capability_gate_no_bypass	civ-syscall	VERIFIED	4	s	wave-C-central 2026-12-02
+proof_dispatch_unknown_total	civ-syscall	VERIFIED	4	s	wave-C-central 2026-12-02
+proof_errno_mapping_injective	civ-syscall	VERIFIED	2	s	wave-C-central 2026-12-02
+proof_pointer_length_validation_exact	civ-syscall	VERIFIED	3	s	wave-C-central 2026-12-02
+proof_cancel_fail_closed	civ-time	RUN RESOURCE-LIMITED (timeout 330s in the 2 vCPU/3 GiB central environment)	330	s	wave-C-central 2026-12-02
+proof_oneshot_deadline_exact	civ-time	RUN RESOURCE-LIMITED (timeout 330s in the 2 vCPU/3 GiB central environment)	330	s	wave-C-central 2026-12-02
+proof_periodic_rearm_multiples	civ-time	RUN RESOURCE-LIMITED (timeout 330s in the 2 vCPU/3 GiB central environment)	330	s	wave-C-central 2026-12-02
+proof_wheel_accounting_invariants	civ-time	RUN RESOURCE-LIMITED (timeout 330s in the 2 vCPU/3 GiB central environment)	330	s	wave-C-central 2026-12-02
+proof_fd_generation_isolation	civ-vfs	VERIFIED	10	s	post-repair re-verification 2026-12-02
+proof_mount_longest_prefix	civ-vfs	RUN RESOURCE-LIMITED (timeout 330s in the 2 vCPU/3 GiB central environment)	330	s	wave-C-central 2026-12-02
+proof_path_parse_fail_closed	civ-vfs	RUN RESOURCE-LIMITED (timeout 330s in the 2 vCPU/3 GiB central environment)	330	s	wave-C-central 2026-12-02
+proof_permission_default_deny	civ-vfs	VERIFIED	1	s	post-repair re-verification 2026-12-02
+proof_resolver_cycle_terminates	civ-vfs	RUN RESOURCE-LIMITED (CBMC memory budget exceeded in the 2 vCPU/3 GiB central environment)	171	s	wave-C-central 2026-12-02
+proof_arena_accounting_invariant	civ-vmm	RUN RESOURCE-LIMITED (timeout 330s in the 2 vCPU/3 GiB central environment)	330	s	wave-C-central 2026-12-02
+proof_double_map_is_transactional	civ-vmm	RUN RESOURCE-LIMITED (timeout 330s in the 2 vCPU/3 GiB central environment)	330	s	wave-C-central 2026-12-02
+proof_map_unmap_inverse	civ-vmm	RUN RESOURCE-LIMITED (timeout 330s in the 2 vCPU/3 GiB central environment)	330	s	wave-C-central 2026-12-02
+proof_unmap_queues_exactly_one_invalidation	civ-vmm	RUN RESOURCE-LIMITED (timeout 330s in the 2 vCPU/3 GiB central environment)	330	s	wave-C-central 2026-12-02
+proof_cyclic_scan_matches_two_segment	civ-pmm	VERIFIED	9	s	evidence-capture 2026-12-02

@@ -1,0 +1,17 @@
+$ cargo kani -p civ-boot --harness proof_segment_load_transactional
+[rc=124 elapsed=330s]
+Kani Rust Verifier 0.68.0 (cargo plugin)
+CBMC 6.11.0
+warning: constant `H3_ENTRY_COUNT` is never used
+  --> source/kernel/civ-boot/src/proofs_relocation.rs:46:18
+   |
+46 | pub(crate) const H3_ENTRY_COUNT: usize = 2;
+   |                  ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+warning: use of an unstable feature
+ --> <crate attribute>:1:12
+  |
+
+[... trimmed: per-path exploration detail omitted per the directory convention ...]
+

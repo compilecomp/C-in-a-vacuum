@@ -1,0 +1,19 @@
+[package]
+name = "civ-net"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "CIV network packet codec and validation model: fail-closed Ethernet, ARP, IPv4, ICMP echo, and UDP header codecs with exact one's-complement checksums over caller packet slices (design.md 7.2 protocol stack, 7.3 anti-spoofing validation)"
+
+# Integration dependency notes (DECLARED, NOT PRESENT): the NIC device
+# driver with RX/TX rings, DMA buffers, interrupt moderation, and RSS that
+# fills the packet slices this crate parses is ticket CEP-142 (design.md
+# 7.1 network device infrastructure); the TCP state machine, segmentation,
+# and reassembly are a separate crate-sized model (ticket CEP-143); the
+# IPv6/NDP/DHCP/DNS stack layers are ticket CEP-144; and the
+# firewall/packet-filter policy engine integration with the access-control
+# crate is ticket CEP-145 (design.md 7.3). This crate is the hardware-free
+# host-testable model: every packet byte arrives as a caller slice.
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }

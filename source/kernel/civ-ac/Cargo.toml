@@ -1,0 +1,30 @@
+[package]
+name = "civ-ac"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "CIV mandatory access-control engine model: the compound label lattice, the bounded security-policy database, the default-deny evaluator, the explicit domain-transition table, the epoch-invalidated fail-closed permission cache, and the FIFO audit ring (design.md 9.2 access-control engine, 9.3 isolation infrastructure, 9.6 threat registry)"
+
+# Integration dependency notes (DECLARED, NOT PRESENT at this increment):
+#
+# CEP-152: subject and object labeling from live kernel state (design.md 3.2
+# process credentials, 6.2 VFS inode metadata, 9.2 security labels): civ-proc
+# supplies the subject label from process credentials and the VFS layer
+# supplies the object label from inode metadata; the LSM-style hook that calls
+# PolicyDb::evaluate on every access path is wired in that ticket. This crate
+# takes labels as typed arguments only and never derives them from
+# identifiers.
+#
+# CEP-153: policy administration (design.md 9.2 security policy database):
+# rule loading, signing, and validation of the full kernel policy beyond the
+# model's bounded caller backing, plus rule removal and the policy-change
+# notification that drives PermissionCache::invalidate. This crate models the
+# database, evaluator, and cache invalidation; it holds no policy source.
+#
+# CEP-154: information-flow analysis (design.md 9.6, 21): the
+# transitive-closure tooling over the policy and transition tables that
+# reviews covert-channel exposure; Label::dominates is the order relation the
+# analysis consumes. The engine itself authorizes explicit entries only.
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }

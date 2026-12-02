@@ -1,0 +1,26 @@
+$ cargo kani -p civ-syscall --harness proof_errno_mapping_injective
+[rc=0 elapsed=2s]
+Kani Rust Verifier 0.68.0 (cargo plugin)
+CBMC 6.11.0
+warning: constant `AUDIT_PICK_ALLOWED` is never used
+  --> source/kernel/civ-syscall/src/proofs_audit.rs:36:7
+   |
+36 | const AUDIT_PICK_ALLOWED: u8 = 0;
+   |       ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+warning: use of an unstable feature
+ --> <crate attribute>:1:12
+  |
+
+[... trimmed: per-path exploration detail omitted per the directory convention ...]
+
+RESULTS:
+SUMMARY:
+ ** 0 of 49 failed (1 unreachable)
+VERIFICATION:- SUCCESSFUL
+Verification Time: 0.38227385s
+Manual Harness Summary:
+Complete - 1 successfully verified harnesses, 0 failures, 1 total.
+   Compiling civ-syscall v0.1.0 (/home/z/my-project/C-in-a-vacuum/source/kernel/civ-syscall)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.60s

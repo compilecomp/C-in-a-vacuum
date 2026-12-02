@@ -1,0 +1,37 @@
+$ cargo kani -p civ-ac
+[rc=124 elapsed=420s]
+Kani Rust Verifier 0.68.0 (cargo plugin)
+CBMC 6.11.0
+warning: use of an unstable feature
+ --> <crate attribute>:1:12
+  |
+1 | #![feature(register_tool)]
+  |            ^^^^^^^^^^^^^
+  |
+  = note: requested on the command line with `--force-warn unstable-features`
+warning: Found the following unsupported constructs:
+             - caller_location (1)
+             - foreign function (1)
+
+[... trimmed: per-path exploration detail omitted per the directory convention ...]
+
+RESULTS:
+SUMMARY:
+ ** 1 of 453 failed
+Failed Checks: This is a placeholder message; Kani doesn't support message formatted at runtime
+ File: "/home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs", line 447, in core::panicking::assert_failed_inner
+VERIFICATION:- FAILED
+Verification Time: 2.318574s
+Checking harness proofs_state::proof_transition_no_escalation_without_rule...
+CBMC 6.11.0 (cbmc-6.11.0)
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Reading GOTO program from file /home/z/my-project/C-in-a-vacuum/target/kani/x86_64-unknown-linux-gnu/debug/build/civ-ac/018fe98cb21b05bb/out/civ_ac-018fe98cb21b05bb__RNvNtCsi9WpNsYGF7a_6civ_ac12proofs_state43proof_transition_no_escalation_without_rule.out
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 16 object bits, 48 offset bits (user-specified)
+Starting Bounded Model Checking
+   Compiling civ-ac v0.1.0 (/home/z/my-project/C-in-a-vacuum/source/kernel/civ-ac)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.29s
+[KANI-RUNNER] per-run timeout after 420s

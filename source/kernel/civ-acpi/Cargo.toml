@@ -1,0 +1,26 @@
+[package]
+name = "civ-acpi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "CIV ACPI table validation model: fail-closed parsing of firmware-provided RSDP, XSDT/RSDT table directories, MADT, and FADT bytes over caller slices before the kernel trusts any firmware structure (design.md 1.2 ACPI parser and ACPI table validator, 2.1 firmware interfaces validation mandate)"
+
+# Integration dependency notes (DECLARED, NOT PRESENT at this increment):
+#
+# CEP-126: the real UEFI GetTable/FindTable firmware port and the
+#   physical-memory mapping of firmware tables. This crate validates
+#   caller-provided table bytes only; it holds no firmware service handle and
+#   no page-table mapping code, so the boot integration that obtains the table
+#   regions and hands their bytes to this crate is the declared boundary.
+#
+# CEP-127: interrupt routing consumption. The decoded MADT structures
+#   (processor local-APIC entries, I/O-APIC entries, interrupt source
+#   overrides) feed the civ-intr vector-allocation integration; this crate
+#   exports the decoded model types and performs no vector allocation.
+#
+# CEP-128: remaining table coverage (HPET, MCFG, SRAT/NUMA topology to the
+#   memory-zone manager). The core table set validated here is RSDP, XSDT,
+#   RSDT, MADT, and FADT; the additional parsers are follow-on work.
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }

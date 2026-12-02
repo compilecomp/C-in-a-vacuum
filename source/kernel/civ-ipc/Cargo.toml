@@ -1,0 +1,19 @@
+[package]
+name = "civ-ipc"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "CIV inter-process communication model: bounded message queues between processes behind generation-isolated, capability-gated endpoints with transfer-once message ownership (design.md 12.4 IPC API, 9.1 capability transfer, 3.5 wait-queue boundary)"
+
+# Integration dependencies (DECLARED, NOT PRESENT at this increment):
+# - Blocking send/recv: the park/unpark wait-queue integration with the
+#   scheduler and civ-sync is ticket CEP-149 (design.md 3.5 wait queues);
+#   this crate is strictly non-blocking with typed QueueFull/QueueEmpty.
+# - Variable-length payload channels and shared-memory transport beyond
+#   the fixed 16-byte message shape are ticket CEP-150 (design.md 12.4).
+# - Cross-process endpoint capability transfer through the civ-capability
+#   table (design.md 9.1 capability transfer and attenuation) is ticket
+#   CEP-151.
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }

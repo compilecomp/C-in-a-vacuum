@@ -1,0 +1,24 @@
+[package]
+name = "civ-boot"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "CIV bootloader model: ELF64 header and program-header validation, transactional segment loading and R_X86_64_RELATIVE relocation over caller-provided memory, the initial identity-map page plan, and the boot-info memory-map handoff (design.md 2.2 bootloader, 2.3 kernel initialization, 13.3 binary verification)"
+
+# Integration dependencies (DECLARED, NOT PRESENT at this increment):
+# - CEP-123: the real UEFI firmware port (design.md 2.1 UEFI interface, 2.2
+#   firmware memory-map reader and UEFI entry point). This crate is the
+#   hardware-free model: the caller supplies the raw kernel image bytes, the
+#   firmware memory-map regions, and every destination buffer; the UEFI boot
+#   services that produce those inputs are the integration point.
+# - CEP-124: the real page-table writer and CR3 handoff (design.md 2.2 initial
+#   page-table builder, 2.3 kernel page-table initialization). The PagePlan
+#   produced here is the validated contract that writer consumes; this crate
+#   writes no page tables and touches no control registers.
+# - CEP-125: Secure Boot kernel-image signature verification (design.md 2.1
+#   Secure Boot verification, 2.2 kernel image verifier). Validation here is
+#   structural only; the signature check happens before this crate's loader
+#   runs and must reject the image before any load call at the integration.
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }

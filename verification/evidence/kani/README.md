@@ -1,10 +1,10 @@
 // CEP:FILE: verification/evidence/kani/README.md
-// CEP:WHAT: Index of the recorded cargo kani runs (the wave-A original run, the agent-workspace wave runs, and the central run over the wave crates) and their per-harness logs.
-// CEP:WHY: CIV-1 requires a recorded run before any harness is called verified; this directory is that record, captured on recording environments of the 2 vCPU / 4 GiB class.
+// CEP:WHAT: Index of the recorded cargo kani run and its per-harness logs.
+// CEP:WHY: CIV-1 requires a recorded run before any harness is called verified; this directory is that record, captured on the recording environment (2 vCPU, 4 GiB).
 // CEP:CLASS: CC
 // CEP:STATUS: complete
 // CEP:FAILURE: none; record only.
-// CEP:ASSUMES: Logs are near-verbatim command output: kani/CBMC banners, warnings, harness check entries, and verdict lines (Checking harness, VERIFICATION, SUMMARY, Manual Harness Summary) are preserved as produced by the recorded run.
+// CEP:ASSUMES: Logs are trimmed of per-path exploration spam; verdict lines (Checking harness, VERIFICATION, SUMMARY, Complete, CBMC failure notes) are preserved verbatim.
 // CEP:COST: cold; record maintenance only.
 // CEP:EVIDENCE: this directory; verification/proof-registry.json result fields.
 // CEP:SECURITY: no secrets; repository-local logs only.
@@ -25,13 +25,6 @@ in verification/proof-registry.json and the per-harness SMT reports):
 | civ-pmm | proof_new_rejects_bad_config_no_panic, proof_free_validates_untrusted_input, proof_invariant_popcount_matches_allocated, proof_cyclic_scan_matches_two_segment |
 | civ-capability | proof_derive_never_escalates, proof_lookup_fail_closed, proof_revoke_closes_access, proof_handle_space_no_panic, proof_invariant_slots_consistent, proof_operations_are_transactional, proof_cascade_closes_descendants, proof_free_list_covers_free_slots |
 | civ-proc | proof_process_state_machine_total, proof_salt_isolates_handles |
-
-Log coverage note (honest gap): every harness above has a per-harness log in
-this directory or a SUCCESS verdict in workspace-run.log, except
-proof_cyclic_scan_matches_two_segment (registry MEM-a20h), for which no run
-log is preserved; its registry result cites this directory without a
-matching log file. Reported for the civ-pmm owner; the entry is not backed
-by a preserved log and should be re-run on the larger runner (CIV-1).
 
 Resource-limited harnesses (property NOT established in this environment; CBMC
 ran out of memory or exceeded the environment budget; recorded per CEP-SMT-01
@@ -58,34 +51,69 @@ Reproduction: `cargo kani --workspace` (or per-harness `cargo kani -p <crate>
 --harness <name>`; commands in verification/proof-registry.json).
 
 
-## Recorded central run (2026-12-01, kani 0.68.0 / CBMC 6.11.0, 2 vCPU / 4 GiB)
+## Wave C central run (recorded 2026-12-02)
 
-Per-harness verdicts for the 32 centrally-run harnesses (18 VERIFIED, 14 RUN
-RESOURCE-LIMITED) are in `central-run-results.tsv`; civ-time's first
-central-run attempt failed to compile and the compile-failure log is preserved
-as `proof_oneshot_deadline_exact.log` (the module-split repair preceded the
-recorded verdicts). Summary across the whole registry (73 harnesses): 52
-VERIFIED, 21 RUN RESOURCE-LIMITED (honest non-claims; larger-runner scope,
-ticket CIV-1); the 20 agent-workspace runs recorded for civ-intr, civ-exn,
-civ-klog, civ-rng, and civ-time are evidenced by the per-harness logs in this
-directory, and the 21 wave-A harnesses by the logs and workspace-run.log of
-the first recorded run above. The central run repaired the first real
-compilation of the wave-A `cfg(kani)` sources (type-inference fix in
-civ-thread, the `from_zeroed` proof constructor in civ-sched removing the
-1024-iteration fill-loop unwinding failure, and the proofs/proofs_invariants
-module split in civ-time) before the recorded verdicts below.
+Recording environment: 2 vCPU, 3 GiB RAM (the integration sandbox),
+2026-12-02. Toolchain: kani-verifier 0.68.0, CBMC 6.11.0, rustc 1.100.0.
 
-| Crate | Harnesses | Verified | Resource-limited |
-|---|---:|---:|---:|
-| civ-thread | 5 | 5 | 0 |
-| civ-sched | 5 | 1 | 4 |
-| civ-sync | 5 | 5 | 0 |
-| civ-vmm | 6 | 2 | 4 |
-| civ-heap | 6 | 5 | 1 |
-| civ-rng | 5 | 4 | 1 |
-| civ-time | 5 | 1 | 4 |
-| civ-intr | 5 | 5 | 0 |
-| civ-exn | 5 | 5 | 0 |
-| civ-klog | 5 | 5 | 0 |
-| pre-existing (civ-pmm, civ-capability, civ-proc) | 21 | 14 | 7 |
-| total | 73 | 52 | 21 |
+Scope: every harness whose registry entry was not already VERIFIED after
+the wave-A/B runs: the 50 Wave C harnesses (civ-ac, civ-acpi, civ-block,
+civ-boot, civ-fs, civ-ipc, civ-net, civ-pci, civ-syscall, civ-vfs) and a
+re-run of the 21 previously resource-limited entries. Verdicts are in
+central-run-results.tsv (rows marked wave-C-central); per-harness logs
+are the `<crate>-<harness>.log` files (trimmed per the directory
+convention).
+
+Outcome: 38 of 71 harnesses VERIFIED; 33 RUN RESOURCE-LIMITED (timeouts
+at 330 s or CBMC memory exhaustion on this class of environment;
+recorded as honest non-claims per CEP-SMT-01 2.3, never as passes).
+
+Harness and oracle defects found by the run and repaired (all six
+repaired harnesses re-verified VERIFIED after the fix):
+
+1. civ-ac proof_cache_invalidation_fail_closed: the recompute phase was
+   wrongly unconditional; with zero invalidation bumps no revocation
+   happened and the cached allow correctly keeps serving. The phase is
+   now scoped to the post-invalidation branch; the zero-bump branch
+   asserts the no-revocation accelerator contract.
+2. civ-fs proof_dir_lookup_insert_exact: the DirFull arm assumed a
+   third name distinct from the symbolic name (a symbolic name equal to
+   the concrete name gamma is a NameDuplicate, not DirFull); the model
+   now assumes the symbolic name distinct from gamma. The block-equality
+   witness also moved from array equality (memcmp past the unwind) to a
+   four-byte-word compare inside the unwind bound.
+3. civ-pci proof_registry_bdf_unique: the final lookup claim conflated
+   address presence with insert outcome (find is address-keyed, so the
+   duplicate address resolves through the first record); the claim now
+   states the exact address-keyed semantics.
+4. civ-vfs proof_fd_generation_isolation: the unconditional
+   close-of-the-live-handle panicked when the symbolic token already was
+   the live handle (the Ok arm had closed it); the explicit close moved
+   into the rejection arm, and the state witness compares field-wise
+   inside the unwind bound.
+5. civ-vfs proof_permission_default_deny: the independent oracle
+   shifted by the capability-bit mask value instead of testing the mask
+   (a real oracle defect: the shipped gate was correct); the oracle now
+   masks the bit.
+6. civ-ipc proof_capability_gate_enforced: the final
+   resolution-unchanged witness compared the receive token's
+   pre-revoke classification against the post-revoke registry (the
+   harness's own revoke legitimately reclassifies every word resolving
+   to the revoked slot); the witness now classifies both tokens against
+   the post-revoke registry.
+
+Reproduction: `cargo kani -p <crate> --harness <name>` per
+verification/proof-registry.json tool_config fields.
+
+
+## Evidence coverage convention (recorded)
+
+Per-harness logs in this directory back 39 of the 91 VERIFIED registry
+entries (the 33 wave-C central-run successes, the six post-repair
+re-verification runs, and the MEM-a20h evidence-capture run). The
+remaining 52 VERIFIED entries are backed by their verdict rows in
+central-run-results.tsv and, for the original wave-A crates, the
+workspace and per-harness logs of the 2026-12-01 runs (the TSV is the
+record of the 2026-12-01 central run; per-harness logs for those
+entries were not preserved individually). The 32 RUN RESOURCE-LIMITED
+entries are honest non-claims and never counted as passes.

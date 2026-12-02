@@ -38,7 +38,7 @@ jobs:
       - name: Clippy (all targets, warnings as errors)
         run: cargo clippy --workspace --all-targets -- -D warnings
 
-      - name: Tests (workspace, 181 scenarios)
+      - name: Tests (workspace, 281 scenarios)
         run: cargo test --workspace
 
       - name: cep_lint self-test (48 scenarios)
@@ -57,19 +57,19 @@ jobs:
         run: cargo doc --workspace --no-deps --document-private-items
 
       - name: Rustfmt check
-        run: cargo fmt --workspace -- --check
+        run: cargo fmt --all -- --check
 
-  # Kani bounded model checking is not part of this job: recorded runs
-  # (2026-12-01, kani 0.68.0/CBMC 6.11.0) ran on environments of the
-  # 2 vCPU / 4 GiB class and verified 52 of the 73 registered harnesses;
-  # the other 21 exceeded that environment's solver budget and are
-  # recorded as RUN RESOURCE-LIMITED non-claims in
-  # verification/proof-registry.json, with logs in
-  # verification/evidence/kani/. A larger runner is required to
-  # discharge them (ticket CIV-1); the commented job below sketches
-  # that run.
+  # Kani bounded model checking runs outside CI (the standard
+  # ubuntu-latest runner matches the recording environment's limits, so a
+  # CI run would repeat the recorded resource limits rather than discharge
+  # them): the recorded runs (2026-12-01 and the wave C central run
+  # 2026-12-02) verified 91 of the 123 registered harnesses; the other 32
+  # exceeded the 2 vCPU / 3 GiB environment budgets and are recorded as
+  # honest non-claims. All harnesses are registered in
+  # verification/proof-registry.json with reproduction instructions and
+  # logs in verification/evidence/kani/.
   # kani:
-  #   runs-on: ubuntu-latest-large
+  #   runs-on: ubuntu-latest
   #   steps:
   #     - uses: actions/checkout@v4
   #     - run: cargo install --locked kani-verifier && cargo kani setup

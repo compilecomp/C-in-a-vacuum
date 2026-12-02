@@ -1,0 +1,24 @@
+[package]
+name = "civ-pci"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "CIV PCI enumeration and configuration-space model: untrusted config-space decode (BDF addressing, presence classification, header dispatch), BAR decode and sizing, type-1 bridge bus-window validation, MSI-X capability placement, and the device registry with deterministic driver matching (design.md 1.2 PCI configuration interface, PCI enumeration, PCI resource allocator, PCI bridge management, MSI/MSI-X configuration; 5.1 device registry, driver matching; 5.3 driver implementation rules)"
+
+# Integration dependencies (DECLARED, NOT PRESENT at this increment):
+# CEP-129: the real config-space access port (ECAM MMIO window or CF8/CFC
+# port I/O; design.md 1.2 PCI configuration interface) is the hardware
+# implementation of the PciConfig read trait this crate consumes. This
+# crate holds no port I/O and no MMIO; every config-space value arrives
+# through the trait and is treated as untrusted device input (TM-1).
+# CEP-130: resource allocation — BAR assignment and bridge bus-window
+# programming against the physical allocator (civ-pmm integration;
+# design.md 1.2 PCI resource allocator). This crate decodes and validates
+# BAR windows and bridge windows; it does not assign addresses.
+# CEP-131: MSI/MSI-X vector programming to the interrupt subsystem
+# (civ-intr VectorAllocator integration; design.md 1.2 MSI/MSI-X
+# configuration). This crate validates MSI-X table placement inside a
+# decoded BAR; it does not program vectors.
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }

@@ -1,0 +1,25 @@
+[package]
+name = "civ-vfs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "CIV virtual filesystem layer model: lexical path grammar with traversal prevention, a longest-prefix mount table with prefix isolation, a generational file-descriptor table, a cycle-safe node-tree path resolver with the mount-root barrier, and the mode-bits plus capability-class permission gate (design.md 6.2 filesystem framework, 6.4 storage security, 9.1 capability integration)"
+
+# Integration dependency notes (DECLARED, NOT PRESENT at this increment):
+#
+# CEP-135: the real inode store (design.md 6.3 native filesystem) replaces the
+# caller-provided flat VfsNode array this crate resolves over; the resolver's
+# child/parent link contracts and the mount root index are the wiring surface.
+#
+# CEP-136: the permission gate's decisions and the capability-class presentation
+# (design.md 9.1 capability validation, 9.2 access-control engine) integrate
+# with the civ-ac policy evaluator as an LSM-style hook; the mapping between
+# this crate's CapabilitySet bits and civ-capability Rights bits is part of
+# that ticket.
+#
+# CEP-137: the caller principal and group identity (design.md 3.2 process
+# credentials from civ-proc) feeds PrincipalClass; this crate takes the class
+# as an argument and never derives it.
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }

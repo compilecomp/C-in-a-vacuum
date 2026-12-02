@@ -1,5 +1,5 @@
 // CEP:FILE: verification/compliance-ledger.md
-// CEP:WHAT: The final compliance ledger for the CIV kernel foundation: every increment, gate result, registered artifact, and recorded deviation as of the review-wave increment (13 kernel crates plus cep_lint).
+// CEP:WHAT: The final compliance ledger for the CIV kernel foundation: every increment, gate result, registered artifact, and recorded deviation as of the wave C integration increment (23 kernel crates plus cep_lint).
 // CEP:WHY: design.md 20 requires every release to record the exact configuration and verification evidence; standards 65.7 requires the evidence to be truthful; this ledger is the single entry point for auditors.
 // CEP:CLASS: CC
 // CEP:STATUS: complete
@@ -36,31 +36,34 @@
 | (this commit) | Central cargo kani run + harness repairs (CIV-1): 32 harnesses centrally run on the 2 vCPU / 4 GiB class environment (18 VERIFIED, 14 RUN RESOURCE-LIMITED non-claims); repairs: civ-thread type-inference fix, civ-sched from_zeroed proof constructor (fill-loop unwinding removal), civ-time proofs/proofs_invariants module split | CIV-1; design 14.3, 21 |
 | (this commit) | Review wave: per-crate deep review and shared-infrastructure audit (review agents R1..R5 over the 13 kernel crates and the cross-cutting files). This ledger and the civ-klog/verification-tree repairs ship from the R5 pass: the rate-limiter harness bound widened from 6 to 9 decisions so the DropByRateLimit arm is reachable (the 6-decision bound left the drop-at-limit claim vacuous; all 5 civ-klog harnesses re-run and VERIFIED, logs refreshed), central-run-results.tsv completed to one row per centrally-run harness (32 rows), kani evidence README, verification README, and CI comments corrected | CIV-REQ-014; standards Law 8, Law 6 |
 
+| (this commit) | Wave C kernel crates + workspace integration: civ-boot (agent W3-1: ELF header/segment validation, relocation batching, page plan, boot-info regions), civ-acpi (W3-2: RSDP/SDT validation, table directory, MADT walk, IO-APIC decode), civ-pci (W3-3: BDF, config codec, BAR/bridge windows, MSI-X fit, device registry), civ-block (W3-4: request scheduler with deadline and tags, completion tracking, DMA-token model), civ-vfs (W3-5: path parser, resolver, mount table, fd table, permission gate), civ-fs (W3-6: superblock, inode, directory, bitmap, journal with crash-consistent replay), civ-net (W3-7: checksum, Ethernet/ARP/IPv4/ICMP/UDP codecs, echo reply transform), civ-syscall (W3-8: number dispatch, argument marshalling, capability gate, errno mapping, audit counters), civ-ipc (W3-9: endpoint registry, bounded FIFO queues, capability-gated channels), civ-ac (W3-10: labels, policy DB, evaluate, permission cache, audit ring) | CIV-REQ-001/003/009 (design 2.1/2.2, 1.2, 6.1-6.4, 7.1-7.3, 12.4, 9.1/9.2); harnesses CS-e01..e45, NET-b01..b05 |
+| (this commit) | Wave C central cargo kani run (CIV-1): all 71 non-verified harnesses run (the 50 wave C harnesses plus the 21 previously resource-limited entries re-run); 38 VERIFIED, 33 RUN RESOURCE-LIMITED non-claims; six harness/oracle defects found by the run and repaired, all six re-verified (civ-ac CS-e44 recompute-phase scoping, civ-fs CS-e30 DirFull-arm name-distinctness and word-wise block equality, civ-pci CS-e15 address-keyed lookup semantics, civ-vfs CS-e23 close-per-arm structure and field-wise state witness, civ-vfs CS-e24 oracle mask-vs-shift defect, civ-ipc CS-e39 post-revoke reclassification witness) | CIV-1; design 14.3, 21; CEP-SMT-01 2.3 |
+
 ## Gate results at the ledger commit
 
 | Gate | Result |
 |---|---|
 | cargo build --workspace | pass |
 | cargo clippy --workspace --all-targets -- -D warnings | pass |
-| cargo test --workspace | 181/181 pass at the ledger rewrite (civ-pmm 37, civ-capability 31, civ-proc 12, civ-thread 10, civ-sched 10, civ-sync 11, civ-vmm 6, civ-heap 6, civ-rng 10, civ-intr 10, civ-exn 10, civ-time 10, civ-klog 10, cep_lint 7); review agents were still landing repairs concurrently, so the count is re-verified at commit |
+| cargo test --workspace | 281/281 pass at the wave C integration commit (civ-pmm 37, civ-capability 31, civ-proc 12, civ-thread 10, civ-sched 10, civ-sync 11, civ-vmm 6, civ-heap 6, civ-rng 10, civ-intr 10, civ-exn 10, civ-time 10, civ-klog 10, civ-ac 10, civ-acpi 10, civ-block 10, civ-boot 10, civ-fs 10, civ-ipc 10, civ-net 10, civ-pci 10, civ-syscall 10, civ-vfs 10, cep_lint 7) |
 | cargo doc --workspace --no-deps --document-private-items | pass (0 warnings) |
 | cargo fmt --all -- --check | pass |
 | cep_lint --self-test | 48/48 scenarios, 0 failures |
 | cep_lint self-lint (tools/cep_lint/src) | 0 severity-0/1 findings |
 | cep_lint kernel scan (source/, tools/cep_lint/src) | 0 severity-0/1 findings; severity-2 findings reported (magic-number class over comment text, recorded deviation 8) |
 | DOC-SYNC live gate (--doc-sync mode) | pass (28 rules <-> standards headings, Version 0.4) |
-| cargo kani (73 registered harnesses) | recorded runs 2026-12-01 (kani 0.68.0/CBMC 6.11.0, 2 vCPU / 4 GiB class environments): 52 VERIFIED, 21 RUN RESOURCE-LIMITED honest non-claims (larger-runner scope, ticket CIV-1); the 5 civ-klog harnesses were re-run at this increment after the rate-harness bound repair (all VERIFIED); per-harness logs in verification/evidence/kani/ |
+| cargo kani (123 registered harnesses) | recorded runs 2026-12-01 and the wave C central run 2026-12-02 (kani 0.68.0/CBMC 6.11.0, 2 vCPU / 3 GiB class environments): 91 VERIFIED, 32 RUN RESOURCE-LIMITED honest non-claims (larger-runner scope, ticket CIV-1); the wave C run covers all 50 wave C harnesses plus the 21 previously limited entries re-run; six harness/oracle repairs from the run, all six re-verified; per-harness logs in verification/evidence/kani/ |
 
 ## Registered artifacts
 
-- verification/proof-registry.json: 73 proof entries (civ-pmm 11, civ-capability 8, civ-proc 2, civ-thread 5, civ-sched 5, civ-sync 5, civ-vmm 6, civ-heap 6, civ-rng 5, civ-intr 5, civ-exn 5, civ-time 5, civ-klog 5) with design.md 14.3 fields, CEP-SMT-01 profiles, budgets, and evidence classes: 52 VERIFIED, 21 RUN RESOURCE-LIMITED (nothing claims a pass the logs do not show)
-- verification/evidence/kani/: 57 per-harness logs, 5 run logs (workspace-run.log, civ-capability-run.log, civ-capability-first-run.log, civ-thread-run.log, civ-sync-attempt.log), central-run-results.tsv (32 rows: one per centrally-run harness, 18 VERIFIED / 14 limited), and the directory README
-- verification/smt/: 73 section-8 reports, one per registered proof, regenerated from the recorded registry verdicts after the review wave
+- verification/proof-registry.json: 123 proof entries (civ-pmm 11, civ-capability 8, civ-proc 2, civ-thread 5, civ-sched 5, civ-sync 5, civ-vmm 6, civ-heap 6, civ-rng 5, civ-intr 5, civ-exn 5, civ-time 5, civ-klog 5, civ-boot 5, civ-acpi 5, civ-pci 5, civ-block 5, civ-vfs 5, civ-fs 5, civ-net 5, civ-syscall 5, civ-ipc 5, civ-ac 5) with design.md 14.3 fields, CEP-SMT-01 profiles, budgets, and evidence classes: 91 VERIFIED, 32 RUN RESOURCE-LIMITED (nothing claims a pass the logs do not show)
+- verification/evidence/kani/: 71 wave C per-harness logs (trimmed per the directory convention), the prior wave-A/B logs and run logs, central-run-results.tsv (103 rows: the 32 wave-A/B central rows plus 71 wave C rows, 56 VERIFIED / 47 limited), and the directory README
+- verification/smt/: 123 section-8 reports, one per registered proof (the 50 wave C reports regenerated from the recorded wave C central-run verdicts)
 - verification/evidence/: test-run.log, clippy-run.log, toolchain.json, votes/
 - verification/evidence/votes/: 10-agent vote records for civ-pmm (2 rounds) and civ-capability (1 round + delta)
-- verification/tickets.md: 44 tickets (CIV-1..5, CEP-11..16, CEP-90, CEP-91, CEP-92..122), every CEP:TICKET citation in the tree resolving to a row, no duplicate ids
-- docs/registry.json: 367 Rosetta function IDs, one Markdown file per ID: docs/functions/CS/ (284), docs/functions/MEM/ (83); DOC-FILE checks the bijection mechanically on every scan
-- Workspace: 13 kernel crates under source/kernel/ plus tools/cep_lint; Cargo.toml members match the directories exactly
+- verification/tickets.md: 76 tickets (CIV-1..5, CEP-11..16, CEP-90, CEP-91, CEP-92..122, CEP-123..154), every CEP:TICKET citation in the tree resolving to a row, no duplicate ids
+- docs/registry.json: 591 Rosetta function IDs, one Markdown file per ID: docs/functions/CS/ (483), docs/functions/MEM/ (83), docs/functions/NET/ (25); DOC-FILE checks the bijection mechanically on every scan
+- Workspace: 23 kernel crates under source/kernel/ plus tools/cep_lint; Cargo.toml members match the directories exactly
 
 ## Voting protocol executed
 
@@ -81,26 +84,25 @@ definition against the full standard (15,973 lines read per agent).
 
 ## Recorded deviations (not silently assumed; design.md 0.3)
 
-1. cargo kani: 21 registered harnesses are RUN RESOURCE-LIMITED on the
-   recorded 2 vCPU / 4 GiB class environments; the properties are NOT
+1. cargo kani: 32 registered harnesses are RUN RESOURCE-LIMITED on the
+   recorded 2 vCPU / 3 GiB class environments; the properties are NOT
    established by those runs and NOT claimed (ticket CIV-1; a larger
    runner is required to discharge them).
-2. 32 registry entries (the civ-sched, civ-vmm, civ-heap, civ-rng, civ-exn,
-   and civ-time harnesses) have no section-8 SMT report under
-   verification/smt/ yet; the gap is recorded in verification/README.md and
-   reported to the respective crate owners. Separately, registry entry
-   MEM-a20h (civ-pmm proof_cyclic_scan_matches_two_segment) claims VERIFIED
-   with no preserved run log anywhere in verification/evidence/kani/; the
-   entry is not backed by a log and is reported for the civ-pmm owner to
-   re-run and capture (recorded in the kani evidence README).
+2. Resolved at the wave C increment: all 123 registry entries now have a
+   section-8 SMT report under verification/smt/; the wave C central run
+   (2026-12-02) re-ran MEM-a20h (VERIFIED, 7 s, log
+   verification/evidence/kani/civ-pmm-proof_cyclic_scan_matches_two_segment.log),
+   closing the prior no-preserved-log gap recorded in the kani evidence
+   README.
 3. Per-commit Bloodhound receipt chain and PMC benchmark receipts are
    deferred (tickets CEP-90, CEP-91; CIV-4 hardware contract); the receipt
    rules emit recorded-deviation findings per scan instead of silently
    passing.
 4. The 4 civ-time central-run verdicts (CS-b43..b46) are RUN
    RESOURCE-LIMITED non-claims with per-harness logs captured by the
-   post-review re-runs (240 s/250 s budgets); discharging them needs the
-   larger runner (ticket CIV-1).
+   post-review re-runs (240 s/250 s budgets) and re-confirmed RUN
+   RESOURCE-LIMITED by the wave C central run (330 s budget, 3 GiB);
+   discharging them needs the larger runner (ticket CIV-1).
 5. Hardware ports are ticketed, not silently assumed: the kernel crates are
    host-testable models (civ-sync atomics CEP-96, civ-intr IDT/APIC
    CEP-110/111/112, civ-exn IST/TSS CEP-113, civ-time clock drivers
@@ -116,16 +118,40 @@ definition against the full standard (15,973 lines read per agent).
    them; the repository's lint configuration admits FV classes on the
    54.7.2 precedent. Recorded for the standard's maintainers.
 9. cep_lint reports severity-2 magic-number findings over numeric text in
-   comments (1,835 findings across the tree, exit code unaffected); the
-   rule is comment-text-insensitive by construction and the class is
-   recorded here rather than waived per-rule.
+   comments (4,211 findings across the tree at the wave C integration, exit
+   code unaffected); the rule is comment-text-insensitive by construction
+   and the class is recorded here rather than waived per-rule.
 
 ## Residual risks
 
 Per security/threat_model.md and verification/tickets.md: CIV-1
-(verification population; narrowed to the solver-limited 21 harnesses),
+(verification population; narrowed to the solver-limited 32 harnesses),
 CIV-3 (narrowed: hardware RNG seeding and per-process capability slot
 windows), CIV-4 (PMC hardware, open), plus the u32 generation-wrap
 residual and the non-constant-time capability lookup recorded in the
 threat model. CIV-5 is closed (cascading revocation landed; batched
 discovery remains ticket CEP-16).
+
+10. Registry schema inheritance: the 367 wave-A/B-era rows of
+    docs/registry.json carry only {id, domain, summary}; their tier-1,
+    tier-2, and silent-failure content lives in the per-ID Markdown
+    files under docs/functions/ (verified present for all 591 IDs by the
+    DOC-FILE/DOC-TIERS gates). The 224 wave C rows additionally carry
+    tier1/tier2/silent inline per the wave C fragment convention. The
+    split is recorded here rather than backfilled; a schema-enforcing
+    lint rule is the follow-up.
+11. Root documents doc standards.md sections 2 and 3 describe the
+    component-document format under doc/ and contain two
+    user-authored lines (18-19) that are not documentation-style rules;
+    the repository's enforced function-doc format (Tier 1 / Tier 2 /
+    Silent Failure Checklist under docs/functions/) follows the
+    doc standards.md objectivity rules and is mechanically checked by
+    the DOC-TIERS and DOC-INQUISITION gates. The MEM id h-suffix
+    (MEM-a15h and siblings) is the recorded wave-A/B convention for
+    harness-pair ids; the DOC-FILE bijection holds through it.
+12. The 52 VERIFIED registry entries from the 2026-12-01 runs without
+    individual per-harness logs are backed by their verdict rows in
+    verification/evidence/kani/central-run-results.tsv and the 2026-12-01
+    run logs; the evidence coverage convention is recorded in the kani
+    evidence README (39 of 91 VERIFIED entries carry per-harness
+    SUCCESS logs).

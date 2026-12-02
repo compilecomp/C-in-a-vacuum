@@ -1,0 +1,26 @@
+[package]
+name = "civ-syscall"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "CIV system-call ABI dispatch model: syscall number registry, per-op argument validation, capability gate, errno ABI mapping, and denial audit (design.md 12.4 application interfaces: system-call ABI, 3.2 process manager: process capability table, 9.1 authority system: capability validation)"
+
+# Integration dependency notes (DECLARED, NOT PRESENT at this increment):
+# - CEP-146: the ring-0 entry port (SYSCALL/SYSRET, MSR setup, register
+#   marshalling, user stack switching). This crate is the hardware-free
+#   dispatch model: the caller hands over the already-marshalled argument
+#   words (CallerArgs) and the presented capability token; the hardware
+#   entry that fills them is ticket CEP-146 (see src/lib.rs Integration
+#   points).
+# - CEP-147: the real kernel-op backing. The modeled SyscallOutcome values
+#   echo the validated request; wiring the outcomes to civ-vfs (Read/Write/
+#   Open/Close), civ-vmm (MapMemory/UnmapMemory), civ-proc (Spawn/Exit) and
+#   civ-ipc (SendIpc/RecvIpc) is ticket CEP-147. The fd validity delegate
+#   (args::validate) and the caller capability view (gate.rs) are the
+#   declared wiring surfaces for that ticket.
+# - CEP-148: the ABI versioning and compatibility policy per design.md 12.4
+#   (all APIs require versioning and compatibility rules). The errno table
+#   in src/errno.rs is the stability contract this ticket governs.
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
