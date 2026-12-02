@@ -1535,8 +1535,776 @@ The following decisions MUST remain explicitly open until supported by implement
 An open decision MUST NOT be silently converted into a universal implementation requirement. It MUST have an owner, decision criteria, and a recorded resolution.
 
 ---
+# answers to open questions (up for edits by designer)
 
-# END OF EXPANSION
+# **CIV design decision 001: Global EDF**
 
-**Proposed document integration:** CIV-MASTER-001 Revision 1.2  
-**Status:** Architecture expanded; component-level specifications, implementation, hardware qualification, proofs, and measurements remain to be completed.
+Selected direction
+
+**Global Earliest Deadline First (G-EDF) is primary schedeler**
+
+## **1. Global EDF is not automatically hard-real-time safe**
+
+On \\(M\\) processors, Global EDF selects the \\(M\\) eligible jobs with the earliest absolute deadlines.
+
+\\[ Priority(J_i)=-D_i^{absolute} \\]
+
+It is elegant, globally consistent, and allows jobs to migrate between CPUs.
+
+But multiprocessor G-EDF has a known problem called **Dhall's effect**.
+
+Even when total utilization is barely greater than 1, a task set can miss deadlines on a machine with multiple processors. Therefore:
+
+\\[ \sum_i U_i \leq M \\]
+
+is not a sufficient hard-real-time admission test.
+
+The Linux scheduling documentation discusses this exact limitation and gives a stronger sufficient test for the special case of implicit deadlines:
+
+\\[ \sum_i \frac{C_i}{T_i} \leq M-(M-1)U\_{\max} \\]
+
+where:
+
+\\[ U\_{\max}=\max_i\left(\frac{C_i}{T_i}\right) \\]
+
+This is one sufficient condition, not a universal solution for arbitrary deadlines, blocking, heterogeneous processors, or interference.&#x20;
+
+The Linux Kernel documentation+1
+
+
+
+**My recommendation:** CIV uses G-EDF, but its admission controller uses a collection of formally specified schedulability tests.
+
+We should build a schedulability-analysis subsystem rather than hard-code one utilization equation into the scheduler.
+
+### **1.1 The actual G-EDF architecture**
+
+**Global EDF scheduler**
+
+Absolute deadlines · Admission · Budgets · Reservations
+
+**Global ready-job ordering**
+
+Earliest absolute deadline first
+
+**CPU 0**
+
+Local dispatch
+
+**CPU 1**
+
+Local dispatch
+
+**CPU 2**
+
+Local dispatch
+
+**CPU N**
+
+Local dispatch
+
+Conceptual global scheduling policy with per-CPU dispatch. The global ordering must be maintained without forcing every scheduling event through one contended lock.
+
+One important implementation detail: we do not necessarily need a literal globally locked priority queue.
+
+We can investigate:
+
+- A concurrent global deadline structure.
+- Per-CPU candidate heaps with coordinated push/pull scheduling.
+- Hierarchical deadline queues with provably correct global selection.
+- Bounded batching and cached scheduling decisions.
+- Lock-free or carefully synchronized queue operations where justified.
+
+But whatever data structure we choose, the dispatcher must preserve the actual G-EDF selection semantics. An approximation is a different scheduling algorithm and needs its own analysis.
+
+## **2. What about Wi-Fi and Bluetooth?**
+
+This is where CIV gets considerably more interesting.
+
+A wireless subsystem has multiple independent scheduling domains:
+
+1. CPU scheduling.
+2. Interrupt and DMA completion.
+3. Kernel networking.
+4. Wireless MAC scheduling.
+5. Radio transmission opportunities.
+6. Bluetooth connection events.
+7. Audio encoding, decoding, and playback.
+8. Application-level buffering.
+
+Global EDF controls CPU execution. It does not control when the radio spectrum becomes available.
+
+That distinction is essential.
+
+### **2.1 Wi-Fi**
+
+Wi-Fi has several sources of unpredictable delay:
+
+- Other devices transmitting on the same channel.
+- Channel contention.
+- Retransmissions.
+- Interference.
+- Rate adaptation.
+- Power-saving behavior.
+- Access-point scheduling.
+- Driver and firmware queues.
+
+The 802.11 MAC uses contention and access-category mechanisms. The CPU cannot guarantee that a packet gets transmitted at a particular instant simply because its kernel processing thread has an early deadline.
+
+We should distinguish two guarantees:
+
+| Operation                    | Guarantee                                                        |
+| ---------------------------- | ---------------------------------------------------------------- |
+| CPU packet processing        | Can have a bounded execution contract under suitable assumptions |
+| DMA completion processing    | Can have bounded software handling, subject to device behavior   |
+| Packet queue admission       | Can enforce memory and queue limits                              |
+| Actual wireless transmission | Best effort or probabilistic, depending on link and hardware     |
+| Remote packet delivery       | Cannot be universally guaranteed by the local OS                 |
+
+CIV should support Wi-Fi Quality of Service, including traffic classification and hardware queue mapping.
+
+For example:
+
+- Voice and interactive traffic.
+- Video.
+- Best-effort application traffic.
+- Background transfers.
+
+The wireless driver should map these into supported hardware access categories and queues. The Linux mac80211 architecture illustrates why driver queues, traffic identifiers, and hardware queue capabilities must be treated as distinct parts of the wireless subsystem.
+
+
+### **2.2 Bluetooth**
+
+Bluetooth needs its own proper architecture.
+
+It is not just another network interface.
+
+The host stack and controller divide responsibility. The controller handles radio-level timing and link procedures, while the host handles higher-level protocol state, security, and data delivery.
+
+The Bluetooth stack includes HCI, L2CAP, security management, and different transport and profile layers. Bluetooth also has isochronous transports specifically relevant to synchronized audio
+
+
+
+We should explicitly support:
+
+| Bluetooth functionality       | CIV support |
+| ----------------------------- | ----------- |
+| Classic Bluetooth             | Required    |
+| A2DP audio                    | Required    |
+| HFP/HSP headset functionality | Required    |
+| AVRCP media controls          | Required    |
+| BLE                           | Required    |
+| GATT                          | Required    |
+| LE Audio                      | Required    |
+| CIS                           | Required    |
+| BIS                           | Required    |
+| HID devices                   | Required    |
+| Bluetooth input peripherals   | Required    |
+
+**LE Audio is especially important.** Bluetooth isochronous channels support synchronized audio streams, with Connected Isochronous Streams (CIS) for connected devices and Broadcast Isochronous Streams (BIS) for broadcast audio.
+
+
+
+We should not treat A2DP and LE Audio as the same transport with different names.
+
+They need different timing, buffering, and profile-management logic.
+
+# **3. CIV wireless architecture**
+
+I propose introducing a dedicated subsystem:
+
+# **CIV Wireless and Radio Coordination Architecture**
+
+**CIV Wireless Manager**
+
+Device discovery · Radio policy · Power · Coexistence · Resource ownership
+
+**Wi-Fi subsystem**
+
+802.11 MAC · Authentication · Association · QoS · TX/RX queues
+
+**Bluetooth subsystem**
+
+HCI · L2CAP · SMP · Profiles · LE Audio · HID
+
+**Radio Coexistence Manager**
+
+Shared antenna · RF arbitration · Channel conflicts · Airtime constraints
+
+**Hardware and firmware interfaces**
+
+PCIe · USB · SDIO · HCI transport · DMA · Interrupts · Device firmware
+
+There is a subtle hardware issue here.
+
+Many Wi-Fi/Bluetooth cards share an RF frontend, antenna resources, or coexistence mechanisms. Some have separate logical controllers but still coordinate their radio access.
+
+CIV needs a coexistence manager that understands this.
+
+Otherwise, your Bluetooth headset might start crackling whenever Wi-Fi traffic becomes heavy. The user will blame the operating system, and technically they will be right.
+
+## **3.1 Wi-Fi architecture**
+
+Proposed components:
+
+| Component      | Responsibility                    |
+| -------------- | --------------------------------- |
+| `CIV-WIFI-001` | Wi-Fi device management           |
+| `CIV-WIFI-002` | 802.11 MAC subsystem              |
+| `CIV-WIFI-003` | Authentication and association    |
+| `CIV-WIFI-004` | Security and key management       |
+| `CIV-WIFI-005` | Traffic classification and QoS    |
+| `CIV-WIFI-006` | TX/RX queue management            |
+| `CIV-WIFI-007` | Firmware interface                |
+| `CIV-WIFI-008` | Roaming and connection management |
+| `CIV-WIFI-009` | Power management                  |
+| `CIV-WIFI-010` | Wireless diagnostics              |
+
+We should also implement an interrupt-to-processing mechanism similar in concept to NAPI.
+
+The principle:
+
+1. Device raises an interrupt.
+2. Minimal interrupt handler acknowledges and records the event.
+3. A bounded processing job is scheduled.
+4. The driver processes a limited batch of RX/TX completions.
+5. If more work remains, processing is rescheduled.
+6. Otherwise, interrupts are re-enabled.
+
+Linux NAPI uses this general interrupt-plus-polling approach and supports separate kernel-thread processing.
+
+For CIV, the processing job should be integrated with G-EDF where it has an explicit service deadline and admitted budget.
+
+It must also have a maximum batch size. Otherwise, a busy network card can consume the CPU indefinitely.
+
+## **3.2 Bluetooth architecture**
+
+Proposed components:
+
+| Component    | Responsibility                          |
+| ------------ | --------------------------------------- |
+| `CIV-BT-001` | Bluetooth core                          |
+| `CIV-BT-002` | HCI transport and controller management |
+| `CIV-BT-003` | L2CAP                                   |
+| `CIV-BT-004` | Security Manager Protocol               |
+| `CIV-BT-005` | Device discovery and pairing            |
+| `CIV-BT-006` | Classic Bluetooth profiles              |
+| `CIV-BT-007` | BLE and GATT                            |
+| `CIV-BT-008` | LE Audio                                |
+| `CIV-BT-009` | Isochronous stream management           |
+| `CIV-BT-010` | HID and input devices                   |
+| `CIV-BT-011` | Bluetooth power management              |
+| `CIV-BT-012` | Controller coexistence interface        |
+
+Bluetooth pairing, authentication, encryption, and key storage must integrate with CIV's capability and security systems.
+
+A Bluetooth device must not gain broad system access merely because it paired successfully.
+
+Pairing establishes a device relationship. It does not automatically authorize every possible operation.
+
+# **4. The headphone problem: audio must be end-to-end**
+
+This is where I want to go further than a conventional kernel design.
+
+A wireless headset has an entire pipeline:
+
+**Application audio**
+
+**Audio engine and mixing**
+
+**Codec and packetization**
+
+SBC / AAC / aptX where licensed and supported / LC3
+
+**Bluetooth transport**
+
+A2DP or LE Audio transport
+
+**Radio controller and headset**
+
+Every stage has different timing requirements.
+
+The audio engine should have a periodic execution contract. For example, a hypothetical 48 kHz audio stream using a 5 ms processing period has:
+
+\\[ 48,000 \times 0.005=240 \\]
+
+That is 240 samples per channel per processing period.
+
+The actual buffer size and period must be negotiated with the device and audio pipeline. We shouldn't assume every Bluetooth codec or headset supports the same latency.
+
+For each audio period, CIV needs to track:
+
+- Release time.
+- Processing deadline.
+- Execution budget.
+- Buffer availability.
+- Codec completion.
+- Transport availability.
+- Playback timestamp.
+- Clock drift.
+- Underrun/overrun state.
+
+The audio engine should submit encoded frames early enough for the Bluetooth controller to transmit them at the appropriate connection event.
+
+Crucially, the controller's radio schedule is not the CPU scheduler's schedule. G-EDF must meet the host-side processing deadline; the controller and RF environment determine whether the wireless transmission actually succeeds.
+
+## **4.1 Audio clock synchronization**
+
+This deserves its own design.
+
+The audio hardware clock and Bluetooth controller clock are independent.
+
+Over time, they drift.
+
+If CIV assumes that both clocks run at exactly 48,000 samples per second, eventually the buffer will underflow or overflow.
+
+We need:
+
+- Clock-domain tracking.
+- Timestamp correlation.
+- Drift estimation.
+- Adaptive resampling.
+- Buffer-level feedback.
+- Recovery after lost packets.
+- Stream synchronization.
+
+This should be part of the audio engine, not patched into individual Bluetooth drivers.
+
+## **4.2 Headset modes**
+
+A Bluetooth headset can operate in different functional modes:
+
+- High-quality playback.
+- Bidirectional voice communication.
+- Low-latency game audio.
+- LE Audio playback.
+- Multiple synchronized audio streams.
+
+These modes can have different codecs, buffering, bandwidth, and quality trade-offs.
+
+CIV should expose the effective mode to the audio service and applications.
+
+A game should be able to detect that its headset entered a bidirectional voice mode with a different audio path. The system should not silently pretend that the playback characteristics stayed the same.
+
+# **5. How G-EDF interacts with wireless devices**
+
+I propose treating wireless and audio processing as deadline-bearing service workloads, but not assigning a separate real-time thread to every received packet.
+
+That would create unnecessary scheduling overhead and a rather impressive collection of tiny threads doing almost nothing.
+
+Instead:
+
+| Workload                         | Scheduling model                                            |
+| -------------------------------- | ----------------------------------------------------------- |
+| Audio processing periods         | Periodic G-EDF jobs                                         |
+| Bluetooth ISO packet preparation | Deadline-bearing jobs                                       |
+| HCI event processing             | Bounded event-processing jobs                               |
+| Wi-Fi RX processing              | Bounded batch jobs                                          |
+| Wi-Fi TX completion              | Bounded completion jobs                                     |
+| TCP/IP processing                | Budgeted service jobs                                       |
+| Background scanning              | Best effort                                                 |
+| Device discovery                 | Best effort                                                 |
+| Roaming                          | Best effort, with bounded control operations where required |
+
+The scheduler should support **sporadic servers** or equivalent budgeted execution for asynchronous event processing.
+
+That gives us a useful distinction:
+
+- Periodic jobs have predictable release intervals.
+- Sporadic jobs arrive asynchronously but have a declared minimum inter-arrival time and execution budget.
+- Background jobs have no hard deadline.
+
+We can then analyze the combined CPU workload without pretending wireless events arrive at perfectly regular intervals.
+
+# **6. New architectural decisions**
+
+I would add these to the open-decision registry.
+
+| ID  | Decision                 | Proposed direction                                |
+| --- | ------------------------ | ------------------------------------------------- |
+| 001 | Real-time scheduler      | Global EDF                                        |
+| 002 | Multiprocessor admission | Multiple formal G-EDF tests                       |
+| 003 | Async event scheduling   | Sporadic-server model                             |
+| 004 | Network processing       | Bounded batch execution                           |
+| 005 | Wi-Fi QoS                | Hardware queue mapping and traffic classification |
+| 006 | Bluetooth stack          | Native Classic + BLE + LE Audio                   |
+| 007 | Wireless coexistence     | Central radio coexistence manager                 |
+| 008 | Audio architecture       | Clock-aware, deadline-driven audio engine         |
+| 009 | Audio transport          | Separate A2DP and LE Audio implementations        |
+| 010 | Input                    | Capability-authorized low-latency HID pipeline    |
+
+**The important architectural boundary:** Global EDF owns CPU execution decisions. The Wi-Fi MAC, Bluetooth controller, and audio clock domains retain their own timing and resource-management logic. CIV coordinates them through explicit contracts rather than trying to force everything into one scheduler.
+
+
+
+## **CIV-SCHED-002: Non-real-time scheduling and class interaction**
+
+**Decision: use hierarchical EEVDF for the fair class. Do not use MLFQ as the primary scheduler.**
+
+CIV will have three task scheduling classes:
+
+| Priority | Class        | Scheduling rule                                                  |
+| -------- | ------------ | ---------------------------------------------------------------- |
+| 1        | **Deadline** | Global EDF (G-EDF), with admission control and execution budgets |
+| 2        | **Fair**     | Hierarchical EEVDF, with weighted proportional CPU shares        |
+| 3        | **Idle**     | Runs only when no eligible Deadline or Fair work can run         |
+
+Interrupt and NMI entry paths are not ordinary scheduling classes. They execute under separately bounded kernel-entry rules. Deferred interrupt work, network processing, audio work, and device workers become schedulable jobs in Deadline or Fair, depending on whether they have an admitted timing contract.
+
+This gives CIV a clean separation:
+
+- **G-EDF answers:** which admitted real-time job has the earliest absolute deadline?
+- **EEVDF answers:** which ordinary runnable entity is currently owed service, and should receive its next CPU interval?
+- **Idle answers:** what can execute when neither of the above has work?
+
+The Fair class receives whatever capacity remains after higher-class work. Its fairness calculation is based on CPU service actually available to that class, not wall-clock time consumed by real-time jobs.
+
+EEVDF is a good foundation because it combines proportional virtual-time accounting with eligibility and virtual deadlines. The Linux kernel documentation describes the same central rule: choose the earliest virtual deadline among entities that are owed service, with lag management to prevent short sleeps from repeatedly resetting a task's advantage.
+
+### **1. The Fair class: hierarchical EEVDF**
+
+Each fair scheduling entity has:
+
+| Field          | Meaning                                               |
+| -------------- | ----------------------------------------------------- |
+| `weight`       | Its proportional share relative to its siblings       |
+| `vruntime`     | Accumulated virtual CPU service                       |
+| `deadline`     | Its next virtual scheduling deadline                  |
+| `slice`        | Requested physical execution interval                 |
+| `lag`          | Difference between ideal service and received service |
+| `state`        | Runnable, running, blocked, or inactive               |
+| `reservations` | CPU service reserved by dispatches not yet reconciled |
+
+Use a reference weight \\(W_0=1024\\). A default fair task gets weight 1024. Higher weights receive more CPU service; lower weights receive less.
+
+#### **Virtual runtime**
+
+When an entity receives \\(\Delta t\\) of CPU service:
+
+\\[ v_i \leftarrow v_i + \frac{\Delta t \cdot W_0}{w_i} \\]
+
+Where:
+
+- \\(v_i\\) is its virtual runtime.
+- \\(w_i\\) is its weight.
+- \\(\Delta t\\) is the actual CPU service charged to it.
+
+A higher-weight entity accumulates virtual runtime more slowly. That is how the scheduler accounts for the fact that it is entitled to more CPU time.
+
+For each run queue, define its virtual time:
+
+\\[ V = \frac{\sum_i w_i v_i}{\sum_i w_i} \\]
+
+The summation includes all active runnable entities, including entities currently executing on another CPU. The implementation should maintain the weighted sum incrementally rather than recomputing it from every entity.
+
+#### **Eligibility**
+
+An entity is eligible when:
+
+\\[ v_i \leq V \\]
+
+Equivalently, its lag is nonnegative:
+
+\\[ lag_i = V-v_i \\]
+
+Positive lag means the entity is owed service. Negative lag means it has received more than its proportional allocation.
+
+#### **Virtual deadline**
+
+Each scheduling round gets a physical slice \\(s_i\\). Its virtual deadline is:
+
+\\[ d_i = v_i + \frac{s_i W_0}{w_i} \\]
+
+The selection rule is:
+
+\\[ \boxed{ \operatorname{pick} = \underset{i:\\,v_i\leq V}{\arg\min}\\;d_i } \\]
+
+Ties are resolved deterministically using enqueue sequence, then entity ID.
+
+This gives us two separate controls:
+
+- **Weight controls long-term CPU share.**
+- **Slice controls scheduling frequency and responsiveness.**
+
+A task asking for short slices can receive more frequent, shorter turns without receiving a larger long-term CPU share. That is a much cleaner design than handing interactive processes increasingly large priority bonuses because they happened to sleep.
+
+### **2. Hierarchy and process groups**
+
+Fair scheduling must be hierarchical. Otherwise, an application could multiply its CPU share simply by creating more processes.
+
+The hierarchy is:
+
+**Global Fair Run Queue**
+
+One fair scheduling domain across its participating CPUs
+
+**Group A**
+
+Weight 2048
+
+Task A1
+
+Weight 1024
+
+Task A2
+
+Weight 3072
+
+**Group B**
+
+Weight 1024
+
+Task B1
+
+Weight 1024
+
+Task B2
+
+Weight 1024
+
+Each group is an entity in its parent's run queue. Its tasks compete in its own child run queue.
+
+Each group is scheduled as one entity by its parent. Inside the group, its tasks share the group's allocation according to their own weights.
+
+For continuously runnable entities, the long-term share is:
+
+\\[ Share(t)= \frac{w_g}{\sum\_{h\in G}w_h} \cdot \frac{w_t}{\sum\_{j\in g}w_j} \\]
+
+For the example above:
+
+- Group A receives \\(2/3\\) of Fair-class CPU service.
+- Group B receives \\(1/3\\).
+- A1 receives \\(1/4\\) of Group A's allocation.
+- A2 receives \\(3/4\\) of Group A's allocation.
+
+Therefore:
+
+| Entity | Share of total Fair-class service |
+| ------ | --------------------------------- |
+| A1     | 16.67%                            |
+| A2     | 50.00%                            |
+| B1     | 16.67%                            |
+| B2     | 16.67%                            |
+
+The important property is that adding another process to Group A does not give Group A another share of the root run queue.
+
+**Group assignment policy:**
+
+- A new process inherits its parent's scheduling group.
+- A user session or service group can have an independently configured weight.
+- Child processes do not automatically create new root-level groups.
+- System-owned services use separately controlled groups.
+- Only authorized management interfaces can change group weights or move tasks across protected groups.
+
+Nested groups are supported, but hierarchy depth should be bounded by a kernel configuration limit. Otherwise, some developer will eventually create a scheduling tree that looks like a family genealogy.
+
+### **3. Exact handling of wakeups and sleeping tasks**
+
+This is one of the places where a fair scheduler can become exploitable.
+
+A naïve implementation lets a process consume CPU, sleep briefly, wake up, and repeatedly obtain a fresh priority advantage. CIV should not permit that.
+
+On blocking, preserve the entity's lag relative to the run queue:
+
+\\[ L\_{\text{sleep}}=V\_{\text{sleep}}-v_i \\]
+
+When it wakes, calculate the virtual-time progress made by its former peers:
+
+\\[ \Delta V=\max(0,V\_{\text{now}}-V\_{\text{sleep}}) \\]
+
+Decay the saved lag toward zero:
+
+\\[ L\_{\text{wake}}= \begin{cases} \max(0,L\_{\text{sleep}}-\Delta V), & L\_{\text{sleep}}\geq 0\\\ \min(0,L\_{\text{sleep}}+\Delta V), & L\_{\text{sleep}}<0 \end{cases} \\]
+
+Then place the entity at:
+
+\\[ v_i=V\_{\text{now}}-L\_{\text{wake}} \\]
+
+Also clamp retained service credit so that a sleeping task cannot accumulate unlimited entitlement:
+
+\\[ |L\_{\text{wake}}| \leq \frac{S\_{\max}W_0}{w_i} \\]
+
+Here \\(S\_{\max}\\) is the maximum permitted physical slice.
+
+This gives us three useful behaviors:
+
+1. A short sleep preserves some legitimate scheduling history.
+2. A long sleep gradually removes stale priority advantage.
+3. Repeated short sleeps cannot continuously manufacture new CPU credit.
+
+A task that merely yields without blocking retains its accounting state. Yielding is not a priority-reset mechanism.
+
+This is consistent with the central EEVDF problem of preserving lag across sleeping and preventing wakeup-based gaming. Linux's implementation uses deferred dequeue and virtual-runtime-based lag decay for this reason.【turn983831view0】
+
+### **4. Slice policy and interactive behavior**
+
+CIV will not implement the traditional MLFQ promotion/demotion ladder.
+
+Instead, every Fair entity receives a requested slice:
+
+\\[ s_i=\operatorname{clamp}(s\_{\text{request}},S\_{\min},S\_{\max}) \\]
+
+The slice request is selected through a restricted scheduler interface. It cannot be arbitrarily small, arbitrarily large, or changed without limits.
+
+Suggested slice profiles:
+
+| Profile    | Purpose                                     | Weight effect           |
+| ---------- | ------------------------------------------- | ----------------------- |
+| Latency    | Desktop input, UI, interactive applications | None                    |
+| Normal     | General-purpose applications and services   | None                    |
+| Throughput | Compilers, compression, large computations  | None                    |
+| Background | Low-priority maintenance and batch work     | Lower group/task weight |
+
+The profiles alter the requested slice, not the fair-share weight.
+
+The exact nanosecond limits should be finalized against measured CIV context-switch costs, timer behavior, and workload latency. I would not hard-code them before benchmarking the scheduler on its target hardware.
+
+**Interactive responsiveness therefore comes from earlier virtual deadlines and bounded slices, not from a separate priority ladder.**
+
+### **5. Multicore accounting**
+
+This part matters because CIV is using global G-EDF and is intended to run across multiple CPUs.
+
+A Fair entity can have multiple descendants executing simultaneously. A group must therefore be charged for aggregate CPU service across all of its running descendants.
+
+For every execution interval \\(\Delta t\\), charge the task and every group entity on its scheduling path:
+
+\\[ \Delta v_e=\frac{\Delta t W_0}{w_e} \\]
+
+For example, when four threads in one group execute for 1 ms simultaneously, the group consumes 4 ms of CPU service, not 1 ms.
+
+There is also a dispatch race to prevent:
+
+- CPU 0 selects Group A.
+- CPU 1 selects Group A before CPU 0's execution is reflected in its accounting.
+- Both CPUs make decisions using stale virtual runtime.
+- Group A receives more service than its fair allocation intended.
+
+CIV will use **dispatch reservations**.
+
+When an entity is selected, reserve the expected slice immediately:
+
+\\[ v\_{\text{effective}} = v\_{\text{committed}} + v\_{\text{reserved}} \\]
+
+The reservation is included in eligibility and deadline calculations. When execution ends, replace the reservation with actual measured service:
+
+\\[ v\_{\text{committed,new}} = v\_{\text{committed,old}}+v\_{\text{actual}} \\]
+
+Unused reserved service is returned. Execution beyond the reservation is charged immediately and triggers the appropriate scheduling and budget checks.
+
+A task entity can only execute on one CPU at a time. A group entity can have multiple outstanding reservations, provided there are multiple runnable descendants available.
+
+This gives the scheduler a consistent accounting view across CPUs without pretending that a task's execution has already happened.
+
+#### **Data structure**
+
+For the reference implementation, use a balanced search tree per fair run queue:
+
+- Key: `(effective_vruntime, entity_id)`.
+- Augmented field: entity with minimum virtual deadline in the subtree.
+- Separately maintained: `sum_weights` and `weighted_vruntime_sum`.
+
+The tree is ordered by effective virtual runtime. To select the next entity:
+
+1. Calculate \\(V\\).
+2. Query the prefix with `effective_vruntime <= V`.
+3. Return the entity with the smallest deadline in that prefix.
+
+Because each subtree stores its minimum deadline, this prefix query can be performed in \\(O(\log n)\\) time. Insertions and removals are also \\(O(\log n)\\), assuming a balanced tree with correct augmentation.
+
+For a hierarchy of depth \\(H\\), a dispatch traverses at most \\(H\\) run queues:
+
+\\[ T\_{\text{pick}}=O(H\log n\_{\max}) \\]
+
+The initial global reference implementation should serialize selection, reservation, and accounting updates under a short-lived scheduler lock. It must **not** hold that lock while a task executes.
+
+Once this reference implementation is proven and benchmarked, we can investigate sharded run queues and NUMA-aware placement. Those optimizations must preserve the global accounting semantics or explicitly define a bounded fairness approximation. A faster algorithm that quietly changes the scheduling policy is not an optimization.
+
+### **6. Class interaction: exact rules**
+
+This is the arbitration contract.
+
+| Event                               | Required behavior                                                        |
+| ----------------------------------- | ------------------------------------------------------------------------ |
+| A G-EDF job becomes ready           | It takes precedence over Fair and Idle work on an eligible CPU           |
+| A Fair task becomes ready           | It competes under EEVDF when no eligible Deadline job takes that CPU     |
+| A Fair task blocks                  | Remove it from active service accounting and preserve bounded lag state  |
+| A Fair task wakes                   | Restore its decayed lag and calculate its next virtual deadline          |
+| A group gains another runnable task | Recalculate its dispatch availability; do not increase its parent weight |
+| A Deadline job completes            | Re-evaluate the global Deadline queue before selecting Fair work         |
+| Fair work becomes empty             | Idle work may execute                                                    |
+| All runnable work disappears        | CPU enters its configured idle state                                     |
+
+The class ordering is strict:
+
+\\[ \boxed{\text{Deadline} > \text{Fair} > \text{Idle}} \\]
+
+There is no automatic Fair-class boost that can preempt an admitted G-EDF job.
+
+#### **The starvation question**
+
+Strict priority means Fair work can starve if Deadline work consumes all available CPU capacity. That is not a bug in EEVDF. It is a failure to define a system-wide capacity policy.
+
+CIV should therefore require two independent conditions for admitting a hard-real-time workload:
+
+1. The accepted G-EDF task set must pass the chosen multiprocessor schedulability analysis for the qualified hardware profile.
+2. The accepted real-time workload must preserve the system's configured minimum non-real-time service guarantee, when one is required.
+
+The second condition needs a supply-bound analysis, not merely a simple utilization subtraction. The admission controller must account for interrupt interference, scheduler overhead, kernel execution, and the actual G-EDF guarantees.
+
+In other words, do not claim that \\(U\_{\text{RT}}\leq M-F\\) alone proves that Fair work will receive \\(F\\) units of service in every relevant interval.
+
+CIV should expose a platform policy for the minimum Fair-class service envelope. If no such envelope is configured, Fair work is best-effort relative to Deadline work.
+
+### **7. Kernel workers and wireless workloads**
+
+This decision also gives the Wi-Fi, Bluetooth, and audio subsystems a clear way to interact with the scheduler.
+
+| Workload                                  | Class            | Accounting                               |
+| ----------------------------------------- | ---------------- | ---------------------------------------- |
+| Admitted audio processing period          | Deadline         | G-EDF execution budget and deadline      |
+| Admitted Bluetooth ISO packet preparation | Deadline         | G-EDF job or bounded server              |
+| Bluetooth HCI event processing            | Fair by default  | Bounded work batches                     |
+| Wi-Fi RX/TX completion processing         | Fair by default  | Bounded work batches                     |
+| TCP/IP processing                         | Fair             | Group and task weights                   |
+| Wi-Fi scanning and background discovery   | Fair, low weight | Proportional share                       |
+| Filesystem maintenance                    | Fair, low weight | Proportional share                       |
+| Idle device cleanup                       | Idle or Fair     | Depends on urgency and required progress |
+
+A driver must not be able to declare arbitrary hard-real-time work merely because it handles a device. Deadline-class membership requires an admitted contract and the appropriate kernel authority.
+
+For event-driven networking, CIV should use bounded batches and budgeted workers rather than spawning one high-priority real-time job for every packet. The CPU scheduler can guarantee execution of an admitted software job under its model. It cannot guarantee that a Wi-Fi packet arrives, survives RF interference, or reaches a remote endpoint by a deadline.
+
+## **8. Formal invariants and verification obligations**
+
+These should become part of the scheduler's proof registry.
+
+| ID       | Invariant / obligation                                                                     |
+| -------- | ------------------------------------------------------------------------------------------ |
+| FAIR-001 | Only entities with nonnegative lag are eligible                                            |
+| FAIR-002 | The selected entity has the earliest virtual deadline among eligible dispatchable entities |
+| FAIR-003 | Every execution interval is charged to the leaf task and all scheduling ancestors          |
+| FAIR-004 | A task cannot execute concurrently on two CPUs                                             |
+| FAIR-005 | Aggregate group service includes all concurrently executing descendants                    |
+| FAIR-006 | Reservations are reconciled with actual execution exactly once                             |
+| FAIR-007 | Sleeping tasks cannot obtain unbounded service credit                                      |
+| FAIR-008 | Creating additional processes does not increase the parent's group allocation              |
+| FAIR-009 | A task's slice request cannot change its configured proportional weight                    |
+| FAIR-010 | Deadline work cannot be preempted by Fair or Idle work                                     |
+| FAIR-011 | Fair service guarantees are conditional on the configured non-real-time supply envelope    |
+| FAIR-012 | Idle work executes only when no higher-class work is eligible for that CPU                 |
+
+The core safety properties are suitable for Lean 4 models. The concurrent reservation/accounting transitions are particularly important to verify, because that is where multicore races can invalidate otherwise correct virtual-time mathematics.
+
+The performance side needs separate benchmarks:
+
+- Dispatch and preemption overhead.
+- Fair-share error over fixed windows.
+- Wakeup-to-first-run latency.
+- Context-switch count under mixed slice requests.
+- Reservation error with multiple CPUs dispatching simultaneously.
+- Group fairness under process creation and exit churn.
+- NUMA migration cost.
+- Fair-class service while G-EDF workloads execute.
+
+The EEVDF model itself is not a proof that CIV's implementation is correct. CIV needs its own executable scheduler model, invariant checks, and refinement argument from the model to the Rust implementation.
