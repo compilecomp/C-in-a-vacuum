@@ -155,3 +155,14 @@ discovery remains ticket CEP-16).
     run logs; the evidence coverage convention is recorded in the kani
     evidence README (39 of 91 VERIFIED entries carry per-harness
     SUCCESS logs).
+
+13. design.md was restructured by the owner (commits 5119da1 and 709c683,
+    the CIV-MASTER-001 expansion document and the Global-EDF design
+    decision) after the wave A/B and C increments were specified,
+    implemented, and verified: every design.md chapter citation in the
+    tree references the pre-restructure design.md (preserved in git
+    history at commit 1dc8b0b), which is the specification revision the
+    registered proofs' spec_version fields record (rev 1.1). The citation
+    renumbering follow-up is ticket CEP-155; the scheduler
+    candidate-selection ticket CEP-95 is narrowed by the owner's Global
+    EDF decision.
