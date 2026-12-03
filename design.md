@@ -6537,3 +6537,3186 @@ CIV's system-wide objective remains:
 
 A requirement is complete when its behavior is defined, its implementation status is known, its failure semantics are explicit, and its required evidence is current. Architectural complexity alone is not evidence of quality.
 
+
+# CIV-MASTER-001
+# RESOURCE INTELLIGENCE, END-TO-END GUARANTEES, DEVELOPER SANDBOX, AND COMPOSITIONAL SYSTEM ASSURANCE EXPANSION
+
+**Proposed revision:** 1.5  
+**Document status:** Architectural expansion; implementation mapping, component specifications, verification, and hardware qualification remain required.  
+**Applies to:** CIV-MASTER-001 §§1-64 and the existing implementation.  
+**Architecture:** Existing x86-64 monolithic kernel; Rust primary implementation; x86-64 assembly restricted to narrowly defined low-level paths.  
+**Scheduling:** Global EDF for the Deadline class; hierarchical EEVDF for the Fair class; Idle when neither can execute.  
+**Graphics:** Existing Vulkan architecture.  
+**Formal foundation:** Existing Lean 4, TLA+, SMT, SAT, TQBF, structural modeling, machine-code analysis, dynamic testing, and hardware testing strategy.
+
+---
+
+## 65. PURPOSE, SCOPE, AND IMPLEMENTATION PRESERVATION
+
+### 65.1 Purpose
+
+This expansion defines additional architectural systems intended to make CIV exceptional in system-wide resource coordination, end-to-end performance, failure containment, developer productivity, hardware qualification, and compositional correctness.
+
+It introduces or expands:
+
+- A built-in developer environment with a capability-controlled code sandbox.
+- Unified multi-resource contracts and admission coordination.
+- End-to-end execution and latency contracts.
+- Cross-subsystem failure containment and recovery.
+- Transactional security-policy validation and activation.
+- Hardware compatibility and qualification profiles.
+- Continuous performance experimentation and regression analysis.
+- A complete native developer platform and SDK architecture.
+- Bounded adaptive resource control.
+- A compositional guarantee and assurance architecture.
+
+The objective is not to maximize the number of abstractions. The objective is to make CIV's existing subsystems coordinate more effectively while preserving their ownership, performance, security, and correctness contracts.
+
+### 65.2 Relationship to prior specifications
+
+This expansion extends CIV-MASTER-001 §§1-64, including the earlier designs for:
+
+- Real-Time and Isolation Framework (RTIF).
+- Global EDF and hierarchical EEVDF scheduling.
+- Memory management and TLB management.
+- Capability authority and information-flow control.
+- DMA and IOMMU authorization.
+- Asynchronous I/O and completion handling.
+- Vulkan, GPU scheduling, and display ownership.
+- Storage integrity and crash consistency.
+- Secure boot, trusted updates, and recovery.
+- System lifecycle and service supervision.
+- Networking, power, user-space, and supply-chain assurance.
+- Performance telemetry and cross-subsystem verification.
+
+This expansion MUST reuse or extend those contracts. It MUST NOT introduce a competing scheduler, resource allocator, capability system, DMA authority path, or global execution manager.
+
+### 65.3 Preservation of existing implementation
+
+The implementation-preservation requirements in §49 remain authoritative and are repeated here for this expansion:
+
+1. Existing implementations MUST be inventoried before redesign or replacement is proposed.
+2. New requirements MUST identify their implementation status and evidence.
+3. A working implementation MUST NOT be rewritten solely to match a preferred internal design when it already satisfies the required contract.
+4. Existing component ownership MUST be preserved unless an approved decision changes it.
+5. Existing interfaces SHOULD be extended compatibly where practical.
+6. A new abstraction MUST justify its runtime cost, maintenance burden, and verification value.
+7. A design proposal MUST distinguish a missing capability from a missing specification, missing test, or missing proof.
+8. Implementation work MUST be prioritized by risk and demonstrated benefit, not by document order alone.
+
+### 65.4 Normative language
+
+The terms MUST, MUST NOT, SHOULD, SHOULD NOT, and MAY retain the meanings defined in §26.3.
+
+### 65.5 Design boundary
+
+This document defines externally visible contracts, component responsibilities, invariants, failure behavior, and verification obligations. It does not mandate one internal data structure or algorithm where multiple designs can satisfy the same contract. Such choices MUST be recorded in the open-design registry and resolved against the current implementation, target hardware, and measured requirements.
+
+---
+
+# 66. BUILT-IN DEVELOPER ENVIRONMENT AND CODE SANDBOX
+
+**Component:** `CIV-DEV-001`  
+**Priority:** Critical  
+**Dependencies:** Application sandbox, capability authority, process manager, memory manager, filesystem, network policy, package manager, compiler/toolchain, debugger, profiler, RTIF, hardware qualification, audit and recovery services.
+
+### 66.1 Purpose
+
+CIV SHALL provide a built-in developer environment in which developers can create, inspect, compile, test, debug, profile, and execute code inside an explicitly controlled sandbox.
+
+The sandbox is a first-class CIV platform capability, not an unrestricted shell with a different name. It MUST provide developers with a practical code-development environment while limiting the authority and resource consumption of untrusted, experimental, malformed, or potentially malicious code.
+
+The sandbox MUST be integrated with CIV's capability model, application security manifests, resource accounting, filesystem object model, network policy, process lifecycle, and audit infrastructure.
+
+### 66.2 Architectural boundary
+
+This section deliberately establishes the sandbox's required purpose, security boundary, external interfaces, and integration requirements. It does NOT finalize the sandbox's internal execution architecture, user interface, language model, filesystem presentation, or isolation technology.
+
+Those decisions are reserved for a dedicated collaborative design effort. No particular implementation such as namespaces, restricted processes, a virtual machine, a micro-VM, a bytecode runtime, or a hybrid design is selected by this section.
+
+The sandbox implementation MUST eventually provide demonstrable isolation. A directory, working-tree boundary, environment-variable convention, or unprivileged process alone MUST NOT be represented as a complete security sandbox.
+
+### 66.3 Developer workspace model
+
+The developer environment SHOULD expose a workspace abstraction containing explicitly scoped resources:
+
+- Source files and project metadata.
+- Build outputs and intermediate artifacts.
+- Dependency and package references.
+- Compiler and toolchain selections.
+- Test inputs and generated test artifacts.
+- Debugging and profiling sessions.
+- Runtime processes and their descendants.
+- Declared network endpoints or policies.
+- Optional device and hardware-test access.
+- Resource budgets and execution limits.
+- Logs, traces, crash reports, and result artifacts.
+
+A workspace MUST have a stable identity and generation. Destruction or recreation MUST invalidate handles associated with the previous workspace generation.
+
+The workspace abstraction MUST NOT imply that every resource is stored in one physical directory or controlled by one kernel object. The implementation MAY compose existing filesystem, process, capability, package, and resource objects.
+
+### 66.4 Default-deny execution authority
+
+Code executed in a developer sandbox MUST receive only the authority needed for its declared task.
+
+The baseline policy MUST deny, unless explicitly granted:
+
+- Access to unrelated user files.
+- Access to other processes' memory or handles.
+- System-wide configuration changes.
+- Kernel memory and privileged device registers.
+- Arbitrary raw device access.
+- Unrestricted DMA or physical-memory access.
+- Access to credentials, key stores, or protected secrets.
+- Unrestricted network access.
+- Unrestricted package installation outside the workspace.
+- Modification of boot, recovery, or update trust policy.
+- Creation of privileged services or kernel modules.
+- Access to other developer workspaces.
+
+A developer MUST be able to inspect the effective sandbox policy and the capabilities currently granted to the workspace and its processes.
+
+A user confirmation MUST NOT override mandatory system policy, hardware-enforced isolation requirements, or security-domain restrictions.
+
+### 66.5 Resource contracts
+
+Each sandbox MUST be governed by explicit resource limits or reservations appropriate to its execution profile.
+
+At minimum, the policy MUST account for:
+
+- CPU execution and scheduling class eligibility.
+- Physical and virtual memory.
+- Pinned and registered memory.
+- Process and thread count.
+- File handles and open objects.
+- Filesystem capacity and write rate where supported.
+- I/O queue depth and outstanding operations.
+- Network bytes, connections, and queue capacity.
+- GPU memory, queue submissions, and execution where available.
+- IPC endpoints, messages, and queue capacity.
+- Execution time, wall-clock timeout, and descendant lifetime.
+
+A sandbox MUST NOT gain Deadline-class scheduling solely because it is a developer workspace. Deadline-class execution requires a separately authorized and admitted timing contract.
+
+Resource exhaustion MUST cause a defined, observable result such as rejection, throttling, cancellation, termination, or controlled degradation. It MUST NOT silently consume resources reserved for the kernel or other admitted workloads.
+
+### 66.6 Filesystem and artifact isolation
+
+The sandbox MUST define which source trees, dependency stores, build outputs, caches, and result artifacts it can access.
+
+The architecture SHOULD support:
+
+- Workspace-scoped writable areas.
+- Read-only system toolchains where practical.
+- Explicit dependency import and export.
+- Separation of source files from generated artifacts.
+- Workspace snapshots or equivalent reproducible input identities.
+- Cleanup of temporary outputs.
+- Explicit promotion of selected artifacts outside the sandbox.
+- Protection against path traversal, symlink escape, mount confusion, and stale-handle reuse.
+
+An artifact leaving a sandbox MUST be treated as untrusted output until it passes the receiving subsystem's required validation. A successful build or test MUST NOT automatically grant the artifact installation, signing, boot, or privileged execution authority.
+
+### 66.7 Network and device access
+
+Network access MUST be policy-controlled and revocable. The design SHOULD support explicit modes such as offline, approved endpoints, restricted development network, and explicitly authorized broader access. The exact modes and policy syntax remain open.
+
+Device access MUST be brokered through capabilities. A sandbox MUST NOT obtain raw access to a device merely because a device is connected to the machine.
+
+Hardware testing MAY use dedicated devices, virtual devices, emulators, or qualified test interfaces. Dangerous or stateful hardware operations MUST require an explicit authorization profile and a recovery path.
+
+### 66.8 Toolchain and execution integrity
+
+The developer environment MUST identify the compiler, linker, SDK, libraries, dependency versions, target profile, and build configuration used for an execution or artifact.
+
+The execution record SHOULD include:
+
+- Workspace identity and generation.
+- Source revision or content identity.
+- Toolchain identity and version.
+- Dependency identities.
+- Build options.
+- Effective capabilities.
+- Effective resource limits.
+- Hardware target profile.
+- Exit status and termination reason.
+- Relevant logs, traces, and crash records.
+
+The sandbox MUST distinguish ordinary code execution from privileged installation, code signing, kernel development, and system update operations. Those operations require separate authority and trust workflows.
+
+### 66.9 Debugging and profiling boundary
+
+The sandbox SHOULD provide debugger, profiler, sanitizer, tracing, and test-framework integration appropriate to the supported languages and execution modes.
+
+Debugging authority MUST be scoped to the workspace and its authorized descendants. It MUST NOT grant general process-inspection or memory-reading authority over unrelated security domains.
+
+Debugging facilities MUST identify when instrumentation changes timing, memory layout, scheduling, or security behavior so that instrumented measurements are not misrepresented as production behavior.
+
+### 66.10 Lifecycle and cleanup
+
+The sandbox MUST define:
+
+- Creation and authorization.
+- Workspace initialization.
+- Execution and descendant tracking.
+- Timeout and cancellation.
+- Process crash handling.
+- Workspace suspension and resumption, if supported.
+- Artifact retention.
+- Destruction and cleanup.
+- Capability revocation.
+- Resource reconciliation.
+- Audit and provenance retention.
+
+Destroying a sandbox MUST NOT release buffers still owned by an asynchronous device operation. Teardown MUST wait for, cancel, or contain such operations according to the existing asynchronous-I/O and DMA contracts.
+
+### 66.11 Sandbox security invariants
+
+- `DEV-001`: A sandbox receives no authority beyond its effective granted capability set and mandatory policy.
+- `DEV-002`: A sandbox cannot modify protected host state without a separately authorized interface.
+- `DEV-003`: Sandbox resource consumption remains within enforced limits, subject to explicitly reported kernel and hardware accounting limitations.
+- `DEV-004`: One sandbox cannot access another sandbox's protected workspace or process state without authority.
+- `DEV-005`: Sandbox destruction invalidates its handles and prevents new operations through stale generations.
+- `DEV-006`: In-flight I/O and DMA references remain valid until safely completed or contained.
+- `DEV-007`: Artifacts exported from a sandbox do not inherit privilege or trust from the sandbox itself.
+- `DEV-008`: The effective security and resource policy is inspectable.
+- `DEV-009`: A sandbox failure cannot silently disable host security policy.
+- `DEV-010`: Sandbox guarantees identify the actual enforcement mechanism and threat-model boundary.
+
+### 66.12 Explicitly reserved collaborative design decisions
+
+The following are intentionally NOT resolved in this expansion:
+
+1. Whether the primary isolation unit is a restricted process, namespace-like domain, virtual machine, micro-VM, bytecode runtime, or hybrid.
+2. Whether a workspace contains one execution environment or multiple isolated build, test, and run environments.
+3. Whether the developer interface is shell-first, IDE-integrated, API-first, or a combination.
+4. Which programming languages and toolchains are included in the initial release.
+5. How deterministic execution and replay should work.
+6. Whether snapshots are filesystem-level, VM-level, process-level, or layered.
+7. How package and dependency caches are shared safely.
+8. Which network access modes are exposed and how consent is represented.
+9. How GPU, USB, serial, camera, audio, and other hardware testing is authorized.
+10. Whether sandbox templates are system-provided, user-created, or both.
+11. How nested sandboxes and delegated sandbox capabilities work.
+12. How the sandbox integrates with the package manager, source-control tools, build system, debugger, and profiler.
+13. Which performance costs are acceptable for each isolation profile.
+14. Which sandbox guarantees are formally proved, model-checked, tested, or hardware-enforced.
+
+These decisions MUST be addressed in a dedicated `CIV-DEV-SANDBOX-001` specification. This section is the agreed architectural boundary, not the final sandbox design.
+
+---
+
+# 67. UNIFIED MULTI-RESOURCE CONTRACT ARCHITECTURE
+
+**Component:** `CIV-RESOURCE-001`  
+**Priority:** Critical  
+**Dependencies:** RTIF, G-EDF, hierarchical EEVDF, memory manager, GPU manager, storage, network stack, audio, device manager, capability authority, asynchronous I/O, power manager, telemetry.
+
+### 67.1 Purpose
+
+CIV SHALL provide a common resource-contract model through which workloads can declare, request, inspect, and release bounded resource requirements across multiple system subsystems.
+
+The architecture SHALL coordinate existing resource managers. It MUST NOT replace them or centralize every resource allocation behind one global lock or mandatory high-frequency service.
+
+The purpose is to make resource feasibility, ownership, accounting, and degradation explicit across CPU, memory, GPU, storage, network, IPC, device, and power domains.
+
+### 67.2 Resource dimensions
+
+A resource contract MAY include any applicable subset of the following dimensions:
+
+| Resource | Candidate accounting dimensions |
+|---|---|
+| CPU | Execution budget, period, deadline, eligible CPUs, class, affinity |
+| CPU isolation | Reservation, shielding, SMT policy, interrupt placement |
+| Memory | Virtual bytes, resident pages, working-set target, NUMA preference |
+| Pinned memory | Page count, pin duration, DMA eligibility |
+| GPU | Memory allocation, queue depth, submission rate, execution budget where measurable |
+| Storage | I/O operations, bandwidth, queue depth, latency objective, durability class |
+| Network | Bytes, packets, connections, queue capacity, bandwidth policy |
+| IPC | Endpoint count, queue capacity, message rate, payload size |
+| Devices | Device identity, operation set, queue capacity, power state |
+| Audio | Period, buffer budget, processing budget, clock domain |
+| Power | Energy budget, power preference, thermal and battery constraints |
+
+Resources with incompatible units MUST remain separate. CIV MUST NOT collapse bytes, CPU time, GPU time, bandwidth, energy, and latency into one scalar utilization value and claim that it proves total feasibility.
+
+### 67.3 Resource contract representation
+
+A workload contract SHOULD describe:
+
+```text
+ResourceContract {
+    contract_identity
+    contract_generation
+    requester_identity
+    security_domain
+    workload_identity
+    requested_resources[]
+    minimum_service_levels[]
+    maximum_resource_limits[]
+    timing_requirements[]
+    locality_constraints[]
+    device_requirements[]
+    priority_and_fairness_policy
+    overload_policy
+    revocation_policy
+    lifetime_policy
+    observability_policy
+}
+```
+
+This is a semantic model, not a mandated in-memory structure. Implementations MUST use specialized representations appropriate to each subsystem.
+
+Each requested resource entry MUST identify its unit, measurement method, accounting owner, scope, and whether it expresses a minimum guarantee, a maximum limit, a preference, or a best-effort target.
+
+### 67.4 Authorization, admission, and availability
+
+CIV MUST distinguish at least four separate questions:
+
+1. **Authorization:** Is the requester permitted to request or use this resource?
+2. **Admission:** Can the requested contract be accepted under the relevant scheduling and resource analysis?
+3. **Reservation:** Has the necessary capacity or quota been committed to this workload?
+4. **Availability:** Is the resource currently operational and able to provide the admitted service?
+
+These conditions MUST NOT be conflated.
+
+A capability to use a GPU does not reserve GPU execution capacity. A CPU deadline admission does not guarantee radio airtime, remote network behavior, or GPU completion. A memory quota does not prove that contiguous DMA-capable memory will be available.
+
+### 67.5 Distributed admission protocol
+
+The resource coordinator MUST use subsystem-owned admission interfaces.
+
+A multi-resource admission transaction SHOULD follow:
+
+1. Resolve requester identity and contract generation.
+2. Validate capabilities and mandatory policy.
+3. Normalize resource units and requested guarantees.
+4. Identify all affected resource managers.
+5. Obtain a feasibility response from each manager.
+6. Determine dependency and ordering constraints.
+7. Reserve resources using a defined transaction protocol.
+8. Revalidate reservations against concurrent changes.
+9. Commit the contract or release all tentative reservations.
+10. Return the effective contract and limitations to the requester.
+
+The system MUST define how partial reservation failure is handled. A rejected multi-resource contract MUST NOT leave unowned reservations or leak capacity.
+
+The protocol SHOULD avoid a global lock across unrelated resource managers. It MAY use prepare/commit, reservation tokens, generation checks, compensation actions, or an equivalent transaction design. The final mechanism remains an open design decision.
+
+### 67.6 Contract lifecycle
+
+The reference lifecycle is:
+
+```text
+PROPOSED
+   |
+   v
+AUTHORIZED
+   |
+   v
+FEASIBILITY_CHECK
+   |
+   v
+TENTATIVE_RESERVATION
+   |
+   v
+COMMITTED
+   |
+   +------> DEGRADED
+   |            |
+   v            v
+ACTIVE       RENEGOTIATING
+   |            |
+   +------> REVOKING
+                |
+                v
+             RELEASED
+```
+
+Every transition MUST define ownership, idempotency, generation changes, concurrent update behavior, cancellation, and recovery semantics.
+
+### 67.7 Minimum service, maximum limits, and preferences
+
+The resource model MUST distinguish:
+
+- Hard minimum service guarantees.
+- Firm or soft service targets.
+- Maximum usage limits.
+- Best-effort preferences.
+- Locality and affinity preferences.
+- Device capability requirements.
+
+A preference MUST NOT be represented as a guarantee. A maximum limit MUST NOT be treated as a reservation. A reservation MUST have an accounting and revocation policy.
+
+### 67.8 Runtime accounting
+
+Resource consumption MUST be attributed to the correct workload, process, service, and security domain where the underlying hardware and subsystem provide sufficient attribution.
+
+The accounting architecture MUST define:
+
+- Measurement source.
+- Accounting granularity.
+- Charge and refund semantics.
+- Shared-resource attribution.
+- Sampling error and uncertainty.
+- Counter wraparound.
+- Reset behavior.
+- Missing or untrusted measurements.
+- Nested workload accounting.
+- Administrative overhead.
+
+Where exact attribution is impossible, CIV MUST expose the limitation and use a documented conservative accounting model. It MUST NOT fabricate precise per-process GPU, cache, memory-controller, or device usage when the hardware does not provide it.
+
+### 67.9 Contract renegotiation and overload
+
+A committed contract MUST define what happens when resource conditions change.
+
+Possible actions include:
+
+- Preserve the minimum admitted guarantee.
+- Throttle optional work.
+- Reduce a nonessential quality level.
+- Move eligible work to another locality domain.
+- Reject new work.
+- Renegotiate a soft target.
+- Cancel work under an explicit cancellation contract.
+- Enter degraded system mode.
+
+An adaptive policy MUST NOT silently reduce a hard guarantee while continuing to report the original contract as satisfied.
+
+### 67.10 Required invariants
+
+- `RESOURCE-001`: Every resource request has a defined unit, owner, and accounting scope.
+- `RESOURCE-002`: Authorization is checked independently from admission and availability.
+- `RESOURCE-003`: Committed reservations do not exceed the relevant enforced capacity or declared overcommit model.
+- `RESOURCE-004`: Failed multi-resource admission leaves no unaccounted tentative reservation.
+- `RESOURCE-005`: Resource release occurs exactly once logically.
+- `RESOURCE-006`: A stale contract generation cannot modify or consume a newer contract.
+- `RESOURCE-007`: A subsystem cannot grant itself authority or priority by modifying its resource request.
+- `RESOURCE-008`: Unavailable measurement or unsupported accounting is reported, not represented as zero consumption.
+- `RESOURCE-009`: Runtime degradation follows the contract's declared policy.
+- `RESOURCE-010`: Resource coordination does not bypass subsystem ownership or introduce an unjustified global serialization point.
+
+### 67.11 Verification obligations
+
+Models MUST cover concurrent admission, partial failure, reservation commit, cancellation, revocation, process exit, service restart, device reset, capacity change, and contract-generation reuse.
+
+Stress tests MUST include many concurrent contract submissions, conflicting requests, resource exhaustion, manager failure, and cancellation during tentative reservation.
+
+---
+
+# 68. END-TO-END EXECUTION AND LATENCY CONTRACTS
+
+**Component:** `CIV-END-001`  
+**Priority:** Critical  
+**Dependencies:** Scheduler, RTIF, input, audio, network, storage, IPC, GPU, display, asynchronous I/O, telemetry, resource contracts.
+
+### 68.1 Purpose
+
+CIV SHALL support end-to-end execution contracts for workflows that cross multiple subsystems.
+
+The objective is to make latency and completion behavior visible across an entire operation rather than optimizing each subsystem using isolated measurements.
+
+An end-to-end contract MUST distinguish guaranteed software execution, admitted device service, externally controlled behavior, and statistical targets.
+
+### 68.2 Pipeline model
+
+An end-to-end operation SHOULD be represented as a directed acyclic graph of stages and dependencies.
+
+Each stage MUST identify:
+
+- Stage identity and generation.
+- Owning subsystem.
+- Input and output objects.
+- Required capabilities.
+- Resource contract references.
+- Release condition.
+- Completion condition.
+- Timing objective or bound.
+- Clock domain.
+- Cancellation and failure behavior.
+- Data provenance and security label where applicable.
+
+The graph MUST support parallel branches, joins, optional stages, retries, and asynchronous completion where required. Cycles MUST be represented explicitly through bounded iteration or repeated-operation semantics rather than disguised as an acyclic dependency graph.
+
+### 68.3 Operation identity and trace context
+
+A logical end-to-end operation MUST have an identity that can be propagated across authorized subsystem boundaries.
+
+The context SHOULD include:
+
+```text
+ExecutionContext {
+    operation_identity
+    operation_generation
+    parent_operation
+    requester_identity
+    security_domain
+    contract_identity
+    deadline_or_target
+    clock_domain
+    trace_context
+    cancellation_state
+    data_provenance
+}
+```
+
+The context MUST be bounded in size and MUST NOT become a large dynamic allocation on every kernel fast path. Subsystems MAY use compact identifiers and side tables.
+
+Untrusted user-space or device-provided trace identifiers MUST NOT be accepted as proof of identity or authority.
+
+### 68.4 Timing semantics
+
+CIV MUST distinguish:
+
+- Release time.
+- Queue-entry time.
+- Dispatch time.
+- Start time.
+- Device-submit time.
+- Device-start time where measurable.
+- Completion time.
+- Consumer-observation time.
+- End-to-end elapsed time.
+
+Each timestamp MUST identify its clock source and uncertainty.
+
+Cross-CPU and cross-device measurements MUST account for clock synchronization error, clock drift, timestamp placement, and measurement overhead.
+
+### 68.5 End-to-end budget composition
+
+A workflow MAY allocate a total objective across stages, but the sum of independently measured averages MUST NOT be represented as an end-to-end worst-case bound.
+
+For hard guarantees, the analysis MUST account for release jitter, precedence constraints, execution budgets, blocking, shared-resource interference, device service guarantees, and clock uncertainty.
+
+For non-hard-real-time workflows, CIV MAY provide statistical targets such as percentile latency or service-level objectives. Such targets MUST be labeled as statistical and MUST NOT be described as hard deadlines.
+
+### 68.6 Reference pipelines
+
+The initial pipeline registry SHOULD include:
+
+- Input event to application consumption.
+- Input event to displayed frame.
+- Audio capture to playback.
+- Network receive to application delivery.
+- Application request to network transmission.
+- Storage submission to durable completion.
+- IPC request to service response.
+- GPU submission to presentation completion.
+- Device event to authorized user-space notification.
+
+### 68.7 Cancellation and failure propagation
+
+Cancellation of an end-to-end workflow MUST propagate according to stage-specific semantics.
+
+A cancellation request MUST NOT imply that a hardware operation has stopped. Device buffers and object references MUST remain valid until completion or containment is established.
+
+A failed stage MUST identify whether dependent stages are cancelled, retried, degraded, or allowed to complete using already validated inputs.
+
+Retries MUST define idempotency, duplicate suppression, timeout accounting, and resource-budget charging.
+
+### 68.8 Observability
+
+CIV SHOULD expose stage-level and end-to-end measurements, including queueing delay, execution delay, device delay, dependency wait, retry time, and completion-notification delay.
+
+Trace access MUST remain subject to security-domain and capability policy. A process MUST NOT gain visibility into another domain's activity merely because it shares a global tracing facility.
+
+### 68.9 Required invariants
+
+- `END-001`: Every stage has an owner and defined completion semantics.
+- `END-002`: Operation identity and generation remain unambiguous across asynchronous boundaries.
+- `END-003`: Timestamp comparisons identify their clock domain and uncertainty.
+- `END-004`: A statistical target is never reported as a hard guarantee.
+- `END-005`: Cancellation does not prematurely release resources still accessible to an asynchronous consumer.
+- `END-006`: Retries cannot create unbounded duplicate work or resource consumption.
+- `END-007`: Trace propagation does not grant authority or reveal unauthorized cross-domain information.
+- `END-008`: End-to-end claims identify external hardware and network assumptions.
+
+---
+
+# 69. FAILURE CONTAINMENT, HEALTH, AND RECOVERY COORDINATION
+
+**Component:** `CIV-FAULT-002`  
+**Priority:** Critical  
+**Dependencies:** Existing `CIV-FAULT-001`, service supervisor, driver isolation, lifecycle manager, capability authority, DMA/IOMMU, GPU manager, storage, memory manager, resource accounting, telemetry, recovery manager.
+
+### 69.1 Purpose
+
+This component extends the failure-escalation coordinator in §51. It defines a system-wide method for detecting, classifying, containing, and recovering from faults while preserving valid ownership and authority boundaries.
+
+It MUST NOT claim that every failure can be repaired without reboot. Recovery is permitted only where the affected state can be isolated and reconciled safely.
+
+### 69.2 Failure domains
+
+CIV SHOULD distinguish at least:
+
+- Application process.
+- Service instance.
+- Service dependency group.
+- Restricted driver host.
+- Individual device.
+- GPU execution domain.
+- Filesystem or volume.
+- Network interface or network service.
+- Scheduling domain.
+- NUMA node or memory region, where supported.
+- Kernel subsystem without an independent protection boundary.
+- Whole kernel or platform.
+
+A declared failure domain MUST correspond to a real containment mechanism. Source-module boundaries alone MUST NOT be treated as failure containment.
+
+### 69.3 Health contracts
+
+A supervised component SHOULD publish a health contract containing:
+
+- Component identity and generation.
+- Expected progress events.
+- Health-check authority.
+- Health-check interval or trigger.
+- Maximum tolerated delay.
+- Resource budget.
+- Dependency state.
+- Liveness evidence.
+- Failure thresholds.
+- Recovery policy.
+- Restart limit and backoff.
+
+A health check MUST distinguish lack of progress from legitimate blocking, idle operation, long-running computation, or unavailable measurement.
+
+A watchdog MUST NOT terminate a healthy component solely because it did not emit an event that the contract did not require.
+
+### 69.4 Failure classification
+
+A detected anomaly SHOULD be classified as one or more of:
+
+- Crash or process exit.
+- No-progress or suspected deadlock.
+- Deadline or budget violation.
+- Memory-safety or integrity violation.
+- Unauthorized access attempt.
+- Resource exhaustion.
+- Device timeout or device loss.
+- IOMMU/DMA fault.
+- Storage integrity failure.
+- Protocol violation.
+- Repeated service failure.
+- Hardware-reported fault.
+- Unknown or unclassified failure.
+
+Unknown failures MUST NOT be silently downgraded to harmless warnings.
+
+### 69.5 Containment protocol
+
+The reference containment sequence is:
+
+1. Record the triggering event and evidence.
+2. Identify the affected component, generation, and failure domain.
+3. Stop or restrict new work entering the affected domain.
+4. Revoke or suspend new capability use according to policy.
+5. Quiesce queues and asynchronous producers where possible.
+6. Stop device access or isolate DMA where supported.
+7. Track in-flight operations and ownership.
+8. Reconcile or invalidate affected handles and generations.
+9. Preserve diagnostic evidence without exposing protected data.
+10. Determine whether safe recovery is possible.
+
+The order MAY be adjusted when hardware safety requires a different immediate action. Every alternative MUST preserve the no-use-after-free, no-unauthorized-DMA, and stale-generation invariants.
+
+### 69.6 Recovery eligibility
+
+A component MAY be restarted only when CIV can establish:
+
+- Its execution is stopped or genuinely isolated.
+- Its authority can be revoked or replaced safely.
+- Its in-flight operations are completed, cancelled, or contained.
+- Its device and memory references are reconciled.
+- Its persistent state is valid or recoverable.
+- Its replacement receives a new generation.
+- Dependent components can handle the restart.
+
+If these conditions cannot be established, CIV MUST escalate to a wider recovery level, quarantine the affected resource, or enter a declared recovery/reboot path.
+
+### 69.7 Restart and repeated-failure policy
+
+Service restart MUST use a new instance generation. Old capabilities, endpoint registrations, queued messages, and asynchronous completions MUST NOT be accepted as belonging to the new instance unless an explicit transfer protocol validates them.
+
+Restart policies MUST define:
+
+- Maximum attempts.
+- Backoff.
+- Circuit-breaker or quarantine threshold.
+- Dependency restart policy.
+- State restoration policy.
+- User notification policy.
+- Diagnostic retention.
+- Manual recovery authority.
+
+Repeated automatic restart MUST NOT create an unbounded crash loop or repeatedly expose the system to the same unsafe operation.
+
+### 69.8 Recovery and state reconciliation
+
+Recovery MUST distinguish volatile state, durable state, device-owned state, and externally observed state.
+
+A service MUST NOT restore a checkpoint that contains stale capabilities, stale object generations, unvalidated file handles, or device operations that may still be active.
+
+Persistent state restoration MUST validate format version, integrity, authority, and compatibility before activation.
+
+### 69.9 Required invariants
+
+- `FAULT-001`: A fault is contained only within a demonstrated failure domain.
+- `FAULT-002`: New operations cannot enter a domain while it is being securely quiesced.
+- `FAULT-003`: Restarted components receive new instance generations.
+- `FAULT-004`: Stale capabilities and completions cannot affect replacement instances.
+- `FAULT-005`: DMA and device references remain valid until safely completed or contained.
+- `FAULT-006`: Recovery cannot restore authority that was revoked by the failure policy.
+- `FAULT-007`: Failed recovery escalates according to an explicit policy.
+- `FAULT-008`: Restart loops are bounded and observable.
+- `FAULT-009`: Diagnostic capture respects confidentiality and information-flow policy.
+- `FAULT-010`: No recovery claim exceeds the available isolation and state-reconciliation mechanisms.
+
+---
+
+# 70. TRANSACTIONAL SECURITY POLICY VALIDATION AND ACTIVATION
+
+**Component:** `CIV-SEC-008`  
+**Priority:** Critical  
+**Dependencies:** Capability authority, information-flow control, application sandbox, security-domain manager, network policy, device manager, operating profiles, audit, formal verification.
+
+### 70.1 Purpose
+
+CIV SHALL treat security-policy changes as controlled transactions rather than independent configuration writes.
+
+The policy system MUST validate a proposed policy before activation and MUST define the consistency point at which the new policy becomes effective.
+
+### 70.2 Policy objects
+
+A policy package SHOULD identify:
+
+- Policy identity and generation.
+- Issuing authority.
+- Target security domains and objects.
+- Capability grants and restrictions.
+- Information-flow rules.
+- Device and network permissions.
+- Resource-related security limits.
+- Required hardware mechanisms.
+- Expiration or revocation conditions.
+- Compatibility constraints.
+- Audit requirements.
+- Required proof or validation artifacts.
+
+### 70.3 Validation pipeline
+
+A proposed policy MUST pass applicable checks for:
+
+1. Syntax and schema correctness.
+2. Issuer authority.
+3. Target identity and generation.
+4. Capability derivation and attenuation rules.
+5. Mandatory access-control constraints.
+6. Information-flow consistency.
+7. Device and DMA authority constraints.
+8. Network and IPC restrictions.
+9. Resource quota consistency.
+10. Hardware enforcement availability.
+11. Conflict with active operating profile.
+12. Revocation and rollback semantics.
+13. Required model checks or proof obligations.
+
+The validator MUST distinguish proven properties, model-checked properties, bounded results, static checks, and unverified assumptions.
+
+### 70.4 Transactional activation
+
+The policy activation protocol SHOULD support:
+
+- Prepare a new immutable policy generation.
+- Validate it against the active system state.
+- Determine affected objects and cached decisions.
+- Establish a clear activation point.
+- Invalidate or version old authorization caches.
+- Activate the new generation.
+- Record the result.
+- Roll back or enter a safe restrictive state if activation cannot complete.
+
+The design MUST define whether activation is globally atomic, domain-atomic, or performed through a sequence with explicit transitional semantics. It MUST NOT claim global atomicity where distributed caches, devices, or in-flight operations cannot provide it.
+
+### 70.5 Revocation and in-flight operations
+
+A policy update MUST define whether an operation authorized under the previous generation may finish, must be cancelled, or must be revalidated at a later boundary.
+
+Revocation MUST cover cached grants, derived capabilities, brokered authority, registered buffers, device queues, and asynchronous operations within its declared scope.
+
+### 70.6 Required invariants
+
+- `POLICY-001`: Only an authorized issuer can propose or activate protected policy.
+- `POLICY-002`: Invalid policy is never activated.
+- `POLICY-003`: The active policy generation is unambiguous at each enforcement boundary.
+- `POLICY-004`: Stale authorization caches cannot bypass a new restrictive policy.
+- `POLICY-005`: Policy activation and rollback have defined in-flight operation semantics.
+- `POLICY-006`: Unsupported hardware enforcement is reported and cannot be represented as active.
+- `POLICY-007`: Audit records identify the policy generation and activation result.
+
+---
+
+# 71. HARDWARE COMPATIBILITY, QUALIFICATION, AND CAPABILITY PROFILES
+
+**Component:** `CIV-HW-001`  
+**Priority:** High  
+**Dependencies:** Platform discovery, firmware trust, device manager, driver registry, CPU topology, ACPI, IOMMU, GPU, storage, networking, power manager, release assurance.
+
+### 71.1 Purpose
+
+CIV SHALL maintain explicit hardware qualification profiles describing which features, performance characteristics, security controls, and recovery mechanisms are supported on a tested platform configuration.
+
+Hardware compatibility MUST be evidence-based. Device enumeration or successful initialization alone MUST NOT count as complete qualification.
+
+### 71.2 Hardware profile identity
+
+A profile SHOULD identify:
+
+- CPU vendor, family, model, stepping, and relevant microcode state.
+- Core and SMT topology.
+- NUMA topology.
+- Memory configuration and supported protection features.
+- Chipset and platform controller identity.
+- Firmware and ACPI versions.
+- IOMMU implementation and device grouping.
+- PCIe topology and relevant bridges.
+- GPU identity, firmware, and driver version.
+- Storage controllers and device models.
+- Network and wireless devices.
+- Audio controllers and codecs.
+- USB controllers and relevant device classes.
+- Display controller and connected display modes where tested.
+- Power and thermal sensors and controls.
+
+Sensitive platform identifiers MUST be handled under the privacy and telemetry policy. A profile SHOULD use stable but appropriately scoped identifiers rather than exposing unnecessary unique hardware identity to applications.
+
+### 71.3 Capability declaration
+
+Each discovered hardware feature MUST be classified as:
+
+- Present and verified.
+- Present but unverified.
+- Present with limitations.
+- Emulated.
+- Unavailable.
+- Disabled by policy.
+- Failed during initialization.
+
+The system MUST distinguish CPU architectural support from firmware enablement, driver support, and actual operational capability.
+
+### 71.4 Qualification levels
+
+CIV SHOULD define qualification levels such as:
+
+- **Enumerated:** identity and basic discovery validated.
+- **Initialized:** device driver initialized and basic operations pass.
+- **Functionally tested:** declared functionality passes relevant tests.
+- **Isolation tested:** DMA, memory, authority, and reset restrictions are tested.
+- **Performance characterized:** latency, throughput, power, and interference are measured.
+- **Release qualified:** all required evidence for the target release profile is accepted.
+
+These levels MUST NOT be collapsed into one ambiguous supported/unsupported flag.
+
+### 71.5 Driver and hardware compatibility matrix
+
+Each driver compatibility record MUST identify:
+
+- Supported device identities and revisions.
+- Required firmware and platform features.
+- Driver version and source revision.
+- Required capabilities and isolation mode.
+- Supported operational modes.
+- Known limitations.
+- Reset and recovery support.
+- Power-management support.
+- Performance characterization.
+- Security and verification evidence.
+
+### 71.6 Qualification testing
+
+The test plan SHOULD cover:
+
+- Initialization and teardown.
+- Repeated hotplug and reset.
+- DMA boundaries and invalid mappings.
+- Interrupt behavior and affinity.
+- Power-state transitions.
+- Queue saturation and backpressure.
+- Device failure and loss.
+- Recovery and stale-handle rejection.
+- Performance under competing workloads.
+- Firmware and malformed-device-input handling.
+- Relevant security and side-channel controls.
+
+### 71.7 Hardware capability negotiation
+
+Applications and services SHOULD query abstract capabilities rather than rely directly on vendor-specific hardware enumeration.
+
+The returned capability description MUST identify required semantics, optional accelerations, and unavailable guarantees.
+
+An application MUST NOT infer a security property from a performance capability name. For example, hardware queue isolation does not automatically prove complete GPU memory or timing isolation.
+
+### 71.8 Required invariants
+
+- `HW-001`: Hardware features are discovered and validated before use.
+- `HW-002`: Release claims match the qualified hardware profile.
+- `HW-003`: Enumeration is not represented as full functional or security qualification.
+- `HW-004`: Driver compatibility identifies supported revisions and limitations.
+- `HW-005`: Failure to provide a required isolation feature follows the declared fail-closed or explicit downgrade policy.
+- `HW-006`: Hardware capability APIs expose semantics and limitations without exposing unnecessary sensitive identifiers.
+
+---
+
+# 72. PERFORMANCE INTELLIGENCE AND REGRESSION ENGINEERING
+
+**Component:** `CIV-PERF-004`  
+**Priority:** High  
+**Dependencies:** Existing performance registry and telemetry, build system, test framework, hardware profiles, scheduler, memory, storage, network, GPU, power manager, release assurance.
+
+### 72.1 Purpose
+
+CIV SHALL provide an integrated performance engineering pipeline that connects code changes, benchmark workloads, measurements, regressions, and release decisions.
+
+This component extends the observability system in §42. It does not replace runtime telemetry or turn diagnostic collection into a mandatory global fast path.
+
+### 72.2 Benchmark identity
+
+Every benchmark MUST identify:
+
+- Benchmark ID and version.
+- Source revision.
+- Build configuration and compiler identity.
+- Hardware qualification profile.
+- Operating profile.
+- Workload and dataset identity.
+- Warm-up and duration policy.
+- System state and competing workload.
+- Instrumentation configuration.
+- Measurement sources.
+- Statistical method.
+- Expected correctness result.
+
+### 72.3 Performance dimensions
+
+The registry SHOULD measure, where applicable:
+
+- Useful-work throughput.
+- Operations per second.
+- Median and tail latency.
+- p95, p99, and p99.9 latency where statistically meaningful.
+- Maximum observed latency.
+- Deadline miss rate.
+- Cycles and instructions per operation.
+- Cache and TLB behavior.
+- Memory bandwidth and remote NUMA traffic.
+- Allocation and copy volume.
+- Lock contention and queue wait.
+- Interrupt and context-switch overhead.
+- GPU submission, execution, and queue delay.
+- Frame pacing and presentation latency.
+- Audio underruns and callback duration.
+- Network throughput, loss, jitter, and CPU cost.
+- Storage latency, throughput, IOPS, and durability behavior.
+- Energy per unit of useful work.
+- Thermal steady-state behavior.
+- Security-mechanism overhead.
+
+### 72.4 Workload classes
+
+The benchmark inventory SHOULD include:
+
+- Microbenchmarks for narrow algorithms.
+- Component benchmarks.
+- End-to-end application workloads.
+- Mixed-workload interference tests.
+- Saturation and overload tests.
+- Cold-start and warm steady-state tests.
+- Power and thermal tests.
+- Security-enabled versus permitted comparison configurations.
+- Fault and recovery benchmarks.
+
+### 72.5 Regression detection
+
+The engine SHOULD compare results against accepted baselines using workload-specific thresholds and statistical confidence rules.
+
+A performance regression MUST identify:
+
+- Affected benchmark and hardware profile.
+- Measurement confidence and variance.
+- Direction and magnitude of change.
+- Potentially affected subsystem.
+- Relevant security and correctness changes.
+- Whether the change is reproducible.
+
+A single noisy result MUST NOT automatically cause a release failure unless it crosses an explicitly defined safety or correctness threshold.
+
+### 72.6 Optimization acceptance
+
+An optimization MUST be evaluated for:
+
+- Correctness equivalence.
+- Security equivalence.
+- Resource-accounting impact.
+- Tail-latency effects.
+- Power and thermal effects.
+- Hardware-specific behavior.
+- Maintenance and verification cost.
+
+A performance gain MUST NOT justify bypassing authorization, ownership, memory safety, DMA, or other mandatory invariants.
+
+### 72.7 Experiment isolation
+
+Performance experiments SHOULD execute in controlled environments, preferably using the developer sandbox or dedicated test profiles.
+
+Experiments MUST NOT alter production security policy, firmware state, persistent user data, or protected resources without explicit authorization.
+
+### 72.8 Required invariants
+
+- `PERF-001`: Every accepted benchmark result is reproducible from recorded inputs and configuration within declared tolerances.
+- `PERF-002`: Benchmark results are bound to exact source, compiler, hardware, and policy identities.
+- `PERF-003`: Observed maxima are not represented as analytical worst-case bounds.
+- `PERF-004`: Performance regressions are evaluated using workload-specific statistics.
+- `PERF-005`: Optimization acceptance includes correctness and security review.
+- `PERF-006`: Missing telemetry is never interpreted as zero cost or absence of activity.
+
+---
+
+# 73. NATIVE DEVELOPER PLATFORM AND SDK ARCHITECTURE
+
+**Component:** `CIV-DEVPLAT-001`  
+**Priority:** High  
+**Dependencies:** Developer sandbox, ABI registry, compiler toolchain, package manager, application manifest, debugger, profiler, tracing, documentation, build assurance.
+
+### 73.1 Purpose
+
+CIV SHALL provide a coherent native developer platform that allows applications and services to use supported OS capabilities through stable, documented, and versioned interfaces.
+
+The platform MUST make secure application development practical. Security controls that cannot be understood or used by ordinary developers will tend to be bypassed or worked around.
+
+### 73.2 Developer platform components
+
+The platform SHOULD provide:
+
+- Native SDK and headers or language bindings.
+- Stable system API and ABI documentation.
+- Compiler, assembler, linker, and build tools.
+- Package and dependency tooling.
+- Application manifest tooling.
+- Capability declaration and inspection tools.
+- Debugger and crash symbolication.
+- CPU, memory, I/O, GPU, and latency profiler interfaces.
+- Trace viewer and event inspection.
+- Unit, property, integration, and system test tools.
+- Documentation and examples.
+- Application signing and provenance workflow.
+- Compatibility and deprecation checking.
+
+### 73.3 Stable ABI governance
+
+Every public ABI MUST have:
+
+- A stable identity.
+- Version and feature negotiation.
+- Structure layout and alignment rules.
+- Calling convention.
+- Error semantics.
+- Capability requirements.
+- Memory ownership and lifetime rules.
+- Cancellation and timeout semantics where relevant.
+- Compatibility and deprecation policy.
+- Tests that validate actual binary behavior.
+
+A source-level API wrapper MUST NOT conceal ABI incompatibility or silently emulate stronger semantics than the kernel provides.
+
+### 73.4 Capability-aware development
+
+The SDK SHOULD provide first-class types and tools for capability-bearing resources.
+
+Developers SHOULD be able to:
+
+- Declare required and optional capabilities.
+- Inspect the effective permissions of an application.
+- Request scoped authority through brokers.
+- Handle denied or revoked authority.
+- Express resource budgets.
+- Handle partial hardware capability.
+- Test under restricted policies.
+
+A development tool MUST NOT grant an application additional runtime privilege merely because the application was built using the official SDK.
+
+### 73.5 Debugging and profiling
+
+Debugger and profiler interfaces MUST be scoped by capabilities and security domain.
+
+The platform SHOULD support:
+
+- Per-process and per-thread inspection.
+- Authorized kernel debugging configurations.
+- Crash dump generation with sensitive-data controls.
+- Symbol and source mapping.
+- CPU scheduling traces.
+- Allocation and memory-pressure analysis.
+- Lock and contention analysis.
+- I/O and device pipeline tracing.
+- GPU and frame-pacing analysis where supported.
+- Power and thermal attribution where measurable.
+
+### 73.6 Compatibility and deprecation
+
+Public APIs MUST have an explicit compatibility lifecycle.
+
+A breaking change SHOULD include:
+
+- A deprecation period where practical.
+- A replacement interface.
+- Migration guidance.
+- Compatibility tests.
+- A policy for applications that cannot migrate.
+
+Compatibility layers SHOULD remain separate from privileged kernel mechanisms where possible.
+
+### 73.7 Required invariants
+
+- `DEVPLAT-001`: Public APIs are documented and versioned.
+- `DEVPLAT-002`: SDK use does not grant implicit runtime authority.
+- `DEVPLAT-003`: Debugging and profiling obey security-domain boundaries.
+- `DEVPLAT-004`: ABI compatibility claims are tested against binaries, not inferred only from source compilation.
+- `DEVPLAT-005`: Deprecated interfaces have a documented lifecycle and migration path.
+
+---
+
+# 74. BOUNDED ADAPTIVE RESOURCE CONTROL
+
+**Component:** `CIV-RTIF-003`  
+**Priority:** High  
+**Dependencies:** Existing RTIF and adaptive resource manager, resource contracts, scheduler, power manager, topology, memory, GPU, network, storage, telemetry, security policy.
+
+### 74.1 Purpose
+
+This component extends §41 by defining adaptive resource control as a bounded, policy-constrained feedback system.
+
+Its goal is to improve utilization, responsiveness, throughput, and energy efficiency without violating admitted guarantees or mandatory security policies.
+
+### 74.2 Separation of observation, decision, and actuation
+
+Adaptive control MUST separate:
+
+1. Observation: collect metrics and uncertainty.
+2. State estimation: infer resource pressure and workload condition.
+3. Policy validation: identify permitted actions.
+4. Decision: select a bounded adjustment.
+5. Actuation: apply the change through the owning subsystem.
+6. Verification: measure the result and detect adverse effects.
+7. Reversion: restore a known safe configuration when required.
+
+A controller MUST NOT directly modify another subsystem's private state.
+
+### 74.3 Permitted control dimensions
+
+Subject to the owner's interface and active policy, controllers MAY adjust:
+
+- CPU placement preferences for eligible work.
+- Fair-class weights within authorized bounds.
+- Background service budgets.
+- Queue batch sizes.
+- Memory reclaim aggressiveness.
+- NUMA placement preferences.
+- Storage and network queue allocation.
+- GPU queue preferences where hardware permits.
+- Device power-state preferences.
+- CPU frequency and idle-state preferences.
+- Nonessential application quality settings exposed through explicit APIs.
+
+Controllers MUST NOT silently change G-EDF deadlines, admitted hard budgets, capability grants, memory access permissions, or mandatory isolation settings.
+
+### 74.4 Stability and safety constraints
+
+Every controller MUST define:
+
+- Sampling period.
+- Measurement delay and error.
+- Actuation delay.
+- Maximum adjustment per interval.
+- Hysteresis or equivalent anti-oscillation control.
+- Minimum hold time where appropriate.
+- Stability criteria.
+- Safe fallback state.
+- Controller-disable path.
+- Interaction with competing controllers.
+
+The architecture MUST detect conflicting control loops. Two controllers MUST NOT repeatedly counteract each other without a declared arbitration mechanism.
+
+### 74.5 Deterministic safety authority
+
+Adaptive or machine-learning-based recommendations MAY influence optimization choices, but MUST NOT become the authority that grants capabilities, admits a hard real-time task, or disables a security control.
+
+Safety-critical decisions MUST be checked by deterministic policy and admission mechanisms with explicit inputs and outcomes.
+
+An adaptive controller MUST be disableable without making the system unbootable or violating essential correctness.
+
+### 74.6 Required invariants
+
+- `ADAPT-001`: Every adjustment is authorized by the owning subsystem and active policy.
+- `ADAPT-002`: Hard scheduling and security guarantees cannot be silently weakened.
+- `ADAPT-003`: Control actions are bounded and observable.
+- `ADAPT-004`: Untrusted or low-confidence telemetry cannot directly grant additional privilege or priority.
+- `ADAPT-005`: Conflicting controllers are detected or prevented by policy.
+- `ADAPT-006`: A safe fallback exists when the controller is unavailable or unstable.
+
+---
+
+# 75. COMPOSITIONAL GUARANTEE AND ASSURANCE ARCHITECTURE
+
+**Component:** `CIV-COMPOSE-002`  
+**Priority:** Critical  
+**Dependencies:** Existing `CIV-COMPOSE-001`, requirement registry, Lean 4, TLA+, SMT, SAT, TQBF, implementation registry, resource contracts, scheduler, memory, capability, DMA, storage, network, GPU, lifecycle, failure recovery.
+
+### 75.1 Purpose
+
+CIV SHALL maintain an explicit architecture for determining whether subsystem guarantees compose into valid system-level guarantees.
+
+A collection of individually verified components MUST NOT automatically be considered a verified operating system. Their shared assumptions, resource dependencies, concurrency behavior, failure modes, and authority transitions must also be considered.
+
+### 75.2 Contract model
+
+Each component contract SHOULD identify:
+
+- Component identity and implementation generation.
+- Preconditions and environmental assumptions.
+- Required capabilities and authority.
+- Owned state and externally visible state.
+- Resource requirements and limits.
+- Safety guarantees.
+- Progress and liveness guarantees.
+- Timing guarantees and uncertainty.
+- Failure modes and containment boundary.
+- Recovery obligations.
+- Dependent components.
+- Verification and measurement evidence.
+
+### 75.3 Guarantee classes
+
+CIV MUST distinguish at least:
+
+- Mathematical theorem.
+- Abstract functional correctness result.
+- Refinement result between models.
+- Formal state-machine result.
+- Bounded model-checking result.
+- Static or symbolic analysis result.
+- Implementation test result.
+- Machine-code property result.
+- Hardware qualification result.
+- Statistical performance target.
+- Analytical real-time bound.
+- Operational policy commitment.
+
+These guarantee classes MUST NOT be treated as interchangeable.
+
+### 75.4 Assumption and dependency graph
+
+The assurance registry MUST represent dependencies between claims.
+
+For every guarantee, the registry SHOULD identify:
+
+- Supporting requirements.
+- Supporting component contracts.
+- Shared assumptions.
+- Hardware dependencies.
+- Compiler and toolchain dependencies.
+- Resource assumptions.
+- Security-policy assumptions.
+- Proof and test artifacts.
+- Affected implementation revisions.
+
+If an assumption changes, the registry MUST identify which guarantees may be invalidated.
+
+### 75.5 Cross-subsystem composition
+
+The initial composition inventory MUST include at least:
+
+1. Scheduler admission with power and thermal throttling.
+2. EEVDF fairness with Deadline-class capacity consumption.
+3. Memory reclamation with DMA and GPU in-flight references.
+4. Capability revocation with registered I/O buffers and completion queues.
+5. Device reset with stale handles, queues, and object generations.
+6. Service restart with IPC endpoints and late asynchronous completions.
+7. Filesystem durability with DMA completion and device write-cache semantics.
+8. Suspend/resume with device ownership, timers, scheduling budgets, and capability generations.
+9. Network processing with CPU budgets, queue limits, and application resource contracts.
+10. GPU scheduling with display presentation and end-to-end frame latency.
+11. Audio deadlines with wireless transport timing and power-state transitions.
+12. Policy update with authorization caches and already-running operations.
+13. Sandbox destruction with descendant processes, asynchronous operations, and artifact export.
+14. Recovery with secure boot state, anti-rollback policy, and persistent storage.
+15. Adaptive resource control with hard admission and mandatory security settings.
+
+### 75.6 Composition procedure
+
+For each system-level guarantee, CIV SHOULD:
+
+1. State the desired system property.
+2. Identify participating components.
+3. Extract their assumptions and guarantees.
+4. Identify shared state and resource dependencies.
+5. Identify concurrent and asynchronous interleavings.
+6. Check assumption compatibility.
+7. Construct a composed model or proof obligation.
+8. Identify implementation correspondence evidence.
+9. Test the integrated scenario.
+10. Record limitations and residual assumptions.
+
+The procedure MAY use different tools for different properties. Lean MUST NOT be forced to model every scheduling, timing, hardware, or statistical question when another method is more appropriate.
+
+### 75.7 Runtime guarantee monitor
+
+CIV MAY implement runtime monitors for properties that can be observed during execution, including budget overruns, missed soft targets, resource-accounting discrepancies, failed health checks, and unsupported hardware state.
+
+A runtime monitor MUST distinguish detection from prevention. Observing a violation after it occurs does not prove the violation was prevented.
+
+Monitors MUST define their own overhead, sampling limitations, failure behavior, and resistance to untrusted input.
+
+### 75.8 Evidence invalidation
+
+Evidence MUST be linked to the exact code, configuration, model, compiler, target profile, and assumptions it covers.
+
+A change to any relevant dependency MUST trigger impact analysis. The registry SHOULD support incremental re-verification so that unrelated changes do not require repeating every proof and test.
+
+### 75.9 Required invariants
+
+- `COMPOSE-001`: System guarantees identify all material component assumptions.
+- `COMPOSE-002`: Incompatible assumptions cannot be silently combined.
+- `COMPOSE-003`: Component verification is not represented as system verification without composition evidence.
+- `COMPOSE-004`: Every system-level guarantee has an explicit implementation and hardware boundary.
+- `COMPOSE-005`: Evidence is invalidated when relevant dependencies change.
+- `COMPOSE-006`: Runtime monitoring is not misrepresented as preventive enforcement.
+- `COMPOSE-007`: Statistical and observed results are not represented as analytical proofs.
+- `COMPOSE-008`: Composition preserves subsystem ownership and does not require a central high-frequency execution path.
+
+---
+
+# 76. OPERATING PROFILE COORDINATION AND GUARANTEE TRANSITIONS
+
+**Component:** `CIV-PROFILE-002`  
+**Priority:** High  
+**Dependencies:** Existing operating profile manager, security policy manager, resource contracts, scheduler, power and thermal managers, hardware qualification, lifecycle coordinator.
+
+### 76.1 Purpose
+
+This component extends §57 by defining how operating profiles alter system behavior without silently changing existing guarantees or authority.
+
+Profiles are validated policy bundles, not separate operating systems and not arbitrary collections of tuning flags.
+
+### 76.2 Profile contents
+
+A profile SHOULD specify:
+
+- Profile identity and generation.
+- Intended workload class.
+- Required hardware capabilities.
+- Scheduler and fairness policy parameters within permitted bounds.
+- Resource reservation policy.
+- CPU shielding and SMT policy.
+- Power and thermal policy.
+- Device and network policy.
+- Security controls and restrictions.
+- Telemetry and audit policy.
+- Permitted adaptive controls.
+- Unsupported features and known limitations.
+- Transition and rollback rules.
+
+### 76.3 Profile transition
+
+A profile transition MUST:
+
+1. Authenticate the requesting authority.
+2. Validate the target profile against hardware qualification.
+3. Check active reservations and workload contracts.
+4. Determine which controls require quiescence.
+5. Prepare the target configuration.
+6. Apply changes through owning subsystems.
+7. Revalidate active guarantees.
+8. Commit the profile generation or execute rollback.
+9. Publish the effective profile and limitations.
+
+A transition MUST NOT claim success while one subsystem silently failed to apply a required control.
+
+### 76.4 Guarantees during transition
+
+The architecture MUST specify which existing guarantees continue during a profile transition, which workloads must quiesce, and which targets may temporarily degrade.
+
+A profile transition MUST NOT revoke mandatory security controls merely to obtain a performance target.
+
+A request for a stronger security profile MUST fail or remain pending if the required isolation controls cannot be established.
+
+### 76.5 Required invariants
+
+- `PROFILE-001`: A profile is validated against the actual hardware profile.
+- `PROFILE-002`: Profile changes are authorized and generation-tracked.
+- `PROFILE-003`: Active contracts are checked before incompatible policy changes.
+- `PROFILE-004`: A profile is not reported active until its mandatory controls are applied.
+- `PROFILE-005`: Failure during transition follows rollback or an explicit degraded-state policy.
+- `PROFILE-006`: A profile cannot weaken mandatory security policy without a separately authorized policy change.
+
+---
+
+# 77. SYSTEM-WIDE INTEGRATION SCENARIO REGISTRY
+
+**Component:** `CIV-VERIFY-004`  
+**Priority:** Critical  
+**Dependencies:** Existing verification framework, performance registry, lifecycle, service manager, resource contracts, end-to-end contracts, hardware profiles, sandbox, fault containment.
+
+### 77.1 Purpose
+
+CIV SHALL maintain a reusable registry of realistic system-wide scenarios that exercise interactions between subsystems.
+
+A scenario MUST include more than a happy-path demonstration. It MUST exercise relevant concurrency, overload, cancellation, failure, recovery, and security boundaries.
+
+### 77.2 Required scenario families
+
+The initial inventory SHOULD include:
+
+**Interactive workload under contention**
+
+- Foreground application rendering.
+- Admitted audio playback.
+- Wi-Fi and Bluetooth traffic.
+- Background storage activity.
+- Competing Fair-class workload.
+- Thermal or power-state change.
+
+**Asynchronous device failure**
+
+- I/O submission.
+- Device timeout.
+- Cancellation request.
+- Device reset.
+- Late completion.
+- Handle and generation invalidation.
+- Buffer reclamation.
+
+**Service restart**
+
+- Service failure during active IPC.
+- Capability revocation.
+- In-flight asynchronous request.
+- Replacement service generation.
+- Client reconnection.
+- Duplicate or stale completion rejection.
+
+**Security policy transition**
+
+- Active operations under old policy.
+- New restrictive policy validation.
+- Authorization-cache invalidation.
+- Revocation semantics.
+- Partial subsystem failure.
+- Rollback or degraded mode.
+
+**Developer sandbox**
+
+- Malformed build input.
+- Resource exhaustion.
+- Unauthorized filesystem access.
+- Network-policy violation.
+- Process escape attempt within the declared threat model.
+- Device-access denial.
+- Sandbox cancellation during asynchronous I/O.
+- Artifact export and provenance validation.
+
+**Suspend and resume**
+
+- Active device queues.
+- Pending DMA.
+- Timers and scheduler budgets.
+- Network and wireless state.
+- GPU and display state.
+- Resume failure and device reinitialization.
+- Capability and generation validation.
+
+**Storage and update integrity**
+
+- Power loss during write.
+- Power loss during update activation.
+- Recovery boot.
+- Anti-rollback validation.
+- Filesystem consistency check.
+- Restored service state validation.
+
+### 77.3 Scenario definition
+
+Each scenario MUST record:
+
+- Scenario identity and revision.
+- Initial system state.
+- Hardware profile.
+- Operating profile.
+- Participating components.
+- Workload and input distribution.
+- Security policy.
+- Injected faults.
+- Expected invariants.
+- Expected observable outcomes.
+- Timeout and resource bounds.
+- Reproducibility information.
+- Evidence classification.
+
+### 77.4 Determinism and replay
+
+The test framework SHOULD support deterministic input replay for software-controlled portions of a scenario.
+
+It MUST identify nondeterministic external inputs such as radio contention, device firmware behavior, hardware interrupts, and physical timing. A replay result MUST NOT claim exact reproduction of events that the test environment cannot control.
+
+### 77.5 Required invariants
+
+- `SCENARIO-001`: Every release-critical cross-subsystem scenario has explicit expected invariants.
+- `SCENARIO-002`: Fault injection is scoped and cannot silently alter production policy.
+- `SCENARIO-003`: External nondeterminism is identified.
+- `SCENARIO-004`: Regressions produce actionable component and evidence references.
+- `SCENARIO-005`: Scenario results are tied to source, build, hardware, and policy identities.
+
+---
+
+# 78. SYSTEM-WIDE ARCHITECTURAL QUALITY RULES
+
+The following rules apply to all components introduced by this expansion and to future extensions of CIV-MASTER-001.
+
+1. **No duplicate authority systems.** New components MUST use the existing capability architecture.
+2. **No duplicate schedulers.** New workload managers MUST express execution through the existing Deadline, Fair, and Idle scheduling model.
+3. **No hidden resource manager.** Components MUST use explicit resource ownership and admission interfaces.
+4. **No false isolation claims.** Logical separation MUST NOT be described as hardware-enforced isolation.
+5. **No false real-time claims.** A low average or observed maximum MUST NOT be described as a worst-case bound.
+6. **No implicit trust inheritance.** Build success, package installation, device pairing, sandbox execution, or service registration MUST NOT automatically create broader authority.
+7. **No premature reclamation.** Memory, DMA buffers, GPU resources, handles, and service state MUST remain valid while a permitted asynchronous reference exists.
+8. **No unbounded background work.** Background and maintenance work MUST be subject to resource limits and a defined overload policy.
+9. **No silent degradation.** When a guarantee cannot be maintained, the system MUST expose the degraded state and applicable reason.
+10. **No unnecessary centralization.** High-frequency paths SHOULD remain local to the CPU, NUMA node, device, queue, or owning subsystem.
+11. **No proof laundering.** A proof of an abstract model MUST NOT be presented as proof of the implementation unless the refinement boundary is established.
+12. **No implementation reset by specification.** New architecture MUST be mapped to the existing codebase before implementation changes are prescribed.
+
+---
+
+# 79. COMPONENT REGISTRY ADDITIONS
+
+| Component ID | Component | Relationship |
+|---|---|---|
+| `CIV-DEV-001` | Built-in Developer Environment and Code Sandbox | New; sandbox execution model reserved for dedicated design |
+| `CIV-RESOURCE-001` | Unified Multi-Resource Contract Architecture | New; coordinates existing resource owners |
+| `CIV-END-001` | End-to-End Execution and Latency Contracts | New; extends performance attribution and RTIF |
+| `CIV-FAULT-002` | Failure Containment, Health, and Recovery Coordination | Extends existing `CIV-FAULT-001` |
+| `CIV-SEC-008` | Transactional Security Policy Validation and Activation | New; extends capability and information-flow policy |
+| `CIV-HW-001` | Hardware Compatibility, Qualification, and Capability Profiles | New; consumes platform and device registries |
+| `CIV-PERF-004` | Performance Intelligence and Regression Engineering | New; extends `CIV-PERF-003` |
+| `CIV-DEVPLAT-001` | Native Developer Platform and SDK Architecture | New; integrates with `CIV-DEV-001` |
+| `CIV-RTIF-003` | Bounded Adaptive Resource Control | Extends `CIV-RTIF-002` |
+| `CIV-COMPOSE-002` | Compositional Guarantee and Assurance Architecture | Extends `CIV-COMPOSE-001` |
+| `CIV-PROFILE-002` | Operating Profile Coordination and Guarantee Transitions | Extends `CIV-PROFILE-001` |
+| `CIV-VERIFY-004` | System-Wide Integration Scenario Registry | Extends `CIV-VERIFY-003` |
+
+Every component MUST satisfy the CIV completeness rule. A component is not complete merely because an implementation exists. Its specification, ownership, interfaces, invariants, resource cost, complexity, failure behavior, tests, and verification evidence MUST be documented.
+
+---
+
+# 80. OPEN DESIGN DECISIONS
+
+The following decisions MUST be resolved through implementation mapping, architecture analysis, and evidence. The developer sandbox decisions in §66.12 are intentionally reserved for collaborative design.
+
+| ID | Decision | Required evaluation |
+|---|---|---|
+| 064 | Developer sandbox isolation model | Security boundary, performance, hardware dependencies, recovery |
+| 065 | Developer workspace representation | Existing filesystem/process objects versus new abstractions |
+| 066 | Sandbox execution and nesting model | Process lifecycle, descendants, resource accounting |
+| 067 | Sandbox snapshot and reproducibility model | Determinism, storage cost, cache integrity |
+| 068 | Sandbox network policy modes | Capability UX, default-deny behavior, testability |
+| 069 | Sandbox device and GPU testing | Broker model, IOMMU groups, hardware reset, threat boundary |
+| 070 | Sandbox language/toolchain baseline | Maintenance, SDK, compiler provenance, debugging support |
+| 071 | Multi-resource admission protocol | Reservation transaction, rollback, concurrency, partial failure |
+| 072 | Resource accounting precision | Hardware counters, attribution error, conservative accounting |
+| 073 | End-to-end stage representation | DAG model, compact operation identity, runtime overhead |
+| 074 | End-to-end hard-bound eligibility | Supported device timing and external assumptions |
+| 075 | Failure health contracts | Progress signals, false positives, watchdog overhead |
+| 076 | Recovery state transfer | Durable state, generation invalidation, idempotency |
+| 077 | Transactional policy activation | Atomicity boundary, cache invalidation, in-flight operations |
+| 078 | Hardware qualification levels | Evidence thresholds and release policy |
+| 079 | Benchmark statistical acceptance | Confidence rules, noise, regression thresholds |
+| 080 | SDK ABI stability policy | Versioning, deprecation, compatibility targets |
+| 081 | Adaptive controller design | Control stability, arbitration, safe fallback |
+| 082 | Guarantee composition method | Proof granularity, model tools, refinement evidence |
+| 083 | Profile transition atomicity | Subsystem coordination, quiescence, rollback |
+| 084 | Scenario replay mechanism | Controlled nondeterminism, event logging, privacy |
+
+An open decision MUST have an owner, status, dependencies, decision criteria, and a recorded resolution. No open decision may be treated as an implementation requirement until accepted.
+
+---
+
+# 81. IMPLEMENTATION INTEGRATION AND PHASING
+
+The following order is a planning baseline. It MUST NOT require pausing existing work or rewriting functioning components.
+
+### Phase S: Implementation inventory and contract mapping
+
+- Map current implementations to §§65-80.
+- Identify existing resource managers and accounting interfaces.
+- Identify any existing developer or test execution facilities.
+- Identify existing tracing and benchmark infrastructure.
+- Identify existing failure recovery and service supervision facilities.
+- Mark each requirement with implementation status and evidence.
+
+**Exit condition:** Every proposed addition has a known implementation gap, specification gap, or verification gap. No replacement is prescribed without evidence.
+
+### Phase T: Resource and end-to-end contracts
+
+- Specify common resource-contract semantics.
+- Define subsystem admission interfaces.
+- Define tentative reservation and rollback behavior.
+- Define operation identity and clock semantics.
+- Select initial end-to-end pipelines.
+- Add cross-subsystem accounting and latency tests.
+
+**Exit condition:** A limited set of representative workloads can be admitted, accounted, traced, and tested end to end without centralizing subsystem ownership.
+
+### Phase U: Fault containment and policy lifecycle
+
+- Define health contracts for selected services and driver domains.
+- Integrate restart generations with capability revocation.
+- Add failure containment tests for selected devices.
+- Define transactional policy validation and activation.
+- Model stale completions and resource reconciliation.
+
+**Exit condition:** Recovery and policy transitions preserve object lifetime, authority, and generation invariants for the supported subset.
+
+### Phase V: Developer platform foundation
+
+- Inventory existing toolchains and developer tools.
+- Define SDK and ABI governance.
+- Specify developer workspace external contracts.
+- Build the developer sandbox specification collaboratively.
+- Integrate the eventual sandbox with resource contracts, capabilities, tracing, and artifact provenance.
+
+**Exit condition:** The developer environment has explicit authority and resource boundaries, and its concrete isolation design has separate reviewed evidence.
+
+### Phase W: Hardware and performance qualification
+
+- Define initial reference hardware profiles.
+- Qualify critical CPU, memory, storage, network, GPU, and power paths.
+- Establish benchmark identities and accepted baselines.
+- Add workload-specific regression thresholds.
+- Record unsupported hardware guarantees.
+
+**Exit condition:** Performance and compatibility claims are repeatable and tied to exact hardware and software identities.
+
+### Phase X: Compositional assurance
+
+- Build the dependency graph of component contracts.
+- Select release-critical cross-subsystem guarantees.
+- Create composed formal models where appropriate.
+- Add integration scenarios and fault injection.
+- Establish evidence invalidation and incremental re-verification.
+
+**Exit condition:** Release-critical system-level claims have current component and composition evidence or explicit limitations.
+
+---
+
+# 82. SYSTEM-WIDE ACCEPTANCE REQUIREMENTS
+
+A CIV release claiming support for this expansion MUST demonstrate the applicable requirements for its declared hardware and operating profiles.
+
+1. Existing implementations have been mapped before redesign is proposed.
+2. The developer environment has a documented trust boundary, capability model, resource policy, and lifecycle contract.
+3. The developer sandbox's concrete isolation mechanism is separately specified and tested before any strong isolation claim is made.
+4. Sandbox execution is default-deny and does not inherit trust from the developer toolchain.
+5. Sandbox resource consumption is accounted for within declared hardware and measurement limitations.
+6. Exported build artifacts carry source, toolchain, dependency, and configuration provenance.
+7. Multi-resource contracts distinguish authorization, admission, reservation, and availability.
+8. Failed multi-resource admission does not leak reservations.
+9. End-to-end operations identify stage ownership, timing semantics, and external assumptions.
+10. Statistical latency targets are not represented as hard timing guarantees.
+11. Cancellation and recovery preserve asynchronous buffer and device lifetimes.
+12. Failure containment claims correspond to actual isolation boundaries.
+13. Service restart invalidates stale capabilities and operation generations.
+14. Security-policy changes are validated before activation and have explicit in-flight operation semantics.
+15. Hardware capability and qualification reports distinguish enumeration, functional testing, isolation testing, performance characterization, and release qualification.
+16. Performance regression results are bound to exact source, compiler, hardware, workload, and policy identities.
+17. Performance optimizations preserve correctness, authority, ownership, and mandatory security invariants.
+18. Adaptive resource control is bounded, authorized, observable, and safely disableable.
+19. Compositional assurance identifies shared assumptions and cross-subsystem interactions.
+20. Runtime monitoring is not represented as preventive proof.
+21. Integration scenarios cover concurrent operation, overload, failure, cancellation, restart, and recovery.
+22. Evidence is invalidated when relevant implementation or environmental assumptions change.
+23. New components do not duplicate or bypass existing subsystem ownership.
+24. Release claims match the actual implementation and qualified hardware profile.
+
+A release MAY implement only a subset. Its release manifest MUST identify implemented, partially implemented, unverified, deferred, and unsupported capabilities.
+
+---
+
+# 83. FINAL ARCHITECTURAL REQUIREMENT
+
+CIV SHALL evolve toward an operating system that coordinates the machine as a whole while retaining specialized subsystem ownership and local fast paths.
+
+Its defining engineering objectives are:
+
+- High useful-work throughput.
+- Low end-to-end latency.
+- Predictable and fair CPU service.
+- Multi-resource admission and accounting.
+- Strong capability-based authority.
+- Enforceable isolation and bounded failure domains.
+- Safe service and device recovery.
+- Hardware-qualified functionality.
+- A productive, secure native developer environment.
+- A built-in developer sandbox for untrusted and experimental code.
+- Adaptive resource decisions constrained by deterministic safety policy.
+- Compositional correctness with implementation-linked evidence.
+
+CIV MUST NOT equate architectural sophistication with quality. A subsystem is valuable when it provides a necessary capability, has a clear owner, preserves system invariants, has measured cost, and can be maintained and verified.
+
+**CIV's defining goal is not merely to execute programs quickly. It is to provide a trustworthy environment in which programs can request resources, execute across the machine, interact with hardware, recover from failure, and evolve through development without escaping explicit authority, resource, timing, and correctness contracts.**
+
+# CIV-DEV-SANDBOX-001
+# HARDWARE-ASSISTED, LOW-OVERHEAD DEVELOPER SANDBOX ARCHITECTURE
+
+**Design revision:** 0.1  
+**Status:** Proposed architecture for collaborative design; implementation mapping, hardware qualification, detailed ABI, and formal verification remain open.  
+**Parent specification:** CIV-MASTER-001 §§33, 49, 54, 55, 56, 58, 65, 66, 73, and 75, plus the existing process, memory, capability, scheduling, DMA/IOMMU, asynchronous I/O, and recovery specifications.  
+**Component:** `CIV-DEV-SANDBOX-001`  
+**Architecture:** Existing x86-64 monolithic kernel; Rust primary implementation; narrowly scoped x86-64 assembly where necessary.  
+**Primary objectives:** Maximum practical execution speed, strong enforceable isolation, and minimal sandbox-control memory overhead.  
+**Design rule:** No new manager may duplicate ownership already assigned to the scheduler, memory manager, capability authority, IOMMU/DMA manager, filesystem, or RTIF.
+
+---
+
+## 0. EXECUTIVE ARCHITECTURAL DECISIONS
+
+This specification proposes one developer-sandbox architecture with two execution backends. The backends share one workspace model, one capability model, one resource-contract interface, one lifecycle model, and one audit/provenance model.
+
+They differ only in the mechanism used to enforce the execution boundary.
+
+### 0.1 Proposed decision A: Native isolated execution is the low-overhead backend
+
+Ordinary development workloads SHOULD execute as restricted user-mode processes under the existing CIV kernel.
+
+The native backend MUST reuse:
+
+- Existing process and address-space management.
+- Existing capability authority and revocation.
+- Existing filesystem objects and page cache.
+- Existing Deadline/Fair/Idle scheduler classes and EEVDF group accounting.
+- Existing memory accounting and reclaim.
+- Existing asynchronous-I/O and completion contracts.
+- Existing network and device brokers.
+
+It MUST NOT start a separate guest operating system, a private copy of the kernel, or a persistent supervisor process for every workspace.
+
+This backend is optimized for ordinary development, source editing, compilation, testing, debugging, and execution of code whose threat profile does not require a separate guest-kernel boundary.
+
+**Security boundary:** native isolation prevents ordinary sandbox code from directly accessing unmapped memory, unauthorized objects, or restricted operations. It still shares the host kernel and its system-call and kernel-driver attack surface. It MUST NOT be represented as protection against a successful host-kernel compromise.
+
+### 0.2 Proposed decision B: Hardware-virtualized execution is the hardened backend
+
+For untrusted build scripts, untrusted dependencies, hostile test cases, kernel development, exploit testing, and other high-risk workloads, CIV SHOULD use a minimal hardware-virtualized execution cell.
+
+The backend SHOULD use supported Intel VMX/EPT or AMD SVM/NPT facilities. Guest execution SHOULD run directly on the physical CPU; the hardware virtualization layer enforces guest-physical-to-host-physical translation and traps configured privileged or external operations.
+
+The hardened backend MUST NOT require a complete desktop CIV installation for each cell. It SHOULD use a deliberately minimal guest runtime with:
+
+- A minimal guest kernel or execution monitor.
+- A small, versioned guest ABI.
+- A restricted set of virtual devices.
+- Shared immutable runtime and toolchain pages where safe.
+- Private writable guest state.
+- No general host-device passthrough by default.
+
+A cell SHOULD represent one mutually distrustful workspace or workload group, not one VM per compiler process or per command. Multiple processes within the same cell may share that cell's trust boundary.
+
+**Security boundary:** the guest's memory and virtual CPU state are isolated from the host by the virtualization architecture and the CIV virtualization monitor, subject to the correctness of the monitor, hardware, firmware, and configured platform protections. The monitor and relevant host-kernel virtualization code are part of the trusted computing base.
+
+### 0.3 Proposed decision C: Select the weakest backend that satisfies the required threat model
+
+Backend selection MUST be based on code provenance, operation type, requested privileges, security policy, and the required isolation guarantee.
+
+A user preference for speed MUST NOT silently downgrade a policy that requires the hardened backend.
+
+An unavailable hardware feature MUST be reported. The system MUST reject a strict isolation request when its required enforcement mechanism is unavailable, unless a separately specified and authorized alternative satisfies the same threat model.
+
+### 0.4 Proposed decision D: Sandbox overhead and workload consumption are separate budgets
+
+CIV MUST account separately for:
+
+1. **Control-plane overhead:** memory and CPU consumed by workspace metadata, sandbox supervision, policy state, virtual-machine control structures, instrumentation, and brokers.
+2. **Workload consumption:** memory and CPU consumed by compilers, tests, user code, build tools, and child processes.
+
+The sandbox MUST keep control-plane overhead small and measurable. It MUST NOT hide its own costs inside the workload's reported usage.
+
+The sandbox MUST NOT arbitrarily starve the code it is supposed to execute. Workload resource limits remain explicit policy limits; they are not to be confused with sandbox implementation overhead.
+
+### 0.5 Decisions deliberately not made here
+
+This revision does not finalize:
+
+- Developer UI, editor, terminal, or command language.
+- Initial language/toolchain list.
+- Exact guest syscall ABI.
+- Guest-kernel implementation strategy.
+- Filesystem snapshot format.
+- Dependency-cache format.
+- Deterministic replay semantics.
+- GPU virtualization or mediated Vulkan ABI.
+- Hardware passthrough policy for each device class.
+- Exact per-workspace memory and CPU defaults.
+
+These remain collaborative design questions. The architecture below defines requirements and a recommended baseline without pretending those interfaces are already settled.
+
+---
+
+# 1. DESIGN GOALS AND NON-GOALS
+
+## 1.1 Primary goals
+
+`SBX-GOAL-001 Speed`: Native-backend code SHOULD execute as ordinary native user-mode code. The sandbox MUST NOT interpret or emulate instructions unless a separately selected runtime requires it.
+
+`SBX-GOAL-002 Security`: Every host resource access MUST be mediated by a capability, an explicit broker interface, or a documented kernel ABI check. The hardened backend MUST provide a hardware-enforced guest-memory boundary.
+
+`SBX-GOAL-003 Memory`: The control plane MUST use shared system services, immutable shared objects, demand allocation, and copy-on-write where appropriate. A workspace MUST NOT require a full guest OS image by default.
+
+`SBX-GOAL-004 Resource preservation`: Sandbox supervision, telemetry, and maintenance MUST not consume unbounded resources or materially interfere with other admitted workloads.
+
+`SBX-GOAL-005 Developer utility`: The environment MUST support source editing, builds, tests, debugging, profiling, and controlled artifact export.
+
+`SBX-GOAL-006 Composability`: The sandbox MUST reuse existing CIV security, scheduling, memory, I/O, storage, network, and recovery contracts.
+
+`SBX-GOAL-007 Observability`: Developers and administrators MUST be able to inspect effective capabilities, resource limits, backend selection, and termination reasons.
+
+`SBX-GOAL-008 Portability across supported x86-64 hardware`: Hardware-specific fast paths MUST be feature-detected and have a documented fallback or rejection policy.
+
+## 1.2 Non-goals
+
+The sandbox is not intended to:
+
+- Replace the process manager.
+- Replace CIV's application sandbox.
+- Become a second general-purpose operating system.
+- Give sandboxed code privileged access to the host kernel.
+- Guarantee that all hardware or firmware is trustworthy.
+- Guarantee hard real-time execution for arbitrary developer code.
+- Provide direct access to every host device.
+- Make all side channels impossible.
+- Treat successful compilation, testing, or execution as proof that an artifact is safe.
+- Run every workspace inside a heavyweight VM.
+
+---
+
+# 2. THREAT MODEL AND SECURITY BOUNDARIES
+
+## 2.1 Untrusted inputs
+
+The following MUST be treated as untrusted unless independently verified and authorized:
+
+- Source code entered or imported by a developer.
+- Build scripts and compiler plugins.
+- Procedural macros and code generators.
+- Package hooks and dependency installation scripts.
+- Test binaries and test data.
+- Debug adapters and third-party toolchains.
+- Generated binaries and libraries.
+- Network responses and downloaded packages.
+- Device data exposed to a test workload.
+- Guest-kernel code in kernel-development workflows.
+
+A project being locally authored MUST NOT automatically make every build-time executable trustworthy. A dependency's build script can execute code just as an ordinary program can.
+
+## 2.2 Assets to protect
+
+The host protection boundary MUST include:
+
+- Host kernel code and memory.
+- Other processes and developer workspaces.
+- User credentials and authentication material.
+- Cryptographic keys and secure storage.
+- System configuration and boot/update policy.
+- Kernel, driver, and firmware interfaces.
+- Physical memory not assigned to the sandbox.
+- DMA mappings and device ownership.
+- Network credentials and privileged endpoints.
+- Developer data outside the workspace.
+- Build-signing and release-signing authority.
+
+## 2.3 Native backend threat boundary
+
+The native backend MUST enforce process address-space separation, capability-controlled object access, syscall validation, resource limits, and restricted IPC.
+
+It reduces the authority available to sandboxed code. It does not remove the host kernel from the trusted computing base.
+
+A kernel vulnerability reachable through an allowed system-call interface may compromise the host. For this reason, unknown build scripts, hostile samples, and code specifically intended to test kernel behavior SHOULD use the hardened backend.
+
+## 2.4 Hardened backend threat boundary
+
+The hardened backend MUST isolate guest physical memory through hardware second-level translation. It MUST not map host secrets or unrelated host memory into the guest.
+
+Host/guest interaction MUST be limited to explicitly defined virtual devices, shared-memory channels, and brokered operations.
+
+The virtualization monitor MUST validate all guest-controlled addresses, lengths, identifiers, message formats, state transitions, and resource requests.
+
+The guest MUST NOT be trusted to enforce host-side resource limits or host authority policy.
+
+## 2.5 Residual threats
+
+The architecture MUST document residual exposure to:
+
+- CPU and cache side channels.
+- SMT sibling contention.
+- Shared memory-controller and interconnect contention.
+- Firmware and System Management Mode behavior.
+- Microcode and hardware defects.
+- Vulnerabilities in the CIV kernel or virtualization monitor.
+- Vulnerabilities in brokers and virtual-device implementations.
+- Physical attacks outside the declared threat model.
+- Device firmware that cannot be authenticated.
+
+A successful test campaign that observes no leakage MUST NOT be described as proof that no side channel exists.
+
+---
+
+# 3. SYSTEM ARCHITECTURE
+
+## 3.1 Logical architecture
+
+```text
+                    CIV DEVELOPER ENVIRONMENT
+                 Editor / Terminal / SDK / Debugger
+                               |
+                               v
+                     Workspace Control API
+                               |
+                               v
+                    CIV Sandbox Supervisor
+                    (shared system service)
+                               |
+                  Policy + Backend Selection
+                               |
+             +-----------------+-----------------+
+             |                                   |
+             v                                   v
+     NATIVE EXECUTION                     HARDENED EXECUTION
+     Restricted processes                 Minimal virtualized cell
+             |                                   |
+             v                                   v
+     Existing CIV kernel                VMX / SVM guest boundary
+             |                                   |
+             +-----------------+-----------------+
+                               |
+                               v
+                      Explicit Capability
+                          Brokers
+          Filesystem / Network / IPC / GPU / Devices
+                               |
+                               v
+                    Existing CIV Subsystems
+
+ Hardware enforcement:
+ CPU paging / NX / SMEP / SMAP / CET / optional PKU
+ VMX + EPT or SVM + NPT / VPID or ASID where supported
+ IOMMU / interrupt remapping for authorized device assignment
+ Optional cache and memory-bandwidth QoS facilities
+```
+
+## 3.2 Separation of control plane and execution plane
+
+The **control plane** creates workspaces, evaluates policy, establishes capability sets, selects an execution backend, assigns resource limits, and records lifecycle state.
+
+The **execution plane** runs compilers, build scripts, tests, debuggers, and developer code.
+
+The control plane MUST NOT execute arbitrary project code in its own authority domain.
+
+The control plane SHOULD be one shared service for the machine, not one permanently resident manager per workspace. Per-workspace state SHOULD be represented by compact kernel objects and user-space metadata allocated on demand.
+
+## 3.3 Existing subsystem ownership
+
+| Responsibility | Owner |
+|---|---|
+| Process and thread creation | Existing process manager |
+| CPU scheduling and group accounting | Existing scheduler / RTIF |
+| Physical and virtual memory | Existing memory manager |
+| Capability creation, validation, and revocation | Existing authority manager |
+| Filesystem objects and page cache | Existing VFS/filesystem/storage subsystem |
+| DMA and device mappings | Existing DMA/IOMMU manager |
+| Network endpoints and policy | Existing network subsystem |
+| GPU resources and Vulkan authorization | Existing GPU manager |
+| Lifecycle and restart | Existing service/lifecycle architecture |
+| High-frequency telemetry | Existing performance/observability subsystem |
+| Virtual CPU and guest-memory containment | New narrow virtualization component within the existing kernel architecture |
+
+No sandbox-specific global scheduler or replacement allocator is introduced.
+
+## 3.4 Proposed components
+
+| Component ID | Name | Responsibility |
+|---|---|---|
+| `CIV-DEV-SBX-001` | Sandbox Supervisor | Shared control plane and lifecycle |
+| `CIV-DEV-SBX-002` | Workspace Manager | Workspace identity, generation, and state |
+| `CIV-DEV-SBX-003` | Policy Compiler | Convert declared intent into an effective capability/resource policy |
+| `CIV-DEV-SBX-004` | Backend Selector | Select native or hardened execution |
+| `CIV-DEV-SBX-005` | Native Cell Manager | Create and tear down restricted process groups |
+| `CIV-DEV-SBX-006` | Virtual Cell Monitor | Create and manage minimal VM execution cells |
+| `CIV-DEV-SBX-007` | Capability Broker | Provide narrowly scoped host operations |
+| `CIV-DEV-SBX-008` | Resource Contract Adapter | Connect workspaces to RTIF and existing resource managers |
+| `CIV-DEV-SBX-009` | Artifact and Provenance Manager | Track build inputs, outputs, and export trust |
+| `CIV-DEV-SBX-010` | Developer Observability Adapter | Scoped logs, traces, profiling, and crash records |
+| `CIV-DEV-SBX-011` | Cell Reaper | Complete teardown and reconcile outstanding resources |
+| `CIV-DEV-SBX-012` | Sandbox Qualification Suite | Security, memory, performance, and fault tests |
+
+These are logical component boundaries. They do not require twelve daemons, twelve address spaces, or twelve independently allocated runtime objects. Implementation MUST consolidate components where that reduces overhead without weakening ownership or testability.
+
+---
+
+# 4. EXECUTION BACKENDS
+
+## 4.1 Backend selection policy
+
+The selector MUST consider:
+
+- Code provenance and trust classification.
+- Whether build-time scripts or plugins will execute.
+- Whether the workload tests the kernel or privileged interfaces.
+- Required host-compromise resistance.
+- Availability of VMX/SVM and required translation features.
+- IOMMU and interrupt-remapping availability if device assignment is requested.
+- Memory budget.
+- Performance requirements.
+- Active operating profile.
+- Explicit administrator policy.
+
+The selector MUST return the effective backend and its guarantee boundary to the developer. It MUST NOT silently downgrade a requested hardened profile to native execution.
+
+## 4.2 Backend profile: `NATIVE-DEV`
+
+Purpose: low-overhead ordinary development, compilation, unit tests, and execution of code that does not require a separate guest-kernel boundary.
+
+Required enforcement:
+
+- Separate process address spaces.
+- User-mode execution only.
+- Default-deny capability set.
+- Restricted filesystem view.
+- No direct physical-memory access.
+- No kernel-module loading.
+- No privileged MSR, I/O-port, or MMIO access.
+- No raw device access.
+- Network access denied unless explicitly brokered.
+- Child-process inheritance constrained by policy.
+- Resource limits integrated with existing managers.
+- Debugging limited to the workspace and authorized descendants.
+
+The native backend SHOULD execute project machine code directly on the host CPU. It SHOULD NOT add an instruction interpreter, dynamic binary translator, or mandatory per-instruction monitor.
+
+## 4.3 Backend profile: `HARDENED-CELL`
+
+Purpose: untrusted build scripts, third-party plugins, unknown code, adversarial test inputs, and workloads requiring a stronger host boundary.
+
+Required enforcement:
+
+- Hardware virtualization when supported.
+- EPT or NPT second-level translation.
+- Guest memory isolated from host memory.
+- Minimal guest runtime.
+- Restricted virtual devices.
+- Brokered host filesystem, network, and IPC access.
+- No host secrets mapped into the guest.
+- No unrestricted device passthrough.
+- Host-controlled CPU and memory limits.
+- Guest reset and teardown generation tracking.
+- Validated guest-to-host message formats.
+
+The guest SHOULD run native code on the CPU. Virtualization MUST not be implemented as an interpreter for ordinary guest instructions.
+
+## 4.4 Backend profile: `KERNEL-LAB`
+
+Purpose: building, booting, debugging, and testing experimental kernels, bootloaders, drivers, and privileged code.
+
+Requirements:
+
+- MUST use a virtualized cell by default.
+- MUST use virtual firmware and virtual devices where practical.
+- MUST prevent direct access to host boot storage, host kernel memory, and host privileged device interfaces.
+- MUST provide controlled serial, console, storage, network, and display devices.
+- MUST keep test images separate from the host boot chain.
+- MUST support disposable VM state and reset to a known base image.
+- MUST record the exact test image, virtual hardware profile, and execution configuration.
+
+Nested virtualization MAY be supported for hypervisor development when hardware and policy permit. It is not a baseline requirement because it adds complexity and is not uniformly available.
+
+## 4.5 Backend profile: `DEVICE-LAB`
+
+Purpose: testing code against selected physical devices.
+
+This profile is high-risk and MUST be disabled by default.
+
+Direct device assignment MUST require:
+
+- Explicit device capability.
+- IOMMU domain assignment.
+- Verified requester identity.
+- Safe device grouping.
+- Interrupt remapping where required by the platform policy.
+- Defined reset and reassignment semantics.
+- No outstanding DMA before revocation completes.
+- A device-specific recovery procedure.
+
+If a device cannot be safely isolated from unrelated devices, it MUST NOT be passed through as though it had an independent security boundary. The sandbox MUST use a brokered or virtual device instead.
+
+---
+
+# 5. HARDWARE-ASSISTED ENFORCEMENT
+
+## 5.1 Hardware discovery and feature qualification
+
+CIV MUST discover CPU, chipset, virtualization, protection, IOMMU, and resource-control capabilities at boot and validate them against the active hardware profile.
+
+The feature registry MUST distinguish:
+
+- Present and enabled.
+- Present but disabled by firmware or policy.
+- Present but unusable due to platform configuration.
+- Absent.
+- Unknown or not safely validated.
+
+A feature MUST NOT be enabled merely because a CPU vendor or family is known. Individual feature bits, control-register requirements, MSR capabilities, firmware configuration, and relevant chipset support MUST be validated.
+
+## 5.2 CPU paging and privilege controls
+
+The native backend MUST rely primarily on the existing x86-64 paging and privilege architecture:
+
+- Separate user and supervisor mappings.
+- NX enforcement for non-executable data pages.
+- W^X policy for executable mappings.
+- SMEP where supported and enabled.
+- SMAP where supported and enabled.
+- Existing user/supervisor privilege checks.
+- Address-space switching and TLB invalidation contracts.
+
+SMEP and SMAP are host-kernel hardening controls, not substitutes for process address-space isolation or capability validation.
+
+## 5.3 Control-Flow Enforcement Technology
+
+Where supported and validated, CIV SHOULD enable applicable CET protections for supported kernel and user-space binaries:
+
+- Shadow stack protection.
+- Indirect branch tracking.
+
+CET SHOULD be integrated with the compiler, linker, executable format, signal/exception handling, context switching, and debugger interfaces.
+
+CET is defense in depth. It MUST NOT be described as a complete control-flow or memory-safety proof.
+
+## 5.4 Memory Protection Keys
+
+PKU MAY be used for selected intra-process compartments or trusted runtime components when the threat model is appropriate.
+
+PKU MUST NOT be the primary boundary between hostile sandbox code and the host. It has a limited key space, applies to data-access permissions rather than instruction-fetch permissions on x86, and its user-controlled permission register requires careful treatment. It is not a replacement for page-table isolation, capabilities, or virtualization.
+
+PKS MAY be evaluated for supervisor-side protection where hardware support and kernel design justify it. It MUST NOT be assumed universally available.
+
+## 5.5 Intel VMX and AMD SVM
+
+The hardened backend SHOULD support:
+
+- Intel VMX with Extended Page Tables (EPT), where available.
+- AMD SVM with Nested Page Tables (NPT), where available.
+- Hardware-assisted guest entry and exit.
+- Per-guest virtual CPU state.
+- Configured interception of privileged operations and external events.
+- Host-controlled guest physical memory mapping.
+- Explicit invalidation of stale guest mappings.
+
+The virtualization component MUST validate all required control settings before entering guest mode. Unsupported or malformed control state MUST fail closed.
+
+## 5.6 Second-level translation and TLB efficiency
+
+EPT/NPT MUST be used to enforce guest-physical-to-host-physical access boundaries. The host MUST maintain the authoritative mapping policy.
+
+Where supported and correctly qualified, CIV SHOULD use:
+
+- VPID (Intel) or ASID-related facilities (AMD) to reduce unnecessary translation flushes.
+- Hardware accessed/dirty tracking where available.
+- Large second-level pages for suitable aligned, immutable, consistently permissioned regions.
+- Targeted invalidation rather than broad flushes when correctness permits.
+- Batched mapping updates with explicit completion semantics.
+
+Large pages MUST NOT be used where they would weaken required isolation granularity or make revocation and memory accounting incorrect.
+
+A stale translation MUST NOT survive revocation or reassignment of a guest page.
+
+## 5.7 VM-exit minimization
+
+The hardened backend MUST measure and minimize avoidable VM exits.
+
+It SHOULD:
+
+- Let ordinary guest instructions execute directly.
+- Handle ordinary guest system calls inside the guest runtime.
+- Use a small paravirtual interface for host services.
+- Batch host requests and completions.
+- Use shared-memory rings for suitable request paths.
+- Avoid unnecessary interception of benign instructions.
+- Avoid frequent forced exits solely for fine-grained accounting when hardware counters or bounded sampling suffice.
+- Use hardware-supported interrupt and timer mechanisms where appropriate.
+
+Security-sensitive operations MUST still exit or be mediated when required. Reducing VM exits MUST NOT expose host mappings, privileged controls, or devices.
+
+The monitor MUST record VM-exit reasons and rates in development/performance profiles. Production telemetry MAY sample to keep overhead bounded.
+
+## 5.8 IOMMU and interrupt remapping
+
+The hardened backend MUST NOT permit guest DMA to arbitrary host physical memory.
+
+The default policy is no direct hardware passthrough. Host services expose virtual devices or brokered operations.
+
+If passthrough is explicitly authorized, existing CIV DMA/IOMMU ownership rules remain authoritative. Interrupt remapping and device-group constraints MUST be applied where supported and required.
+
+The sandbox MUST not own a second independent IOMMU policy manager.
+
+## 5.9 Cache, memory-bandwidth, and CPU resource controls
+
+Where supported, CIV MAY use hardware resource controls such as cache allocation, cache monitoring, and memory-bandwidth monitoring/allocation to reduce interference between sandbox workloads and latency-sensitive host work.
+
+These facilities are optional optimization and observability mechanisms. They MUST NOT be treated as complete security isolation or precise hard bandwidth reservations unless a hardware-specific analysis establishes that guarantee.
+
+If hardware allocation is approximate, CIV MUST report it as approximate. The scheduler and resource manager remain responsible for software policy and accounting.
+
+## 5.10 Performance counters
+
+Performance-monitoring counters MAY be used by the host to attribute sandbox resource consumption.
+
+Untrusted code MUST NOT receive unrestricted access to host performance counters. Guest virtual counters, if provided, MUST be virtualized, filtered, or restricted according to the security policy.
+
+Counter multiplexing, sampling overhead, and event uncertainty MUST be recorded. Counter-derived estimates MUST not be mislabeled as exact resource accounting.
+
+## 5.11 SMT and side-channel policy
+
+High-assurance profiles SHOULD support conservative SMT policies, including keeping sensitive work away from untrusted sibling threads where supported.
+
+The policy MAY combine:
+
+- CPU affinity and shielding.
+- SMT sibling restrictions.
+- Cache allocation controls.
+- Timer precision restrictions.
+- Performance-counter restrictions.
+- Sensitive workload placement.
+
+These controls reduce selected forms of interference or leakage. They do not eliminate every shared-resource side channel.
+
+---
+
+# 6. MEMORY-FOOTPRINT MINIMIZATION
+
+## 6.1 Core principle
+
+The sandbox MUST consume memory in proportion to the state it actually needs. It MUST NOT reserve a complete operating-system image, duplicate toolchains, preallocate maximum workloads, or keep unused workspaces resident merely because they exist.
+
+## 6.2 Shared immutable system objects
+
+The following SHOULD be shared read-only wherever content identity and security policy permit:
+
+- System runtime image.
+- Compiler and linker binaries.
+- SDK headers and libraries.
+- Read-only standard libraries.
+- Immutable dependency packages.
+- Common guest-runtime image.
+- Debug information and symbol files where safe.
+
+Sharing MUST be based on immutable object identity and content integrity, not on filename equality alone.
+
+A writable consumer MUST receive a private copy-on-write view or an explicitly separate writable object. A writable mapping MUST NOT alter a shared immutable base object.
+
+## 6.3 Copy-on-write workspaces
+
+Workspace creation SHOULD use a lightweight metadata view over shared immutable project dependencies and toolchains.
+
+Project files and generated outputs MUST have explicit ownership. Copy-on-write MAY be used for snapshots and layered workspace images.
+
+The system SHOULD avoid cloning every file into a new physical copy for each workspace.
+
+## 6.4 Demand allocation
+
+Workspace metadata, guest pages, stack pages, page tables, and I/O buffers SHOULD be allocated on demand.
+
+The system MUST NOT eagerly allocate the maximum configured memory limit at workspace creation.
+
+Unused virtual address space MUST NOT imply physical memory commitment.
+
+The hardened backend SHOULD lazily instantiate guest memory and second-level page-table structures as memory is touched, subject to the required security checks.
+
+## 6.5 Shared hardened-cell base images
+
+Hardened cells SHOULD use a common immutable base image whose read-only physical pages can be mapped into multiple independent cells where the hardware translation and lifetime contracts permit.
+
+Each cell MUST retain private writable memory, guest page tables, virtual CPU state, and mutable runtime state.
+
+A shared base image MUST be authenticated and immutable for the lifetime of all mappings. Updating the base image MUST create a new generation; it MUST NOT mutate pages visible to running cells.
+
+## 6.6 No full guest OS by default
+
+The hardened backend MUST use a minimal guest runtime rather than a complete desktop or general-purpose CIV installation.
+
+The initial guest image SHOULD contain only the facilities needed for the selected execution profile: basic virtual memory, process/thread execution as required, a small syscall surface, virtual console or serial support, restricted storage, and the paravirtual host-request interface.
+
+Additional services MUST be loaded only when a profile needs them.
+
+## 6.7 Cache policy
+
+Build caches and dependency caches MUST have explicit memory and storage budgets.
+
+The memory manager MUST be able to reclaim clean cached pages without destroying source data or committed artifacts.
+
+Cache eviction SHOULD prefer reproducible regeneration over pinning large inactive build caches in RAM.
+
+Cache hits MUST be content-validated. A cache entry MUST NOT be reused across incompatible toolchain, target, feature, or build-option identities.
+
+## 6.8 Pinned and registered memory
+
+Pinned memory MUST be minimized and duration-accounted.
+
+The sandbox MUST NOT pin an entire workspace or guest memory image merely to simplify I/O.
+
+Registered buffers MUST use the existing memory-object, DMA, and asynchronous-I/O contracts.
+
+Revocation MUST not reclaim a page while a device or asynchronous operation may still access it.
+
+## 6.9 Separate overhead accounting
+
+The system MUST separately report, at minimum:
+
+- Supervisor and workspace metadata.
+- Native process/address-space overhead attributable to the sandbox.
+- Virtualization control structures.
+- Guest runtime resident memory.
+- Guest workload resident memory.
+- Shared immutable memory.
+- Private copy-on-write memory.
+- Pinned/registered memory.
+- Cache memory.
+- Diagnostic and profiling buffers.
+
+Shared pages MUST be reported distinctly from per-workspace private memory. The same physical page MUST NOT be counted as fully private to every workspace in system-wide physical-memory totals.
+
+## 6.10 Memory pressure behavior
+
+When memory pressure occurs, CIV SHOULD reclaim in this order where semantics permit:
+
+1. Unused clean caches.
+2. Inactive diagnostic buffers.
+3. Reconstructible build artifacts held only in memory.
+4. Reclaimable guest memory through a safe guest cooperation protocol.
+5. Low-priority workspace workloads through explicit throttling or termination policy.
+
+The system MUST NOT reclaim live guest or DMA-owned memory without completing the required ownership transition.
+
+Kernel-critical memory, admitted real-time memory residency, and other protected reservations MUST remain governed by their existing contracts.
+
+---
+
+# 7. CPU AND EXECUTION OVERHEAD
+
+## 7.1 Native execution
+
+Native sandbox code SHOULD run directly as normal user-mode machine code. The sandbox MUST NOT add an interpreter or dynamic binary translation layer to ordinary native execution.
+
+The principal costs SHOULD be limited to process setup, address-space mappings, capability checks at protected operations, resource accounting, and requested instrumentation.
+
+## 7.2 Hardened execution
+
+Guest code SHOULD execute directly on the processor in VMX non-root or SVM guest mode. The virtualization layer SHOULD intercept only operations that require host mediation or isolation enforcement.
+
+The guest runtime handles its own ordinary user-to-guest-kernel transitions. Host interaction uses explicit paravirtual operations rather than routing every guest instruction through the host.
+
+## 7.3 Scheduler integration
+
+All sandbox vCPU and native tasks MUST use the existing CIV scheduler.
+
+Ordinary developer workloads SHOULD run in the Fair class under a workspace scheduling group with configured weight and limits.
+
+The sandbox MUST NOT create an independent scheduler or automatically assign Deadline class.
+
+Deadline-class use requires a separate authorized contract and normal RTIF admission.
+
+The sandbox supervisor SHOULD use a small bounded Fair-class service budget. It MUST NOT run continuously at elevated priority.
+
+## 7.4 CPU affinity and cache locality
+
+CPU affinity SHOULD remain flexible by default. Hard pinning MUST require evidence of a performance or isolation benefit.
+
+Where appropriate, placement SHOULD use the existing NUMA and topology policies. Sandbox code MUST NOT be migrated in ways that violate an admitted contract or an active high-assurance isolation profile.
+
+## 7.5 Bounded accounting overhead
+
+Resource accounting MUST avoid an expensive global operation on every ordinary instruction or memory access.
+
+The design SHOULD combine:
+
+- Scheduler runtime accounting.
+- Existing per-process and per-group counters.
+- Bounded queue accounting.
+- Hardware counters where available.
+- Sampling for expensive diagnostic metrics.
+- Exact accounting at resource ownership and submission boundaries.
+
+Approximate sampled metrics MUST be labeled as estimates. Hard limits MUST use enforcement mechanisms capable of enforcing those limits, not only periodic sampling.
+
+---
+
+# 8. HOST RESOURCE BROKERS
+
+## 8.1 General rule
+
+Sandboxed code MUST NOT receive raw host authority simply to make development tools convenient.
+
+Host interaction MUST occur through narrow broker interfaces backed by capabilities.
+
+A broker MUST validate request identity, object generation, lengths, offsets, permissions, quotas, and lifecycle state.
+
+## 8.2 Filesystem broker
+
+The filesystem broker SHOULD expose:
+
+- Workspace source tree: read/write as authorized.
+- System toolchains: read-only.
+- Dependency store: read-only by default.
+- Build output: workspace-private writable storage.
+- Artifact export: explicit operation.
+- Host file selection: explicit brokered capability.
+
+The broker MUST prevent path traversal, symlink escape, mount-namespace confusion, stale object reuse, and unauthorized access through hard links or equivalent filesystem aliases.
+
+## 8.3 Dependency-fetch broker
+
+Network activity required to acquire dependencies SHOULD be separated from execution of dependency build scripts.
+
+A preferred workflow is:
+
+1. A broker fetches dependencies under a restricted network policy.
+2. Package identity and content digest are verified.
+3. Dependencies are placed into a read-only, content-addressed store.
+4. Build scripts execute inside the selected sandbox backend, preferably hardened when dependency provenance is untrusted.
+5. The build phase can run offline unless the project explicitly requires network access.
+
+This separation reduces the need to grant arbitrary network access to every compiler and build process.
+
+## 8.4 Network broker
+
+The default policy SHOULD deny network access to sandbox workloads unless the workspace requests an approved mode.
+
+The eventual policy model SHOULD support:
+
+- Offline.
+- Dependency-fetch-only.
+- Explicit endpoint allowlist.
+- Restricted development network.
+- Administrator-authorized broad network access.
+
+The exact mode names and consent UI remain open. Network authority MUST be revocable and attributable to the workspace.
+
+## 8.5 IPC broker
+
+Host IPC SHOULD use bounded shared-memory queues and explicit notifications where suitable.
+
+Messages MUST be versioned, length-checked, and validated. Shared-memory ownership and cache-coherency rules MUST be explicit.
+
+The host broker MUST not trust guest-provided pointers. Every shared-memory region MUST be identified by an authorized object and bounded offset/length pair.
+
+## 8.6 GPU broker
+
+Native sandboxes MAY receive mediated Vulkan or graphics access through the existing GPU manager, subject to process isolation and GPU resource quotas.
+
+Hardened cells MUST NOT receive direct GPU passthrough by default. The initial hardened design SHOULD use a CPU/virtual-display path or a narrow host graphics broker.
+
+Any future mediated-GPU interface MUST define command validation, object ownership, resource lifetime, queue accounting, reset, and device-loss behavior.
+
+GPU passthrough MUST require a separate device-lab profile and all existing DMA/IOMMU and device-reset requirements.
+
+## 8.7 Other devices
+
+USB, serial, camera, audio, input, and other physical device access MUST be brokered or virtualized by default.
+
+Direct passthrough requires an explicit capability, compatible IOMMU group, reset containment, and device-specific qualification. A paired or connected device MUST NOT automatically become sandbox authority.
+
+---
+
+# 9. ARTIFACT TRUST AND PROMOTION
+
+## 9.1 Untrusted output rule
+
+All executables, libraries, scripts, generated code, and build outputs produced inside a sandbox MUST be treated as untrusted artifacts by default.
+
+Passing tests or compiling successfully MUST NOT automatically authorize installation, signing, boot, privileged loading, or access to protected resources.
+
+## 9.2 Artifact provenance
+
+An artifact record SHOULD bind:
+
+- Artifact content identity.
+- Workspace identity and generation.
+- Source revision or source content hashes.
+- Toolchain and compiler identity.
+- Dependency identities and hashes.
+- Build options and environment identity.
+- Backend and effective security profile.
+- Relevant resource and execution records.
+- Test and verification results.
+
+## 9.3 Promotion boundaries
+
+Exporting an artifact from a sandbox moves data; it does not elevate trust.
+
+Installation, package signing, privileged deployment, kernel loading, and system update operations MUST remain separate authorized workflows.
+
+The artifact manager MUST make the trust state visible and prevent a sandbox from using its own successful execution as proof of artifact safety.
+
+---
+
+# 10. WORKSPACE LIFECYCLE
+
+## 10.1 States
+
+A workspace SHOULD use an explicit lifecycle:
+
+```text
+ABSENT
+  |
+  v
+CREATING
+  |
+  v
+POLICY_VALIDATION
+  |
+  v
+READY
+  |
+  v
+RUNNING <------> QUIESCING
+  |                  |
+  v                  v
+FAILED             STOPPED
+  |                  |
+  +-------> REAPING <+
+               |
+               v
+           DESTROYED
+```
+
+Snapshot and restore states MAY be added after their semantics are designed.
+
+## 10.2 Creation
+
+Creation MUST:
+
+1. Allocate a unique workspace identity and generation.
+2. Validate the requested security profile.
+3. Resolve toolchain and dependency identities.
+4. Compile and validate the effective policy.
+5. Reserve or limit resources through existing resource managers.
+6. Create the selected native or virtualized execution cell.
+7. Establish broker capabilities.
+8. Record the effective policy and backend.
+9. Transition to READY only after every mandatory boundary is active.
+
+## 10.3 Execution
+
+Every process, vCPU, child process, asynchronous operation, and device request MUST remain attributable to the owning workspace.
+
+Descendants MUST NOT escape the workspace's capability, resource, network, or lifecycle policy merely by creating additional processes or threads.
+
+## 10.4 Cancellation and timeout
+
+Cancellation MUST distinguish:
+
+- Request cancellation.
+- Prevent new submissions.
+- Stop guest or process execution.
+- Drain or contain in-flight I/O.
+- Revoke future authority.
+- Reconcile resource ownership.
+- Complete teardown.
+
+A timeout MUST NOT be treated as proof that a device stopped DMA or that an asynchronous request completed.
+
+## 10.5 Teardown
+
+Teardown MUST:
+
+- Stop new work.
+- Terminate or reset execution according to backend semantics.
+- Revoke workspace capabilities.
+- Retire IPC queues and notifications.
+- Reconcile asynchronous I/O and DMA references.
+- Invalidate guest mappings and virtual CPU generations.
+- Release private memory only after references are gone.
+- Preserve explicitly retained artifacts and logs.
+- Record the termination reason.
+
+The cell reaper MUST be idempotent. Repeated teardown requests MUST NOT double-release resources or revive stale handles.
+
+---
+
+# 11. DEVELOPER INTERFACE CONTRACTS
+
+This section defines logical operations, not a final command syntax or ABI.
+
+The developer environment SHOULD eventually expose equivalent operations for:
+
+| Operation | Intent |
+|---|---|
+| CreateWorkspace | Create isolated project workspace |
+| InspectPolicy | Show effective authority and restrictions |
+| SelectProfile | Request an authorized execution profile |
+| Build | Compile inside the workspace |
+| Test | Run tests under the workspace policy |
+| Run | Execute a selected artifact |
+| Debug | Attach to authorized workspace processes |
+| Profile | Collect scoped performance measurements |
+| GrantCapability | Request a narrowly scoped capability |
+| RevokeCapability | Revoke a workspace capability |
+| InspectResources | View CPU, memory, I/O, and GPU accounting |
+| ExportArtifact | Export an untrusted artifact with provenance |
+| Stop | Stop execution and begin teardown |
+| DestroyWorkspace | Reap resources and invalidate generations |
+
+The exact CLI, IDE integration, terminal model, scripting language, and GUI are intentionally open.
+
+---
+
+# 12. RESOURCE CONTRACTS AND FAIRNESS
+
+## 12.1 Resource dimensions
+
+The sandbox MUST integrate with the CIV unified resource model and account for:
+
+- CPU time and scheduling-group service.
+- Resident and virtual memory.
+- Pinned and registered memory.
+- Process and thread counts.
+- Storage capacity and I/O queue depth.
+- Network bytes, connections, and queue capacity.
+- GPU memory, submissions, and execution where measurable.
+- IPC queue capacity.
+- Diagnostic buffer capacity.
+
+## 12.2 Separate sandbox overhead from user workload
+
+The system MUST expose at least two distinct accounting views:
+
+`SandboxOverhead`: control-plane, monitor, metadata, broker, and instrumentation cost attributable to sandbox infrastructure.
+
+`SandboxWorkload`: compiler, linker, test, runtime, and user-code cost attributable to the project.
+
+Shared immutable pages MUST be reported as shared. They MUST NOT be charged as private memory to every workspace in physical-memory totals, although policy may account for a workspace's logical use of those pages.
+
+## 12.3 CPU policy
+
+Native processes and hardened-cell vCPUs MUST be scheduled by the existing CIV scheduler.
+
+The default class SHOULD be Fair, using an EEVDF group associated with the workspace or authorized developer group.
+
+The sandbox MUST NOT create a new scheduling class.
+
+A developer request for additional CPU priority MUST be constrained by the existing group-weight authority and resource policy.
+
+Deadline-class membership MUST require a distinct timing contract and successful RTIF admission.
+
+## 12.4 Host protection and workload progress
+
+The resource policy SHOULD reserve capacity for kernel-critical services and any admitted real-time workloads according to existing system policy.
+
+Within the workspace's authorized allocation, the scheduler SHOULD allow the developer workload to use available CPU capacity without unnecessary sandbox-induced throttling.
+
+The sandbox control plane MUST have bounded CPU service. It MUST not poll continuously when event notification is sufficient.
+
+## 12.5 Memory policy
+
+Workspace memory limits MUST distinguish:
+
+- Address-space reservation.
+- Committed physical memory.
+- Resident memory.
+- Shared immutable pages.
+- Private writable pages.
+- Pinned/registered pages.
+- Guest runtime and monitor overhead.
+
+The policy MUST define allocation failure, reclaim, swap eligibility if supported, process termination, and guest-cell teardown behavior.
+
+---
+
+# 13. SECURITY AND TRUSTED COMPUTING BASE
+
+## 13.1 Native backend TCB
+
+The native backend's relevant TCB includes:
+
+- Boot and platform trust chain.
+- CIV kernel and memory manager.
+- Process manager and syscall entry/validation.
+- Capability authority.
+- Filesystem and network brokers.
+- Any privileged sandbox supervisor functionality.
+- CPU memory-protection implementation.
+
+The native backend MUST state this boundary in its user-visible security description.
+
+## 13.2 Hardened backend TCB
+
+The hardened backend's relevant TCB includes:
+
+- Boot and platform trust chain.
+- Host CIV kernel.
+- Virtualization monitor and VMX/SVM setup.
+- EPT/NPT mapping and invalidation implementation.
+- Host brokers and virtual-device backends.
+- IOMMU manager when device assignment is used.
+- Relevant CPU, firmware, and chipset behavior.
+
+The guest kernel and guest applications are untrusted from the host's perspective, subject to the virtualization and hardware boundary.
+
+## 13.3 Minimize monitor attack surface
+
+The virtualization monitor SHOULD contain only the functionality required to:
+
+- Create, enter, exit, and destroy guest execution contexts.
+- Manage guest CPU state.
+- Manage second-level memory mappings.
+- Process required VM exits.
+- Provide bounded paravirtual communication.
+- Coordinate timers and interrupts.
+- Enforce resource limits.
+- Record security-relevant faults.
+
+Complex network stacks, filesystem implementations, package managers, and developer tooling MUST remain outside the privileged monitor.
+
+The monitor MUST use validated interfaces and small, reviewable unsafe regions. Its unsafe operations MUST be covered by the existing unsafe-code assurance registry.
+
+## 13.4 Broker hardening
+
+Brokers MUST treat all sandbox requests as adversarial input.
+
+Every broker MUST define:
+
+- Input validation.
+- Capability validation.
+- Object generation checks.
+- Bounds and integer-overflow checks.
+- Queue limits.
+- Cancellation semantics.
+- Failure behavior.
+- Audit policy.
+- Model-based or adversarial tests.
+
+A broker MUST NOT expose a generic host syscall proxy that grants broader authority than the specific operation requires.
+
+## 13.5 Policy changes
+
+A running workspace MUST NOT silently gain broader authority when system policy changes.
+
+Policy updates MUST have explicit activation semantics. Revocation MUST prevent new operations and follow the documented treatment of operations already in flight.
+
+---
+
+# 14. OBSERVABILITY AND DEBUGGING
+
+## 14.1 Required measurements
+
+The sandbox SHOULD record:
+
+- Workspace creation and teardown latency.
+- Native process startup overhead.
+- Virtual-cell startup and reset latency.
+- Control-plane resident memory.
+- Guest runtime resident memory.
+- Shared versus private memory.
+- CPU time consumed by sandbox infrastructure.
+- CPU time consumed by workload processes.
+- VM exits by reason and rate.
+- EPT/NPT faults and mapping churn.
+- Context switches and migrations.
+- Cache and memory-bandwidth metrics where supported.
+- IPC and broker latency.
+- I/O queue depth and completion latency.
+- Resource-limit events.
+- Failed authorization requests.
+- Reclaim, cancellation, and teardown duration.
+
+## 14.2 Instrumentation levels
+
+CIV SHOULD provide at least:
+
+- **Off/minimal:** required security audit only; lowest performance overhead.
+- **Standard:** bounded workspace metrics and lifecycle records.
+- **Diagnostic:** detailed tracing, profiling, and additional integrity checks.
+
+Instrumentation MUST NOT silently become part of the uninstrumented performance baseline. Diagnostic overhead MUST be measured and disclosed.
+
+## 14.3 Debugger boundary
+
+A debugger MUST require an explicit workspace-scoped capability. It MUST not gain access to unrelated processes, protected keys, host kernel memory, or another workspace's state.
+
+For hardened cells, debugger communication SHOULD use an authenticated virtual debug channel. A guest's request to debug itself MUST NOT grant host-level debug authority.
+
+---
+
+# 15. FAILURE BEHAVIOR
+
+| Failure | Required behavior |
+|---|---|
+| Policy compilation failure | Reject creation; expose reason |
+| Required hardware feature unavailable | Reject strict profile; report available alternatives |
+| Guest launch failure | Destroy partial cell and reconcile allocations |
+| Native process crash | Terminate descendants according to policy; reclaim safely |
+| Guest crash | Stop or reset the cell; invalidate old generations |
+| Host broker crash | Revoke or suspend affected operations; restart only under lifecycle rules |
+| Malformed guest request | Reject, account, and apply violation policy |
+| Memory exhaustion | Reclaim permitted caches; reject/throttle/terminate by declared policy |
+| I/O timeout | Do not assume device ownership has ended |
+| IOMMU fault | Contain device/cell according to existing DMA policy |
+| GPU/device loss | Revoke stale resources and use existing device recovery |
+| Teardown race | Idempotent reaper; no double free or stale reuse |
+| Supervisor restart | Reconstruct or safely reap workspaces from authoritative kernel state |
+
+The supervisor MUST NOT be the sole keeper of security-critical ownership state. Kernel objects and existing subsystem managers remain authoritative for active mappings, capabilities, and resource ownership.
+
+---
+
+# 16. REQUIRED INVARIANTS
+
+### Authority
+
+- `SBX-001`: No workspace operation accesses a host object without valid authority.
+- `SBX-002`: A workspace cannot derive greater authority than its authorized parent policy permits.
+- `SBX-003`: Revoked workspace authority cannot authorize a new operation.
+- `SBX-004`: Workspace identifiers and generations prevent stale-handle reuse.
+- `SBX-005`: Exporting an artifact does not elevate its trust.
+
+### Memory and virtualization
+
+- `SBX-006`: Native sandbox code cannot access unmapped host or peer-workspace memory through ordinary architectural memory access.
+- `SBX-007`: A guest physical page maps only to host memory assigned to that guest or an explicitly authorized shared immutable object.
+- `SBX-008`: No guest mapping remains usable after completed revocation and required translation invalidation.
+- `SBX-009`: A shared immutable page cannot be modified through any sandbox mapping.
+- `SBX-010`: Memory cannot be reclaimed while a valid CPU, guest, DMA, or asynchronous reference remains.
+- `SBX-011`: Control-plane overhead and workload memory are separately accounted.
+
+### Execution and resources
+
+- `SBX-012`: Sandbox code does not receive Deadline-class scheduling without normal authorization and admission.
+- `SBX-013`: All descendants remain attributable to the owning workspace.
+- `SBX-014`: Sandbox resource limits are enforced by the authoritative resource manager.
+- `SBX-015`: A sandbox cannot consume another domain's protected reservations.
+- `SBX-016`: Instrumentation overhead is measurable and bounded by its selected mode.
+
+### I/O and lifecycle
+
+- `SBX-017`: Every host interaction uses an authorized broker or device capability.
+- `SBX-018`: Guest-provided addresses and lengths are validated before host access.
+- `SBX-019`: Teardown does not release resources with outstanding valid references.
+- `SBX-020`: Repeated cleanup is idempotent and logically releases each resource exactly once.
+- `SBX-021`: A reset invalidates stale guest, queue, mapping, and capability generations.
+
+### Assurance
+
+- `SBX-022`: The declared isolation guarantee matches the selected backend and actual hardware enforcement.
+- `SBX-023`: Unsupported security features are reported, not silently assumed.
+- `SBX-024`: A hardened profile cannot silently fall back to native isolation.
+
+---
+
+# 17. FORMAL VERIFICATION AND TESTING
+
+## 17.1 Formal models
+
+Lean 4 SHOULD specify:
+
+- Workspace identity and generation.
+- Capability inheritance and attenuation.
+- Resource-contract state.
+- Backend-selection policy.
+- Native workspace lifecycle.
+- Guest-cell lifecycle.
+- Guest memory ownership and mapping permissions.
+- Artifact trust transitions.
+- Teardown and reaping semantics.
+
+TLA+ or an equivalent temporal model SHOULD cover:
+
+- Creation versus cancellation races.
+- Guest reset versus completion races.
+- Capability revocation versus broker use.
+- Supervisor failure and restart.
+- I/O completion after workspace stop.
+- Teardown with outstanding DMA.
+- Concurrent reaping requests.
+
+SMT and bit-vector reasoning SHOULD cover address arithmetic, bounds, page ranges, identifier generations, and request lengths.
+
+Bounded model checking and fuzzing SHOULD explore malformed guest requests and lifecycle interleavings.
+
+The formal model MUST not claim properties outside its hardware and implementation assumptions.
+
+## 17.2 Security tests
+
+Mandatory tests SHOULD include:
+
+- Host-memory mapping rejection.
+- Peer-workspace memory access rejection.
+- Capability forgery and stale-generation rejection.
+- Path traversal and symlink escape.
+- Unauthorized device and network requests.
+- Guest escape attempts against the hypercall and virtual-device interfaces.
+- Malformed descriptors and queue entries.
+- Integer overflow and boundary-length inputs.
+- Repeated reset and teardown.
+- DMA revocation and IOMMU invalidation failure.
+- Artifact trust separation.
+- Supervisor crash and recovery.
+
+## 17.3 Performance tests
+
+Native-backend measurements MUST include:
+
+- Process/workspace startup overhead.
+- CPU cycles per syscall or broker operation.
+- Build and test throughput.
+- Context-switch overhead.
+- Memory overhead per workspace.
+- Page-fault behavior.
+- Filesystem and cache performance.
+- Network and IPC overhead.
+
+Hardened-backend measurements MUST additionally include:
+
+- Cell creation and reset latency.
+- vCPU entry/exit overhead.
+- VM exits by reason.
+- EPT/NPT translation and fault behavior.
+- Guest memory overhead.
+- Shared-page savings.
+- Broker and paravirtual I/O latency.
+- Build/test throughput relative to native execution.
+
+All results MUST state hardware, firmware, microcode where relevant, kernel revision, compiler, backend, policy, instrumentation mode, workload, and trial methodology.
+
+A maximum observed latency MUST NOT be represented as a proven worst-case bound.
+
+---
+
+# 18. PERFORMANCE ACCEPTANCE AND MEMORY EFFICIENCY
+
+## 18.1 No invented universal target
+
+The architecture MUST NOT specify a universal percentage of native performance or a fixed memory overhead before a working reference implementation and target hardware set exist.
+
+Instead, CIV MUST establish baselines for each supported hardware profile and workload class.
+
+## 18.2 Native backend acceptance
+
+The native backend SHOULD have no mandatory per-instruction monitoring, no separate guest OS, no per-workspace permanent daemon, and no duplicate toolchain image.
+
+Its measured overhead SHOULD be limited to the existing process isolation cost plus workspace-specific policy, accounting, and requested observability.
+
+Any additional overhead MUST be attributable to a specific security or developer feature.
+
+## 18.3 Hardened backend acceptance
+
+The hardened backend SHOULD minimize guest startup and memory costs through:
+
+- A minimal guest runtime.
+- Shared immutable base pages.
+- Demand allocation.
+- Lazy second-level page-table population.
+- Reuse of safe control-structure pools.
+- Bounded paravirtual channels.
+- Avoidance of unnecessary VM exits.
+- No device emulation unless required by the selected profile.
+
+Reuse MUST not allow stale guest state, identifiers, mappings, or secrets to cross workspace generations.
+
+## 18.4 Host responsiveness
+
+Under sandbox stress, CIV MUST measure and preserve the configured service guarantees for:
+
+- Kernel-critical services.
+- Admitted Deadline workloads.
+- Interactive workloads under their declared policy.
+- Other Fair groups under configured weights.
+
+The sandbox SHOULD be throttled or rejected before it violates protected system reservations.
+
+---
+
+# 19. IMPLEMENTATION PHASING
+
+The phases are an order of design and integration, not a requirement to rewrite existing components.
+
+### Phase A: Inventory and baseline
+
+- Map existing process, memory, capability, filesystem, scheduler, I/O, and device code to this specification.
+- Measure current process startup, memory overhead, and syscall costs.
+- Identify what existing application sandbox features can be reused.
+- Define the first native profile's exact capability set.
+
+**Exit:** Existing implementation mapping and performance baseline exist.
+
+### Phase B: Native backend
+
+- Implement workspace identity and generation.
+- Implement workspace-scoped policy compilation.
+- Reuse existing processes and address spaces.
+- Integrate capabilities, filesystem view, resource accounting, and descendant tracking.
+- Implement safe teardown and artifact provenance.
+
+**Exit:** Native sandbox passes security, lifecycle, memory, and performance qualification.
+
+### Phase C: Minimal virtualized cell
+
+- Qualify VMX/EPT or SVM/NPT on reference hardware.
+- Define the minimal guest runtime and guest ABI.
+- Implement virtual CPU and guest memory lifecycle.
+- Implement host/guest request and completion channels.
+- Implement guest reset and reaping.
+
+**Exit:** Hardened cell passes guest-memory isolation, host-broker validation, reset, and measured-overhead tests.
+
+### Phase D: Developer workflows
+
+- Integrate compiler and linker toolchains.
+- Separate dependency fetching from untrusted build-script execution.
+- Integrate tests, debugger, profiler, and crash reports.
+- Add kernel-lab workflow.
+- Add artifact export and trust status.
+
+**Exit:** Real development workloads operate under declared backend and resource policies.
+
+### Phase E: Hardware resource assistance
+
+- Integrate qualified performance counters.
+- Evaluate cache/memory-bandwidth controls where available.
+- Evaluate SMT and CPU-shielding profiles.
+- Add authorized device-lab support only after IOMMU and reset qualification.
+
+**Exit:** Hardware features improve measured isolation or performance without weakening safety.
+
+### Phase F: Assurance and optimization
+
+- Complete formal models and implementation refinement evidence.
+- Run adversarial guest and broker testing.
+- Run lifecycle fault injection.
+- Compare native and hardened performance.
+- Optimize memory sharing and VM-exit paths.
+- Publish per-hardware guarantee manifests.
+
+**Exit:** Release claims match exact code, toolchain, hardware, firmware, configuration, and test evidence.
+
+---
+
+# 20. OPEN DESIGN DECISIONS FOR COLLABORATIVE WORK
+
+The following decisions remain open deliberately. They should be resolved in design sessions with a stated owner, evaluation criteria, and evidence requirements.
+
+| ID | Decision | Candidate directions | Main tradeoff |
+|---|---|---|---|
+| SBX-OD-001 | Minimal guest runtime | Tiny guest kernel; purpose-built execution monitor; reuse selected CIV runtime components | Attack surface versus compatibility and implementation cost |
+| SBX-OD-002 | Workspace process model | One process group; multiple isolated process groups; one hardened cell per trust domain | Memory overhead versus cross-process isolation |
+| SBX-OD-003 | Guest ABI | Minimal syscall ABI; paravirtual API; compatibility personality | Simplicity versus developer compatibility |
+| SBX-OD-004 | Shared filesystem model | Brokered VFS; read-only base plus COW overlay; content-addressed workspace store | Memory/disk efficiency versus complexity |
+| SBX-OD-005 | Dependency strategy | Shared immutable cache; per-workspace cache; hybrid | Cache reuse versus provenance and isolation |
+| SBX-OD-006 | Default backend policy | Native for trusted project code; hardened for untrusted build steps; stricter profile-wide policy | Speed versus host-kernel exposure |
+| SBX-OD-007 | Guest reset model | Destroy/recreate; snapshot restore; generation-based reusable cell | Startup speed versus stale-state risk |
+| SBX-OD-008 | Debugging | Native debugger interface; virtual debug channel; both | Visibility versus attack surface and overhead |
+| SBX-OD-009 | GPU development | Native mediated Vulkan; software rendering in guest; later mediated GPU | Performance versus device isolation complexity |
+| SBX-OD-010 | Network interface | Offline by default; brokered dependency fetch; endpoint policy | Security versus build convenience |
+| SBX-OD-011 | Deterministic replay | None initially; syscall/event recording; broader replay model | Memory/CPU overhead versus reproducibility |
+| SBX-OD-012 | Memory pressure | Reclaim guest pages; swap; terminate cell; hybrid | Responsiveness versus complexity and predictability |
+| SBX-OD-013 | Per-cell vCPU policy | Dynamic vCPU count; fixed cap; scheduler-managed demand | Throughput versus overhead and contention |
+| SBX-OD-014 | Hardware passthrough | Prohibited initially; qualified device-lab only; per-device policy | Functionality versus attack surface |
+| SBX-OD-015 | High-assurance profile | Core isolation; SMT restriction; cache partitioning where supported | Leakage reduction versus hardware utilization |
+
+---
+
+# 21. COMPONENT REGISTRY
+
+| Component ID | Component | Priority |
+|---|---|---|
+| `CIV-DEV-SBX-001` | Sandbox Supervisor | Critical |
+| `CIV-DEV-SBX-002` | Workspace Manager | Critical |
+| `CIV-DEV-SBX-003` | Policy Compiler | Critical |
+| `CIV-DEV-SBX-004` | Backend Selector | Critical |
+| `CIV-DEV-SBX-005` | Native Cell Manager | Critical |
+| `CIV-DEV-SBX-006` | Virtual Cell Monitor | High |
+| `CIV-DEV-SBX-007` | Capability Broker | Critical |
+| `CIV-DEV-SBX-008` | Resource Contract Adapter | Critical |
+| `CIV-DEV-SBX-009` | Artifact and Provenance Manager | High |
+| `CIV-DEV-SBX-010` | Developer Observability Adapter | Medium |
+| `CIV-DEV-SBX-011` | Cell Reaper | Critical |
+| `CIV-DEV-SBX-012` | Sandbox Qualification Suite | Critical |
+
+Every component MUST satisfy CIV's component-completeness rule: specification, ownership, interfaces, invariants, failure behavior, complexity, tests, verification evidence, and implementation status.
+
+---
+
+# 22. RELEASE ACCEPTANCE REQUIREMENTS
+
+A release claiming support for `CIV-DEV-SANDBOX-001` MUST demonstrate:
+
+1. Native backend runs user code without a per-workspace guest operating system.
+2. Native backend enforces capability, address-space, filesystem, network, device, and resource restrictions.
+3. Native backend clearly reports that the host kernel remains in its TCB.
+4. Hardened backend uses qualified VMX/EPT or SVM/NPT support where advertised.
+5. Guest memory cannot map unauthorized host physical memory under the verified model and implementation.
+6. Guest/host interfaces validate every request and shared-memory range.
+7. VM exit and broker overhead are measured.
+8. Shared immutable pages are accounted separately from private pages.
+9. Workspace control-plane overhead is separately measured from workload consumption.
+10. Resource limits are enforced through existing authoritative managers.
+11. Sandbox workloads cannot acquire Deadline class without normal RTIF admission.
+12. Device passthrough is unavailable by default.
+13. Any passthrough profile uses existing IOMMU/DMA and reset-containment contracts.
+14. Teardown preserves in-flight I/O and DMA safety.
+15. Workspace generations invalidate stale handles and mappings.
+16. Exported artifacts remain untrusted until separately verified and authorized.
+17. Supervisor failure cannot silently free live resources or revive stale authority.
+18. Security and performance tests pass for the exact declared backend and hardware profile.
+19. Unsupported hardware guarantees are reported accurately.
+20. No strict hardened profile silently falls back to native execution.
+
+A release MAY support only the native backend initially. It MUST identify the missing hardened guarantees rather than imply that they exist.
+
+---
+
+# 23. FINAL DESIGN POSITION
+
+CIV-DEV-SANDBOX-001 SHOULD be built around one workspace and policy architecture with multiple execution backends.
+
+The low-overhead native backend reuses CIV's existing process and kernel infrastructure. The hardened backend uses hardware virtualization and a minimal guest runtime only when the stronger boundary is justified.
+
+Hardware support is used to enforce memory isolation, reduce translation overhead, constrain device DMA, strengthen control-flow protections, and measure or mitigate resource interference. Optional hardware facilities are discovered and qualified rather than assumed.
+
+Memory efficiency comes from shared immutable objects, copy-on-write, demand allocation, minimal guest state, bounded metadata, and explicit separation of sandbox overhead from developer workload memory.
+
+Performance comes from native instruction execution, avoiding unnecessary VM exits, reusing existing kernel services, minimizing copies, and keeping supervision off hot paths.
+
+Security comes from default-deny capabilities, hardware-enforced address-space boundaries, a small virtualization monitor, brokered host access, strict device policy, lifecycle-safe revocation, and explicit TCB boundaries.
+
+**The target is not the most isolated sandbox regardless of cost. It is the strongest isolation that the selected workload requires, enforced with the least additional CPU and memory overhead that the hardware and threat model permit.**
+
+---
+
+# 24. TECHNICAL REFERENCES
+
+The following references inform hardware mechanisms discussed in this design. They do not establish that a given CIV target machine supports a feature; CIV must perform runtime discovery and hardware qualification.
+
+- [AMD64 Architecture Programmer's Manual, Volume 2: System Programming](https://www.amd.com/content/dam/amd/en/documents/processor-tech-docs/programmer-references/24593.pdf) — paging, privilege, SVM, nested paging, and processor system programming.
+- [Intel Virtualization Technology for Directed I/O Architecture Specification](https://cdrdv2-public.intel.com/671081/vt-directed-io-spec.pdf) — DMA remapping, device assignment, and interrupt remapping.
+- [Intel Control-Flow Enforcement Technology and speculative-execution guidance](https://www.intel.com/content/www/us/en/developer/articles/technical/software-security-guidance/technical-documentation/hardware-behavior-related-to-speculative-execution.html) — CET shadow stack and indirect branch tracking.
+- [Linux kernel documentation: Memory Protection Keys](https://www.kernel.org/doc/html/latest/core-api/protection-keys.html) — PKU/PKRU semantics and limitations relevant to treating protection keys as defense in depth.
+- [Intel Resource Director Technology](https://www.intel.com/content/www/us/en/architecture-and-technology/resource-director-technology.html) — cache and memory-bandwidth monitoring and allocation capabilities.
+- [Linux kernel documentation: x86 resctrl](https://www.kernel.org/doc/html/v6.3/x86/resctrl.html) — OS-facing resource-control concepts and feature discovery.
