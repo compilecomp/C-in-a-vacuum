@@ -211,20 +211,22 @@ fn proof_priority_dominance() {
 }
 
 /// Harness: boost conservation. After at most PROOF_ENTRIES enqueues at
-/// symbolic levels, boost_all succeeds (the population is within the
-/// level-zero capacity), level zero holds exactly the population, every
-/// level above zero is empty, the runnable count is unchanged, and the full
+/// symbolic levels, the hierarchical boost (ticket CEP-94) is total: it
+/// returns without a refusal class, the runnable count is unchanged, every
+/// thread sits in the shallowest capacity chunk of the concatenation (level
+/// zero holds min(population, CAPACITY_PER_LEVEL) threads), and the full
 /// drain returns exactly the enqueued multiset once each: the boost neither
 /// loses, duplicates, nor forges a thread identifier.
 ///
-/// Model bound: 3 threads, full 1024-slot backing, symbolic levels and
-/// identifiers.
+/// Model bound: 3 threads (always within the level-zero capacity, so the
+/// chunk distribution lands them all in level zero), full 1024-slot
+/// backing, symbolic levels and identifiers.
 // CEP:ID: CS-b19
-// CEP:WHAT: Proves boost_all preserves the multiset of thread identifiers exactly and empties every level above zero.
-// CEP:WHY: Discharges the conservation premise of the documented starvation bound (design.md 3.4 fair scheduling; CIV-REQ-004).
+// CEP:WHAT: Proves the total hierarchical boost preserves the multiset of thread identifiers exactly, keeps the counters, and empties every level above zero for a within-capacity population.
+// CEP:WHY: Discharges the conservation premise of the documented starvation bound (design.md 3.4 fair scheduling; CIV-REQ-004); the totality is the ticket CEP-94 property (no BoostOverflow refusal exists anymore).
 // CEP:STATUS: complete
 // CEP:FAILURE: A violated property aborts cargo kani with a counterexample; a broken harness precondition panics the harness.
-// CEP:ASSUMES: Declared model bound (file header FV-REFINEMENT and verification/proof-registry.json); populations above CAPACITY_PER_LEVEL (the BoostOverflow arm) are covered by the unit test test_boost_preserves_multiset_and_order.
+// CEP:ASSUMES: Declared model bound (file header FV-REFINEMENT and verification/proof-registry.json); populations above CAPACITY_PER_LEVEL (the distribution into deeper chunks) are covered by the unit test test_boost_preserves_multiset_and_order.
 // CEP:COST: proof-time only; cfg(kani) excludes harnesses from all non-Kani builds.
 // CEP:EVIDENCE: cargo kani -p civ-sched; RUN RESOURCE-LIMITED in the recorded central run 2026-12-01 (equation size of the fixed 16x64 geometry exceeds the solver budget; property NOT established by that run and not claimed; registry CS-b19; log verification/evidence/kani/proof_boost_conserves_multiset.log); rerun on a larger runner to discharge; not rerun in this review environment.
 #[kani::proof]
@@ -247,10 +249,11 @@ fn proof_boost_conserves_multiset() {
     }
     let before = queue.runnable_count();
 
-    let outcome = queue.boost_all();
-    assert!(
-        outcome.is_ok(),
-        "boost must fit a population within the level-zero capacity"
+    queue.boost_all();
+    assert_eq!(
+        queue.runnable_count(),
+        before,
+        "the total hierarchical boost must keep the runnable count"
     );
     let mut level = 1;
     while level < PRIORITY_LEVELS {

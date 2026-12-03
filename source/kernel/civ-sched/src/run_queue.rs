@@ -217,29 +217,40 @@ impl<'a> RunQueue<'a> {
         Ok(())
     }
 
-    /// Moves every non-empty level's contents into level 0, preserving FIFO
-    /// order per level; the concatenation order is level 0 first, then level
-    /// 1, and so on to the bottom.
+    /// Boosts the whole population across the top levels: every thread moves
+    /// to the shallowest level with room, so the boost concatenation (level
+    /// 0's FIFO order, then level 1's, and so on to the bottom) is
+    /// re-chunked into CAPACITY_PER_LEVEL-sized chunks from level 0 down.
+    ///
+    /// Per-level FIFO order is preserved and level 0's own entries stay at
+    /// their positions. The operation is total: the queue's own population
+    /// invariant (runnable below the total capacity) guarantees the
+    /// distributed layout always fits, so a population above the level-zero
+    /// capacity no longer fails closed (ticket CEP-94's hierarchical
+    /// distribution); the deeper levels simply receive the overflow chunks.
     // CEP:ID: CS-a66
-    // CEP:WHAT: Boosts every queued thread to level 0, per-level FIFO preserved, with a capacity guard that fails closed.
-    // CEP:WHY: design.md 3.4 fair scheduling and anti-starvation: the periodic global boost is the mechanism behind the documented bound W = BOOST_INTERVAL + (CAPACITY_PER_LEVEL - 1) * QUANTUM (crate docs); its two mechanical premises (strict-priority drain and boost conservation) are registered to the Kani harnesses proof_priority_dominance and proof_boost_conserves_multiset (both RUN RESOURCE-LIMITED in the recorded central run; the properties are not established there).
+    // CEP:WHAT: Boosts every queued thread to the shallowest level with room (the concatenation re-chunked into capacity-sized chunks from level 0 down), per-level FIFO preserved, total over every reachable queue state.
+    // CEP:WHY: design.md 3.4 fair scheduling and anti-starvation: the periodic global boost is the mechanism behind the documented bound W = BOOST_INTERVAL + (population - 1) * QUANTUM (crate docs, unconditional under the hierarchical distribution); the previous fail-closed guard voided the bound for populations above the level-zero capacity (ticket CEP-94), and the distributed scheme closes that hole while keeping per-level FIFO and the multiset exactly; the mechanical premises (strict-priority drain and boost conservation) are registered to the Kani harnesses proof_priority_dominance and proof_boost_conserves_multiset (both RUN RESOURCE-LIMITED in the recorded central run; the properties are not established there).
     // CEP:STATUS: complete
-    // CEP:FAILURE: Returns SchedError::BoostOverflow when the runnable population exceeds CAPACITY_PER_LEVEL (the whole population must land in level 0's ring); the rejection leaves the queue byte-identical (the guard runs before any move). The starvation bound is void from a failing boost until the population drops to capacity and a retry succeeds (ticket CEP-94).
-    // CEP:ASSUMES: The caller invokes this every BOOST_INTERVAL ticks; every level's FIFO order is preserved; level 0's own entries stay at their positions and the lower levels' entries append behind them.
-    // CEP:COST: O(population) ring pops and pushes (at most one move per queued thread) after the O(1) guard; allocation-free.
-    // CEP:EVIDENCE: cargo test -p civ-sched test_boost_preserves_multiset_and_order; Kani harness proof_boost_conserves_multiset (RUN RESOURCE-LIMITED in the recorded central run).
-    // CEP:SECURITY: The guard is checked before any mutation, so an oversized population cannot half-boost (a partial boost would silently break the bound's premise).
-    pub fn boost_all(&mut self) -> Result<(), SchedError> {
-        if usize::from(self.runnable) > CAPACITY_PER_LEVEL {
-            return Err(SchedError::BoostOverflow);
-        }
-        for level in 1..PRIORITY_LEVELS {
-            while self.lens[level] > 0 {
-                let tid = self.ring_pop(level);
-                self.ring_push(0, tid);
+    // CEP:FAILURE: none; the function is total over every reachable queue state (the population invariant bounds the layout inside the queue's total capacity). The BoostOverflow refusal class no longer exists (ticket CEP-94; removed from the error enum).
+    // CEP:ASSUMES: The caller invokes this every BOOST_INTERVAL ticks; every level's FIFO order is preserved; level 0's own entries stay at their positions and the lower levels' entries append behind them; the destination cursor advances monotonically so each thread is written to its chunk exactly once.
+    // CEP:COST: O(population) ring pops and pushes (at most one move per queued thread) plus O(PRIORITY_LEVELS) cursor advancement in the worst case; allocation-free.
+    // CEP:EVIDENCE: cargo test -p civ-sched test_boost_preserves_multiset_and_order (the below-capacity, at-capacity, and above-capacity families); Kani harness proof_boost_conserves_multiset (RUN RESOURCE-LIMITED in the recorded central run).
+    // CEP:SECURITY: The cursor discipline writes each thread exactly once, so no thread can be duplicated or dropped by the distribution (the multiset assertion in the boost matrix); no partial state is observable because every intermediate is a legal queue state.
+    pub fn boost_all(&mut self) {
+        let mut cursor: usize = 0;
+        for source in 1..PRIORITY_LEVELS {
+            while usize::from(self.lens[source]) > 0 && cursor < source {
+                while cursor < source && usize::from(self.lens[cursor]) >= CAPACITY_PER_LEVEL {
+                    cursor += 1;
+                }
+                if cursor >= source {
+                    break;
+                }
+                let tid = self.ring_pop(source);
+                self.ring_push(cursor, tid);
             }
         }
-        Ok(())
     }
 
     /// True when the queue holds at least one thread a balancer may take.

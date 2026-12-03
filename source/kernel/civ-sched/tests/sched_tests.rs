@@ -45,6 +45,8 @@ const POP_TWO: u16 = 2;
 const POP_THREE: u16 = 3;
 const POP_FOUR: u16 = 4;
 const POP_FIVE: u16 = 5;
+/// One thread (the overflow-chunk population).
+const POP_ONE: u16 = 1;
 
 /// Builds a fresh queue over a leaked backing store of the required size.
 // CEP:WHAT: Builds a fresh run queue over a leaked backing store.
@@ -131,10 +133,6 @@ fn test_fresh_queue_empty_and_backing_validated() {
         "thread id is already queued"
     );
     assert_eq!(SchedError::NotQueued.to_string(), "thread id is not queued");
-    assert_eq!(
-        SchedError::BoostOverflow.to_string(),
-        "runnable population exceeds the level-zero boost capacity"
-    );
 }
 
 #[test]
@@ -327,12 +325,12 @@ fn test_demotion_preserves_membership() {
 
 #[test]
 // CEP:ID: CS-c49
-// CEP:WHAT: Boosts a queue seeded across levels and asserts level zero holds the whole population in per-level FIFO concatenation order with every other level empty, counters unchanged; a population above the level-zero capacity fails closed with BoostOverflow, byte-identically.
-// CEP:WHY: The boost is the anti-starvation mechanism behind the documented bound W = BOOST_INTERVAL + (CAPACITY_PER_LEVEL - 1) * QUANTUM; conservation (multiset and per-level FIFO) is the premise registered to Kani harness proof_boost_conserves_multiset (RUN RESOURCE-LIMITED in the recorded central run; the property is not established there), pinned here with a known population.
+// CEP:WHAT: Boosts a queue seeded across levels and asserts the hierarchical distribution: the boost concatenation (level 0's FIFO, then level 1's, and so on) is re-chunked into CAPACITY_PER_LEVEL-sized chunks from level 0 down, counters unchanged, the multiset conserved; a population above the level-zero capacity lands its overflow chunks in the deeper levels instead of failing closed (ticket CEP-94), including the boundary case of exactly one level-full population and a thread seeded past it.
+// CEP:WHY: The boost is the anti-starvation mechanism behind the documented bound W = BOOST_INTERVAL + (population - 1) * QUANTUM, unconditional under the hierarchical distribution; conservation (multiset and per-level FIFO) is the premise registered to Kani harness proof_boost_conserves_multiset (RUN RESOURCE-LIMITED in the recorded central run; the property is not established there), pinned here with known populations below, at, and above the level-zero capacity.
 // CEP:STATUS: complete
 // CEP:FAILURE: A failing assertion aborts the cargo test run; no state escapes the harness.
 // CEP:ASSUMES: Host test target.
-// CEP:COST: offline test execution; one full snapshot comparison on the overflow path.
+// CEP:COST: offline test execution; snapshot comparisons on the below-capacity and distribution paths.
 // CEP:EVIDENCE: cargo test -p civ-sched test_boost_preserves_multiset_and_order; Kani harness proof_boost_conserves_multiset.
 fn test_boost_preserves_multiset_and_order() {
     let mut queue = build();
@@ -342,7 +340,7 @@ fn test_boost_preserves_multiset_and_order() {
     queue.enqueue(LEVEL_TWO, TID_D).expect("seed level two");
     queue.enqueue(LEVEL_TWO, TID_E).expect("seed level two");
     let before = snapshot(&queue);
-    queue.boost_all().expect("boost fits five threads");
+    queue.boost_all();
     assert_eq!(queue.level_len(LEVEL_TOP), Ok(POP_FIVE));
     for level in 1..PRIORITY_LEVELS {
         assert_eq!(queue.level_len(level as u8), Ok(0));
@@ -356,6 +354,10 @@ fn test_boost_preserves_multiset_and_order() {
     }
     assert_eq!(queue.dequeue(), None);
 
+    // The hierarchical distribution (ticket CEP-94): a population past the
+    // level-zero capacity fills level zero exactly, then lands the overflow
+    // chunks in the deeper levels, in concatenation order, conserving the
+    // multiset and the counters.
     let mut crowded = build();
     let mut tid = TID_BASE;
     let mut inserted = 0;
@@ -368,8 +370,35 @@ fn test_boost_preserves_multiset_and_order() {
         .enqueue(LEVEL_ONE, TID_G)
         .expect("seed one thread past the level-zero capacity");
     let before_crowded = snapshot(&crowded);
-    assert_eq!(crowded.boost_all().unwrap_err(), SchedError::BoostOverflow);
-    assert_eq!(snapshot(&crowded), before_crowded);
+    crowded.boost_all();
+    assert_eq!(
+        crowded.level_len(LEVEL_TOP),
+        Ok(CAPACITY_PER_LEVEL as u16),
+        "level zero fills to exactly its capacity"
+    );
+    assert_eq!(
+        crowded.level_len(LEVEL_ONE),
+        Ok(POP_ONE),
+        "the overflow chunk lands in level one"
+    );
+    for level in 2..PRIORITY_LEVELS {
+        assert_eq!(crowded.level_len(level as u8), Ok(0));
+    }
+    let after_crowded = snapshot(&crowded);
+    assert_eq!(after_crowded.0, before_crowded.0);
+    assert_eq!(after_crowded.1, before_crowded.1);
+    // Strict priority drains level 0's chunk before the overflow chunk.
+    assert_eq!(crowded.dequeue(), Some(TID_BASE));
+    assert_eq!(crowded.level_len(LEVEL_ONE), Ok(POP_ONE));
+    let mut follower = TID_BASE + 1;
+    while follower < TID_BASE + CAPACITY_PER_LEVEL as u64 {
+        assert_eq!(crowded.dequeue(), Some(follower));
+        follower += 1;
+    }
+    assert_eq!(crowded.level_len(LEVEL_ONE), Ok(POP_ONE));
+    assert_eq!(crowded.dequeue(), Some(TID_G));
+    assert_eq!(crowded.level_len(LEVEL_ONE), Ok(0));
+    assert_eq!(crowded.dequeue(), None);
 }
 
 #[test]

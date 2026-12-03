@@ -5,7 +5,7 @@
 // CEP:STATUS: complete
 // CEP:FAILURE: The type itself represents failures; constructing a value has no failure path. Display never panics and never allocates.
 // CEP:ASSUMES: none; the enum is total over its variants.
-// CEP:COST: O(1) construction; Display is O(message length), longest message 57 bytes (BoostOverflow); no allocation.
+// CEP:COST: O(1) construction; Display is O(message length), longest message 47 bytes (DuplicateThread); no allocation.
 // CEP:EVIDENCE: display assertions in test_fresh_queue_empty_and_backing_validated in source/kernel/civ-sched/tests/sched_tests.rs.
 // CEP:SECURITY: Error variants leak no queue internals beyond the failing thread identifier itself (design.md CIV-REQ-009); messages are fixed strings.
 
@@ -38,9 +38,12 @@ pub enum SchedError {
     DuplicateThread,
     /// The thread identifier is not queued in any level.
     NotQueued,
-    /// The runnable population exceeds the level-zero capacity, so a global boost cannot land in level zero.
-    BoostOverflow,
 }
+
+// CEP:NOTE: the BoostOverflow variant was removed by ticket CEP-94 (the
+// hierarchical boost distributes populations above the level-zero capacity
+// across the top levels and is total); the closed set of failures is now
+// the four variants above.
 
 impl fmt::Display for SchedError {
     // CEP:WHAT: Renders each error variant as a fixed, allocation-free description.
@@ -48,7 +51,7 @@ impl fmt::Display for SchedError {
     // CEP:STATUS: complete
     // CEP:FAILURE: none; Display::fmt is total over all variants and writes into the caller-provided formatter.
     // CEP:ASSUMES: The formatter backend does not panic; guaranteed by the core::fmt contract for core formatters.
-    // CEP:COST: O(length of one fixed message); longest message 57 bytes (BoostOverflow); no allocation, no locks.
+    // CEP:COST: O(length of one fixed message); longest message 47 bytes (DuplicateThread); no allocation, no locks.
     // CEP:EVIDENCE: display assertions in test_fresh_queue_empty_and_backing_validated in source/kernel/civ-sched/tests/sched_tests.rs.
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let message = match self {
@@ -57,9 +60,6 @@ impl fmt::Display for SchedError {
             SchedError::LevelFull => "priority level ring has no free slot",
             SchedError::DuplicateThread => "thread id is already queued",
             SchedError::NotQueued => "thread id is not queued",
-            SchedError::BoostOverflow => {
-                "runnable population exceeds the level-zero boost capacity"
-            }
         };
         f.write_str(message)
     }

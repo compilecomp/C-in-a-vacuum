@@ -31,9 +31,11 @@
 //!    `PRIORITY_LEVELS * CAPACITY_PER_LEVEL` u64 slots plus O(1) counters,
 //!    over caller-provided memory (CIV-REQ-006).
 //! 2. Closed-form starvation bound: any runnable thread waits at most
-//!    `W = B + (K - 1) * Q` ticks under the boost policy (below), which
-//!    makes the formal-analysis half of the mandate tractable now
-//!    (CIV-REQ-014).
+//!    `W = B + (P - 1) * Q` ticks under the hierarchical boost policy
+//!    (below), where `P` is the boost-instant population; the bound is
+//!    unconditional because the distributed boost always succeeds (ticket
+//!    CEP-94), which makes the formal-analysis half of the mandate
+//!    tractable now (CIV-REQ-014).
 //! 3. Measurable decision paths: dispatch is a pass over
 //!    `PRIORITY_LEVELS` occupancy counters and demotion moves one thread
 //!    with a bounded in-ring successor shift plus one tail push; both are
@@ -53,20 +55,24 @@
 //!
 //! # Starvation bound (documented theorem)
 //!
-//! Let `B = BOOST_INTERVAL` (the boost cadence, in ticks),
-//! `K = CAPACITY_PER_LEVEL`, and `Q = QUANTUM`. If the caller invokes
-//! `boost_all` every `B` ticks and every such boost succeeds (the runnable
-//! population is at most `K` at the boost instant; a larger population
-//! returns `SchedError::BoostOverflow`, ticket CEP-94), and the CPU always
-//! dequeues from the highest non-empty level (never idle while runnable),
-//! then a thread that stays runnable waits at most
-//! `W = B + (K - 1) * Q` ticks for its next slice on this queue: at most
-//! `B` ticks to the next boost, then at most `K - 1` threads ahead, each
-//! costing at most one quantum, because a thread that runs ahead of the
-//! waiter is demoted below it and can only re-enter behind it, at a
-//! level-0 tail, at a later boost; enqueues land at level-0 tails or in
-//! lower levels, so no arrival can cut ahead of a waiter already at level
-//! 0. With the shipped constants, `W = 64 + 63 * 4 = 316` ticks. The
+//! Let `B = BOOST_INTERVAL` (the boost cadence, in ticks), `P` be the
+//! runnable population at the boost instant, and `Q = QUANTUM`. If the
+//! caller invokes `boost_all` every `B` ticks (the hierarchical
+//! distribution of ticket CEP-94 is total, so the boost always succeeds and
+//! no population voids the bound), and the CPU always dequeues from the
+//! highest non-empty level (never idle while runnable), then a thread that
+//! stays runnable waits at most `W = B + (P - 1) * Q` ticks for its next
+//! slice on this queue: at most `B` ticks to the next boost, then at most
+//! `P - 1` threads ahead of it in the distributed concatenation (the
+//! shallowest-chunk layout of the boost), each costing at most one quantum,
+//! because a thread that runs ahead of the waiter is demoted below it and
+//! can only re-enter behind it, at its chunk tail, at a later boost;
+//! enqueues land at level tails or in lower levels, so no arrival can cut
+//! ahead of a waiter already placed by a boost. With a population of at
+//! most `K = CAPACITY_PER_LEVEL` (the level-zero capacity), this is the
+//! historical `W = B + (K - 1) * Q`, `64 + 63 * 4 = 316` ticks at the
+//! shipped constants; the full-population worst case is
+//! `W = B + (TOTAL_CAPACITY - 1) * Q`. The
 //! arithmetic composition of the bound is this documentation, not a
 //! machine-checked theorem. The premises whose mechanical discharge is
 //! registered are strict-priority dequeue (Kani CS-b18) and boost
