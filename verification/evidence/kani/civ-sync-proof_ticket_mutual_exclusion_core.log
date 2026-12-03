@@ -1,0 +1,8 @@
+Checking harness proofs::proof_ticket_mutual_exclusion_core...
+Starting Bounded Model Checking
+SUMMARY:
+ ** 0 of 104 failed (3 unreachable)
+VERIFICATION:- SUCCESSFUL
+Verification Time: 0.87051237s
+Manual Harness Summary:
+Complete - 1 successfully verified harnesses, 0 failures, 1 total.

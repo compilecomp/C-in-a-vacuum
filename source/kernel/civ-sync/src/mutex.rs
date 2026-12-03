@@ -4,7 +4,8 @@
 // CEP:CLASS: CEP-1
 // CEP:STATUS: complete
 // CEP:FAILURE: lock and try_lock return MutexHeld (other owner) or RecursionLimit; unlock returns NotOwner (non-owner) or NotHeld (unlocked); every error leaves state unchanged; no panic on any input.
-// CEP:ASSUMES: Owner ids are opaque u64 thread identifiers with no privileged value; the model is single-owner and deterministic (blocking policy, spinning, and the LOCK CMPXCHG/XCHG realization are the kernel port's scope, ticket CEP-96); RECURSION_LIMIT is 16 and the recursion field is u16, so the limit check makes the increment overflow-free.
+// CEP:ASSUMES:
+// CEP:PORT-ORDERING: the port's state-word realization is LOCK CMPXCHG/XCHG with Ordering::AcqRel on the acquire compare-exchange and Ordering::Release on the unlock store (ticket CEP-96; decided, recorded here; the instruction sequence itself is the port). Owner ids are opaque u64 thread identifiers with no privileged value; the model is single-owner and deterministic (blocking policy, spinning, and the LOCK CMPXCHG/XCHG realization are the kernel port's scope, ticket CEP-96); RECURSION_LIMIT is 16 and the recursion field is u16, so the limit check makes the increment overflow-free.
 // CEP:COST: lock, try_lock, and unlock O(1); every accessor O(1); all allocation-free.
 // CEP:EVIDENCE: unit tests in source/kernel/civ-sync/tests/sync_tests.rs; Kani proof proof_mutex_owner_exclusivity; registry entry CS-b23.
 // CEP:SECURITY: Ownership is the authority here (threat model TM-2): unlock by any id other than the recorded owner is refused with the state unchanged, so a hostile or buggy caller cannot corrupt another owner's critical section.

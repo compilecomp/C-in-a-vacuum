@@ -4,7 +4,8 @@
 // CEP:CLASS: CEP-1
 // CEP:STATUS: complete
 // CEP:FAILURE: wait_register returns DuplicateWaiter or QueueFull; signal and broadcast return SequenceOverflow at the u64::MAX sequence ceiling; broadcast returns InvalidArgument for an undersized caller buffer; every error leaves waiters and signal_seq unchanged; no panic on any input.
-// CEP:ASSUMES: The waiter backing is caller-owned and exclusively borrowed; the mutex whose predicate the waiters share is outside this type (the caller brackets wait_register with its own mutex, per the documented protocol); the model is single-owner and deterministic (real atomic sequence increments and park/unpark are the kernel port's scope, ticket CEP-96).
+// CEP:ASSUMES:
+// CEP:PORT-ORDERING: the port's sequence-counter realization is LOCK XADD with Ordering::Release on the notify increment and Ordering::Acquire on the waiter's predicate observation (ticket CEP-96; decided, recorded here; the instruction sequence itself is the port). The waiter backing is caller-owned and exclusively borrowed; the mutex whose predicate the waiters share is outside this type (the caller brackets wait_register with its own mutex, per the documented protocol); the model is single-owner and deterministic (real atomic sequence increments and park/unpark are the kernel port's scope, ticket CEP-96).
 // CEP:COST: wait_register O(waiters); signal O(1); broadcast O(waiters); accessors O(1); all allocation-free.
 // CEP:EVIDENCE: unit tests in source/kernel/civ-sync/tests/sync_tests.rs and the sequence-ceiling unit test in this file's cfg(test) module; Kani proof proof_condvar_signal_seq_monotonic; registry entry CS-b26.
 // CEP:SECURITY: The sequence counter is the wakeup-accounting authority (threat model TM-2): a signal that finds no waiter is still counted, so a caller cannot be silently skipped, and the u64::MAX ceiling fails closed rather than wrapping the accounting.

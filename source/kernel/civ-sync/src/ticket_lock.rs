@@ -1,10 +1,10 @@
 // CEP:FILE: source/kernel/civ-sync/src/ticket_lock.rs
-// CEP:WHAT: The ticket spinlock model (design.md 3.5 spinlocks): monotonic u32 ticket allocation and service counters, fairness by construction, fail-closed ticket-ceiling and release-without-holder paths.
+// CEP:WHAT: The ticket spinlock model (design.md 3.5 spinlocks): monotonic u64 ticket allocation and service counters, fairness by construction, fail-closed ticket-ceiling and release-without-holder paths.
 // CEP:WHY: design.md 3.5 requires spinlocks and mandates a declared linearization point and memory-ordering semantics per primitive; the two-counter ticket formulation makes FIFO fairness a property of the state machine itself, provable over symbolic operation sequences, before the kernel port pays for real atomic instructions (ticket CEP-96 scope).
 // CEP:CLASS: CEP-1
 // CEP:STATUS: complete
-// CEP:FAILURE: acquire returns TicketOverflow when next_ticket is u32::MAX (the fail-closed ceiling; wrapping is unreachable); release returns NotHeld when now_serving == next_ticket; both leave state unchanged; no panic on any input.
-// CEP:ASSUMES: The model is single-owner and deterministic: each public operation is one linearized state transition; interleaving, real atomics (LOCK XADD), and spin loops are the kernel port's scope (ticket CEP-96); the u32 counter width bounds the lock's lifetime to 2^32-1 total acquires (ticket CEP-97).
+// CEP:FAILURE: acquire returns TicketOverflow when next_ticket is u64::MAX (the fail-closed ceiling; wrapping is unreachable); release returns NotHeld when now_serving == next_ticket; both leave state unchanged; no panic on any input.
+// CEP:ASSUMES: The model is single-owner and deterministic: each public operation is one linearized state transition; interleaving, real atomics (LOCK XADD), and spin loops are the kernel port's scope (ticket CEP-96); the u64 counter width bounds the lock's lifetime to 2^64-1 total acquires (ticket CEP-97, closed at this increment: the owner's width decision is u64).
 // CEP:COST: acquire and release O(1); every accessor O(1); all allocation-free.
 // CEP:EVIDENCE: unit tests in source/kernel/civ-sync/tests/sync_tests.rs; Kani proof proof_ticket_mutual_exclusion_core; registry entry CS-b22.
 // CEP:SECURITY: The holder is exactly the ticket equal to now_serving (threat model TM-2: a caller presenting any other ticket value is not the holder); release refuses without a holder; ticket values are never reused within the model, so a stale ticket cannot become the holder again.
@@ -24,13 +24,13 @@ use crate::error::SyncError;
 /// An ABA event on service order requires `now_serving` to return to a
 /// value it already served. `now_serving` only advances (by one, only from
 /// a held state) and never exceeds `next_ticket`, and `next_ticket` never
-/// wraps because `acquire` fails closed at `u32::MAX`. Every ticket value
+/// wraps because `acquire` fails closed at `u64::MAX`. Every ticket value
 /// is therefore issued at most once over the lock's lifetime and served at
 /// most once; a ticket that has been served can never again equal
 /// `now_serving`. The price of this bound is the lifetime ceiling of
 /// ticket CEP-97: after 2^32-1 total acquires the lock refuses further
 /// acquires forever.
-// CEP:WHAT: The opaque ticket token type carrying one u32 service-order position.
+// CEP:WHAT: The opaque ticket token type carrying one u64 service-order position.
 // CEP:WHY: A newtype keeps tickets type-distinct from raw counters so a caller cannot accidentally pass a counter or a thread id where a ticket belongs; the private field prevents forging a ticket out of band.
 // CEP:STATUS: complete
 // CEP:FAILURE: none; plain data type with no failure paths of its own.
@@ -39,7 +39,7 @@ use crate::error::SyncError;
 // CEP:EVIDENCE: cargo test -p civ-sync ticket suite; Kani proof proof_ticket_mutual_exclusion_core.
 // CEP:SECURITY: The token names a queue position; it leaks no lock state beyond what acquire already returned.
 #[derive(Copy, Clone, Debug, PartialEq, Eq, Hash)]
-pub struct Ticket(u32);
+pub struct Ticket(u64);
 
 impl Ticket {
     /// The ticket's numeric service-order value.
@@ -51,7 +51,7 @@ impl Ticket {
     // CEP:COST: O(1).
     // CEP:EVIDENCE: cargo test -p civ-sync test_ticket_lock_fairness_order.
     #[inline]
-    pub const fn value(self) -> u32 {
+    pub const fn value(self) -> u64 {
         self.0
     }
 }
@@ -71,9 +71,9 @@ impl Ticket {
 ///    exactly the ticket with value `now_serving` (mutual exclusion core:
 ///    at most one ticket satisfies `is_holder` at any state, because
 ///    holding is equality against one monotonic counter).
-/// 3. Both counters are non-decreasing and bounded by `u32::MAX`:
+/// 3. Both counters are non-decreasing and bounded by `u64::MAX`:
 ///    `acquire` fails closed with `SyncError::TicketOverflow` when
-///    `next_ticket == u32::MAX`, so no counter ever wraps.
+///    `next_ticket == u64::MAX`, so no counter ever wraps.
 /// 4. Fairness: tickets are served in exact issue order, because
 ///    `now_serving` advances by one from the minimum outstanding ticket.
 ///
@@ -99,6 +99,21 @@ impl Ticket {
 ///   writes happen-before the successor's acquisition of the observed
 ///   `now_serving`, which is the handoff edge mutual exclusion depends on.
 ///
+/// # Kernel-port ordering decisions (recorded; ticket CEP-96)
+///
+/// The Acquire/Release contracts the model declares map onto concrete x86-64
+/// instruction and Rust-ordering choices, decided and recorded here so the
+/// port has no undecided memory-ordering surface:
+///
+/// * ticket allocation: `AtomicU64::fetch_add(1, Ordering::AcqRel)` on
+///   `next_ticket` (`LOCK XADD`; the Release half publishes the allocation,
+///   the Acquire half orders the caller's subsequent critical-section reads);
+/// * service observation in the spin loop: `now_serving.load(Ordering::Acquire)`
+///   (plain x86-64 loads already have acquire semantics);
+/// * release: `now_serving.store(previous + 1, Ordering::Release)`
+///   (`LOCK INC`/`LOCK XADD`; the Release edge is the handoff that mutual
+///   exclusion depends on).
+///
 /// # Model boundary
 ///
 /// This type models the lock's state machine deterministically for
@@ -109,15 +124,15 @@ impl Ticket {
 // CEP:WHAT: The ticket spinlock state machine over next_ticket and now_serving with fail-closed ceiling and release guards.
 // CEP:WHY: design.md 3.5 spinlocks with the mandated linearization-point declaration; the two-counter formulation makes FIFO fairness and ABA-freedom state-machine properties dischargeable by Kani before the port pays for atomics (ticket CEP-96 scope).
 // CEP:STATUS: complete
-// CEP:FAILURE: acquire returns TicketOverflow at the u32::MAX ceiling, release returns NotHeld when unheld; both leave state unchanged; no panic on any input.
-// CEP:ASSUMES: Single-owner deterministic model (interleaving and real LOCK XADD instructions are the port scope, ticket CEP-96); u32 width bounds the lifetime (ticket CEP-97).
+// CEP:FAILURE: acquire returns TicketOverflow at the u64::MAX ceiling, release returns NotHeld when unheld; both leave state unchanged; no panic on any input.
+// CEP:ASSUMES: Single-owner deterministic model (interleaving and real LOCK XADD instructions are the port scope, ticket CEP-96); the u64 width decision (ticket CEP-97, closed) bounds the lifetime to 2^64-1 acquires behind the same fail-closed ceiling.
 // CEP:COST: acquire and release O(1); all allocation-free.
 // CEP:EVIDENCE: unit tests in tests/sync_tests.rs; Kani proof proof_ticket_mutual_exclusion_core (CS-b22).
 // CEP:SECURITY: The service counter is the sole holder authority (TM-2): any ticket not equal to now_serving is refused implicitly by never being the holder, and release without a holder fails closed.
 #[derive(Copy, Clone, Debug, PartialEq, Eq, Hash)]
 pub struct TicketLock {
-    next_ticket: u32,
-    now_serving: u32,
+    next_ticket: u64,
+    now_serving: u64,
 }
 
 impl TicketLock {
@@ -144,19 +159,19 @@ impl TicketLock {
     /// `now_serving <= next_ticket`. Every other pair is refused with
     /// `SyncError::InvalidArgument`. This constructor is the state
     /// restoration path used by lock-debugging tooling and by the
-    /// adversarial tests that must reach the `u32::MAX` ticket ceiling
+    /// adversarial tests that must reach the `u64::MAX` ticket ceiling
     /// without performing 2^32-1 acquires; production code constructs the
     /// lock with `new`.
     // CEP:ID: CS-a74
     // CEP:WHAT: Validates and rebuilds a ticket lock from explicit next_ticket/now_serving counters, refusing every invariant-violating pair.
-    // CEP:WHY: design.md 3.5 names lock debugging as a component; state restoration must not be able to forge a violating state (now_serving above next_ticket), so the constructor fails closed exactly like every other untrusted input path (TM-2) and simultaneously gives tests and proofs a total way to reach boundary states such as the u32::MAX ceiling.
+    // CEP:WHY: design.md 3.5 names lock debugging as a component; state restoration must not be able to forge a violating state (now_serving above next_ticket), so the constructor fails closed exactly like every other untrusted input path (TM-2) and simultaneously gives tests and proofs a total way to reach boundary states such as the u64::MAX ceiling.
     // CEP:STATUS: complete
     // CEP:FAILURE: Returns InvalidArgument when now_serving > next_ticket; no state exists on error.
     // CEP:ASSUMES: Caller is kernel-internal lock-debugging or verification code; production paths use new.
     // CEP:COST: O(1); one comparison plus construction.
     // CEP:EVIDENCE: cargo test -p civ-sync test_ticket_lock_overflow_boundary, test_ticket_lock_release_without_hold.
     // CEP:SECURITY: Refusing now_serving > next_ticket keeps the state machine's reachable set identical to the operation-derived reachable set; no restored state can claim a holder that was never issued.
-    pub const fn from_counters(next_ticket: u32, now_serving: u32) -> Result<Self, SyncError> {
+    pub const fn from_counters(next_ticket: u64, now_serving: u64) -> Result<Self, SyncError> {
         if now_serving > next_ticket {
             return Err(SyncError::InvalidArgument);
         }
@@ -173,20 +188,20 @@ impl TicketLock {
     /// `now_serving`; the holder is exactly that ticket.
     ///
     /// Fails closed with `SyncError::TicketOverflow` when `next_ticket` is
-    /// `u32::MAX`: issuing one more ticket would wrap the counter and reuse
+    /// `u64::MAX`: issuing one more ticket would wrap the counter and reuse
     /// a ticket value, breaking the no-reuse property that makes ABA
     /// impossible. State is unchanged on error.
     // CEP:ID: CS-a72
-    // CEP:WHAT: Allocates and returns the next ticket, advancing next_ticket by one, refusing at the u32::MAX ticket ceiling.
+    // CEP:WHAT: Allocates and returns the next ticket, advancing next_ticket by one, refusing at the u64::MAX ticket ceiling.
     // CEP:WHY: design.md 3.5 spinlock acquisition; the fail-closed ceiling preserves ticket monotonicity, so fairness and ABA-freedom hold for the lock's entire bounded lifetime (ticket CEP-97 records the width bound honestly).
     // CEP:STATUS: complete
-    // CEP:FAILURE: Returns TicketOverflow when next_ticket == u32::MAX (state unchanged); no other failure path; no panic (the guarded increment cannot overflow).
+    // CEP:FAILURE: Returns TicketOverflow when next_ticket == u64::MAX (state unchanged); no other failure path; no panic (the guarded increment cannot overflow).
     // CEP:ASSUMES: Single-owner model; the LOCK XADD realization and its memory ordering are the port scope (ticket CEP-96).
     // CEP:COST: O(1); one comparison, one increment, one construction.
     // CEP:EVIDENCE: cargo test -p civ-sync test_ticket_lock_fairness_order, test_ticket_lock_overflow_boundary; Kani proof proof_ticket_mutual_exclusion_core.
     // CEP:SECURITY: TM-2: any caller gets a ticket or a typed error; allocation is bounded and never reuses a value, so a stale ticket from a previous lifetime cannot alias a live one.
     pub fn acquire(&mut self) -> Result<Ticket, SyncError> {
-        if self.next_ticket == u32::MAX {
+        if self.next_ticket == u64::MAX {
             return Err(SyncError::TicketOverflow);
         }
         let ticket = self.next_ticket;
@@ -199,7 +214,7 @@ impl TicketLock {
     /// Legal exactly when the lock is held (`now_serving < next_ticket`);
     /// a release without a holder returns `SyncError::NotHeld` and leaves
     /// state unchanged. The guard makes the increment overflow-free:
-    /// `now_serving` is strictly below `next_ticket <= u32::MAX` on the
+    /// `now_serving` is strictly below `next_ticket <= u64::MAX` on the
     /// success path.
     // CEP:ID: CS-a73
     // CEP:WHAT: Advances now_serving by one exactly when the lock is held, refusing holder-less release with a typed error and unchanged state.
@@ -259,7 +274,7 @@ impl TicketLock {
     // CEP:COST: O(1); one subtraction.
     // CEP:EVIDENCE: cargo test -p civ-sync test_ticket_lock_fairness_order.
     #[inline]
-    pub const fn pending(&self) -> u32 {
+    pub const fn pending(&self) -> u64 {
         self.next_ticket - self.now_serving
     }
 
@@ -273,7 +288,7 @@ impl TicketLock {
     // CEP:COST: O(1).
     // CEP:EVIDENCE: cargo test -p civ-sync test_ticket_lock_fairness_order.
     #[inline]
-    pub const fn now_serving(&self) -> u32 {
+    pub const fn now_serving(&self) -> u64 {
         self.now_serving
     }
 
@@ -286,7 +301,7 @@ impl TicketLock {
     // CEP:COST: O(1).
     // CEP:EVIDENCE: cargo test -p civ-sync test_ticket_lock_overflow_boundary.
     #[inline]
-    pub const fn next_ticket(&self) -> u32 {
+    pub const fn next_ticket(&self) -> u64 {
         self.next_ticket
     }
 }

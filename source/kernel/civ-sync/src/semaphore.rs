@@ -4,7 +4,8 @@
 // CEP:CLASS: CEP-1
 // CEP:STATUS: complete
 // CEP:FAILURE: new returns InvalidArgument for an initial count outside [0, SEM_MAX]; acquire returns QueueFull or DuplicateWaiter; release returns SemaphoreMax at the count ceiling; every error leaves count and queue unchanged; no panic on any input.
-// CEP:ASSUMES: SEM_MAX is i32::MAX (the full non-negative i32 range, the widest bound the count field can hold); waiter ids are opaque u64 values; the model is single-owner and deterministic (real atomic counting, retry loops, and park/unpark are the kernel port's scope, ticket CEP-96); the wait-queue backing is caller-owned and exclusively borrowed.
+// CEP:ASSUMES:
+// CEP:PORT-ORDERING: the port's count realization is LOCK INC/LOCK XADD with Ordering::Release on the up-path and Ordering::Acquire on the successful down-path (ticket CEP-96; decided, recorded here; the instruction sequence itself is the port). SEM_MAX is i32::MAX (the full non-negative i32 range, the widest bound the count field can hold); waiter ids are opaque u64 values; the model is single-owner and deterministic (real atomic counting, retry loops, and park/unpark are the kernel port's scope, ticket CEP-96); the wait-queue backing is caller-owned and exclusively borrowed.
 // CEP:COST: acquire and release O(1) plus the queue's O(waiters) duplicate scan on the enqueue path; accessors O(1); all allocation-free.
 // CEP:EVIDENCE: unit tests in source/kernel/civ-sync/tests/sync_tests.rs; Kani proof proof_semaphore_bounds; registry entry CS-b25.
 // CEP:SECURITY: The count is the permit authority (threat model TM-2): untrusted initial counts outside the declared range are refused at construction, the count can never exceed SEM_MAX or go below zero, and a waiter id cannot double-register.

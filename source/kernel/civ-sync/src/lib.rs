@@ -63,8 +63,9 @@
 //! synchronization, lock dependency tracking, RCU infrastructure, and
 //! epoch reclamation (ticket CEP-98); atomic primitives as real
 //! instructions and every blocking policy (ticket CEP-96). Two further
-//! honest bounds: the ticket lock's u32 counters cap its lifetime at
-//! 2^32-1 total acquires (ticket CEP-97), and the condition variable's
+//! honest bounds: the ticket lock's u64 counters (ticket CEP-97, closed:
+//! the width decision is u64) cap its lifetime at 2^64-1 total acquires
+//! behind the same fail-closed ceiling, and the condition variable's
 //! sequence counter fails closed at 2^64-1 signals.
 //!
 //! # Concurrency

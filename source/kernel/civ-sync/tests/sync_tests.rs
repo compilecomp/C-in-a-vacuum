@@ -27,7 +27,7 @@ const TIDS: [u64; QUEUE_CAPACITY] = [0x11, 0x22, 0x33, 0x44];
 /// Standard wait-queue capacity for the suite.
 const QUEUE_CAPACITY: usize = 4;
 /// Ticket count in the fairness scenario.
-const FAIRNESS_ACQUIRES: u32 = 8;
+const FAIRNESS_ACQUIRES: u64 = 8;
 /// A wake request larger than the queue capacity.
 const WAKE_OVERSIZED: usize = 5;
 /// Waiters used in handoff and broadcast scenarios.
@@ -49,7 +49,7 @@ const OWNER_C: u64 = 0xCCCC_0003;
 // CEP:WHY: design.md 3.5 spinlock fairness: the ticket formulation's core claim is FIFO service; this scenario pins issue order, holder identity, and the pending count at every step so any reordering fails the test.
 // CEP:STATUS: complete
 // CEP:FAILURE: A failing assertion aborts the cargo test run; no state escapes the test.
-// CEP:ASSUMES: Host test target; the lock is used within its lifetime bound (8 tickets, far below the u32 ceiling).
+// CEP:ASSUMES: Host test target; the lock is used within its lifetime bound (8 tickets, far below the u64 ceiling).
 // CEP:COST: offline test execution; O(1) per operation.
 // CEP:EVIDENCE: cargo test -p civ-sync test_ticket_lock_fairness_order; results recorded in verification/evidence/test-run.log.
 fn test_ticket_lock_fairness_order() {
@@ -81,7 +81,7 @@ fn test_ticket_lock_fairness_order() {
         );
         index += 1;
     }
-    let mut served: u32 = 0;
+    let mut served: u64 = 0;
     while served < FAIRNESS_ACQUIRES {
         assert_eq!(lock.now_serving(), served, "service follows ticket order");
         assert_eq!(
@@ -153,30 +153,30 @@ fn test_ticket_lock_release_without_hold() {
 
 #[test]
 // CEP:ID: CS-c54
-// CEP:WHAT: Places the lock at the u32 ticket ceiling via the restoration constructor, asserts acquire fails closed with TicketOverflow and the state is unchanged, and documents the maximum 2^32-1 in-flight window.
-// CEP:WHY: design.md 3.5 overflow discipline: the u32 counters must never wrap, because wrapping reuses ticket values and breaks the ABA-freedom argument; the boundary state (next_ticket == u32::MAX, now_serving == 0) is the honest maximum pending window, and only the fail-closed refusal keeps it unreachable in the operation-derived state space.
+// CEP:WHAT: Places the lock at the u64 ticket ceiling via the restoration constructor, asserts acquire fails closed with TicketOverflow and the state is unchanged, and documents the maximum 2^64-1 in-flight window.
+// CEP:WHY: design.md 3.5 overflow discipline: the u64 counters must never wrap, because wrapping reuses ticket values and breaks the ABA-freedom argument; the boundary state (next_ticket == u64::MAX, now_serving == 0) is the honest maximum pending window, and only the fail-closed refusal keeps it unreachable in the operation-derived state space.
 // CEP:STATUS: complete
 // CEP:FAILURE: A failing assertion aborts the cargo test run; no state escapes the test.
-// CEP:ASSUMES: Host test target; the ceiling is reached through from_counters (the lock-debugging path) because 2^32-1 live acquires are outside test budgets, mirroring the Kani witness.
+// CEP:ASSUMES: Host test target; the ceiling is reached through from_counters (the lock-debugging path) because 2^64-1 live acquires are outside test budgets, mirroring the Kani witness.
 // CEP:COST: offline test execution; O(1) per operation.
 // CEP:EVIDENCE: cargo test -p civ-sync test_ticket_lock_overflow_boundary; results recorded in verification/evidence/test-run.log.
 fn test_ticket_lock_overflow_boundary() {
-    let mut ceiling = TicketLock::from_counters(u32::MAX, 0)
+    let mut ceiling = TicketLock::from_counters(u64::MAX, 0)
         .expect("the maximum in-flight window is a valid state");
     assert_eq!(
         ceiling.pending(),
-        u32::MAX,
-        "the maximum pending window is 2^32 - 1 tickets"
+        u64::MAX,
+        "the maximum pending window is 2^64 - 1 tickets"
     );
     assert!(ceiling.is_locked());
     assert_eq!(ceiling.acquire().unwrap_err(), SyncError::TicketOverflow);
     assert_eq!(
         (ceiling.next_ticket(), ceiling.now_serving()),
-        (u32::MAX, 0),
+        (u64::MAX, 0),
         "the ceiling refusal leaves the counters unchanged"
     );
     let mut near_ceiling =
-        TicketLock::from_counters(u32::MAX, u32::MAX - 1).expect("the last held state is valid");
+        TicketLock::from_counters(u64::MAX, u64::MAX - 1).expect("the last held state is valid");
     assert_eq!(
         near_ceiling.acquire().unwrap_err(),
         SyncError::TicketOverflow
@@ -527,11 +527,11 @@ fn test_condvar_lost_wakeup_sequence() {
 // CEP:COST: offline test execution; O(1) per operation.
 // CEP:EVIDENCE: cargo test -p civ-sync test_transactionality_matrix; results recorded in verification/evidence/test-run.log.
 fn test_transactionality_matrix() {
-    let mut lock = TicketLock::from_counters(u32::MAX, 0).expect("boundary state");
+    let mut lock = TicketLock::from_counters(u64::MAX, 0).expect("boundary state");
     assert_eq!(lock.acquire().unwrap_err(), SyncError::TicketOverflow);
     assert_eq!(
         (lock.now_serving(), lock.next_ticket()),
-        (0, u32::MAX),
+        (0, u64::MAX),
         "ticket refusal is transactional"
     );
     let mut mutex = Mutex::new();
@@ -699,7 +699,7 @@ fn test_wait_queue_fifo_wrap_and_exhaustion() {
 fn test_sync_error_display() {
     assert_eq!(
         SyncError::TicketOverflow.to_string(),
-        "ticket counter at u32 ceiling"
+        "ticket counter at u64 ceiling"
     );
     assert_eq!(
         SyncError::RecursionLimit.to_string(),

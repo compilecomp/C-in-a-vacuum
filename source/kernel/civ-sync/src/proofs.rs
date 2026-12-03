@@ -12,7 +12,7 @@
 // CEP:FV-PROVER: Kani (exact version recorded in verification/evidence/toolchain.json at proof time)
 // CEP:FV-SCRIPT: cargo kani -p civ-sync
 // CEP:FV-SORRY-COUNT: 0
-// CEP:FV-REFINEMENT: Harnesses exercise the exact crate source (no abstract model). Bounded: 4-step sequences, 4-slot queues, u32 ticket counters, u64 sequence counter, i32 semaphore count; unbounded universality is not claimed and is the declared FV-1 gap, mitigated by runtime checked arithmetic and the transactionality unit matrix (test_transactionality_matrix).
+// CEP:FV-REFINEMENT: Harnesses exercise the exact crate source (no abstract model). Bounded: 4-step sequences, 4-slot queues, u64 ticket counters, u64 sequence counter, i32 semaphore count; unbounded universality is not claimed and is the declared FV-1 gap, mitigated by runtime checked arithmetic and the transactionality unit matrix (test_transactionality_matrix).
 // CEP:FV-AXIOMS: none
 //! Kani proof harnesses for the synchronization models.
 //!
@@ -63,7 +63,7 @@ const CV_SIGNALS: usize = 4;
 #[kani::unwind(16)]
 fn proof_ticket_mutual_exclusion_core() {
     let mut lock = TicketLock::new();
-    let mut issued: [u32; TICKET_OPS] = [0; TICKET_OPS];
+    let mut issued: [u64; TICKET_OPS] = [0; TICKET_OPS];
     let mut issued_count: usize = 0;
     let mut step = 0;
     while step < TICKET_OPS {
@@ -80,7 +80,7 @@ fn proof_ticket_mutual_exclusion_core() {
                 }
                 Err(class) => {
                     assert!(matches!(class, SyncError::TicketOverflow));
-                    assert_eq!(lock.next_ticket(), u32::MAX, "refusal only at the ceiling");
+                    assert_eq!(lock.next_ticket(), u64::MAX, "refusal only at the ceiling");
                     assert_eq!(lock.next_ticket(), prev_next, "refusal is transactional");
                 }
             }

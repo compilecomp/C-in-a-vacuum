@@ -31,7 +31,7 @@ use core::fmt;
 pub enum SyncError {
     /// Argument structurally invalid: semaphore initial count outside [0, SEM_MAX], or a wake buffer smaller than the requested wake count.
     InvalidArgument,
-    /// Ticket lock at the ticket-counter ceiling: next_ticket is u32::MAX, so issuing another ticket would wrap and reuse a value.
+    /// Ticket lock at the ticket-counter ceiling: next_ticket is u64::MAX, so issuing another ticket would wrap and reuse a value.
     TicketOverflow,
     /// Release or unlock attempted with no holder: the ticket lock has now_serving == next_ticket, or the mutex is Unlocked.
     NotHeld,
@@ -62,7 +62,7 @@ impl fmt::Display for SyncError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let message = match self {
             SyncError::InvalidArgument => "invalid argument to synchronization primitive",
-            SyncError::TicketOverflow => "ticket counter at u32 ceiling",
+            SyncError::TicketOverflow => "ticket counter at u64 ceiling",
             SyncError::NotHeld => "primitive is not held",
             SyncError::MutexHeld => "mutex is held by another owner",
             SyncError::NotOwner => "caller is not the mutex owner",
