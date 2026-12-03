@@ -1,6 +1,6 @@
 // CEP:FILE: source/kernel/civ-vmm/src/tlb.rs
-// CEP:WHAT: The deferred TLB invalidation model: a bounded FIFO ring of pending invalidation events (virtual address plus reason: unmapped, protected, large-page unmapped) with a generation counter, exact enqueue accounting, and a capacity-checked drain.
-// CEP:WHY: design.md 4.2 requires TLB invalidation and shootdown coordination and design.md 4.5 requires no stale mapping after required invalidation; the ring makes the obligation mechanical: every completed unmap or protect queues exactly one event before mutating, a full ring aborts the operation fail-closed (invalidation is correctness-critical, so the alternative of succeeding without a queued event would mint a stale mapping by construction), and drain returns events in FIFO order while advancing the generation that orders shootdown batches.
+// CEP:WHAT: The deferred TLB invalidation model: a bounded FIFO ring of pending invalidation events (virtual address plus reason: unmapped, protected, 2 MiB large-page unmapped, 1 GiB huge-page unmapped, leaf split, pages coalesced) with a generation counter, exact enqueue accounting, and a capacity-checked drain.
+// CEP:WHY: design.md 4.2 requires TLB invalidation and shootdown coordination and design.md 4.5 requires no stale mapping after required invalidation; the ring makes the obligation mechanical: every completed unmap, protect, split, or coalesce queues exactly one event before mutating, a full ring aborts the operation fail-closed (invalidation is correctness-critical, so the alternative of succeeding without a queued event would mint a stale mapping by construction), and drain returns events in FIFO order while advancing the generation that orders shootdown batches; split and coalesce (ticket CEP-100) queue events because the covering translation's granularity changed, and a shootdown coordinator that flushes the region before any finer-granularity permission change lands needs the event to order that flush.
 // CEP:CLASS: CEP-1
 // CEP:STATUS: complete
 // CEP:FAILURE: enqueue returns VmmError::TlbFull when the ring is at capacity (the caller aborts its operation before mutating); drain_into returns VmmError::InvalidArgument when the output buffer is smaller than the pending count and drains nothing on that path; both are total and panic-free; no allocation, no I/O.
@@ -25,12 +25,12 @@ pub const RING_CAPACITY: usize = 16;
 
 /// Why one invalidation event was queued.
 // CEP:WHAT: The invalidation reason enum.
-// CEP:WHY: Shootdown handling differs for unmapped pages (must not be re-cached), protected pages (permissions must be re-fetched), and large pages (a 2 MiB leaf covers 512 4 KiB TLB entries), so the reason travels with the event.
+// CEP:WHY: Shootdown handling differs by what changed (unmapped pages must not be re-cached, protected permissions must be re-fetched, and region-wide changes must flush every cached translation covering the region), so the reason travels with the event.
 // CEP:STATUS: complete
 // CEP:FAILURE: none; closed variant set.
-// CEP:ASSUMES: The three reasons cover every invalidating operation in this crate (unmap_4k, protect, unmap_2m).
+// CEP:ASSUMES: The six reasons cover every invalidating operation in this crate (unmap_4k, protect, unmap_2m, unmap_1g, split_leaf, coalesce_pages).
 // CEP:COST: O(1) copy.
-// CEP:EVIDENCE: cargo test -p civ-vmm TLB matrix (MEM-c06).
+// CEP:EVIDENCE: cargo test -p civ-vmm TLB matrix (MEM-c06); split and coalesce matrices (MEM-c16, MEM-c17).
 // CEP:SECURITY: Reason data drives the future shootdown's flush width; no reason value grants access.
 #[derive(Copy, Clone, Debug, PartialEq, Eq, Hash)]
 pub enum TlbEventKind {
@@ -40,6 +40,17 @@ pub enum TlbEventKind {
     Protect,
     /// A 2 MiB large page was unmapped at the event's address.
     LargePage,
+    /// A 1 GiB huge page was unmapped at the event's address (ticket
+    /// CEP-102): the flush width is the whole 1 GiB region.
+    HugePage,
+    /// A large leaf was split into finer mappings at the event's address
+    /// (ticket CEP-100): the covering translation's granularity changed, so
+    /// the whole pre-split leaf region must be re-walked before any
+    /// finer-granularity permission change lands.
+    Split,
+    /// Finer mappings were coalesced into one leaf at the event's address
+    /// (ticket CEP-100): the whole coalesced region must be re-walked.
+    Coalesce,
 }
 
 /// One pending invalidation event: a virtual address and its reason.

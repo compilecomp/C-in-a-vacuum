@@ -1,6 +1,6 @@
 // CEP:FILE: source/kernel/civ-vmm/src/arena.rs
-// CEP:WHAT: The page-table arena over a caller-provided u64 backing: whole 512-entry tables, table 0 reserved as the root PML4, an intrusive free list threaded through the first slot of free tables, exact allocation accounting (allocated plus free equals total at all times), scrubbing release, and the physical-frame model (table i is frame i at physical base i * 4096).
-// CEP:WHY: design.md 4.2 requires a page-table allocator behind the address-space object; concentrating table allocation, release, and accounting in one structure makes the arena the single place where the no-partial-table and no-stale-entry obligations are enforced (design.md 4.5), and the frame model keeps every intermediate entry a real, hardware-walkable physical address instead of an opaque index.
+// CEP:WHAT: The page-table arena over a caller-provided u64 backing: whole 512-entry tables, table 0 reserved as the root (PML4 in 4-level spaces, PML5 in 5-level spaces), an intrusive free list threaded through the first slot of free tables, exact allocation accounting (allocated plus free equals total at all times), scrubbing release, and the physical-frame model (table i is frame i at physical base i * 4096).
+// CEP:WHY: design.md 4.2 requires a page-table allocator behind the address-space object; concentrating table allocation, release, and accounting in one structure makes the arena the single place where the no-partial-table and no-stale-entry obligations are enforced (design.md 4.5), and the frame model keeps every intermediate entry a real, hardware-walkable physical address instead of an opaque index (the model is mode-independent: the root is whichever top-level table the space's PageLevels names, ticket CEP-99).
 // CEP:CLASS: CEP-1
 // CEP:STATUS: complete
 // CEP:FAILURE: new returns VmmError::InvalidArgument for an empty backing, one not a whole number of 512-entry tables, or one beyond the u32 table-index ceiling; alloc_table returns VmmError::ArenaExhausted when no table is free and VmmError::InvalidEntry when a free-list link is corrupt; free_table returns VmmError::InvalidArgument for the reserved root or an out-of-range index and VmmError::TableNotAllocated for a double free; every failure leaves accounting unchanged; no allocation, no I/O, no panic on any input.
@@ -14,14 +14,15 @@
 use crate::entry::{EMPTY_ENTRY, ENTRIES_PER_TABLE, TABLE_FRAME_BYTES};
 use crate::error::VmmError;
 
-/// The reserved root PML4 table index.
+/// The reserved root table index (PML4 in a 4-level space, PML5 in a
+/// 5-level space).
 // CEP:WHAT: Root table index constant.
-// CEP:WHY: design.md 4.2 walks start at the PML4; reserving table 0 in the arena makes the root permanently allocated and never hand-out-able.
+// CEP:WHY: design.md 4.2 walks start at the top-level table; reserving table 0 in the arena makes the root permanently allocated and never hand-out-able at either level count (ticket CEP-99).
 // CEP:STATUS: complete
 // CEP:FAILURE: none; constant definition.
-// CEP:ASSUMES: The arena's caller adopts table 0 as the root of exactly one address space.
+// CEP:ASSUMES: The arena's caller adopts table 0 as the root of exactly one address space, walking it as the mode's top level.
 // CEP:COST: compile-time only.
-// CEP:EVIDENCE: cargo test -p civ-vmm arena matrix.
+// CEP:EVIDENCE: cargo test -p civ-vmm arena matrix; five-level walk matrix (MEM-c14).
 // CEP:SECURITY: The root cannot be freed through the public API, so a hierarchy cannot be silently detached.
 pub const ROOT_TABLE_INDEX: u32 = 0;
 

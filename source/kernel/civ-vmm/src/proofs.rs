@@ -20,13 +20,15 @@
 //! declared per harness and registered in verification/proof-registry.json.
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
-use crate::addr::{is_canonical, VaIndex, HIGH_BIT, SIGN_BIT};
+use crate::addr::{is_canonical, VaIndex, HIGH_BIT, LA57_HIGH_BIT, SIGN_BIT};
 use crate::entry::{decode, encode, ADDRESS_MASK, ENTRIES_PER_TABLE};
 use crate::error::VmmError;
 use crate::flags::MapFlags;
 
-/// Mask of the low 48 address bits (the decomposable region).
+/// Mask of the low 48 address bits (the 48-bit decomposable region).
 const LOW_BITS_MASK: u64 = (1u64 << HIGH_BIT) - 1;
+/// Mask of the low 57 address bits (the 5-level walk region, ticket CEP-99).
+const LOW_BITS_MASK_57: u64 = (1u64 << LA57_HIGH_BIT) - 1;
 
 /// Builds a symbolic flag set constrained to the validated set.
 // CEP:WHAT: Symbolic flag generator with the validation assumption applied.
@@ -105,7 +107,8 @@ fn proof_entry_codec_roundtrip() {
 /// Harness: every u64 is classified canonically without panic, the
 /// classification matches an independent bit-by-bit reference (bits 48
 /// through 63 all equal bit 47), and the decomposition is total, exact,
-/// and index-bounded for every u64.
+/// and index-bounded for every u64 across all five index fields (the
+/// PML5 field at bits 48..=56 included, ticket CEP-99).
 ///
 /// Property (crate invariant 5, fail-closed addresses): totality and
 /// exactness of the address predicates over the full input space.
@@ -139,9 +142,11 @@ fn proof_canonical_classification_total() {
     );
 
     let decomposed = VaIndex::from_va(va);
+    assert!((decomposed.pml5 as u64) < ENTRIES_PER_TABLE as u64);
     assert!((decomposed.pml4 as u64) < ENTRIES_PER_TABLE as u64);
     assert!((decomposed.pdpt as u64) < ENTRIES_PER_TABLE as u64);
     assert!((decomposed.pd as u64) < ENTRIES_PER_TABLE as u64);
     assert!((decomposed.pt as u64) < ENTRIES_PER_TABLE as u64);
-    assert_eq!(decomposed.to_va(), va & LOW_BITS_MASK);
+    assert_eq!(decomposed.to_va(), va & LOW_BITS_MASK_57);
+    assert_eq!(decomposed.to_va() & LOW_BITS_MASK, va & LOW_BITS_MASK);
 }

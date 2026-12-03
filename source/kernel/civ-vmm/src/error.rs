@@ -1,6 +1,6 @@
 // CEP:FILE: source/kernel/civ-vmm/src/error.rs
-// CEP:WHAT: Error enum for the virtual memory manager covering every failure mode of its public API: address validation, flag validation, entry decoding, mapping conflicts, granularity conflicts, arena accounting, TLB-ring capacity, and the page-table pool exclusion.
-// CEP:WHY: Standards Law 6 requires explicit, bounded failure behavior; one total error enum makes every mapping, permission, and invalidation failure nameable at call sites and in proofs, and keeps every untrusted input classifiable fail-closed.
+// CEP:WHAT: Error enum for the virtual memory manager covering every failure mode of its public API: address validation at both canonicality widths (48-bit and LA57 57-bit), flag validation, entry decoding, mapping conflicts, granularity conflicts, split and coalesce preconditions, arena accounting, TLB-ring capacity, and the page-table pool exclusion.
+// CEP:WHY: Standards Law 6 requires explicit, bounded failure behavior; one total error enum makes every mapping, permission, invalidation, promotion, and demotion failure nameable at call sites and in proofs, and keeps every untrusted input classifiable fail-closed (design.md 4.5).
 // CEP:CLASS: CEP-1
 // CEP:STATUS: complete
 // CEP:FAILURE: The type itself represents failures; constructing a value has no failure path. Display never panics and never allocates.
@@ -34,10 +34,13 @@ pub enum VmmError {
     /// outside the reserved/allocatable range.
     InvalidArgument,
     /// The virtual address is not canonical: bits 48 through 63 do not all
-    /// equal bit 47.
+    /// equal bit 47 (the 4-level paging width).
     NonCanonical,
+    /// The virtual address is not canonical in LA57 mode: bits 57 through 63
+    /// do not all equal bit 56 (the 5-level paging width; ticket CEP-99).
+    NonCanonical57,
     /// The virtual address is not aligned to the granularity the operation
-    /// requires (4 KiB or 2 MiB).
+    /// requires (4 KiB, 2 MiB, or 1 GiB).
     Unaligned,
     /// The physical address is outside the encodable 12..=51 bit window, or
     /// not aligned to the granularity the operation requires.
@@ -56,14 +59,20 @@ pub enum VmmError {
     /// Mapping over an occupied slot at the same granularity.
     DoubleMap,
     /// Mapping at a granularity that conflicts with existing mappings in the
-    /// target range (2 MiB leaf over occupied 4 KiB mappings, or a 4 KiB map
-    /// under an existing 2 MiB leaf).
+    /// target range (a large leaf over occupied finer mappings, or a finer
+    /// map under an existing leaf, across the 4 KiB, 2 MiB, and 1 GiB
+    /// classes).
     Overlap,
     /// Unmap or protect requested at a granularity that does not match the
     /// covering leaf (unmap_4k under a 2 MiB leaf, unmap_2m over 4 KiB
-    /// mappings, or protect naming an interior 4 KiB page of a 2 MiB leaf).
+    /// mappings, protect naming an interior page of a larger leaf, or a
+    /// 1 GiB-level operation where a finer covering structure exists).
     GranularityMismatch,
-    /// The unmap, protect, or query target has no mapping.
+    /// The coalesce precondition failed: the named range is not exactly 512
+    /// mappings with identical flags and physically contiguous, properly
+    /// aligned backing (ticket CEP-100). No partial coalesce occurs.
+    NotCoalescible,
+    /// The unmap, protect, split, coalesce, or query target has no mapping.
     NotMapped,
     /// The arena has no free table to allocate.
     ArenaExhausted,
@@ -91,6 +100,7 @@ impl fmt::Display for VmmError {
         let message = match self {
             VmmError::InvalidArgument => "invalid argument to virtual memory manager",
             VmmError::NonCanonical => "virtual address is not canonical",
+            VmmError::NonCanonical57 => "virtual address is not 57-bit canonical for LA57",
             VmmError::Unaligned => "virtual address is not aligned for the operation",
             VmmError::InvalidAddress => "physical address is unencodable or misaligned",
             VmmError::InvalidFlags => "flag combination is refused",
@@ -102,6 +112,7 @@ impl fmt::Display for VmmError {
                 "operation granularity does not match the covering leaf"
             }
             VmmError::NotMapped => "no mapping at the requested virtual address",
+            VmmError::NotCoalescible => "range is not 512 identical contiguous mappings",
             VmmError::ArenaExhausted => "page-table arena has no free table",
             VmmError::TableNotAllocated => "table is not allocated for release",
             VmmError::PaInPool => "physical address lies inside the page-table pool",

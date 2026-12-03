@@ -1,15 +1,15 @@
 // CEP:FILE: source/kernel/civ-vmm/src/entry.rs
-// CEP:WHAT: The x86-64 page-table entry codec: named bit positions (PRESENT 0, WRITABLE 1, USER 2, ACCESSED 5, DIRTY 6, PS 7, NX 63), the 12..=51 address window, the derived masks, and the total encode/decode pair over the crate's flag structure.
-// CEP:WHY: design.md 4.2 requires the page mapper, unmapper, and permission manager to share one entry encoding; concentrating the bit layout here makes every entry this crate writes decodable by construction (design.md 4.5 no invalid page-table entry) and keeps the encoding the MMU consumes on real hardware defined in exactly one place, so model and hardware cannot drift apart silently.
+// CEP:WHAT: The x86-64 page-table entry codec: named bit positions (PRESENT 0, WRITABLE 1, USER 2, ACCESSED 5, DIRTY 6, PS 7, NX 63), the 12..=51 address window, the derived masks, the total encode/decode pair over the crate's flag structure, and the 1 GiB leaf encoder that sets the PS bit for the PDPT (level three) placement.
+// CEP:WHY: design.md 4.2 requires the page mapper, unmapper, and permission manager to share one entry encoding; concentrating the bit layout here makes every entry this crate writes decodable by construction (design.md 4.5 no invalid page-table entry) and keeps the encoding the MMU consumes on real hardware defined in exactly one place, so model and hardware cannot drift apart silently; the 1 GiB class (ticket CEP-102) reuses the same PS bit at a different table level, so its minting lives beside the codec it extends.
 // CEP:CLASS: CEP-1
 // CEP:STATUS: complete
 // CEP:FAILURE: encode returns VmmError::InvalidAddress for an address with bits outside the 12..=51 window (which includes 4 KiB misalignment and beyond-52-bit overflow) and VmmError::InvalidFlags for a refused flag combination; decode returns VmmError::ReservedFlags for flag bits outside the known set; both are total and panic-free over every u64 input; no allocation, no I/O.
-// CEP:ASSUMES: x86-64 4-level paging (LA57 off, ticket CEP-99) with EFER.NXE enabled so bit 63 is NX rather than reserved; the model's known flag set is exactly the seven named bits, so real-hardware bits the model does not govern (PWT 3, PCD 4, PAT-position bits 8 through 11, and bits 52 through 62) are refused fail-closed on decode rather than silently ignored.
+// CEP:ASSUMES: x86-64 paging at either level count (ticket CEP-99; the entry layout is mode-independent) with EFER.NXE enabled so bit 63 is NX rather than reserved; the model's known flag set is exactly the seven named bits, so real-hardware bits the model does not govern (PWT 3, PCD 4, PAT-position bits 8 through 11, and bits 52 through 62) are refused fail-closed on decode rather than silently ignored.
 // CEP:COST: O(1) per encode or decode: one mask, one validate, one OR for encode; one mask, one from_raw for decode; constant fold on hot paths.
 // CEP:EVIDENCE: unit tests in source/kernel/civ-vmm/tests/vmm_tests.rs (codec matrix MEM-c01); Kani proof proof_entry_codec_roundtrip.
 // CEP:SECURITY: Entries are the control data every memory access flows through (design.md 4.5, threat model TM-2); decode refusing unknown bits means a corrupted or forged entry stops the walk instead of granting an unintended mapping.
 
-//! Page-table entry codec for x86-64 4-level paging.
+//! Page-table entry codec for x86-64 paging (the layout is mode-independent).
 
 use crate::addr::INDEX_BITS;
 use crate::error::VmmError;
@@ -62,12 +62,12 @@ pub const ACCESSED_BIT: u32 = 5;
 pub const DIRTY_BIT: u32 = 6;
 /// Bit position of the PS flag (page size; PAT position at PT level).
 // CEP:WHAT: PS bit position constant.
-// CEP:WHY: Law 7: one named definition for the page-size bit that marks 2 MiB leaves at the PD level.
+// CEP:WHY: Law 7: one named definition for the page-size bit that marks 2 MiB leaves at the PD level and 1 GiB leaves at the PDPT (level three) level (ticket CEP-102).
 // CEP:STATUS: complete
 // CEP:FAILURE: none; constant definition.
 // CEP:ASSUMES: x86-64 entry layout; bit 7 at the PT level is PAT and is never set by this crate.
 // CEP:COST: compile-time only.
-// CEP:EVIDENCE: cargo test -p civ-vmm large-page matrix.
+// CEP:EVIDENCE: cargo test -p civ-vmm large-page matrix; 1 GiB leaf matrix (MEM-c15).
 pub const PS_BIT: u32 = 7;
 /// Bit position of the NX (no-execute) flag.
 // CEP:WHAT: NX bit position constant.
@@ -218,4 +218,37 @@ pub fn decode(entry: u64) -> Result<(u64, MapFlags), VmmError> {
     let flags = MapFlags::from_raw(entry & !ADDRESS_MASK)?;
     let addr = entry & ADDRESS_MASK;
     Ok((addr, flags))
+}
+
+/// Encodes one 1 GiB leaf entry (the PS bit set for the PDPT level).
+///
+/// The address must be 1 GiB-aligned and inside the encodable 12..=51
+/// window; a violation is [`VmmError::InvalidAddress`], never a truncation
+/// of the misaligned bits. The flag set must pass
+/// [`MapFlags::validate`] with `large_page` clear: the operation itself
+/// sets the PS bit (the granularity is structural, chosen by the
+/// operation), exactly as the 2 MiB path does. The result is the entry a
+/// hardware walker consumes for a 1 GiB leaf at the PDPT slot (level
+/// three, ticket CEP-102).
+// CEP:ID: MEM-a63
+// CEP:WHAT: Encodes a validated 1 GiB-aligned physical address and flag set into one PS-set PDPT leaf entry.
+// CEP:WHY: ticket CEP-102 requires PS-bit-at-level-three encoding; minting it through the shared codec (one alignment gate, one flag gate, one OR) keeps every 1 GiB leaf decodable by construction (design.md 4.5 no invalid page-table entry) and refuses silent truncation of misaligned or beyond-52-bit frames (standards 66.2).
+// CEP:STATUS: complete
+// CEP:FAILURE: Returns VmmError::InvalidAddress when pa is not 1 GiB-aligned or carries bits outside ADDRESS_MASK, and VmmError::InvalidFlags for a refused combination (including a caller-supplied large_page argument); both are total over every u64 and flag value; nothing is minted on any error path.
+// CEP:ASSUMES: The caller-supplied address is untrusted (threat model TM-2); the 1 GiB alignment class is crate::addr::HUGE_PAGE_OFFSET_MASK.
+// CEP:COST: O(1): one AND, one validate, one OR.
+// CEP:OPTIMAL: lower-bound optimal
+// CEP:OPTPROOF: encoding one address and one flag set into one u64 requires at least reading both and writing one word; the implementation performs exactly one alignment test, one mask test, one validation, and one OR. Benchmark receipt pending the CIV-4 hardware contract (ticket CEP-91).
+// CEP:EVIDENCE: cargo test -p civ-vmm 1 GiB leaf matrix (MEM-c15).
+// CEP:SECURITY: Refusing misaligned or out-of-window frames prevents an overflowed or truncated frame number from aliasing arbitrary memory at 1 GiB granularity (design.md 4.5 no unauthorized mapping).
+pub fn encode_1g_leaf(pa: u64, flags: MapFlags) -> Result<u64, VmmError> {
+    if (pa & crate::addr::HUGE_PAGE_OFFSET_MASK) != 0 {
+        return Err(VmmError::InvalidAddress);
+    }
+    if flags.large_page {
+        return Err(VmmError::InvalidFlags);
+    }
+    let mut leaf_flags = flags;
+    leaf_flags.large_page = true;
+    encode(pa, leaf_flags)
 }
