@@ -198,7 +198,10 @@ impl<'a> AddressSpace<'a> {
     /// address must be 1 GiB-aligned (protecting a large leaf names the
     /// whole leaf). Exactly one invalidation event (`Protect`) is queued
     /// before the entry is rewritten. The leaf's physical address and
-    /// granularity are preserved; only the permission bits change.
+    /// granularity are preserved; only the permission bits change. A
+    /// not-present transition leaf of any granularity is protectable
+    /// exactly like a present one: the replacement rewrites the dormant
+    /// encoding's permission bits and unmap later returns them.
     // CEP:ID: MEM-a36
     // CEP:WHAT: Replaces the covering leaf's permission bits transactionally and returns the old flags, for 4 KiB, 2 MiB, and 1 GiB leaves.
     // CEP:WHY: design.md 4.2 permission manager; preserving the address and granularity while swapping only permissions keeps the operation exactly a permission change (design.md 4.5 permission correctness), and the pre-mutation enqueue keeps the change visible to the shootdown path; the alignment rule extends to the 1 GiB class (ticket CEP-102) so an interior page of any leaf is a classified refusal, never a silent partial protect.
@@ -236,7 +239,11 @@ impl<'a> AddressSpace<'a> {
     /// Total and read-only: a non-canonical address (for the mode) or any
     /// walk level absent answers `None`; a 2 MiB or 1 GiB leaf covering
     /// the address answers with its base physical address and flags
-    /// (including the `large_page` marker). The returned physical address
+    /// (including the `large_page` marker). A not-present 4 KiB
+    /// transition entry answers with its dormant mapping exactly like a
+    /// not-present 2 MiB or 1 GiB leaf: the slot is occupied (a later map
+    /// refuses it as a double map, unmap returns it), so the covering
+    /// locator resolves it as the leaf. The returned physical address
     /// is the leaf's page base; callers add the page offset themselves.
     // CEP:ID: MEM-a37
     // CEP:WHAT: Reads the covering mapping (base physical address and flags) for any virtual address, read-only, at either paging mode.

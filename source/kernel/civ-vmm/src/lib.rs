@@ -67,8 +67,9 @@
 //! allocation and rollback), the page mapper and unmapper at 4 KiB, 2
 //! MiB, and 1 GiB granularity, the permission manager (`protect` over
 //! all three leaf classes), 2 MiB and 1 GiB huge-page leaves (ticket
-//! CEP-102), huge-page demotion and promotion (`split_leaf` and
-//! `coalesce_pages`, including the 1 GiB pair, ticket CEP-100), LA57
+//! CEP-102), huge-page demotion and promotion (`split_leaf_2m`,
+//! `split_leaf_1g`, `coalesce_pages_2m`, and `coalesce_pages_1g`,
+//! ticket CEP-100), LA57
 //! 5-level paging with 57-bit canonicality and the PML5 walk (ticket
 //! CEP-99, with the CR4.LA57 register read itself as port scope), and
 //! the deferred TLB invalidation and shootdown-coordination model (the
@@ -117,6 +118,8 @@ mod walk;
 mod proofs;
 #[cfg(kani)]
 mod proofs_huge;
+#[cfg(kani)]
+mod proofs_huge_txn;
 #[cfg(kani)]
 mod proofs_levels;
 #[cfg(kani)]

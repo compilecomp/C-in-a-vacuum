@@ -11,7 +11,6 @@
 
 //! The generic table walk engine.
 
-use crate::addr::PT_SHIFT;
 use crate::arena::ROOT_TABLE_INDEX;
 use crate::entry::{decode, encode, EMPTY_ENTRY};
 use crate::error::VmmError;
@@ -145,10 +144,7 @@ impl WalkChain {
     // CEP:EVIDENCE: cargo test -p civ-vmm walk tests (MEM-c03, MEM-c04).
     pub(crate) const fn empty() -> Self {
         Self {
-            sites: [WalkSite {
-                table: 0,
-                slot: 0,
-            }; MAX_INDEX_LEVELS],
+            sites: [WalkSite { table: 0, slot: 0 }; MAX_INDEX_LEVELS],
             count: 0,
         }
     }
@@ -182,23 +178,8 @@ impl WalkChain {
         if depth < MAX_INDEX_LEVELS {
             self.sites[depth]
         } else {
-            WalkSite {
-                table: 0,
-                slot: 0,
-            }
+            WalkSite { table: 0, slot: 0 }
         }
-    }
-
-    /// The number of recorded sites.
-    // CEP:WHAT: Chain-count accessor.
-    // CEP:WHY: Coalesce validation and release loops need the exact recorded depth.
-    // CEP:STATUS: complete
-    // CEP:FAILURE: none; total accessor.
-    // CEP:ASSUMES: Maintained by record.
-    // CEP:COST: O(1).
-    // CEP:EVIDENCE: cargo test -p civ-vmm split and coalesce matrices (MEM-c16, MEM-c17).
-    pub(crate) const fn count(&self) -> usize {
-        self.count
     }
 }
 
@@ -240,17 +221,23 @@ impl<'a> AddressSpace<'a> {
     /// Walks from the root, read-only, and returns the covering leaf of
     /// any granularity: `(table, slot, leaf_shift)`.
     ///
-    /// A 4 KiB leaf is the entry at the deepest level; 2 MiB and 1 GiB
-    /// leaves are the PS entries at the PD and PDPT levels; a PS bit
-    /// anywhere else is structurally impossible and classifies as
-    /// [`VmmError::InvalidEntry`]. Any absent level answers `Ok(None)`.
-    // CEP:WHAT: The covering-leaf read-only walk across all three leaf classes.
-    // CEP:WHY: query and protect must see 4 KiB, 2 MiB, and 1 GiB mappings through one locator so the granularities cannot diverge between operations (tickets CEP-99, CEP-102; design.md 4.5 no unauthorized mapping).
+    /// A 4 KiB leaf is the entry at the deepest level, including a legal
+    /// not-present transition encoding (the model reserves the slot and
+    /// unmap returns its mapping, so the walk must locate it exactly like
+    /// a not-present 2 MiB or 1 GiB leaf); 2 MiB and 1 GiB leaves are the
+    /// PS entries at the PD and PDPT levels; a PS bit anywhere else, and
+    /// a not-present entry at any level above the deepest (the model's
+    /// links are always present), is structurally impossible and
+    /// classifies as [`VmmError::InvalidEntry`]. Any absent level answers
+    /// `Ok(None)`.
+    // CEP:ID: MEM-a64
+    // CEP:WHAT: The covering-leaf read-only walk across all three leaf classes at both level counts, returning the (table, slot, leaf shift) of the 4 KiB, 2 MiB, or 1 GiB leaf covering an address, or Ok(None) when any level is absent.
+    // CEP:WHY: query and protect must see 4 KiB, 2 MiB, and 1 GiB mappings through one locator at both mode counts so the granularities cannot diverge between operations (tickets CEP-99, CEP-102; design.md 4.5 no unauthorized mapping), and the deepest-level leaf check must precede the not-present classification so a legal not-present 4 KiB transition leaf is located exactly like a not-present 2 MiB leaf instead of being misread as a structurally impossible intermediate.
     // CEP:STATUS: complete
-    // CEP:FAILURE: Forwards decode's ReservedFlags and table_index_of's InvalidEntry; returns Ok(None) for an absent level; never mutates.
+    // CEP:FAILURE: Forwards decode's ReservedFlags and table_index_of's InvalidEntry; returns Ok(None) for an absent level; returns InvalidEntry for a PS bit outside the PDPT or PD levels and for a not-present entry above the deepest level; never mutates.
     // CEP:ASSUMES: The walk is read-only; the caller classifies non-canonical addresses first.
     // CEP:COST: O(index_count) decodes.
-    // CEP:EVIDENCE: cargo test -p civ-vmm query suite (MEM-c03, MEM-c05, MEM-c15); Kani proof proof_map_unmap_inverse.
+    // CEP:EVIDENCE: cargo test -p civ-vmm query suite (MEM-c03, MEM-c05, MEM-c15, MEM-c14); tests/regression/ (the 50-test walk-geometry regression matrix: vmm_walk_geometry_matrix.rs and vmm_walk_negative_matrix.rs); Kani proof proof_map_unmap_inverse.
     pub(crate) fn walk_covering(&self, va: u64) -> Result<Option<(u32, u16, u32)>, VmmError> {
         let mut table = ROOT_TABLE_INDEX;
         for depth in 0..self.levels.index_count() {
@@ -267,12 +254,18 @@ impl<'a> AddressSpace<'a> {
                 }
                 return Err(VmmError::InvalidEntry);
             }
+            if depth + 1 == self.levels.index_count() {
+                // The deepest level's non-large entry is the 4 KiB leaf,
+                // present or not: a not-present deepest-level entry is a
+                // legal minted transition encoding (map mints it, unmap
+                // returns it, a later map refuses it as a double map), so
+                // the walk must resolve it as the leaf before the
+                // not-present classification below, which belongs to the
+                // levels above (the model's links are always present).
+                return Ok(Some((table, slot, shift)));
+            }
             if !flags.present {
                 return Err(VmmError::InvalidEntry);
-            }
-            if depth + 1 == self.levels.index_count() {
-                // The deepest level's non-large entry is the 4 KiB leaf.
-                return Ok(Some((table, slot, shift)));
             }
             table = self.arena.table_index_of(addr)?;
         }
@@ -289,8 +282,9 @@ impl<'a> AddressSpace<'a> {
     /// non-empty child table is an [`VmmError::Overlap`] (the leaf would
     /// silently drop the finer mappings under it); an empty child table
     /// under a leaf-capable slot is released and replaced by the leaf.
-    // CEP:WHAT: The unified leaf-mapping engine with cross-granularity overlap refusal and empty-child release.
-    // CEP:WHY: One engine keeps the 4 KiB, 2 MiB, and 1 GiB mapping paths byte-identical in their transactional and overlap behavior (tickets CEP-99, CEP-100, CEP-102; design.md 4.5 no unauthorized mapping), and the empty-child release keeps the arena accounting invariant after a leaf replaces a pointer.
+    // CEP:ID: MEM-a65
+    // CEP:WHAT: The unified leaf-mapping engine with mode-aware target depth, cross-granularity overlap refusal, empty-child release, and rollback of every fresh table on error.
+    // CEP:WHY: One engine keeps the 4 KiB, 2 MiB, and 1 GiB mapping paths byte-identical in their transactional and overlap behavior at both level counts (tickets CEP-99, CEP-100, CEP-102; design.md 4.5 no unauthorized mapping), and the empty-child release keeps the arena accounting invariant after a leaf replaces a pointer.
     // CEP:STATUS: complete
     // CEP:FAILURE: Forwards the walk's classifications (NonCanonical-class arguments are validated by the caller, ArenaExhausted with full rollback, InvalidEntry for impossible intermediates, Overlap for a coarser covering leaf); DoubleMap over an occupied same-granularity slot; Overlap when finer mappings occupy the range; state is unchanged on every error path.
     // CEP:ASSUMES: The leaf entry was encoded by the shared codec for the target's granularity (decodable by construction); slot occupancy is a nonzero raw value.
@@ -350,8 +344,9 @@ impl<'a> AddressSpace<'a> {
     /// mutation (a full ring aborts with [`VmmError::TlbFull`] and
     /// mutates nothing), clears the leaf, and releases now-empty
     /// intermediates upward along the recorded chain.
-    // CEP:WHAT: The unified leaf-unmapping engine with pre-mutation invalidation and empty-intermediate release upward through the recorded chain.
-    // CEP:WHY: One engine keeps the three unmap paths byte-identical in their invalidation ordering and release behavior (tickets CEP-99, CEP-102; design.md 4.5 no stale mapping after required invalidation, no use-after-free of control structures).
+    // CEP:ID: MEM-a66
+    // CEP:WHAT: The unified leaf-unmapping engine with mode-aware target depth, pre-mutation invalidation, granularity classification, and empty-intermediate release upward through the recorded chain.
+    // CEP:WHY: One engine keeps the three unmap paths byte-identical in their invalidation ordering and release behavior at both level counts (tickets CEP-99, CEP-102; design.md 4.5 no stale mapping after required invalidation, no use-after-free of control structures).
     // CEP:STATUS: complete
     // CEP:FAILURE: Forwards the walk's classifications; NotMapped when any level or the target slot is absent; GranularityMismatch when the covering entry's granularity does not match the target; InvalidEntry for structurally impossible entries (a PS bit at the deepest level); TlbFull aborts before any mutation; state is unchanged on every error path.
     // CEP:ASSUMES: The kind names the target granularity's event reason; release decisions count nonzero slots.

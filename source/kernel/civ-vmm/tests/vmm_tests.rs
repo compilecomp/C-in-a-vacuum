@@ -17,7 +17,7 @@
 
 //! Adversarial tests for the codec, address, and 4 KiB mapping surface.
 
-use civ_vmm::addr::{is_canonical, VaIndex, HIGH_BIT, LARGE_PAGE_OFFSET_MASK};
+use civ_vmm::addr::{is_canonical, VaIndex, HIGH_BIT, LA57_HIGH_BIT, LARGE_PAGE_OFFSET_MASK};
 use civ_vmm::arena::{PageTableArena, ROOT_TABLE_INDEX};
 use civ_vmm::entry::{
     decode, encode, EMPTY_ENTRY, ENTRIES_PER_TABLE, FLAG_MASK, TABLE_FRAME_BYTES,
@@ -95,6 +95,8 @@ const PA_OVERFLOW: u64 = u64::MAX;
 const FLAG_COMBO_SPAN: u64 = 128;
 /// Mask of the low 48 address bits.
 const LOW_BITS_MASK: u64 = (1u64 << HIGH_BIT) - 1;
+/// Mask of the low 57 address bits (the five-level walk region).
+const LOW_BITS_MASK_57: u64 = (1u64 << LA57_HIGH_BIT) - 1;
 /// An entry with a set bit outside the known flag set (bit 8).
 const RAW_UNKNOWN_BIT: u64 = 1u64 << 8;
 /// An entry with a set bit in the 52..62 range (bit 52).
@@ -274,14 +276,23 @@ fn test_address_validation_matrix() {
     assert_eq!(VaIndex::from_va(VA_PAGE_NEXT).pt, 2);
     for va in [0, VA_PAGE, VA_HIGH, u64::MAX, VA_NON_CANONICAL] {
         let index = VaIndex::from_va(va);
+        assert!(index.pml5 < ENTRIES_PER_TABLE as u16);
         assert!(index.pml4 < ENTRIES_PER_TABLE as u16);
         assert!(index.pdpt < ENTRIES_PER_TABLE as u16);
         assert!(index.pd < ENTRIES_PER_TABLE as u16);
         assert!(index.pt < ENTRIES_PER_TABLE as u16);
+        // The recomposition is the 57-bit inverse (MEM-a68): it names the
+        // low-57-bit address the five fields encode, and its low 48 bits
+        // agree with the 4-level view of the same address.
         assert_eq!(
             index.to_va(),
+            va & LOW_BITS_MASK_57,
+            "the decomposition round-trip is exact at the 57-bit width"
+        );
+        assert_eq!(
+            index.to_va() & LOW_BITS_MASK,
             va & LOW_BITS_MASK,
-            "decomposition must be exact"
+            "the 4-level view of the recomposition is exact"
         );
     }
 

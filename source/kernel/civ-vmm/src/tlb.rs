@@ -28,7 +28,7 @@ pub const RING_CAPACITY: usize = 16;
 // CEP:WHY: Shootdown handling differs by what changed (unmapped pages must not be re-cached, protected permissions must be re-fetched, and region-wide changes must flush every cached translation covering the region), so the reason travels with the event.
 // CEP:STATUS: complete
 // CEP:FAILURE: none; closed variant set.
-// CEP:ASSUMES: The six reasons cover every invalidating operation in this crate (unmap_4k, protect, unmap_2m, unmap_1g, split_leaf, coalesce_pages).
+// CEP:ASSUMES: The six reasons cover every invalidating operation in this crate (unmap_4k, protect, unmap_2m, unmap_1g, the split_leaf_2m and split_leaf_1g pair, and the coalesce_pages_2m and coalesce_pages_1g pair).
 // CEP:COST: O(1) copy.
 // CEP:EVIDENCE: cargo test -p civ-vmm TLB matrix (MEM-c06); split and coalesce matrices (MEM-c16, MEM-c17).
 // CEP:SECURITY: Reason data drives the future shootdown's flush width; no reason value grants access.

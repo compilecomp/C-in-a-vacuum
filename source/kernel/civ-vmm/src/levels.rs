@@ -93,6 +93,30 @@ const FIVE_LEVEL_SHIFTS: [u32; FIVE_LEVEL_COUNT] =
 // CEP:EVIDENCE: cargo test -p civ-vmm walk matrices.
 pub const MAX_INDEX_LEVELS: usize = FIVE_LEVEL_COUNT;
 
+/// Walk depth of the page-directory level (the 2 MiB leaf level) counted
+/// from the deepest level: index_count minus this value is the target depth
+/// of every 2 MiB operation.
+// CEP:WHAT: 2 MiB leaf-level depth-from-bottom constant.
+// CEP:WHY: The 2 MiB map, unmap, split, and coalesce paths must name the same table level at both mode counts (the PD keeps its position when the fifth level is added above, ticket CEP-99), so the depth is one named mode-independent fact instead of a per-operation literal.
+// CEP:STATUS: complete
+// CEP:FAILURE: none; constant definition.
+// CEP:ASSUMES: The PD is the second-deepest level in both modes.
+// CEP:COST: compile-time only.
+// CEP:EVIDENCE: cargo test -p civ-vmm five-level walk matrix (MEM-c14); split and coalesce matrices (MEM-c16, MEM-c17).
+pub(crate) const LARGE_LEAF_DEPTH_FROM_BOTTOM: usize = 2;
+
+/// Walk depth of the PDPT level (the 1 GiB leaf level, ticket CEP-102)
+/// counted from the deepest level: index_count minus this value is the
+/// target depth of every 1 GiB operation.
+// CEP:WHAT: 1 GiB leaf-level depth-from-bottom constant.
+// CEP:WHY: The 1 GiB map, unmap, split, and coalesce paths must name the same table level at both mode counts (the PDPT keeps its position when the fifth level is added above, tickets CEP-99 and CEP-102), so the depth is one named mode-independent fact.
+// CEP:STATUS: complete
+// CEP:FAILURE: none; constant definition.
+// CEP:ASSUMES: The PDPT is the third-deepest level in both modes.
+// CEP:COST: compile-time only.
+// CEP:EVIDENCE: cargo test -p civ-vmm 1 GiB leaf matrix (MEM-c15); five-level walk matrix (MEM-c14).
+pub(crate) const HUGE_LEAF_DEPTH_FROM_BOTTOM: usize = 3;
+
 /// The paging mode of one address space.
 ///
 /// `Four` is x86-64 4-level paging with 48-bit canonical addresses; `Five`
