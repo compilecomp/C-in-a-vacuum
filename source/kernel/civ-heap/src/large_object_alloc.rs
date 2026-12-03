@@ -4,7 +4,7 @@
 // CEP:CLASS: CEP-1
 // CEP:STATUS: complete
 // CEP:FAILURE: Every operation returns a typed error instead of panicking; failed operations leave the region registry bit-for-bit unchanged; the region array is mutated only after the request classification and both placement scans succeed.
-// CEP:ASSUMES: The partition invariant inherited from construction: allocated and free runs are disjoint, every frame is covered by exactly one run, and no two free runs are adjacent (maintained by split-on-alloc and coalesce-on-free; the u32 run arithmetics are bounded by the total-frame ceiling, never wrapping). Requests are untrusted sizes (TM-2); handles are untrusted u64 values (TM-3).
+// CEP:ASSUMES: The partition invariant inherited from construction: allocated and free runs are disjoint, every frame is covered by exactly one run, and no two free runs are adjacent (maintained by split-on-alloc and coalesce-on-free; the u32 run arithmetics are bounded by the total-frame ceiling, never wrapping). The per-entry generation invariant: an entry's generation advances by one on every free of that entry and is preserved through retirement and split-remainder recycling, so the live-epoch generations of each entry are strictly increasing (modulo 2^32) and no handle of a prior epoch validates against a later epoch. Requests are untrusted sizes (TM-2); handles are untrusted u64 values (TM-3).
 // CEP:COST: alloc is O(registry capacity) (one fit scan plus one unused-entry scan) plus at most one run-length zero fill; free is O(registry capacity) (one predecessor and one successor scan) plus at most one run-length poison fill; no allocation, no arena metadata bytes.
 // CEP:EVIDENCE: adversarial matrices in source/kernel/civ-heap/tests/large_object_tests.rs; Kani harnesses MEM-b34 (partition invariant and inverse) and MEM-b35 (handle fail-closed over the full u64 space).
 // CEP:SECURITY: The large-object allocation boundary; request sizes and handles are untrusted, every mutation is validated first, and the arena's object bytes are never used to store allocator state (unlike the slab's intrusive link), so caller data corruption cannot forge the free structure.
@@ -75,8 +75,17 @@ impl<'a> LargeObjectRegistry<'a> {
         }
         let region = self.regions[target];
         if let Some(entry) = split {
-            self.regions[entry] =
-                LargeRegion::free(region.first_frame + needed, region.frame_count - needed);
+            // The remainder inherits the recycled entry's generation, not
+            // zero: an entry's epoch counter must never reset, or a handle
+            // from an earlier epoch of that entry would validate against a
+            // later one (the per-entry no-reuse invariant behind the ABA
+            // argument; ticket CEP-156).
+            let entry_generation = self.regions[entry].generation;
+            self.regions[entry] = LargeRegion::free_with_generation(
+                region.first_frame + needed,
+                region.frame_count - needed,
+                entry_generation,
+            );
             self.regions[target].frame_count = needed;
         }
         self.regions[target].allocated = true;
@@ -230,15 +239,21 @@ impl<'a> LargeObjectRegistry<'a> {
         None
     }
 
-    /// Retires an entry to the unused state.
-    // CEP:WHAT: Clears an entry to the unused value (zero run, unallocated).
-    // CEP:WHY: Absorbed entries must record no run or the partition invariant double-counts their frames; one retire sequence keeps the transition defined once.
+    /// Retires an entry to the unused state, PRESERVING its generation.
+    // CEP:WHAT: Clears an entry's run (zero first frame and count, unallocated) while carrying the generation forward.
+    // CEP:WHY: Absorbed entries must record no run or the partition invariant double-counts their frames, and the generation must survive the retirement because the entry will be recycled (as a split remainder or a future allocation target) — a reset counter would let a handle from an earlier epoch of the entry validate against a later epoch (the ABA defect of ticket CEP-156, fixed here); one retire sequence keeps the transition defined once.
     // CEP:STATUS: complete
     // CEP:FAILURE: none; total over the registry's own indices (callers pass validated indices).
     // CEP:ASSUMES: The caller passes an in-range index of an entry being absorbed; enforced by the free path's scan results.
     // CEP:COST: O(1); one entry write.
-    // CEP:EVIDENCE: unit test test_large_fragmentation_and_coalescing.
+    // CEP:EVIDENCE: adversarial matrix test_large_epoch_monotonicity (MEM-c38); Kani harness MEM-b34.
     fn retire(&mut self, index: usize) {
-        self.regions[index] = LargeRegion::unused();
+        let generation = self.regions[index].generation;
+        self.regions[index] = LargeRegion {
+            first_frame: 0,
+            frame_count: 0,
+            generation,
+            allocated: false,
+        };
     }
 }

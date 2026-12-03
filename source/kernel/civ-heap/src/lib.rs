@@ -8,7 +8,7 @@
 // CEP:FAILURE: none; module wiring only, no runtime failure paths of its own.
 // CEP:ASSUMES: One slab instance per backing store and metadata slice at a time; enforced by the borrow checker through the exclusive mutable borrows. Handles are opaque u64 values; holders cannot inspect slot internals beyond the API.
 // CEP:COST: compile-time wiring only; no runtime instructions beyond the referenced modules.
-// CEP:EVIDENCE: cargo test -p civ-heap; cargo kani -p civ-heap (harnesses registered in verification/proof-registry.json); registry entries MEM-a41..MEM-a55 and MEM-a100..MEM-a115.
+// CEP:EVIDENCE: cargo test -p civ-heap; cargo kani -p civ-heap (harnesses registered in verification/proof-registry.json); registry entries MEM-a41..MEM-a55, MEM-a100..MEM-a117, MEM-b34..MEM-b39 with the b34h walker, and the wave matrices MEM-c22..MEM-c38.
 // CEP:SECURITY: All caller inputs are treated as untrusted (security/threat_model.md TM-1, TM-2, TM-3); every API is total and returns typed errors, and the double-free and use-after-free obligations of design.md 4.5 are discharged at this crate's boundary.
 //! CIV kernel heap.
 //!

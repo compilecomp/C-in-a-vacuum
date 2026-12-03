@@ -4,7 +4,7 @@
 // CEP:CLASS: CEP-1
 // CEP:STATUS: complete
 // CEP:FAILURE: Construction returns typed errors (InvalidArgument for a zero-length arena or registry, BackingMismatch for an arena whose length is not an exact frame multiple, Overflow for geometries whose frame or index counts exceed the u32 encodings) and performs no writes before validation passes; handle resolution returns the three-stage taxonomy (InvalidSlot, SlotNotLive, StaleHandle); no panic on any input.
-// CEP:ASSUMES: The caller owns the arena and the region registry slice exclusively for the registry's lifetime; enforced by the mutable borrows. The arena is caller-provided memory (the crate's backing-store provider model): the model never allocates, so "exhausted backing" is the typed refusal for an arena with no fitting free frame run, not a growth path. Generation counters are u32 and advance only on region free; the 2^32 wrap residual mirrors security/threat_model.md TM-3.
+// CEP:ASSUMES: The caller owns the arena and the region registry slice exclusively for the registry's lifetime; enforced by the mutable borrows. The arena is caller-provided memory (the crate's backing-store provider model): the model never allocates, so "exhausted backing" is the typed refusal for an arena with no fitting free frame run, not a growth path. Generation counters are u32, advance by exactly one on every region free, and are PRESERVED through retirement and split-remainder recycling (an entry's live-epoch generations are strictly increasing modulo 2^32), so no handle of a prior epoch of an entry can validate against a later epoch of the same entry; the 2^32 wrap residual mirrors security/threat_model.md TM-3.
 // CEP:COST: construction is O(registry capacity) initialization writes; handle resolution and byte-bounds computation are O(1); region fills are O(region bytes); all operations allocation-free.
 // CEP:EVIDENCE: adversarial matrices in source/kernel/civ-heap/tests/large_object_tests.rs; Kani harnesses MEM-b34 and MEM-b35 in src/proofs_large.rs; registry entries MEM-a100..MEM-a106.
 // CEP:SECURITY: Large handles are untrusted u64 values (threat model TM-3); free and region_mut validate index range, region state, and generation before any byte is touched, so double free, use-after-free, and forged handles fail closed with typed errors and no state mutation.
@@ -162,11 +162,16 @@ impl LargeRegion {
     }
 
     /// The free registry entry for a run starting at `first_frame`.
-    // CEP:WHAT: Constructs the free-run registry entry value.
-    // CEP:WHY: Construction and the split path record available runs in one place; the generation is carried unchanged because free runs validate no handles.
+    ///
+    /// Construction-only form: the generation is zero because a fresh
+    /// registry has no prior epochs. The split path must use
+    /// [`LargeRegion::free_with_generation`] so a recycled entry's epoch
+    /// counter never resets (the per-entry no-reuse invariant).
+    // CEP:WHAT: Constructs the free-run registry entry value with a zero generation.
+    // CEP:WHY: Construction and the split path record available runs in one place; this zero-generation form is valid only where no prior epoch exists (construction over caller memory the registry fully overwrites), and the split path's preservation requirement is what keeps the per-entry generation sequence monotone.
     // CEP:STATUS: complete
     // CEP:FAILURE: none; total function.
-    // CEP:ASSUMES: The caller passes an in-arena first frame and a nonzero count; enforced by the registry.
+    // CEP:ASSUMES: The caller passes an in-arena first frame and a nonzero count; enforced by the registry. No prior epoch of this entry exists (construction only).
     // CEP:COST: O(1).
     // CEP:EVIDENCE: unit test test_large_construction_matrix.
     #[inline]
@@ -175,6 +180,28 @@ impl LargeRegion {
             first_frame,
             frame_count,
             generation: 0,
+            allocated: false,
+        }
+    }
+
+    /// The free-run registry entry carrying a preserved generation.
+    // CEP:WHAT: Constructs the free-run registry entry value with an explicit generation.
+    // CEP:WHY: The per-entry no-reuse invariant (the ABA-freedom argument behind the handle encoding) requires that a recycled entry — a retired entry reused as a split remainder — carries its generation history forward, never zero; the split path constructs remainders through this form with the unused entry's current generation.
+    // CEP:STATUS: complete
+    // CEP:FAILURE: none; total function.
+    // CEP:ASSUMES: The generation is the entry's current epoch counter (the caller preserves it).
+    // CEP:COST: O(1).
+    // CEP:EVIDENCE: adversarial matrix test_large_epoch_monotonicity (MEM-c38); Kani harness MEM-b34.
+    #[inline]
+    pub(crate) const fn free_with_generation(
+        first_frame: u32,
+        frame_count: u32,
+        generation: u32,
+    ) -> Self {
+        Self {
+            first_frame,
+            frame_count,
+            generation,
             allocated: false,
         }
     }

@@ -1,5 +1,5 @@
 // CEP:FILE: source/kernel/civ-heap/tests/cache_frontend_tests.rs
-// CEP:WHAT: Adversarial regression matrices for the per-class slab cache front end and its aggregate statistics (ticket CEP-106): construction validation over the exact-sum geometry (capacity ceiling, all-disabled table, arena and metadata mismatches in both directions, the disabled-class carve), size-class routing exactness (zero and oversized requests, the minimal-covering boundaries of every enabled class, class-full and disabled-class failures, fill-drain-refill), ticket validation at free and access (forged classes, cross-class misroutes, double free, stale generations, forged handles, transactional state identity), and the aggregate statistics drill-down and conservation (per-class counts, disabled-class zeros, the fragmented-free filter, live plus free equaling capacity).
+// CEP:WHAT: Adversarial regression matrices for the per-class slab cache front end and its aggregate statistics (ticket CEP-106): construction validation over the exact-sum geometry (capacity at the handle ceiling, all-disabled table, arena and metadata mismatches in both directions, the disabled-class carve), size-class routing exactness (zero and oversized requests, the minimal-covering boundaries of every enabled class, class-full and disabled-class failures, fill-drain-refill), ticket validation at free and access (forged classes, cross-class misroutes onto free and wrong-generation slots, double free, stale generations, forged handles, transactional state identity), the cross-class misroute authority residual over a deterministic fresh geometry (the free-slot and wrong-generation refusals plus the fully valid pair passing the named slab validation, asserted observable, never silent), and the aggregate statistics drill-down and conservation (per-class counts, disabled-class zeros, the fragmented-free filter, live plus free equaling capacity).
 // CEP:WHY: Standards 61.1 and 61.3 require the CEP-106 obligations to be pinned by executable evidence: routing must classify exactly (no clamping, no leak into disabled classes), class-full must fail closed, refusals must leave every class slab bit-for-bit unchanged, and the aggregate statistic must conserve and name the stranding it exists for.
 // CEP:CLASS: CC
 // CEP:STATUS: complete
@@ -431,7 +431,7 @@ fn test_frontend_free_and_validation() {
 // CEP:ASSUMES: The fresh front end's slot zero of classes zero and one both start at generation zero.
 // CEP:COST: offline test execution.
 // CEP:EVIDENCE: cargo test -p civ-heap.
-// CEP:ID: MEM-c37
+// CEP:ID: MEM-c36
 #[test]
 fn test_frontend_misroute_authority() {
     let mut arena = vec![CF_FILL; CF_ARENA];
@@ -479,7 +479,7 @@ fn test_frontend_misroute_authority() {
     front.free(alpha).expect("cleanup class zero");
 }
 
-// CEP:ID: MEM-c36
+// CEP:ID: MEM-c37
 // CEP:WHAT: Aggregate statistics matrix: class_stats returns each enabled class's live, free, and capacity counts and the disabled-class zeros; class_stats refuses classes at and beyond the count (InvalidClass); stats conserves live plus free equals capacity over every observation; the fragmented-free metric counts only partially occupied classes (one live of two in class zero strands one slot, empty and full and disabled classes strand nothing), returns to zero after a full drain, and rises again under a mixed fill; and the aggregate follows every allocation and free exactly (never lagging, never exceeding the capacity).
 // CEP:WHY: design.md 4.3 requires the cross-slab aggregate and the CEP-106 scope requires the stranding metric: the numbers an operator reads must be the slab counters' exact sums with the partial-occupancy filter the metric documents, or pressure and stranding become indistinguishable.
 // CEP:STATUS: complete

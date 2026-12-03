@@ -1,5 +1,5 @@
 // CEP:FILE: source/kernel/civ-heap/tests/large_object_tests.rs
-// CEP:WHAT: Adversarial regression matrices for the frame-backed large-object registry (ticket CEP-104): construction validation, routing refusals (zero, below-threshold, beyond-arena, overflow-shaped), the alloc/free lifecycle with exact-fit reuse and registry-full refusal, coalescing and the external-fragmentation metric, and handle fail-closed with zero and poison mode semantics.
+// CEP:WHAT: Adversarial regression matrices for the frame-backed large-object registry (tickets CEP-104 and CEP-156): construction validation, routing refusals (zero, below-threshold, beyond-arena, overflow-shaped), the alloc/free lifecycle with exact-fit reuse and registry-full refusal, coalescing and the external-fragmentation metric, handle fail-closed with zero and poison mode semantics, and the per-entry epoch monotonicity the generation encoding's ABA-freedom argument requires.
 // CEP:WHY: Standards 61.1 (the happy path is a lie) and 61.3 (50 tests per confirmed bug class) require the large-object path's failure modes to be pinned by executable evidence: every typed refusal, the partition and accounting invariants, and the security-mode write bounds.
 // CEP:CLASS: CC
 // CEP:STATUS: complete
@@ -10,8 +10,8 @@
 // CEP:SECURITY: Scenarios model threat-model TM-1/TM-2/TM-3 adversaries: forged u64 handles, double frees, stale generations, sub-threshold and overflow-shaped requests, and exact-boundary exhaustion.
 // CEP:TEST-CLASS: Integration (adversarial-dominant)
 // CEP:TEST-TARGET: civ-heap large-object registry
-// CEP:TEST-QUOTA: 5 scenario suites in this file (MEM-c22..MEM-c26)
-// CEP:TEST-DISTRIBUTION: 5 adversarial suites (100%): validation matrices, refusals, boundaries, and interleavings; happy-path behavior is asserted only as the baseline of each adversarial matrix
+// CEP:TEST-QUOTA: 6 scenario suites in this file (MEM-c22..MEM-c26 and MEM-c38)
+// CEP:TEST-DISTRIBUTION: 6 adversarial suites (100%): validation matrices, refusals, boundaries, interleavings, and epoch monotonicity; happy-path behavior is asserted only as the baseline of each adversarial matrix
 // CEP:TEST-SCALING: Every new failure mode adds its regression matrix (standards 61.3)
 // CEP:TEST-EVIDENCE: cargo test -p civ-heap output recorded in verification/evidence/test-run.log
 
@@ -38,6 +38,8 @@ const ONE_FRAME: usize = LARGE_FRAME_SIZE;
 const TWO_FRAMES: usize = 2 * LARGE_FRAME_SIZE;
 /// The whole test arena in bytes.
 const WHOLE_ARENA: usize = ARENA_LEN;
+/// A request covering three frames, above the size-class table.
+const THREE_FRAMES_REQUEST: usize = 3 * LARGE_FRAME_SIZE;
 /// A request beyond the whole arena.
 const BEYOND_ARENA: usize = ARENA_LEN + 1;
 /// Forged raw handle values for the large-object fail-closed matrix.
@@ -541,4 +543,144 @@ fn test_large_handle_fail_closed() {
         let bytes = off.region_mut(handle).expect("live handle");
         assert_eq!(bytes[0], FILL_BYTE, "prior contents surface with modes off");
     }
+}
+
+// CEP:ID: MEM-c38
+// CEP:WHAT: Epoch monotonicity matrix (ticket CEP-156, the generation-reset-on-recycle ABA defect): an entry's live-epoch generations are strictly increasing across every recycling path — the predecessor-absorb retirement preserves the entry's generation (the retired entry carries gen+1, not zero), the split remainder inherits the recycled entry's generation (never zero), an exact-fit allocation over a recycled remainder stamps the preserved generation, a handle from any prior epoch of an entry is refused StaleHandle after the entry is recycled through both retirement paths, the multi-epoch sequence over one entry (surviving free path) advances one per free with every prior-epoch handle refused, and every refusal leaves the registry bit-identical.
+// CEP:WHY: The per-entry no-reuse invariant is the whole ABA-freedom argument behind the large-handle encoding: if retirement or split recycling reset an entry's generation to zero, a handle from an earlier epoch of that entry would validate against a later epoch (use-after-free of another object's frame run); the defect was found by the round-2 review of the CEP-104 increment and this matrix is its regression evidence (standards 61.3, one matrix per confirmed bug).
+// CEP:STATUS: complete
+// CEP:FAILURE: A failing assertion aborts the cargo test run.
+// CEP:ASSUMES: Host test target; the 4-frame, 4-entry standard geometry; the u32 wrap corner (generations near 2^32) is the documented TM-3 residual and is not host-reachable.
+// CEP:COST: offline test execution.
+// CEP:EVIDENCE: cargo test -p civ-heap; Kani harnesses MEM-b34 and MEM-b35.
+#[test]
+fn test_large_epoch_monotonicity() {
+    // Predecessor-absorb retirement preserves the generation, the split
+    // remainder inherits it, and the exact-fit reuse of the recycled
+    // remainder stamps it: the stale handle of the absorbed epoch must
+    // never validate again.
+    let mut arena = [FILL_BYTE; ARENA_LEN];
+    let mut regions = [LargeRegion::unused(); REGIONS];
+    let mut registry = build_registry(&mut arena, &mut regions, false, false);
+    let first = registry.alloc(ONE_FRAME).expect("split the whole run");
+    assert_eq!((first.region_index(), first.generation()), (0, 0));
+    let second = registry.alloc(TWO_FRAMES).expect("split the three-run");
+    assert_eq!((second.region_index(), second.generation()), (1, 0));
+    registry.free(first).expect("free the low run");
+    registry
+        .free(second)
+        .expect("free the middle run (predecessor absorbs)");
+    let retired = registry.state()[1];
+    assert_eq!(
+        (
+            retired.first_frame(),
+            retired.frame_count(),
+            retired.is_allocated()
+        ),
+        (0, 0, false),
+        "the absorbed entry records no run"
+    );
+    assert_eq!(
+        retired.generation(),
+        1,
+        "retirement preserves the advanced generation (the CEP-156 defect reset it to zero)"
+    );
+    let split_again = registry.alloc(TWO_FRAMES).expect("split the coalesced run");
+    assert_eq!(split_again.region_index(), 0);
+    let remainder = registry.state()[1];
+    assert_eq!(
+        (remainder.first_frame(), remainder.frame_count()),
+        (2, 2),
+        "the recycled entry holds the split remainder"
+    );
+    assert_eq!(
+        remainder.generation(),
+        1,
+        "the split remainder inherits the recycled entry's generation, never zero"
+    );
+    let recycled = registry
+        .alloc(TWO_FRAMES)
+        .expect("exact fit over the recycled remainder");
+    assert_eq!(
+        (recycled.region_index(), recycled.generation()),
+        (1, 1),
+        "the recycled epoch stamps the preserved generation"
+    );
+    let before = snapshot(&registry);
+    let stale = registry.region_mut(second);
+    assert_eq!(
+        stale.map(|bytes| bytes.len()),
+        Err(HeapError::StaleHandle).map(|()| 0),
+        "the absorbed epoch's handle is stale after entry recycling"
+    );
+    assert_eq!(
+        snapshot(&registry),
+        before,
+        "the stale-handle refusal leaves the registry bit-identical"
+    );
+    let stale_free = registry.free(second);
+    assert_eq!(stale_free, Err(HeapError::StaleHandle));
+    registry.free(recycled).expect("free the recycled epoch");
+    registry.free(split_again).expect("drain");
+
+    // Multi-epoch monotone sequence over one surviving entry: the
+    // generation advances exactly one per free and every prior-epoch
+    // handle is refused.
+    let mut arena = [FILL_BYTE; ARENA_LEN];
+    let mut regions = [LargeRegion::unused(); REGIONS];
+    let mut registry = build_registry(&mut arena, &mut regions, false, false);
+    let mut prior: Option<LargeHandle> = None;
+    let mut expected_generation = 0u32;
+    let mut epoch = 0;
+    while epoch < 4 {
+        let handle = registry.alloc(ONE_FRAME).expect("re-alloc the first frame");
+        assert_eq!(
+            (handle.region_index(), handle.generation()),
+            (0, expected_generation)
+        );
+        if let Some(old) = prior {
+            let refused = registry.region_mut(old);
+            assert_eq!(
+                refused.map(|bytes| bytes.len()),
+                Err(HeapError::StaleHandle).map(|()| 0),
+                "epoch {epoch}: the prior epoch's handle is stale"
+            );
+        }
+        registry.free(handle).expect("free the epoch");
+        prior = Some(handle);
+        expected_generation = expected_generation.wrapping_add(1);
+        epoch += 1;
+    }
+
+    // Successor-absorb path: the freed entry survives with the advanced
+    // generation and the next epoch of the same entry continues from it.
+    let mut arena = [FILL_BYTE; ARENA_LEN];
+    let mut regions = [LargeRegion::unused(); REGIONS];
+    let mut registry = build_registry(&mut arena, &mut regions, false, false);
+    let low = registry.alloc(ONE_FRAME).expect("occupy the low frame");
+    let high = registry
+        .alloc(THREE_FRAMES_REQUEST)
+        .expect("occupy the high frames");
+    registry
+        .free(low)
+        .expect("free the low run (survivor, no predecessor)");
+    registry
+        .free(high)
+        .expect("free the high run (absorbed into the low survivor)");
+    let survivor = registry.state()[0];
+    assert_eq!((survivor.frame_count(), survivor.generation()), (4, 1));
+    let whole = registry
+        .alloc(WHOLE_ARENA)
+        .expect("exact fit over the coalesced run");
+    assert_eq!(
+        (whole.region_index(), whole.generation()),
+        (0, 1),
+        "the survivor's next epoch continues the advanced generation"
+    );
+    let refused = registry.region_mut(low);
+    assert_eq!(
+        refused.map(|bytes| bytes.len()),
+        Err(HeapError::StaleHandle).map(|()| 0),
+        "the survivor's prior-epoch handle is stale"
+    );
 }
