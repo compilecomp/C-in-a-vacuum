@@ -4409,6 +4409,111 @@
    "summary": "AddressSpace::inspect_uniform_range"
   },
   {
+   "id": "MEM-a79",
+   "domain": "MEM",
+   "summary": "DeviceSpace::new"
+  },
+  {
+   "id": "MEM-a80",
+   "domain": "MEM",
+   "summary": "DeviceSpace::new_with_levels"
+  },
+  {
+   "id": "MEM-a81",
+   "domain": "MEM",
+   "summary": "DeviceSpace::map_iova"
+  },
+  {
+   "id": "MEM-a82",
+   "domain": "MEM",
+   "summary": "DeviceSpace::unmap_iova"
+  },
+  {
+   "id": "MEM-a83",
+   "domain": "MEM",
+   "summary": "DeviceSpace::translate"
+  },
+  {
+   "id": "MEM-a84",
+   "domain": "MEM",
+   "summary": "DeviceSpace::query_iova"
+  },
+  {
+   "id": "MEM-a85",
+   "domain": "MEM",
+   "summary": "DeviceSpace::drain_iotlb"
+  },
+  {
+   "id": "MEM-a86",
+   "domain": "MEM",
+   "summary": "DeviceSpace::iotlb"
+  },
+  {
+   "id": "MEM-a87",
+   "domain": "MEM",
+   "summary": "DeviceSpace::arena"
+  },
+  {
+   "id": "MEM-a88",
+   "domain": "MEM",
+   "summary": "DmaPermissions::validate"
+  },
+  {
+   "id": "MEM-a89",
+   "domain": "MEM",
+   "summary": "DmaWindow::contains"
+  },
+  {
+   "id": "MEM-a90",
+   "domain": "MEM",
+   "summary": "DeviceSpace::map_dma_window"
+  },
+  {
+   "id": "MEM-a91",
+   "domain": "MEM",
+   "summary": "DeviceSpace::unmap_dma_window"
+  },
+  {
+   "id": "MEM-a92",
+   "domain": "MEM",
+   "summary": "DeviceSpace::window_count"
+  },
+  {
+   "id": "MEM-a93",
+   "domain": "MEM",
+   "summary": "IotlbRing::new"
+  },
+  {
+   "id": "MEM-a94",
+   "domain": "MEM",
+   "summary": "IotlbRing::enqueue"
+  },
+  {
+   "id": "MEM-a95",
+   "domain": "MEM",
+   "summary": "IotlbRing::drain_into"
+  },
+  {
+   "id": "MEM-a96",
+   "domain": "MEM",
+   "summary": "IotlbRing::pending_count"
+  },
+  {
+   "id": "MEM-a97",
+   "domain": "MEM",
+   "summary": "IotlbRing::generation"
+  },
+  {
+   "id": "MEM-a98",
+   "domain": "MEM",
+   "summary": "AddressSpace::resolve_unmap_target"
+  },
+  {
+   "id": "MEM-a99",
+   "domain": "MEM",
+   "summary": "AddressSpace::clear_leaf_release_upward"
+  },
+  {
    "id": "MEM-b01",
    "domain": "MEM",
    "summary": "proof_entry_codec_roundtrip"
@@ -4524,6 +4629,61 @@
    "summary": "proof_coalesce_refusal_is_transactional"
   },
   {
+   "id": "MEM-b23",
+   "domain": "MEM",
+   "summary": "proof_map_unmap_iova_inverse"
+  },
+  {
+   "id": "MEM-b24",
+   "domain": "MEM",
+   "summary": "proof_translate_fail_closed_outside_grants"
+  },
+  {
+   "id": "MEM-b25",
+   "domain": "MEM",
+   "summary": "proof_device_double_map_is_transactional"
+  },
+  {
+   "id": "MEM-b26",
+   "domain": "MEM",
+   "summary": "proof_device_pool_exclusion"
+  },
+  {
+   "id": "MEM-b27",
+   "domain": "MEM",
+   "summary": "proof_exactly_one_iotlb_event"
+  },
+  {
+   "id": "MEM-b28",
+   "domain": "MEM",
+   "summary": "proof_unmap_iova_ring_full_transactional"
+  },
+  {
+   "id": "MEM-b29",
+   "domain": "MEM",
+   "summary": "proof_dma_window_revocation_transactional"
+  },
+  {
+   "id": "MEM-b30",
+   "domain": "MEM",
+   "summary": "proof_revoked_window_fails_closed"
+  },
+  {
+   "id": "MEM-b31",
+   "domain": "MEM",
+   "summary": "proof_window_translate_identity"
+  },
+  {
+   "id": "MEM-b32",
+   "domain": "MEM",
+   "summary": "proof_window_grant_refusal_is_transactional"
+  },
+  {
+   "id": "MEM-b33",
+   "domain": "MEM",
+   "summary": "proof_translate_covering_leaf_offset"
+  },
+  {
    "id": "MEM-c01",
    "domain": "MEM",
    "summary": "test_entry_codec_matrix"
@@ -4607,6 +4767,26 @@
    "id": "MEM-c17",
    "domain": "MEM",
    "summary": "test_coalesce_matrix"
+  },
+  {
+   "id": "MEM-c18",
+   "domain": "MEM",
+   "summary": "test_iova_mapping_matrix"
+  },
+  {
+   "id": "MEM-c19",
+   "domain": "MEM",
+   "summary": "test_translate_fail_closed_matrix"
+  },
+  {
+   "id": "MEM-c20",
+   "domain": "MEM",
+   "summary": "test_dma_window_matrix"
+  },
+  {
+   "id": "MEM-c21",
+   "domain": "MEM",
+   "summary": "test_iotlb_ring_matrix"
   },
   {
    "id": "NET-a01",

@@ -1,6 +1,6 @@
 // CEP:FILE: source/kernel/civ-vmm/src/walk.rs
-// CEP:WHAT: The table walk engine shared by every operation at both level counts: the fresh-table rollback record, the recorded parent chain of a read-only walk, the allocating and read-only descend steps, the unified leaf-mapping engine (map at any target depth with cross-granularity overlap refusal and empty-child release), the unified leaf-unmapping engine (pre-mutation invalidation, granularity checks, empty-intermediate release upward through the chain), and the covering-leaf walk that resolves 4 KiB, 2 MiB, and 1 GiB leaves for query and protect.
-// CEP:WHY: design.md 4.2 requires one page-table builder, mapper, and unmapper; ticket CEP-99 makes the walk depth a property of the paging mode and ticket CEP-102 adds a third leaf level, so concentrating the walk in one engine keeps the 4-level and 5-level paths and the three leaf classes byte-for-byte consistent (design.md 4.5 no invalid page-table entry, no unauthorized mapping, no stale mapping after required invalidation) instead of drifting across per-operation copies.
+// CEP:WHAT: The table walk engine shared by every operation at both level counts and by the CPU and device surfaces: the fresh-table rollback record, the recorded parent chain of a read-only walk, the allocating and read-only descend steps, the unified leaf-mapping engine (map at any target depth with cross-granularity overlap refusal and empty-child release), the unified leaf-unmapping engine in two shared steps (the read-only unmap-target resolution with granularity classification, and the post-enqueue clear-and-release walk upward through the chain) so the CPU paths (which enqueue into the TLB ring) and the device paths (which enqueue into the device ring, ticket CEP-101) run the same engine discipline, and the covering-leaf walk that resolves 4 KiB, 2 MiB, and 1 GiB leaves for query, protect, and translate.
+// CEP:WHY: design.md 4.2 requires one page-table builder, mapper, and unmapper; ticket CEP-99 makes the walk depth a property of the paging mode and ticket CEP-102 adds a third leaf level, so concentrating the walk in one engine keeps the 4-level and 5-level paths and the three leaf classes byte-for-byte consistent (design.md 4.5 no invalid page-table entry, no unauthorized mapping, no stale mapping after required invalidation) instead of drifting across per-operation copies; ticket CEP-101's device surface consumes the same steps (map_leaf_entry, walk_covering, resolve_unmap_target, clear_leaf_release_upward) so the second-level tables are walked by the same discipline rather than a forked walker.
 // CEP:CLASS: CEP-1
 // CEP:STATUS: complete
 // CEP:FAILURE: Every engine path returns a typed VmmError and leaves all reachable state unchanged on every error path: the mapping engine rolls back freshly allocated tables (abort_mapping), the unmapping engine enqueues its invalidation before any mutation (TlbFull aborts before the write), and the read-only walks never mutate; no allocation, no I/O, no panic on any input.
@@ -334,24 +334,26 @@ impl<'a> AddressSpace<'a> {
     /// address and flags.
     ///
     /// The unified engine behind `unmap_4k`, `unmap_2m`, and `unmap_1g`:
-    /// walks read-only to the target depth (recording the parent chain),
-    /// classifies the covering entry's granularity against the target's
-    /// (a coarser leaf covering the target is a
+    /// resolves the unmap target read-only (recording the parent chain and
+    /// classifying the covering entry's granularity against the target's:
+    /// a coarser leaf covering the target is a
     /// [`VmmError::GranularityMismatch`], a finer structure at the target
     /// is the same refusal, and a PS bit at the deepest level is the
     /// structurally impossible [`VmmError::InvalidEntry`]), enqueues
     /// exactly one invalidation event of the caller's kind before any
     /// mutation (a full ring aborts with [`VmmError::TlbFull`] and
     /// mutates nothing), clears the leaf, and releases now-empty
-    /// intermediates upward along the recorded chain.
+    /// intermediates upward along the recorded chain. The device surface
+    /// (ticket CEP-101) runs the same two engine steps with its own ring
+    /// and event kind between them.
     // CEP:ID: MEM-a66
     // CEP:WHAT: The unified leaf-unmapping engine with mode-aware target depth, pre-mutation invalidation, granularity classification, and empty-intermediate release upward through the recorded chain.
-    // CEP:WHY: One engine keeps the three unmap paths byte-identical in their invalidation ordering and release behavior at both level counts (tickets CEP-99, CEP-102; design.md 4.5 no stale mapping after required invalidation, no use-after-free of control structures).
+    // CEP:WHY: One engine keeps the three unmap paths byte-identical in their invalidation ordering and release behavior at both level counts (tickets CEP-99, CEP-102; design.md 4.5 no stale mapping after required invalidation, no use-after-free of control structures), and factoring the walk-and-classify and the clear-and-release steps keeps the device-facing unmap of ticket CEP-101 on the identical discipline with its own invalidation ring, so the two surfaces cannot drift.
     // CEP:STATUS: complete
     // CEP:FAILURE: Forwards the walk's classifications; NotMapped when any level or the target slot is absent; GranularityMismatch when the covering entry's granularity does not match the target; InvalidEntry for structurally impossible entries (a PS bit at the deepest level); TlbFull aborts before any mutation; state is unchanged on every error path.
     // CEP:ASSUMES: The kind names the target granularity's event reason; release decisions count nonzero slots.
     // CEP:COST: O(target_depth) walks plus O(levels * 512) worst-case release scans and scrubs; O(1) leaf clear.
-    // CEP:EVIDENCE: cargo test -p civ-vmm unmapping suites (MEM-c03, MEM-c05, MEM-c14, MEM-c15); Kani proof proof_unmap_queues_exactly_one_invalidation.
+    // CEP:EVIDENCE: cargo test -p civ-vmm unmapping suites (MEM-c03, MEM-c05, MEM-c14, MEM-c15); Kani proof proof_unmap_queues_exactly_one_invalidation; the device surface's use of the shared steps is pinned by tests/iommu/ (MEM-c18) and the device harnesses.
     // CEP:SECURITY: The pre-mutation enqueue is the fail-closed invalidation ordering at every granularity.
     pub(crate) fn unmap_leaf(
         &mut self,
@@ -360,6 +362,39 @@ impl<'a> AddressSpace<'a> {
         kind: TlbEventKind,
     ) -> Result<(u64, MapFlags), VmmError> {
         let mut chain = WalkChain::empty();
+        let (table, slot, pa, flags) = self.resolve_unmap_target(va, target_depth, &mut chain)?;
+        self.tlb.enqueue(va, kind)?;
+        self.clear_leaf_release_upward(&chain, table, slot, target_depth);
+        Ok((pa, flags))
+    }
+
+    /// Resolves the unmap target of one walk, read-only: the covering
+    /// entry's table, slot, physical address, and flags, with the parent
+    /// chain recorded for the release walk.
+    ///
+    /// This is the first shared step of the unified unmapping engine
+    /// (behind `unmap_4k`, `unmap_2m`, `unmap_1g`, and the device-facing
+    /// `unmap_iova`): it walks from the root to the target depth without
+    /// mutating anything, records the (parent, slot) chain it descended
+    /// through, classifies the covering entry's granularity against the
+    /// target's, and returns the leaf's location and decoded mapping. The
+    /// caller owns the enqueue-then-mutate ordering between this step and
+    /// [`AddressSpace::clear_leaf_release_upward`].
+    // CEP:ID: MEM-a98
+    // CEP:WHAT: The read-only unmap-target resolution walk with parent-chain recording and granularity classification, shared by every CPU unmap path and the device unmap path.
+    // CEP:WHY: Splitting the read-only resolution from the post-enqueue mutation lets each surface place its own invalidation event between them (the CPU ring with the TlbEventKind reasons, the device ring with the DmaUnmapped reason, ticket CEP-101) without forking the walk, the classification, or the chain discipline, so design.md 4.5's no stale mapping and no partial mutation obligations are one engine's obligations.
+    // CEP:STATUS: complete
+    // CEP:FAILURE: Forwards the walk's classifications: NotMapped when any level or the target slot is absent, GranularityMismatch when a coarser leaf-capable entry covers the target or the covering slot is not a leaf of the target's class, InvalidEntry for a structurally impossible entry (a PS bit at the deepest level, a non-present intermediate), ReservedFlags from decode; never mutates.
+    // CEP:ASSUMES: The walk is read-only; the caller classifies non-canonical addresses first; the chain belongs to this walk.
+    // CEP:COST: O(target_depth) decodes, read-only.
+    // CEP:EVIDENCE: cargo test -p civ-vmm unmapping suites (MEM-c03, MEM-c05, MEM-c14, MEM-c15); tests/iommu/ (MEM-c18) over the device path.
+    // CEP:SECURITY: The bounds check on every descend keeps a forged entry from indexing outside the arena; the classification happens before any mutation is possible.
+    pub(crate) fn resolve_unmap_target(
+        &self,
+        va: u64,
+        target_depth: usize,
+        chain: &mut WalkChain,
+    ) -> Result<(u32, u16, u64, MapFlags), VmmError> {
         let mut table = ROOT_TABLE_INDEX;
         for depth in 0..target_depth {
             let slot = slot_at(va, self.levels.shift_at(depth));
@@ -391,7 +426,35 @@ impl<'a> AddressSpace<'a> {
             // structurally impossible in this model.
             return Err(VmmError::InvalidEntry);
         }
-        self.tlb.enqueue(va, kind)?;
+        Ok((table, slot, pa, flags))
+    }
+
+    /// Clears one resolved unmap target and releases now-empty
+    /// intermediates upward along the recorded chain.
+    ///
+    /// This is the second shared step of the unified unmapping engine:
+    /// after the caller's invalidation event has been queued (the
+    /// fail-closed gate), it clears the leaf and walks the recorded chain
+    /// upward, releasing every intermediate table the clearing left
+    /// empty. Infallible for a chain this walk's own resolution step
+    /// recorded: every index and link was validated during the read-only
+    /// walk.
+    // CEP:ID: MEM-a99
+    // CEP:WHAT: The post-enqueue clear-and-release step of the unified unmapping engine, shared by every CPU unmap path and the device unmap path.
+    // CEP:WHY: The enqueue-before-mutation ordering is the caller's (each surface owns its ring), but the mutation itself must be one engine step so the leaf clear and the empty-intermediate release cannot diverge between the CPU and device surfaces (design.md 4.5 no use-after-free, no partial tables after a failed operation; ticket CEP-101's same-discipline requirement); keeping it failure-free is what makes the caller's enqueue the only abort point.
+    // CEP:STATUS: complete
+    // CEP:FAILURE: none; infallible for a chain from resolve_unmap_target over the same state (the release primitive documents the precondition).
+    // CEP:ASSUMES: The chain, table, slot, and target depth came from resolve_unmap_target on this same state; the caller queued its invalidation event.
+    // CEP:COST: O(1) leaf clear plus O(levels * 512) worst-case occupancy scans and scrubs on the release walk.
+    // CEP:EVIDENCE: cargo test -p civ-vmm unmapping suites (MEM-c03, MEM-c05, MEM-c14, MEM-c15); tests/iommu/ (MEM-c18) over the device path.
+    // CEP:SECURITY: The upward release clears each parent link before releasing the table it points to, so the hierarchy never retains a freed table.
+    pub(crate) fn clear_leaf_release_upward(
+        &mut self,
+        chain: &WalkChain,
+        table: u32,
+        slot: u16,
+        target_depth: usize,
+    ) {
         self.arena.set_entry(table, slot, EMPTY_ENTRY);
         let mut depth = target_depth;
         while depth >= 1 {
@@ -402,7 +465,6 @@ impl<'a> AddressSpace<'a> {
             }
             depth -= 1;
         }
-        Ok((pa, flags))
     }
 
     /// Descends one level, allocating and recording a fresh table when the
