@@ -95,20 +95,20 @@
 //! recording half (the crash recorder and its FIFO drain), and the
 //! message-id registry core set. UNDEFINED at this increment, declared
 //! here rather than silently assumed: the real panic abort and the
-//! serial console sink (the port, ticket CEP-119), the PanicReason
-//! unification with civ-exn (duplicated taxonomy, ticket CEP-120), the
-//! crash-dump writer to persistent storage (ticket CEP-121), the
+//! serial console sink (the port, ticket CEP-119), the crash-dump
+//! writer to persistent storage (ticket CEP-121), the
 //! cross-CPU locking and interrupt masking for the logging path
 //! (ticket CEP-119), kernel tracing (design.md 3.1, separate surface),
 //! and kernel resource accounting (design.md 3.1, separate surface).
 //!
 //! # Integration points
 //!
-//! Depends on: nothing at this increment. Declared future
-//! synchronization (not a dependency): civ-exn (design.md 3.1) - the
-//! PanicReason taxonomy is duplicated here with a documented
-//! keep-in-sync obligation (ticket CEP-120); this crate deliberately
-//! imports nothing so the panic path pays no dependency edge.
+//! Depends on: nothing at this increment. Declared relationship (not a
+//! dependency): civ-exn (design.md 3.1) names a distinct fatal-path
+//! class taxonomy, not a duplicate of this crate's crash-cause
+//! taxonomy; the stale keep-in-sync obligation was retired with ticket
+//! CEP-120 (closed), and this crate deliberately imports nothing so the
+//! panic path pays no dependency edge.
 //! Depended on by: the kernel logging port (serial sink, ticket
 //! CEP-119), the crash-dump writer (ticket CEP-121), and every kernel
 //! crate's logging call sites through the facility enumeration.

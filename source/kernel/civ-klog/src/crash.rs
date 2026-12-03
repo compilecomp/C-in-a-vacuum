@@ -1,10 +1,10 @@
 // CEP:FILE: source/kernel/civ-klog/src/crash.rs
-// CEP:WHAT: The crash recorder (design.md 17.2): the duplicated five-reason PanicReason taxonomy with its total discriminant codec, the fixed PanicRecord, and the bounded first-come-first-kept store with fail-closed overflow (refused counter) and FIFO drain for the crash-dump writer.
+// CEP:WHAT: The crash recorder (design.md 17.2): the five-reason crash-cause PanicReason taxonomy with its total discriminant codec, the fixed PanicRecord, and the bounded first-come-first-kept store with fail-closed overflow (refused counter) and FIFO drain for the crash-dump writer.
 // CEP:WHY: design.md 17.2 recovery components require a crash recorder: panic evidence must survive the failure it describes; the store deliberately preserves the EARLIEST records (the root cause of a cascade, the opposite trade-off of the log ring's newest-wins eviction, recorded as a documented decision), and the writer that drains to persistent storage is the declared integration point (ticket CEP-121).
 // CEP:CLASS: CEP-1
 // CEP:STATUS: complete
 // CEP:FAILURE: record returns KlogError::CrashStoreFull when the store is at capacity (the refused counter saturates; the store is unchanged); pop_next returns None when the store is empty; no path panics (all ring arithmetic is modulo the fixed constant capacity).
-// CEP:ASSUMES: PanicReason is a deliberate duplication of civ-exn's PanicReason (this crate must not depend on civ-exn: the panic path cannot pay a dependency edge); the two enums MUST be kept in sync (synchronization obligation, ticket CEP-120); the crash-dump writer consumes the drain (ticket CEP-121); single-owner discipline (the mutable borrow) until the port adds the panic-path locking (ticket CEP-119).
+// CEP:ASSUMES: PanicReason is a distinct taxonomy from civ-exn's PanicReason, not a duplication (ticket CEP-120, closed: the stale duplication premise predates the design.md restructure — this crate's set names the crash-recorder causes; civ-exn's names the fatal-path abort classes AssertionFailure/DoubleFault/MachineCheck/UnsupportedFeature/CorruptState; this crate must not depend on civ-exn: the panic path cannot pay a dependency edge); the crash-dump writer consumes the drain (ticket CEP-121); single-owner discipline (the mutable borrow) until the port adds the panic-path locking (ticket CEP-119).
 // CEP:COST: record and pop_next are O(1) (one modulo, one 16-byte store or load, O(1) counters); the store is a fixed CRASH_CAPACITY array (no allocation, no growth); the drain is O(len) total.
 // CEP:EVIDENCE: capacity, refusal, and FIFO assertions in tests/klog_tests.rs; Kani harness CS-b51 proves boundedness, exact classification, and FIFO drain order over symbolic (reason, token) sequences.
 // CEP:SECURITY: Panic details are u64 tokens with the assertion convention defined in src/assert.rs; unknown reason bytes fail closed through from_u8 (None) instead of entering the store; the store cannot be filled past capacity by a cascade (fail closed, counted).
@@ -29,15 +29,21 @@ pub const REASON_WATCHDOG_CODE: u8 = 4;
 /// Number of registered panic reasons (the closed set's size).
 pub const REASON_COUNT: u8 = 5;
 
-/// Why the kernel panicked.
+/// Why the kernel panicked (the crash-recorder cause set).
 ///
-/// Duplication notice: this enum mirrors the PanicReason of the civ-exn
-/// crate (design.md 3.1 kernel exception handling). It is duplicated,
-/// not imported, because the panic path cannot depend on the exception
-/// crate; the synchronization obligation (the two taxonomies must name
-/// the same five conditions with the same discriminants) is tracked by
-/// ticket CEP-120 and is a declared integration point, not a silent
-/// assumption.
+/// Relationship notice: this enum is a distinct taxonomy from civ-exn's
+/// PanicReason, not a duplicate of it (ticket CEP-120, closed). The stale
+/// duplication premise predates the design.md restructure: the current
+/// civ-exn enumeration names the fatal-path abort classes
+/// (AssertionFailure, DoubleFault, MachineCheck, UnsupportedFeature,
+/// CorruptState), while this enumeration names the crash-recorder causes
+/// the recorder and the crash-dump codec classify (assertion failures,
+/// memory faults, null dereferences, stack exhaustion, watchdog
+/// expiry). The panic path cannot pay a dependency edge on the exception
+/// crate, so no type is shared; the mapping from a fatal-path class to
+/// the crash cause the recorder records is the caller's documented
+/// decision at the integration boundary, not an enum-level
+/// synchronization obligation.
 #[derive(Copy, Clone, Debug, PartialEq, Eq, Hash)]
 pub enum PanicReason {
     /// A kernel assertion failed (design.md 3.1, 17.1).
@@ -59,7 +65,7 @@ impl PanicReason {
     // CEP:WHY: The crash-dump reader parses stored reason bytes back into the taxonomy; unknown bytes must fail closed (None) instead of fabricating a reason (threat model TM-2 at the dump boundary).
     // CEP:STATUS: complete
     // CEP:FAILURE: none; total over u8.
-    // CEP:ASSUMES: The closed set is the five constants above; the set must match civ-exn's PanicReason (ticket CEP-120).
+    // CEP:ASSUMES: The closed set is the five constants above; it is the crash-recorder cause set, deliberately distinct from civ-exn's fatal-path classes (ticket CEP-120, closed).
     // CEP:COST: O(1); one match.
     // CEP:EVIDENCE: total-range sweep in test_enum_codecs_total_over_code_space.
     pub fn from_u8(code: u8) -> Option<Self> {
@@ -78,7 +84,7 @@ impl PanicReason {
     // CEP:WHY: MSG_PANIC_RECORDED's arg0 convention carries the reason discriminant; the mapping is explicit so the convention is stated in code.
     // CEP:STATUS: complete
     // CEP:FAILURE: none; total over the five variants.
-    // CEP:ASSUMES: The codes must match civ-exn's discriminants (ticket CEP-120).
+    // CEP:ASSUMES: The codes are this taxonomy's own codec contract (0..4, REASON_COUNT); no cross-crate discriminant equality is claimed (ticket CEP-120, closed).
     // CEP:COST: O(1).
     // CEP:EVIDENCE: round-trip assertions in test_enum_codecs_total_over_code_space.
     pub fn as_u8(self) -> u8 {
@@ -132,7 +138,7 @@ impl PanicRecord {
 // CEP:WHY: design.md 17.2 crash recorder: bounded, allocation-free panic evidence that survives the failure it describes; the owned fixed array (not caller backing) is deliberate because the recorder must not depend on allocator or caller state surviving the panic.
 // CEP:STATUS: complete
 // CEP:FAILURE: Only through KlogError::CrashStoreFull on record at capacity.
-// CEP:ASSUMES: CRASH_CAPACITY bounds the cascade evidence kept; single-owner discipline until the port adds panic-path locking (ticket CEP-119); PanicReason stays synchronized with civ-exn (ticket CEP-120).
+// CEP:ASSUMES: CRASH_CAPACITY bounds the cascade evidence kept; single-owner discipline until the port adds panic-path locking (ticket CEP-119); PanicReason is the crash-cause taxonomy, deliberately distinct from civ-exn's fatal-path classes (ticket CEP-120, closed).
 // CEP:COST: O(1) record and pop_next; state is CRASH_CAPACITY records plus two usize indices and one u64 counter.
 // CEP:EVIDENCE: harness CS-b51; tests CS-c109.
 // CEP:SECURITY: Fields are crate-visible only for the proof harnesses; no field is public, so the store's contents and counters cannot be forged outside the crate.
