@@ -4,7 +4,7 @@
 // CEP:CLASS: CEP-1
 // CEP:STATUS: complete
 // CEP:FAILURE: Every operation returns a typed error (HeapError) instead of panicking; failed operations leave allocator control state unchanged; allocation state (free list, metadata, counters) is mutated only after every validation passes.
-// CEP:ASSUMES: The caller owns the backing store and the metadata slice exclusively for the slab's lifetime; enforced by the mutable borrows. Generation counters are u32 and advance only on free; a slot freed 2^32 times wraps its generation, so a pre-wrap handle can alias the slot (residual risk recorded in security/threat_model.md TM-3, mirroring the capability table's documented wrap). The free-list link occupies bytes 0..8 of each free slot; slots are at least 16 bytes (SlabConfig), so the link always fits.
+// CEP:ASSUMES: The caller owns the backing store and the metadata slice exclusively for the slab's lifetime; enforced by the mutable borrows. Generation counters are u32 and advance only on free; a slot freed 2^32 times wraps its generation, so a pre-wrap handle can alias the slot (residual risk recorded in security/threat_model.md TM-3, mirroring the capability table's documented wrap). The free-list link occupies bytes 0..8 of each free slot; slots are at least 8 bytes (SlabConfig), so the link always fits exactly or with slack.
 // CEP:COST: alloc and free are O(1) (one link read or write, at most one object-length fill, constant metadata updates); construction is O(capacity) for the one-time free-list build; live_popcount is O(capacity); all operations allocation-free.
 // CEP:EVIDENCE: unit tests in source/kernel/civ-heap/tests/heap_tests.rs; Kani harnesses MEM-b07..MEM-b10 in src/proofs.rs; registry entries MEM-a42..MEM-a46, MEM-a51..MEM-a55.
 // CEP:SECURITY: Handles are untrusted u64 values (threat model TM-3); free and slot_mut validate index range, occupancy, and generation before any access, so double free, use-after-free, and forged handles fail closed with typed errors and no state mutation.
@@ -534,15 +534,16 @@ impl<'a> Slab<'a> {
     }
 
     /// Validates a handle against the metadata: range, occupancy,
-    /// generation.
-    // CEP:WHAT: Runs the three-stage handle validation and returns the slot index.
-    // CEP:WHY: free, free_with_finalize, and slot_mut share one validation sequence so the fail-closed order (bounds, occupancy, generation) cannot drift between call sites.
+    /// generation. Crate-visible so the typed slot layer (ticket CEP-105)
+    /// runs the identical validation before its type-tag check.
+    // CEP:WHAT: Runs the three-stage handle validation and returns the slot index (crate-visible for the typed layer).
+    // CEP:WHY: free, free_with_finalize, and slot_mut share one validation sequence so the fail-closed order (bounds, occupancy, generation) cannot drift between call sites; the typed layer's free_typed reuses it so the tag check runs after, never instead of, the lifetime validation.
     // CEP:STATUS: complete
     // CEP:FAILURE: Returns InvalidSlot, SlotNotLive, or StaleHandle per the documented order; no mutation.
     // CEP:ASSUMES: The handle is an untrusted u64.
     // CEP:COST: O(1); three checks.
     // CEP:EVIDENCE: Kani harness MEM-b09; unit test test_free_refuses_forged_and_stale_handles.
-    fn validate_live(&self, handle: SlotHandle) -> Result<u32, HeapError> {
+    pub(crate) fn validate_live(&self, handle: SlotHandle) -> Result<u32, HeapError> {
         let index = handle.slot_index();
         if index as usize >= self.meta.len() {
             return Err(HeapError::InvalidSlot);

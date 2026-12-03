@@ -10,7 +10,7 @@
 // CEP:SECURITY: Scenarios model threat-model TM-1/TM-2/TM-3 adversaries: forged u64 handles, double frees, stale generations, misaligned and overflow-shaped configurations, and exact-boundary exhaustion.
 // CEP:TEST-CLASS: Integration (adversarial-dominant)
 // CEP:TEST-TARGET: civ-heap slab allocator, config validation, size-class table
-// CEP:TEST-QUOTA: 6 scenario suites in this file (MEM-c07..MEM-c12); Kani bounded proofs per src/proofs.rs, src/proofs_integrity.rs, and src/proofs_classes.rs (6 harnesses); targeted fuzz harness deferred to the cep_hunt infrastructure (ticket CEP-90), with Kani bounded proofs as the declared substitute within their bounds
+// CEP:TEST-QUOTA: 6 scenario suites in this file (MEM-c07..MEM-c12) plus the wave-W6 suites in large_object_tests.rs, typed_slot_tests.rs, and cache_frontend_tests.rs; Kani bounded proofs per src/proofs.rs, src/proofs_integrity.rs, src/proofs_classes.rs, src/proofs_large.rs, src/proofs_typed.rs, and src/proofs_cache.rs (12 harnesses); targeted fuzz harness deferred to the cep_hunt infrastructure (ticket CEP-90), with Kani bounded proofs as the declared substitute within their bounds
 // CEP:TEST-DISTRIBUTION: 6 adversarial suites (100%): validation matrices, refusals, boundaries, and interleavings; happy-path behavior is asserted only as the baseline of each adversarial matrix
 // CEP:TEST-SCALING: Every new failure mode adds its regression matrix (standards 61.3, 50 tests per confirmed bug)
 // CEP:TEST-EVIDENCE: cargo test -p civ-heap output recorded in verification/evidence/test-run.log
@@ -114,8 +114,8 @@ fn store_handle(live: &mut [Option<SlotHandle>], handle: SlotHandle) {
     }
 }
 
-// CEP:WHAT: Rejects every structurally invalid configuration and every backing or metadata length mismatch, renders every error without panicking, and hits the SlotBytes Overflow and InvalidArgument arms directly (the only reachable Overflow path in the crate on 64-bit hosts).
-// CEP:WHY: Guards the fail-closed construction boundary (threat model TM-1/TM-2): misaligned sizes, out-of-range sizes, zero capacity, the handle-encoding ceiling, exact-length mismatches in both directions, and required lengths whose computation exceeds 32 bits must all classify as typed errors, never as silent acceptance or panic; the byte primitive's own error taxonomy must be exercised, not only displayed, so a regression in its bounds or domain checks fails a test instead of only a message string.
+// CEP:WHAT: Rejects every structurally invalid configuration and every backing or metadata length mismatch, accepts the full widened 8..=2048 object-size range (ticket CEP-106 geometry) at the boundaries and interior, renders every error without panicking, and hits the SlotBytes Overflow and InvalidArgument arms directly (the only reachable Overflow path in the crate on 64-bit hosts).
+// CEP:WHY: Guards the fail-closed construction boundary (threat model TM-1/TM-2): misaligned sizes, out-of-range sizes at both the 8-byte floor and the 2048-byte ceiling, zero capacity, the handle-encoding ceiling, exact-length mismatches in both directions, and required lengths whose computation exceeds 32 bits must all classify as typed errors, never as silent acceptance or panic; the byte primitive's own error taxonomy must be exercised, not only displayed, so a regression in its bounds or domain checks fails a test instead of only a message string.
 // CEP:STATUS: complete
 // CEP:FAILURE: A failing assertion aborts the cargo test run; no state escapes the harness.
 // CEP:ASSUMES: 64-bit host usize; the overflow-shaped required length (512 * 2^32) exists as a value but not as a slice.
@@ -124,7 +124,7 @@ fn store_handle(live: &mut [Option<SlotHandle>], handle: SlotHandle) {
 // CEP:ID: MEM-c07
 #[test]
 fn test_config_validation_matrix() {
-    let invalid_sizes: [usize; 7] = [0, 8, 12, 20, 513, 520, 1024];
+    let invalid_sizes: [usize; 6] = [0, 12, 20, 2052, 2056, 4096];
     for size in invalid_sizes {
         let result = SlabConfig::new(size, SLOTS, false, false);
         assert_eq!(result, Err(HeapError::InvalidArgument), "size {size}");
@@ -133,6 +133,11 @@ fn test_config_validation_matrix() {
     for size in boundary_sizes {
         let result = SlabConfig::new(size, 1, true, true);
         assert!(result.is_ok(), "boundary size {size} must be valid");
+    }
+    let interior_sizes: [usize; 5] = [8, 512, 520, 1024, 2040];
+    for size in interior_sizes {
+        let result = SlabConfig::new(size, 1, false, false);
+        assert!(result.is_ok(), "interior size {size} must be valid");
     }
     let result = SlabConfig::new(OBJECT_SIZE, 0, false, false);
     assert_eq!(result, Err(HeapError::InvalidArgument));
@@ -181,7 +186,7 @@ fn test_config_validation_matrix() {
         matches!(result, Err(HeapError::BackingMismatch)),
         "overflow-shaped required length must classify as mismatch"
     );
-    let messages: [&str; 9] = [
+    let messages: [&str; 14] = [
         "slab has no free slot",
         "invalid slab configuration",
         "backing or metadata length mismatch",
@@ -191,8 +196,13 @@ fn test_config_validation_matrix() {
         "handle generation is stale",
         "request exceeds the largest size class; route to the large-object allocator",
         "zero-sized request",
+        "request fits the size-class table; route to the per-class slabs",
+        "large-object backing has no free frame run of the required size",
+        "large-object region registry has no free entry",
+        "typed slot operation names the wrong object type",
+        "class index outside the size-class table",
     ];
-    let errors: [HeapError; 9] = [
+    let errors: [HeapError; 14] = [
         HeapError::Exhausted,
         HeapError::InvalidArgument,
         HeapError::BackingMismatch,
@@ -202,6 +212,11 @@ fn test_config_validation_matrix() {
         HeapError::StaleHandle,
         HeapError::RequestTooLarge,
         HeapError::ZeroSizedRequest,
+        HeapError::RequestTooSmall,
+        HeapError::LargeBackingExhausted,
+        HeapError::LargeRegistryFull,
+        HeapError::TypeMismatch,
+        HeapError::InvalidClass,
     ];
     let mut index = 0;
     while index < errors.len() {

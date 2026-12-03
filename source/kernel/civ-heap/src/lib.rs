@@ -1,5 +1,5 @@
 // CEP:FILE: source/kernel/civ-heap/src/lib.rs
-// CEP:WHAT: Crate root for the CIV kernel heap (design.md 4.3): the slab allocator with generational slot handles, the power-of-two size-class table, the safe slot-byte view, the security modes, the constructor and destructor hooks, and the error taxonomy, behind one no_std surface.
+// CEP:WHAT: Crate root for the CIV kernel heap (design.md 4.3): the slab allocator with generational slot handles, the power-of-two size-class table, the safe slot-byte view, the security modes, the constructor and destructor hooks and their typed registration surface, the frame-backed large-object registry, the per-class slab cache front end with aggregate statistics, and the error taxonomy, behind one no_std surface.
 // CEP:WHY: Wires the design.md 4.3 kernel-heap components that exist at this increment behind a single verified unit with a single error type, so kernel callers depend on one checked allocation boundary instead of per-caller ad-hoc object pools.
 // CEP:CLASS: CEP-1
 // CEP:STATUS: partial
@@ -8,7 +8,7 @@
 // CEP:FAILURE: none; module wiring only, no runtime failure paths of its own.
 // CEP:ASSUMES: One slab instance per backing store and metadata slice at a time; enforced by the borrow checker through the exclusive mutable borrows. Handles are opaque u64 values; holders cannot inspect slot internals beyond the API.
 // CEP:COST: compile-time wiring only; no runtime instructions beyond the referenced modules.
-// CEP:EVIDENCE: cargo test -p civ-heap; cargo kani -p civ-heap (harnesses registered in verification/proof-registry.json); registry entries MEM-a41..MEM-a55.
+// CEP:EVIDENCE: cargo test -p civ-heap; cargo kani -p civ-heap (harnesses registered in verification/proof-registry.json); registry entries MEM-a41..MEM-a55 and MEM-a100..MEM-a115.
 // CEP:SECURITY: All caller inputs are treated as untrusted (security/threat_model.md TM-1, TM-2, TM-3); every API is total and returns typed errors, and the double-free and use-after-free obligations of design.md 4.5 are discharged at this crate's boundary.
 //! CIV kernel heap.
 //!
@@ -26,44 +26,58 @@
 //! # design.md 4.3 component mapping
 //!
 //! 1. Slab allocator: [`Slab`] (O(1) alloc/free via the intrusive list).
-//! 2. Size-class allocator: [`SizeClassTable`] plus per-class [`Slab`]
-//!    instances built by the caller; the per-class front end that owns
-//!    the slab instances is tracked as ticket CEP-106. Slab object sizes
-//!    are currently capped at [`SlabConfig::MAX_OBJECT_SIZE`] (512 bytes),
-//!    so the 1024- and 2048-byte classes satisfy the routing contract only
-//!    (they classify requests and reject oversized ones); slab backing for
-//!    them is part of the CEP-106 front-end scope.
-//! 3. Large-object allocator: integration point only; requests above
-//!    [`SizeClassTable::MAX_CLASS_SIZE`] are rejected with
-//!    [`HeapError::RequestTooLarge`] and must route there (ticket
-//!    CEP-104).
+//! 2. Size-class allocator: [`SizeClassTable`] plus [`CacheFrontEnd`], the
+//!    per-class front end that owns one [`Slab`] per class (all nine
+//!    classes, 8..=2048 bytes, are slab-backed since the object-size range
+//!    matches the class range), routes alloc and free by size class, and
+//!    aggregates live, free, capacity, and fragmentation statistics with
+//!    checked arithmetic (ticket CEP-106).
+//! 3. Large-object allocator: [`LargeObjectRegistry`], the frame-backed
+//!    path for requests above [`SizeClassTable::MAX_CLASS_SIZE`] (ticket
+//!    CEP-104); requests below the threshold are typed refusals so
+//!    classable requests never consume whole frames.
 //! 4. Per-CPU caches: deferred beyond this increment (ticket CEP-103);
 //!    the slab is single-owner and defines no ordering contract.
-//! 5. Object constructors and destructors: modeled as init and finalize
-//!    hooks ([`Slab::alloc_with_init`], [`Slab::free_with_finalize`]);
-//!    typed kernel-object wiring is tracked as ticket CEP-105.
+//! 5. Object constructors and destructors: the fn-pointer hooks
+//!    ([`Slab::alloc_with_init`], [`Slab::free_with_finalize`]) remain the
+//!    port boundary, and [`TypedSlab`] with the [`SlotInit`] and
+//!    [`SlotFinalize`] traits is the typed registration surface with a
+//!    compile-time footprint check and type-tag stamped slots, so
+//!    wrong-type finalization is a typed refusal (ticket CEP-105).
 //! 6. Allocation metadata: [`SlotMeta`] (generation plus occupancy per
-//!    slot) in the caller-provided metadata slice.
+//!    slot) in the caller-provided metadata slice, and [`LargeRegion`]
+//!    (first frame, run length, generation, occupancy) in the
+//!    large-object registry's caller-provided region slice.
 //! 7. Lifetime validation: the generational check in every handle
-//!    validation ([`Slab::free`], [`Slab::slot_mut`]).
+//!    validation ([`Slab::free`], [`Slab::slot_mut`],
+//!    [`LargeObjectRegistry::free`], [`LargeObjectRegistry::region_mut`]).
 //! 8. Memory statistics: [`Slab::live_count`], [`Slab::free_count`],
 //!    [`Slab::capacity`], and the independent [`Slab::live_popcount`]
-//!    witness; cross-slab aggregation is tracked as ticket CEP-106.
+//!    witness; the cross-slab aggregate is [`CacheFrontEnd::stats`] with
+//!    the per-class [`CacheFrontEnd::class_stats`] drill-down and the
+//!    fragmented-free metric (ticket CEP-106); the large-object
+//!    registry's frame accounting and external-fragmentation metric are
+//!    [`LargeObjectRegistry::live_frames`], [`free_frames`], and
+//!    `fragmentation_frames` (ticket CEP-104).
 //!
 //! # Invariants
 //!
 //! 1. Backing and metadata lengths equal the configuration exactly:
 //!    `backing.len() == object_size * capacity` and
 //!    `meta.len() == capacity`, validated at construction and invariant
-//!    thereafter.
+//!    thereafter; the large-object arena is an exact frame multiple and
+//!    the front-end arena is the exact sum of the per-class regions.
 //! 2. Accounting: `live_count + free_count == capacity` at every
 //!    observable program point, and `live_count == live_popcount()`
 //!    (the counter and the metadata scan agree; disagreement is
-//!    detectable corruption, not silent failure).
+//!    detectable corruption, not silent failure); the front-end
+//!    aggregate and the large-object frame sums conserve the same way.
 //! 3. Free-list integrity: the intrusive list starting at the slab's
 //!    free head covers exactly the unallocated slots, each exactly
 //!    once, and every link is either the end sentinel or an in-range
-//!    slot index.
+//!    slot index; the large-object registry's frame runs are disjoint,
+//!    cover every frame exactly once, and no two free runs are
+//!    adjacent (coalescing on free).
 //! 4. Ownership: a slot is either free (on the list) or owned by exactly
 //!    one live handle; freeing a non-live slot is refused with
 //!    [`HeapError::SlotNotLive`] and leaves state unchanged.
@@ -73,7 +87,14 @@
 //!    so a pre-wrap handle can alias the slot (recorded in
 //!    security/threat_model.md TM-3, mirroring the capability table;
 //!    not silently assumed).
-//! 6. No panic on any input: all arithmetic is checked or
+//! 6. Typed slots: a live slot's type stamp is the allocating type's
+//!    tag or the null marker (untyped path); wrong-type finalization is
+//!    a typed refusal ([`HeapError::TypeMismatch`]) with no state
+//!    change; distinct types with colliding 64-bit type-name digests
+//!    are the documented tag-aliasing residual (astronomically
+//!    unlikely, with the null-digest collision refused rather than
+//!    assumed absent).
+//! 7. No panic on any input: all arithmetic is checked or
 //!    invariant-bounded, and all byte access goes through
 //!    [`SlotBytes`], which is total.
 //!
@@ -88,7 +109,8 @@
 //! a fresh allocation surfaces the backing store's prior bytes 8..object
 //! size plus the slab-written free-list link in bytes 0..8 (a slot
 //! index); that bounded internal-state disclosure is the documented
-//! residual of the off mode.
+//! residual of the off mode. Both modes apply identically to the
+//! large-object registry's frame runs.
 //!
 //! # Concurrency
 //!
@@ -108,20 +130,36 @@
 )]
 
 pub mod bytes;
+pub mod cache;
+pub mod cache_stats;
 pub mod classes;
 pub mod config;
 pub mod error;
+pub mod large_object;
+pub mod large_object_alloc;
+pub mod large_object_stats;
 pub mod slab;
+pub mod typed;
 
 #[cfg(kani)]
 mod proofs;
 #[cfg(kani)]
+mod proofs_cache;
+#[cfg(kani)]
 mod proofs_classes;
 #[cfg(kani)]
 mod proofs_integrity;
+#[cfg(kani)]
+mod proofs_large;
+#[cfg(kani)]
+mod proofs_typed;
 
 pub use bytes::SlotBytes;
+pub use cache::{CacheFrontEnd, HeapTicket};
+pub use cache_stats::{CacheStats, ClassStats};
 pub use classes::SizeClassTable;
 pub use config::SlabConfig;
 pub use error::HeapError;
+pub use large_object::{LargeHandle, LargeObjectRegistry, LargeRegion, LARGE_FRAME_SIZE};
 pub use slab::{Slab, SlotFinalizeFn, SlotHandle, SlotInitFn, SlotMeta, POISON_BYTE};
+pub use typed::{slot_type_tag, SlotFinalize, SlotInit, TypedSlab, SLOT_TAG_NONE};

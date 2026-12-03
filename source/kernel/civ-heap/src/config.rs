@@ -1,5 +1,5 @@
 // CEP:FILE: source/kernel/civ-heap/src/config.rs
-// CEP:WHAT: Slab configuration and its fail-closed validation: object size must be an 8-byte-aligned multiple in 16..=512, capacity must be nonzero and at most the u32 handle-encoding ceiling, and the two security modes (zero-on-alloc, poison-on-free) are carried as explicit flags.
+// CEP:WHAT: Slab configuration and its fail-closed validation: object size must be an 8-byte-aligned multiple in 8..=2048 (covering every SizeClassTable class size so the per-class front end, ticket CEP-106, can build one slab per class), capacity must be nonzero and at most the u32 handle-encoding ceiling, and the two security modes (zero-on-alloc, poison-on-free) are carried as explicit flags.
 // CEP:WHY: design.md 4.3 requires the slab allocator to be configured per size class; every structural constraint is enforced once, at construction, so all later slab operations rely on a proven-valid configuration (standards Law 2 and Law 7: alignment and range assumptions become named constants plus runtime checks, not silent beliefs).
 // CEP:CLASS: CEP-1
 // CEP:STATUS: complete
@@ -7,7 +7,7 @@
 // CEP:ASSUMES: Object sizes are usize; the u32 slot-index ceiling (u32::MAX) exists because SlotHandle packs the slot index into 32 bits, mirroring the capability table's handle-encoding ceiling (standards 66.2 truncation rule).
 // CEP:COST: O(1) validation; five comparisons, no allocation, const-evaluable.
 // CEP:EVIDENCE: unit test test_config_validation_matrix in source/kernel/civ-heap/tests/heap_tests.rs; Kani harness MEM-b11 proves construction fail-closed over symbolic configurations within the declared bound.
-// CEP:SECURITY: Configuration values are untrusted caller input (threat model TM-2); the alignment and range checks prevent forged layouts that would misalign the intrusive free-list links or overflow the handle encoding.
+// CEP:SECURITY: Configuration values are untrusted caller input (threat model TM-2); the alignment and range checks prevent forged layouts that would misalign the intrusive free-list links or overflow the handle encoding. The 8..=2048 range equals the size-class table's class-size range (8..=2048) so per-class slab geometry is total over the table (ticket CEP-106).
 
 //! Slab configuration.
 
@@ -36,10 +36,12 @@ pub struct SlabConfig {
 }
 
 impl SlabConfig {
-    /// Smallest supported object size in bytes.
-    pub const MIN_OBJECT_SIZE: usize = 16;
-    /// Largest supported object size in bytes.
-    pub const MAX_OBJECT_SIZE: usize = 512;
+    /// Smallest supported object size in bytes: the smallest size class
+    /// (the intrusive free-list link occupies exactly the first eight
+    /// bytes, so an eight-byte slot stores its link with no slack).
+    pub const MIN_OBJECT_SIZE: usize = 8;
+    /// Largest supported object size in bytes: the largest size class.
+    pub const MAX_OBJECT_SIZE: usize = 2048;
     /// Required object-size alignment in bytes; also the width of the
     /// intrusive free-list link's little-endian encoding headroom check.
     pub const ALIGNMENT: usize = 8;
@@ -110,7 +112,7 @@ impl SlabConfig {
     }
 
     /// Object size in bytes; multiple of [`SlabConfig::ALIGNMENT`], in
-    /// `16..=512`.
+    /// `8..=2048` (the size-class table's class-size range).
     // CEP:WHAT: Returns the configured object size.
     // CEP:WHY: Callers need the slot stride to interpret slot bytes; deriving it from the validated value keeps one source of truth.
     // CEP:STATUS: complete

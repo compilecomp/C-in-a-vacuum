@@ -3277,7 +3277,7 @@
    "id": "CS-d83",
    "domain": "CS",
    "summary": "civ-pci decode_bar",
-   "tier1": "Produces one fully validated address window from its register pair and probe pair: the size computation above, the base with its flag bits masked off, and then the window checks in order \u2014 a 32-bit memory window must fit below the four-gigabyte space, a 64-bit window's end must be a representable number, and the base must be exactly aligned to the size. The space checks run before the alignment check so a value that is both misaligned and beyond its space is classified by the more fundamental defect. Nothing is constructed on rejection.",
+   "tier1": "Produces one fully validated address window from its register pair and probe pair: the size computation above, the base with its flag bits masked off, and then the window checks in order — a 32-bit memory window must fit below the four-gigabyte space, a 64-bit window's end must be a representable number, and the base must be exactly aligned to the size. The space checks run before the alignment check so a value that is both misaligned and beyond its space is classified by the more fundamental defect. Nothing is constructed on rejection.",
    "tier2": "O(1): the size computation plus one mask, one shift, and one OR for the base, one comparison (or one checked add) for the space bound, and one modulo for the alignment; constant memory, no allocation. For hardware-legal aligned values the space checks are pure defense in depth (an aligned 32-bit window cannot exceed its space by construction).",
    "silent": {
     "Fallbacks": "none; every rejection is typed and no window is returned with it.",
@@ -3291,9 +3291,9 @@
    "domain": "CS",
    "summary": "civ-pci decode_bars",
    "tier1": "Decodes a whole list of window registers into the function's window set. Each register classifies itself; a 64-bit window consumes the next register as its upper half, and a 64-bit window at the last position is a typed rejection (its upper half would be an unrelated register). A list longer than the header's window area is a caller error. The set is built completely before it is returned, so a rejection leaves nothing behind, and the strict zero-answer policy (an unimplemented window is a rejection here, not a skip) is documented for the caller.",
-   "tier2": "O(slots): at most the type-0 slot count in iterations, each O(1) \u2014 classify, pair or not, decode, write into the fixed-size array, advance by one or two slots; memory is one fixed Option array plus a count; no allocation. The count advances only after a decode succeeds, so the set is transactional by construction.",
+   "tier2": "O(slots): at most the type-0 slot count in iterations, each O(1) — classify, pair or not, decode, write into the fixed-size array, advance by one or two slots; memory is one fixed Option array plus a count; no allocation. The count advances only after a decode succeeds, so the set is transactional by construction.",
    "silent": {
-    "Fallbacks": "none; unimplemented windows are not silently skipped \u2014 a zero probe answer is the zero-size rejection by documented strictness, and the caller filters unimplemented windows before probing.",
+    "Fallbacks": "none; unimplemented windows are not silently skipped — a zero probe answer is the zero-size rejection by documented strictness, and the caller filters unimplemented windows before probing.",
     "Truncation": "a 64-bit window at the last slot is the truncated-pair rejection; an over-long list is the offset rejection.",
     "Wrapping": "the slot advance is additive under the validated list bound; no wrap is reachable.",
     "Error codes": "BadOffset (over-long list), Bar64Truncated, plus every propagated decode rejection."
@@ -3316,7 +3316,7 @@
    "id": "CS-d86",
    "domain": "CS",
    "summary": "civ-pci find_msix",
-   "tier1": "Walks the function's capability list looking for the MSI-X capability: the head register either says there is no list or names the first entry; every followed pointer must be nonzero, past the standard header, and aligned, or the walk fails with a named error. Each entry read carries an identifier and the next pointer; the MSI-X identifier ends the walk with the decoded capability (entry count, masked state, table register), a zero next pointer ends it with nothing found, and exhausting the step bound reports a loop \u2014 a forged circular chain can never hang the walk.",
+   "tier1": "Walks the function's capability list looking for the MSI-X capability: the head register either says there is no list or names the first entry; every followed pointer must be nonzero, past the standard header, and aligned, or the walk fails with a named error. Each entry read carries an identifier and the next pointer; the MSI-X identifier ends the walk with the decoded capability (entry count, masked state, table register), a zero next pointer ends it with nothing found, and exhausting the step bound reports a loop — a forged circular chain can never hang the walk.",
    "tier2": "O(distinct aligned positions) seam reads worst case, each O(1): one header dword per position, and on a hit one word and one dword read whose capability-relative offsets are computed in u16 and bounds-checked against the space (a table register past the space is the offset rejection). The step bound equals the distinct aligned-position count, so every loop is detected; constant memory, no allocation, no state.",
    "silent": {
     "Fallbacks": "none; the no-list terminator and a zero next pointer are documented wire values (nothing found), not silent defaults.",
@@ -3355,7 +3355,7 @@
    "id": "CS-d89",
    "domain": "CS",
    "summary": "civ-pci test_presence_classification_exact_boundary",
-   "tier1": "Pins the presence rule at both sides of the all-ones boundary (the boundary value classifies absent; the value just below it and zero classify present), the header-type dispatch (device, bridge, and the reserved code, plus the multi-function flag bit), the category register's byte order, the absent-function scan rejection, and a full identity scan of a present function \u2014 once per multi-function flag state.",
+   "tier1": "Pins the presence rule at both sides of the all-ones boundary (the boundary value classifies absent; the value just below it and zero classify present), the header-type dispatch (device, bridge, and the reserved code, plus the multi-function flag bit), the category register's byte order, the absent-function scan rejection, and a full identity scan of a present function — once per multi-function flag state.",
    "tier2": "O(1) test runtime: pure-function assertions plus two fake-backend scans; the absent function installs only the vendor register (proving the short-circuit reads nothing further), and the present functions install all four registers with the header byte packed in the high half of its word, matching real register packing.",
    "silent": {
     "Fallbacks": "none; classification and scan outcomes are asserted exactly.",
@@ -3381,7 +3381,7 @@
    "id": "CS-d91",
    "domain": "CS",
    "summary": "civ-pci test_bar_decode_rejects_misaligned_truncated_and_overflow",
-   "tier1": "Feeds the window decode its three defect classes \u2014 a base with junk in its low bits, a 32-bit window that crosses the four-gigabyte space, and a 64-bit window whose end is not a representable number \u2014 then accepts an aligned one-gigabyte 32-bit window, an aligned 64-bit window, a prefetchable window whose flag bit must stay out of the base, and an I/O window.",
+   "tier1": "Feeds the window decode its three defect classes — a base with junk in its low bits, a 32-bit window that crosses the four-gigabyte space, and a 64-bit window whose end is not a representable number — then accepts an aligned one-gigabyte 32-bit window, an aligned 64-bit window, a prefetchable window whose flag bit must stay out of the base, and an I/O window.",
    "tier2": "O(1) test runtime: seven decode calls with field-level assertions on base, size, end, kind, and the prefetchable flag; the prefetch arm asserts the masked base against the precomputed constant so a flag-bit leak into the address would fail the scenario.",
    "silent": {
     "Fallbacks": "none; every defect is its typed rejection and no window is returned with it.",
@@ -3394,7 +3394,7 @@
    "id": "CS-d92",
    "domain": "CS",
    "summary": "civ-pci test_bar_list_pairing_and_slot_limit",
-   "tier1": "The pairing scenario: a 64-bit window spanning two slots decodes once (the upper slot holds no window of its own) while a following 32-bit slot decodes normally; then the three list-level rejections \u2014 a 64-bit window at the last slot, a list longer than the header's window area, and a zero probe answer inside a list (the documented strictness: the caller filters unimplemented windows before probing, the decode never skips them).",
+   "tier1": "The pairing scenario: a 64-bit window spanning two slots decodes once (the upper slot holds no window of its own) while a following 32-bit slot decodes normally; then the three list-level rejections — a 64-bit window at the last slot, a list longer than the header's window area, and a zero probe answer inside a list (the documented strictness: the caller filters unimplemented windows before probing, the decode never skips them).",
    "tier2": "O(1) test runtime: four list decodes with count, per-slot region, and out-of-range-slot assertions; the seven-slot list exercises the slot bound at its edge and the pair advance is asserted through the count and the empty upper slot.",
    "silent": {
     "Fallbacks": "none; the strict zero-answer policy is asserted as a rejection rather than a skip.",
@@ -3410,7 +3410,7 @@
    "tier1": "Pins the bus-number rule at its boundaries (legal shapes including a full-span window, and the equal, inverted, and backward triples as rejections), the memory window decode with its one-megabyte granularity and its disabled state, the I/O window decode with its four-kilobyte granularity and its capability gate (a bridge without the 32-bit I/O capability decodes its window closed), the closed-window constructor, and the record constructor's own triple validation.",
    "tier2": "O(1) test runtime: pure decode assertions with granularity masks (the base aligned and the limit filled) and record-constructor round trips; the disabled arms use a base above the limit so the closed state is decoded from the registers, not defaulted.",
    "silent": {
-    "Fallbacks": "a window without the capability nibble or with a base above its limit decodes closed \u2014 a documented decoded state, asserted here rather than silently defaulted.",
+    "Fallbacks": "a window without the capability nibble or with a base above its limit decodes closed — a documented decoded state, asserted here rather than silently defaulted.",
     "Truncation": "not exercised here.",
     "Wrapping": "none exercised.",
     "Error codes": "BridgeWindowInvalid (the triples and the record constructor) asserted by exact equality."
@@ -3420,7 +3420,7 @@
    "id": "CS-d94",
    "domain": "CS",
    "summary": "civ-pci test_bridge_tree_rejects_overlap_containment_and_cycle",
-   "tier1": "Accepts a legal nested tree (a root with a child inside its window \u2014 the ancestor overlap is the legal shape), then rejects each topology defect in isolation: two siblings with overlapping windows, a child whose window escapes its parent's, a parent index pointing outside the list, a two-bridge parent cycle, and a self-parent.",
+   "tier1": "Accepts a legal nested tree (a root with a child inside its window — the ancestor overlap is the legal shape), then rejects each topology defect in isolation: two siblings with overlapping windows, a child whose window escapes its parent's, a parent index pointing outside the list, a two-bridge parent cycle, and a self-parent.",
    "tier2": "O(1) test runtime over two-record lists: five validator calls with exact-equality assertions; each list mutates exactly one property away from the legal baseline, so the classification is unambiguous, and the accessor round trips pin the record fields the validator read.",
    "silent": {
     "Fallbacks": "none; every defect is its typed rejection and the records are never rewritten.",
@@ -3459,7 +3459,7 @@
    "id": "CS-d97",
    "domain": "CS",
    "summary": "civ-pci test_registry_insert_duplicate_full_and_driver_match",
-   "tier1": "The registry scenario: three inserts fill a three-slot store (the lookups reflect each), a duplicate address is rejected without changing the length, the fourth insert is the full rejection, out-of-range and unfound lookups return nothing, a record copy can carry a decoded window set \u2014 and the driver match is pinned in all its tiers: the exact tier wins regardless of table position, the class tier matches after it, a narrowed exact rule honors its category constraint, a narrowed rule with the wrong category and a wrong-maker table match nothing, and an empty table matches nothing.",
+   "tier1": "The registry scenario: three inserts fill a three-slot store (the lookups reflect each), a duplicate address is rejected without changing the length, the fourth insert is the full rejection, out-of-range and unfound lookups return nothing, a record copy can carry a decoded window set — and the driver match is pinned in all its tiers: the exact tier wins regardless of table position, the class tier matches after it, a narrowed exact rule honors its category constraint, a narrowed rule with the wrong category and a wrong-maker table match nothing, and an empty table matches nothing.",
    "tier2": "O(1) test runtime: one registry lifecycle with transactional length assertions after every rejection, one record-mutation round trip, and six match-table configurations with index-exact assertions; the duplicate insert reuses the first record verbatim so the address is the only variable.",
    "silent": {
     "Fallbacks": "none; no-match is asserted as nothing-found and no default rule ever binds.",
@@ -3602,7 +3602,7 @@
    "id": "CS-e11",
    "domain": "CS",
    "summary": "civ-pci proof_presence_classification_total",
-   "tier1": "Machine-checked claim over the complete maker-number space: the classification never crashes and is exactly the all-ones predicate \u2014 a number classifies absent exactly when it equals the all-ones value and present otherwise, with no third outcome.",
+   "tier1": "Machine-checked claim over the complete maker-number space: the classification never crashes and is exactly the all-ones predicate — a number classifies absent exactly when it equals the all-ones value and present otherwise, with no third outcome.",
    "tier2": "Bounded model: one fully symbolic u16 and two assertions; unwind bound eight. The domain is finite and fully covered (no sampling). Proof-time only, excluded from all non-Kani builds by the cfg gate.",
    "silent": {
     "Fallbacks": "none claimed; the iff is exact.",
@@ -3615,7 +3615,7 @@
    "id": "CS-e12",
    "domain": "CS",
    "summary": "civ-pci proof_bar_size_decode_exact",
-   "tier1": "Machine-checked claim over the complete read-back space for a 32-bit memory window: the decode never crashes and is exact \u2014 a masked read-back of zero is the zero-size rejection, a complement that is not a power of two is the power rejection, and otherwise the returned size is exactly the independent complement-plus-one, nonzero and a power of two.",
+   "tier1": "Machine-checked claim over the complete read-back space for a 32-bit memory window: the decode never crashes and is exact — a masked read-back of zero is the zero-size rejection, a complement that is not a power of two is the power rejection, and otherwise the returned size is exactly the independent complement-plus-one, nonzero and a power of two.",
    "tier2": "Bounded model: one fully symbolic u32 with the upper dword fixed at zero, an independent complement-plus-one recomputation, and per-class assertions; unwind bound ten. The domain is finite and fully covered.",
    "silent": {
     "Fallbacks": "none claimed; every outcome is a typed rejection or the exact size.",
@@ -4559,6 +4559,96 @@
    "summary": "AddressSpace::clear_leaf_release_upward"
   },
   {
+   "id": "MEM-a100",
+   "domain": "MEM",
+   "summary": "LargeObjectRegistry::new"
+  },
+  {
+   "id": "MEM-a101",
+   "domain": "MEM",
+   "summary": "LargeObjectRegistry::alloc"
+  },
+  {
+   "id": "MEM-a102",
+   "domain": "MEM",
+   "summary": "LargeObjectRegistry::free"
+  },
+  {
+   "id": "MEM-a103",
+   "domain": "MEM",
+   "summary": "LargeObjectRegistry::region_mut"
+  },
+  {
+   "id": "MEM-a104",
+   "domain": "MEM",
+   "summary": "LargeHandle::pack"
+  },
+  {
+   "id": "MEM-a105",
+   "domain": "MEM",
+   "summary": "LargeHandle::from_raw"
+  },
+  {
+   "id": "MEM-a106",
+   "domain": "MEM",
+   "summary": "LargeObjectRegistry::fragmentation_frames"
+  },
+  {
+   "id": "MEM-a107",
+   "domain": "MEM",
+   "summary": "slot_type_tag"
+  },
+  {
+   "id": "MEM-a108",
+   "domain": "MEM",
+   "summary": "TypedSlab::new"
+  },
+  {
+   "id": "MEM-a109",
+   "domain": "MEM",
+   "summary": "TypedSlab::alloc_typed"
+  },
+  {
+   "id": "MEM-a110",
+   "domain": "MEM",
+   "summary": "TypedSlab::free_typed"
+  },
+  {
+   "id": "MEM-a111",
+   "domain": "MEM",
+   "summary": "CacheFrontEnd::new"
+  },
+  {
+   "id": "MEM-a112",
+   "domain": "MEM",
+   "summary": "CacheFrontEnd::alloc"
+  },
+  {
+   "id": "MEM-a113",
+   "domain": "MEM",
+   "summary": "CacheFrontEnd::free"
+  },
+  {
+   "id": "MEM-a114",
+   "domain": "MEM",
+   "summary": "CacheFrontEnd::slot_mut"
+  },
+  {
+   "id": "MEM-a115",
+   "domain": "MEM",
+   "summary": "CacheFrontEnd::stats"
+  },
+  {
+   "id": "MEM-a116",
+   "domain": "MEM",
+   "summary": "carve_one"
+  },
+  {
+   "id": "MEM-a117",
+   "domain": "MEM",
+   "summary": "LargeObjectRegistry::region_bounds"
+  },
+  {
    "id": "MEM-b01",
    "domain": "MEM",
    "summary": "proof_entry_codec_roundtrip"
@@ -4729,6 +4819,41 @@
    "summary": "proof_translate_covering_leaf_offset"
   },
   {
+   "id": "MEM-b34",
+   "domain": "MEM",
+   "summary": "proof_large_partition_and_inverse"
+  },
+  {
+   "id": "MEM-b34h",
+   "domain": "MEM",
+   "summary": "lp_assert_partition"
+  },
+  {
+   "id": "MEM-b35",
+   "domain": "MEM",
+   "summary": "proof_large_handle_fail_closed"
+  },
+  {
+   "id": "MEM-b36",
+   "domain": "MEM",
+   "summary": "proof_typed_wrong_type_refusal"
+  },
+  {
+   "id": "MEM-b37",
+   "domain": "MEM",
+   "summary": "proof_frontend_routing_and_accounting"
+  },
+  {
+   "id": "MEM-b38",
+   "domain": "MEM",
+   "summary": "proof_frontend_construction_fail_closed"
+  },
+  {
+   "id": "MEM-b39",
+   "domain": "MEM",
+   "summary": "proof_slab_geometry_boundaries"
+  },
+  {
    "id": "MEM-c01",
    "domain": "MEM",
    "summary": "test_entry_codec_matrix"
@@ -4832,6 +4957,86 @@
    "id": "MEM-c21",
    "domain": "MEM",
    "summary": "test_iotlb_ring_matrix"
+  },
+  {
+   "id": "MEM-c22",
+   "domain": "MEM",
+   "summary": "test_large_construction_matrix"
+  },
+  {
+   "id": "MEM-c23",
+   "domain": "MEM",
+   "summary": "test_large_routing_refusals"
+  },
+  {
+   "id": "MEM-c24",
+   "domain": "MEM",
+   "summary": "test_large_alloc_free_lifecycle"
+  },
+  {
+   "id": "MEM-c25",
+   "domain": "MEM",
+   "summary": "test_large_fragmentation_and_coalescing"
+  },
+  {
+   "id": "MEM-c26",
+   "domain": "MEM",
+   "summary": "test_large_handle_fail_closed"
+  },
+  {
+   "id": "MEM-c27",
+   "domain": "MEM",
+   "summary": "test_typed_construction_matrix"
+  },
+  {
+   "id": "MEM-c28",
+   "domain": "MEM",
+   "summary": "test_typed_alloc_stamp_and_finalize"
+  },
+  {
+   "id": "MEM-c29",
+   "domain": "MEM",
+   "summary": "test_typed_wrong_type_matrix"
+  },
+  {
+   "id": "MEM-c30",
+   "domain": "MEM",
+   "summary": "test_typed_null_tag_refusal"
+  },
+  {
+   "id": "MEM-c31",
+   "domain": "MEM",
+   "summary": "test_typed_rollback_and_hooks"
+  },
+  {
+   "id": "MEM-c32",
+   "domain": "MEM",
+   "summary": "test_typed_port_boundary"
+  },
+  {
+   "id": "MEM-c33",
+   "domain": "MEM",
+   "summary": "test_frontend_construction_matrix"
+  },
+  {
+   "id": "MEM-c34",
+   "domain": "MEM",
+   "summary": "test_frontend_routing_matrix"
+  },
+  {
+   "id": "MEM-c35",
+   "domain": "MEM",
+   "summary": "test_frontend_free_and_validation"
+  },
+  {
+   "id": "MEM-c36",
+   "domain": "MEM",
+   "summary": "test_frontend_misroute_authority"
+  },
+  {
+   "id": "MEM-c37",
+   "domain": "MEM",
+   "summary": "test_frontend_aggregate_stats"
   },
   {
    "id": "NET-a01",
