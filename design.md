@@ -4904,3 +4904,1636 @@ In particular:
 The unified architecture MUST preserve specialized subsystem ownership while ensuring that their contracts compose correctly.
 
 **CIV's central engineering objective is to achieve high useful-work throughput, low end-to-end latency, predictable scheduling, strong isolation, verifiable authority, controlled failure, and recoverability without relying on undocumented assumptions or bypassing mandatory security boundaries.**
+
+# CIV-MASTER-001
+# SYSTEM LIFECYCLE, NETWORKING, POWER, USER-SPACE, BUILD INTEGRITY, AND COMPOSITIONAL ASSURANCE EXPANSION
+
+**Proposed revision:** 1.4  
+**Document status:** Architectural expansion; implementation mapping, detailed specifications, verification, and hardware qualification remain required.  
+**Architecture:** Existing x86-64 monolithic kernel; Rust primary implementation; x86-64 assembly only for narrowly defined low-level paths.  
+**Scheduling:** Global EDF for the Deadline class; hierarchical EEVDF for the Fair class; Idle when neither can execute.  
+**Graphics:** Existing Vulkan architecture.  
+**Formal foundation:** Existing Lean 4, TLA+, SMT, SAT, TQBF, structural modeling, machine-code analysis, dynamic testing, and hardware testing strategy.
+
+---
+
+## 49. EXPANSION SCOPE, COMPATIBILITY, AND IMPLEMENTATION PRESERVATION
+
+### 49.1 Purpose
+
+This expansion completes several system-level areas that are not yet specified to the same depth as CIV's scheduling, memory, authority, DMA, GPU, storage-integrity, and verification architecture.
+
+It introduces requirements for:
+
+- Whole-system lifecycle and state transitions.
+- Service supervision and restart semantics.
+- Failure escalation and containment.
+- A complete general-purpose network architecture.
+- Power, thermal, suspend, and resume behavior.
+- User-space platform and ABI governance.
+- Trusted build and software supply-chain integrity.
+- Runtime exploit-resistance policy.
+- Operating profiles and policy composition.
+- Cross-subsystem correctness and integration assurance.
+
+This expansion extends CIV-MASTER-001 §§1-48. It MUST NOT silently replace or weaken existing architectural decisions.
+
+### 49.2 Preservation of existing implementation
+
+CIV has an existing implementation and substantial engineering investment. This expansion is additive and MUST be integrated against the implementation rather than treated as a demand to restart development.
+
+The following rules are mandatory:
+
+1. Existing working implementations MUST be inventoried before replacement or redesign is proposed.
+2. A new requirement MUST identify whether it is already implemented, partially implemented, planned, unverified, deferred, or unsupported.
+3. A requirement that can be satisfied by the current implementation MUST NOT require a rewrite merely to adopt a different internal structure.
+4. Existing subsystem ownership MUST be preserved unless a documented architectural decision changes it.
+5. Existing G-EDF and hierarchical EEVDF decisions remain authoritative. This expansion does not introduce another scheduler or scheduling-class hierarchy.
+6. Existing capability, memory, DMA/IOMMU, asynchronous-I/O, storage, GPU, and verification interfaces MUST be reused or extended where suitable.
+7. Any incompatible interface change MUST include a migration plan, compatibility boundary, and regression criteria.
+8. New proof obligations MUST be prioritized by security impact, failure severity, concurrency risk, and affected implementation surface. They MUST NOT imply that every existing component must be rewritten before useful work can continue.
+9. A specification discrepancy MUST first be resolved by comparing the current implementation, existing requirements, and intended guarantees. The document MUST NOT assume that undocumented implementation behavior is necessarily absent.
+10. Existing implementation evidence MAY satisfy a new requirement when its scope, assumptions, and test results are documented and current.
+
+### 49.3 Implementation status vocabulary
+
+Every component and requirement MUST use one of the following statuses:
+
+| Status | Meaning |
+|---|---|
+| Implemented | The required behavior exists in the current implementation. |
+| Implemented - unverified | The behavior exists, but required evidence is incomplete. |
+| Partially implemented | Only a documented subset exists. |
+| Designed | The architecture is specified, but implementation is not complete. |
+| Planned | Implementation is accepted for a future phase. |
+| Deferred | Deliberately postponed with an owner and reason. |
+| Unsupported | Not provided by the current release or hardware profile. |
+| Retired | Replaced through an approved migration or deprecation decision. |
+
+A status MUST identify the implementation revision and evidence reference where applicable. "Implemented" MUST NOT be inferred merely from a component directory, interface declaration, or passing compilation.
+
+### 49.4 Scope boundary
+
+This expansion does not prescribe a replacement filesystem, network stack implementation, service-manager programming language, or new kernel architecture. It specifies required behavior, contracts, ownership, invariants, and decision criteria. Concrete algorithms remain subject to the existing CIV component-completeness and performance-evidence rules.
+
+---
+
+# 50. WHOLE-SYSTEM LIFECYCLE AND STATE MANAGEMENT
+
+**Component:** `CIV-LIFE-001`  
+**Priority:** Critical  
+**Dependencies:** Boot chain, platform discovery, process manager, device manager, service supervisor, memory manager, scheduler, storage, DMA/IOMMU, cryptography, update and recovery infrastructure.
+
+## 50.1 Purpose
+
+CIV SHALL define the lifecycle of the operating system as a coordinated set of explicit state machines.
+
+The lifecycle architecture MUST cover more than initial boot. It MUST define initialization, operational transitions, service and device changes, shutdown, suspend, resume, hibernation, recovery, and fatal failure.
+
+The lifecycle coordinator provides state-transition contracts and dependency ordering. It MUST NOT become a centralized execution manager or a high-frequency path for ordinary system operations. Subsystems retain ownership of their own objects and state.
+
+## 50.2 System states
+
+The system lifecycle model MUST include at least:
+
+- `POWERED_OFF`
+- `FIRMWARE_HANDOFF`
+- `BOOT_VERIFICATION`
+- `KERNEL_INITIALIZATION`
+- `PLATFORM_DISCOVERY`
+- `DEVICE_INITIALIZATION`
+- `CORE_SERVICES_INITIALIZATION`
+- `SYSTEM_READY`
+- `QUIESCING`
+- `SUSPENDING`
+- `SUSPENDED`
+- `RESUMING`
+- `POST_RESUME_VALIDATION`
+- `DEGRADED`
+- `RECOVERY`
+- `SHUTTING_DOWN`
+- `HALTED`
+- `FATAL_FAILURE`
+
+Implementations MAY represent some states as substates or milestones, provided the externally relevant transition semantics remain explicit.
+
+A state name MUST NOT imply that every optional device or service is operational. Readiness is profile- and dependency-specific.
+
+## 50.3 Transition contracts
+
+Every lifecycle transition MUST define:
+
+- Source state and permitted destination states.
+- Initiating authority or hardware event.
+- Preconditions.
+- Required subsystem participants.
+- Resource and object ownership rules.
+- Operations that must be quiesced.
+- Operations allowed to continue.
+- Timeout and cancellation behavior.
+- Failure and rollback behavior.
+- Generation changes and stale-reference invalidation.
+- Audit and telemetry requirements.
+- Formal model and acceptance tests.
+
+A transition MUST NOT be considered complete until all required participants have acknowledged completion or the declared failure policy has been invoked.
+
+A subsystem MUST NOT acknowledge quiescence while it still permits new work to enter the state being closed.
+
+## 50.4 Boot dependency graph
+
+System initialization MUST use a dependency graph rather than relying on incidental source-file order or a long sequence of undocumented initialization calls.
+
+Each initialization node MUST identify:
+
+- Component identity and version.
+- Required predecessor components.
+- Hardware and firmware prerequisites.
+- Required memory and resource reservations.
+- Required capabilities.
+- Initialization timeout.
+- Readiness condition.
+- Rollback or cleanup procedure.
+- Failure severity and recovery action.
+
+The dependency graph MUST reject cycles before runtime initialization where they can be detected statically. Runtime-discovered dependencies MUST be validated before activation.
+
+Independent initialization tasks MAY execute concurrently. Parallel initialization MUST preserve deterministic dependency, ownership, and failure semantics.
+
+A component MUST NOT publish itself as ready before its externally visible invariants hold.
+
+## 50.5 Readiness levels
+
+CIV SHOULD distinguish at least:
+
+- **Kernel ready:** core exception, memory, scheduling, and authority mechanisms are operational.
+- **Platform ready:** required platform services and mandatory devices are validated.
+- **System ready:** required core services and policy managers are operational.
+- **Session ready:** the requested user session and its required facilities are operational.
+- **Profile ready:** the active operating profile's mandatory guarantees have been admitted and verified as available.
+
+A release MUST define which readiness level is required for normal use and recovery access.
+
+A missing optional device MUST NOT automatically prevent boot. A missing dependency required by the active security or operational profile MUST prevent that profile from being reported as ready.
+
+## 50.6 Shutdown protocol
+
+Shutdown MUST be an ordered protocol, not an immediate process termination followed by device power-off.
+
+The reference protocol is:
+
+1. Authorize shutdown and record the requested mode.
+2. Stop accepting new user sessions and new work that cannot complete safely.
+3. Notify services and applications according to their shutdown contracts.
+4. Stop new I/O submissions for objects being drained.
+5. Drain, cancel, or safely contain outstanding asynchronous operations.
+6. Preserve DMA and GPU buffer lifetimes until device ownership has ended.
+7. Revoke session and service capabilities according to the defined order.
+8. Commit or explicitly report outstanding storage transactions.
+9. Stop services in reverse dependency order.
+10. Quiesce devices and interrupt sources.
+11. Complete required persistence and platform handoff operations.
+12. Enter the selected final power state.
+
+The protocol MUST define bounded waits and failure policy. A non-responsive service MUST NOT be allowed to block shutdown forever. Forced termination MUST NOT be mistaken for successful cancellation of a device operation.
+
+The system MUST distinguish ordinary shutdown, restart, emergency shutdown, and power-failure behavior.
+
+## 50.7 Fatal failure and recovery entry
+
+CIV MUST define which failures permit local recovery and which require system-wide recovery or restart.
+
+The system MUST preserve enough trusted state to identify the failure where feasible, without allowing diagnostic collection to worsen memory corruption or violate security boundaries.
+
+A fatal path MUST avoid depending on services, allocators, locks, or devices that may be implicated in the failure.
+
+Crash records MUST identify their completeness and integrity status. A partial crash record MUST NOT be presented as a complete forensic record.
+
+## 50.8 Required lifecycle invariants
+
+- `LIFE-001`: A transition is authorized by the applicable system policy.
+- `LIFE-002`: A subsystem cannot report quiescence while it can still admit new affected operations.
+- `LIFE-003`: Dependencies are initialized before dependent services become ready.
+- `LIFE-004`: A failed initialization follows its declared rollback or containment path.
+- `LIFE-005`: Shutdown does not release an object while a permitted asynchronous reference remains active.
+- `LIFE-006`: A completed transition has a single, unambiguous resulting state.
+- `LIFE-007`: A stale generation from a prior lifecycle epoch cannot authorize a new operation.
+- `LIFE-008`: Recovery does not restore authority that was revoked before the failure.
+- `LIFE-009`: Optional-component failure does not silently invalidate mandatory guarantees of the active profile.
+- `LIFE-010`: A lifecycle timeout produces a documented failure or degradation result, not an indefinite hidden wait.
+
+---
+
+# 51. SERVICE SUPERVISION, PROCESS LIFECYCLE, AND FAILURE CONTAINMENT
+
+**Components:** `CIV-SVC-001` Service Supervisor; `CIV-FAULT-001` Failure Containment Coordinator.  
+**Priority:** Critical  
+**Dependencies:** Process manager, capability authority, lifecycle coordinator, resource accounting, IPC, asynchronous I/O, driver manager, audit subsystem.
+
+## 51.1 Purpose and ownership
+
+CIV SHALL provide service supervision for user-space system services and any other process class explicitly enrolled in supervision.
+
+The supervisor owns service policy, dependency orchestration, restart decisions, and health state. The process manager remains authoritative for process and thread creation and destruction. The capability manager remains authoritative for capability issuance and revocation. The scheduler remains authoritative for CPU dispatch.
+
+The supervisor MUST NOT duplicate those subsystem responsibilities.
+
+Kernel subsystems and in-kernel drivers MUST NOT be described as safely restartable merely because a user-space service supervisor exists. Restartability requires an enforceable isolation boundary and a defined resource-recovery protocol.
+
+## 51.2 Service manifest
+
+A supervised service MUST have an authenticated manifest containing:
+
+- Stable service identity.
+- Executable identity and version.
+- Signing identity and trust classification.
+- Startup dependencies.
+- Required and optional capabilities.
+- Resource limits and scheduling policy.
+- IPC endpoints and protocol versions.
+- Device or object dependencies.
+- Readiness condition.
+- Health and progress contract.
+- Restart policy and restart limit.
+- State persistence or checkpoint policy.
+- Shutdown and cancellation behavior.
+- Failure escalation policy.
+- Audit requirements.
+
+A service MUST receive only the capabilities required for its declared role. Parent-child process inheritance MUST NOT silently expand service authority.
+
+## 51.3 Service state machine
+
+The service state machine MUST include equivalent states to:
+
+`REGISTERED -> VERIFIED -> STARTING -> READY -> STOPPING -> STOPPED`
+
+Failure branches MUST include:
+
+`STARTING/READY -> DEGRADED -> RESTARTING -> STARTING`
+
+and, when recovery is unsafe or repeatedly unsuccessful:
+
+`FAILED -> QUARANTINED`
+
+The implementation MUST define the exact conditions for every transition.
+
+A readiness check MUST verify service behavior, not merely that the process exists or has emitted a startup message.
+
+## 51.4 Restart semantics
+
+Before restarting a service, CIV MUST:
+
+1. Prevent new operations from entering the failed service instance.
+2. Mark the instance generation as retiring.
+3. Revoke capabilities that must not survive instance failure.
+4. Cancel or reconcile outstanding IPC and asynchronous operations.
+5. Invalidate stale endpoints and handles.
+6. Preserve or discard service state according to the declared consistency contract.
+7. Confirm that device and memory ownership is released or safely contained.
+8. Create a new service generation.
+9. Issue a new, minimal capability set.
+10. Publish the new endpoints only after readiness succeeds.
+
+The restart protocol MUST prevent a late completion from an old service generation from being accepted as a completion by the new instance.
+
+A restart MUST NOT duplicate a non-idempotent external operation whose completion is unknown. Such operations require transaction identifiers, idempotency semantics, reconciliation, or an explicit uncertain-outcome result.
+
+## 51.5 Restart policy
+
+Restart behavior MUST be service-specific and bounded. Supported policy dimensions SHOULD include:
+
+- Never restart automatically.
+- Restart once after a known transient failure.
+- Bounded retry count.
+- Exponential or otherwise bounded backoff.
+- Restart-rate limiting.
+- Dependency-aware restart.
+- Manual or administrator-authorized restart.
+- Quarantine after repeated failure.
+
+A restart loop MUST NOT exhaust CPU, memory, logs, entropy, device queues, or persistent storage.
+
+Critical services SHOULD have explicit degraded-mode behavior when safe. A service MUST NOT claim degraded operation if its required invariants no longer hold.
+
+## 51.6 Health and watchdog contracts
+
+A watchdog MUST evaluate a declared progress condition, not merely the presence or absence of a periodic heartbeat.
+
+Health contracts SHOULD include:
+
+- Maximum expected response interval.
+- Progress counter or completed-work evidence.
+- Queue-stall thresholds.
+- Dependency availability.
+- Resource exhaustion state.
+- Recovery action.
+
+False-positive recovery can be as damaging as missed recovery. Watchdog thresholds MUST account for scheduling, hardware, and power-state assumptions. A watchdog MUST NOT repeatedly restart a healthy service that is temporarily blocked by a known dependency failure.
+
+## 51.7 Failure containment levels
+
+CIV SHALL define a failure-escalation model:
+
+| Level | Scope | Example response |
+|---|---|---|
+| F0 | Operation | Reject, retry, or return a defined error |
+| F1 | Thread/task | Cancel or terminate the affected execution context |
+| F2 | Process/service | Revoke instance capabilities and restart or quarantine |
+| F3 | Device | Quiesce, reset, or quarantine the device; invalidate generations |
+| F4 | Isolated subsystem | Restart only when a real isolation and state-recovery boundary exists |
+| F5 | Kernel | Enter emergency handling, crash capture, or controlled reboot |
+| F6 | Platform | Enter firmware or hardware recovery where independently supported |
+
+The lowest safe containment level SHOULD be selected. CIV MUST NOT attempt local recovery when the failure may have corrupted shared state outside the containment boundary.
+
+## 51.8 Driver and kernel failure constraints
+
+This section extends §30; it does not replace the driver trust profiles defined there.
+
+An isolated driver host MAY be restarted only after:
+
+- Its execution has been stopped or fenced.
+- Interrupt delivery has been contained.
+- DMA access has been revoked and invalidation completion established.
+- Outstanding device operations have completed or the device has been reset/quarantined.
+- Old object generations have been invalidated.
+- Device state has been reinitialized and validated.
+
+A driver executing with unrestricted kernel privilege MUST be treated as part of the kernel trusted computing base. If it may have corrupted kernel memory, a clean driver restart MUST NOT be claimed without a mechanism that establishes the integrity of affected state.
+
+## 51.9 Required invariants
+
+- `SVC-001`: A service starts only from an authorized executable and manifest.
+- `SVC-002`: Service capabilities are restricted to the declared authority set.
+- `SVC-003`: A retired service generation cannot authorize new operations.
+- `SVC-004`: Late completions cannot be misattributed to a replacement service instance.
+- `SVC-005`: Restart does not duplicate an operation with an uncertain external outcome.
+- `SVC-006`: Restart attempts and resource consumption are bounded.
+- `SVC-007`: A service is published as ready only after readiness conditions pass.
+- `FAULT-001`: Recovery is attempted only within an established containment boundary.
+- `FAULT-002`: An isolated driver restart cannot occur before DMA and interrupt containment.
+- `FAULT-003`: Failure escalation does not convert an unknown state into a false success state.
+
+---
+
+# 52. COMPLETE NETWORK ARCHITECTURE
+
+**Components:** `CIV-NET-001` Network Core; `CIV-NET-002` Protocol Stack; `CIV-NET-003` Network Authority and Policy; `CIV-NET-004` Traffic and Queue Management; `CIV-NET-005` Network Configuration and Diagnostics.  
+**Priority:** High  
+**Dependencies:** Device manager, DMA/IOMMU, asynchronous I/O, capability authority, information-flow control, scheduler, cryptography, service supervisor, resource accounting.
+
+## 52.1 Purpose and scope
+
+CIV SHALL provide a complete network architecture for wired, wireless, local, and virtual network interfaces.
+
+The existing Wi-Fi and Bluetooth architecture remains authoritative for radio control, wireless device management, Bluetooth transports and profiles, and coexistence. This section specifies the general network layer above and alongside those subsystems.
+
+The network architecture MUST support a layered design with explicit ownership boundaries between device drivers, link processing, network protocols, transport protocols, endpoint APIs, policy, and applications.
+
+## 52.2 Required protocol domains
+
+The supported protocol profiles MUST explicitly state versions and feature coverage. The initial architecture SHOULD define support for:
+
+- Ethernet link operation.
+- IPv4 and IPv6.
+- Address resolution and neighbor discovery.
+- ICMP and ICMPv6 behavior appropriate to the supported network profile.
+- UDP.
+- TCP.
+- DHCPv4 and DHCPv6 where applicable.
+- IPv6 stateless address autoconfiguration where applicable.
+- DNS resolution.
+- Static and dynamic routing.
+- Multicast behavior where supported.
+- Loopback interfaces.
+- Virtual interfaces and tunnels.
+- Firewall and packet-filter integration.
+
+Protocol support MUST be versioned. A component MUST NOT claim complete protocol support merely because it can parse a basic packet or establish a simple connection.
+
+## 52.3 Protocol layering and ownership
+
+The reference architecture is:
+
+```text
+Applications and System Services
+              |
+      Capability-Scoped Endpoints
+              |
+      Socket / Transport Interface
+              |
+       TCP / UDP / Other Approved
+              |
+          IPv4 / IPv6
+              |
+       Routing and Policy
+              |
+       Link-Layer Processing
+              |
+       NIC / Wi-Fi / Virtual Device
+              |
+        DMA / IOMMU / Hardware
+```
+
+Each layer MUST define:
+
+- Accepted input and output formats.
+- Ownership transfer.
+- Buffer lifetime.
+- Validation and parsing rules.
+- Error propagation.
+- Queue and memory limits.
+- Scheduling class and execution budget.
+- Security and information-flow behavior.
+- Statistics and diagnostic events.
+
+The network stack MUST NOT bypass the asynchronous-I/O and DMA ownership rules.
+
+## 52.4 Endpoint authority
+
+Network endpoints MUST be represented by capability-controlled objects or an equivalent formally specified authority mechanism.
+
+Endpoint capabilities MUST support appropriate scope, including:
+
+- Protocol family.
+- Transport protocol.
+- Local and remote address constraints.
+- Port constraints.
+- Interface constraints.
+- Bind, listen, connect, send, receive, and configuration operations.
+- Inheritance and transfer policy.
+- Revocation and object-generation semantics.
+
+Possession of a general network capability MUST NOT automatically grant unrestricted network configuration, packet capture, interface administration, or raw-packet access.
+
+Raw packet and privileged networking operations MUST require separate authority.
+
+## 52.5 Network isolation and policy
+
+CIV SHOULD support network namespaces or equivalent isolated network views.
+
+The policy system MUST define:
+
+- Per-process and per-service network access.
+- Inbound and outbound policy.
+- Interface and namespace scope.
+- Address and protocol restrictions.
+- Connection ownership.
+- Packet-filter attachment and removal.
+- Policy update atomicity.
+- Existing-connection behavior after revocation.
+- Logging and audit rules.
+
+A policy update MUST have a defined linearization or activation point. A partially installed policy MUST NOT expose an undocumented permissive interval.
+
+Network packet contents and protocol metadata MUST be treated as untrusted input. Parsers MUST enforce length, bounds, integer-overflow, nesting, fragmentation, and resource-consumption limits appropriate to each protocol.
+
+## 52.6 Queueing, QoS, and CPU scheduling
+
+Network processing MUST integrate with RTIF without pretending that CPU scheduling controls remote network timing.
+
+The architecture MUST distinguish:
+
+- CPU execution budget.
+- NIC queue capacity.
+- Link bandwidth.
+- Queueing delay.
+- Radio airtime.
+- Remote endpoint behavior.
+
+CIV SHOULD support multiqueue NICs, receive-side scaling, transmit queue selection, hardware timestamping, and checksum/segmentation offloads where supported and validated.
+
+Traffic classification MUST NOT grant an application hard real-time status merely because it marks a packet as high priority.
+
+Queue management MUST specify:
+
+- Per-domain and per-interface capacity.
+- Backpressure.
+- Drop policy.
+- Fairness policy.
+- Priority policy.
+- Burst limits.
+- Congestion response.
+- Resource accounting.
+- Behavior under queue exhaustion.
+
+One application MUST NOT exhaust shared receive buffers, transmit descriptors, connection tables, or control-plane resources needed by other domains.
+
+## 52.7 Congestion, routing, and configuration
+
+The network architecture MUST define the responsibilities and policy boundaries for:
+
+- Congestion control.
+- Route selection and route updates.
+- Interface selection.
+- Address assignment.
+- DNS configuration and resolver policy.
+- Link-state changes.
+- Roaming and reconnection.
+- MTU and path-MTU behavior.
+- Firewall state.
+- Multicast membership.
+- VPN and tunnel interfaces, where supported.
+
+External network state MUST NOT be represented as a guaranteed local execution deadline.
+
+Configuration changes MUST be transactional where partial application could leave the network in an unsafe or incoherent state.
+
+## 52.8 Cryptographic integration
+
+The network stack MUST use the existing cryptographic infrastructure for approved secure-channel services.
+
+Key ownership, session lifetime, certificate validation policy, algorithm policy, and revocation MUST remain explicit. A transport API MUST NOT silently imply that an application connection is authenticated or confidential unless the relevant security protocol completed successfully and the result is exposed to the application.
+
+## 52.9 Required invariants
+
+- `NET-001`: Every endpoint operation has the required authority.
+- `NET-002`: Raw packet access is separately authorized.
+- `NET-003`: A revoked endpoint cannot authorize a new operation.
+- `NET-004`: Network buffers remain valid for every permitted asynchronous reference.
+- `NET-005`: Packet parsing cannot access memory outside the validated input range.
+- `NET-006`: Queue and connection resources remain within enforced limits.
+- `NET-007`: Policy activation has an unambiguous effective point.
+- `NET-008`: Per-domain accounting attributes network resource use to the correct owner.
+- `NET-009`: Network processing is bounded or deferred according to its declared execution contract.
+- `NET-010`: Hardware offloads preserve the authorized observable semantics of the reference path.
+
+---
+
+# 53. POWER, THERMAL, AND SUSPEND/RESUME ARCHITECTURE
+
+**Components:** `CIV-PWR-001` Power Manager; `CIV-PWR-002` Thermal and Performance Policy; `CIV-PWR-003` Suspend, Resume, and Hibernation Coordinator.  
+**Priority:** High  
+**Dependencies:** ACPI/platform discovery, scheduler, CPU topology, memory manager, device manager, storage, lifecycle coordinator, DMA/IOMMU, GPU, audio, wireless, cryptography.
+
+## 53.1 Purpose
+
+CIV SHALL manage platform power and thermal behavior while preserving declared scheduling, security, device-ownership, and data-integrity guarantees.
+
+Power management MUST be treated as a cross-subsystem policy, not as an independent CPU-frequency utility.
+
+## 53.2 Power-state model
+
+CIV MUST define supported power states for each qualified hardware profile, including where applicable:
+
+- Active execution.
+- Idle state.
+- CPU performance and efficiency states.
+- Device active and low-power states.
+- System suspend.
+- Hibernation.
+- Resume and device reinitialization.
+- Emergency thermal or power protection.
+
+The implementation MUST distinguish platform-defined states from CIV policy abstractions. It MUST discover hardware support rather than assuming every platform implements identical ACPI or device power behavior.
+
+## 53.3 Power policy inputs
+
+The power manager SHOULD consider:
+
+- Active operating profile.
+- CPU workload and scheduler contracts.
+- Deadline slack and admitted execution budgets.
+- CPU frequency and capacity.
+- Thermal sensors and thermal limits.
+- GPU and device utilization.
+- Battery state and external power.
+- Memory and storage activity.
+- Network and wireless activity.
+- User/system power policy.
+- Platform firmware constraints.
+
+Sensor input MUST be validated and associated with source, freshness, units, and confidence. A failed or implausible sensor MUST NOT be interpreted as proof that the platform is cool or has available power headroom.
+
+## 53.4 Scheduling integration
+
+Power policy MUST NOT silently invalidate an admitted real-time contract.
+
+Where execution capacity depends on frequency, core type, thermal state, or power limit, admission and runtime enforcement MUST use a compatible capacity model.
+
+The system MUST define behavior when thermal throttling, power capping, or hardware degradation reduces available execution capacity below the admitted model.
+
+Possible responses include:
+
+- Rejecting new admissions.
+- Recomputing admission under a supported model.
+- Applying a declared degraded mode.
+- Invoking workload-specific overrun policy.
+- Reporting that a guarantee can no longer be maintained.
+
+CIV MUST NOT continue reporting a hard guarantee after its assumptions are known to be false.
+
+## 53.5 Thermal protection
+
+Thermal management MUST define:
+
+- Sensor discovery and validation.
+- Thermal zones and trip points.
+- Hardware-controlled versus OS-controlled throttling.
+- Cooling-device policy where available.
+- Emergency protection behavior.
+- Hysteresis and anti-oscillation behavior.
+- Sensor-failure behavior.
+- Thermal event reporting.
+- Interaction with CPU, GPU, and device power controls.
+
+Hardware thermal protection MUST remain enabled where required for platform safety. CIV policy MUST NOT disable required hardware protection merely to improve benchmark results.
+
+## 53.6 Suspend protocol
+
+Suspend MUST use a coordinated quiescence protocol.
+
+The reference sequence is:
+
+1. Authorize the requested suspend state.
+2. Stop admission of new work incompatible with suspend.
+3. Notify applications and services according to their contracts.
+4. Quiesce timers, interrupt sources, and device queues as required.
+5. Stop or reconcile asynchronous I/O.
+6. Ensure DMA operations are completed, safely terminated, or contained.
+7. Retire or preserve GPU work according to the supported device contract.
+8. Flush storage according to durability requirements.
+9. Save required device and platform state.
+10. Validate wake sources and resume prerequisites.
+11. Enter the platform suspend state.
+
+The system MUST define a timeout and rollback procedure for every participant that can block suspend.
+
+An outstanding DMA operation MUST NOT be assumed complete merely because the CPU is entering a low-power state.
+
+## 53.7 Resume protocol
+
+Resume MUST be treated as a revalidation process, not merely the continuation of execution at the next instruction.
+
+The system MUST:
+
+- Revalidate platform and CPU state required by the architecture.
+- Reinitialize devices whose state was lost.
+- Reestablish interrupt routing.
+- Revalidate IOMMU domains and mappings.
+- Reconcile device and asynchronous-I/O generations.
+- Revalidate GPU and display resources.
+- Reestablish wireless and network state.
+- Reconcile clocks and timer sources.
+- Restore scheduling and power policy.
+- Revalidate capabilities whose backing objects or generations changed.
+- Report failed or unavailable devices.
+
+A device MUST NOT be exposed as ready before its ownership, DMA, interrupt, and operational state have been reestablished.
+
+## 53.8 Hibernation
+
+Hibernation MUST define:
+
+- Snapshot consistency point.
+- Memory-image integrity.
+- Confidentiality requirements for sensitive memory contents.
+- Image authentication.
+- Freshness and replay policy.
+- Key handling.
+- Storage failure behavior.
+- Resume compatibility checks.
+- Behavior after firmware, kernel, or security-policy updates.
+- Recovery from an invalid or incompatible image.
+
+Sensitive key material MUST NOT be persisted in plaintext merely because it was present in RAM. The hibernation threat model MUST identify secrets that must be excluded, sealed, rederived, or invalidated.
+
+A hibernation image MUST NOT restore stale device authority, stale DMA mappings, or revoked capabilities.
+
+## 53.9 Required invariants
+
+- `PWR-001`: Power transitions preserve memory and object-lifetime invariants.
+- `PWR-002`: Suspend cannot complete while an uncontained device can still access a buffer that is being reclaimed.
+- `PWR-003`: Resume invalidates or revalidates device and queue generations as required.
+- `PWR-004`: A missing or invalid sensor does not produce a false-safe thermal decision.
+- `PWR-005`: Power policy does not silently falsify real-time admission assumptions.
+- `PWR-006`: Hibernation does not restore revoked authority.
+- `PWR-007`: Storage durability requirements are met before the system reports a successful suspend or hibernation transition.
+- `PWR-008`: A failed resume results in explicit degradation or recovery, not false device readiness.
+
+---
+
+# 54. USER-SPACE PLATFORM, ABI GOVERNANCE, AND APPLICATION LIFECYCLE
+
+**Components:** `CIV-USER-001` User-Space Runtime and Service Platform; `CIV-ABI-001` ABI and Compatibility Registry; `CIV-PKG-001` Application and Package Lifecycle.  
+**Priority:** High  
+**Dependencies:** Process manager, syscall layer, capability authority, IPC, memory manager, service supervisor, cryptography, storage, update manager, application sandbox.
+
+## 54.1 Purpose
+
+CIV SHALL define a stable and documented user-space platform above the kernel ABI.
+
+The objective is to provide a coherent environment for system services, applications, runtime libraries, developer tools, and compatibility layers without allowing application convenience APIs to weaken kernel authorization.
+
+## 54.2 Interface layers
+
+CIV MUST distinguish at least:
+
+1. Kernel syscall ABI.
+2. Core object and IPC interfaces.
+3. Runtime and standard-library interfaces.
+4. System-service APIs.
+5. Application-framework APIs.
+6. Compatibility interfaces.
+7. Developer and diagnostic interfaces.
+
+Each layer MUST identify its stability promise, versioning policy, error semantics, ownership rules, and supported platform profiles.
+
+A stable high-level API MUST NOT require applications to depend on undocumented kernel structures or internal object layouts.
+
+## 54.3 ABI governance
+
+The ABI registry MUST record:
+
+- Interface identity and version.
+- Calling convention and data layout.
+- Register and stack rules where relevant.
+- Structure size and alignment.
+- Error and cancellation semantics.
+- Capability requirements.
+- Memory ownership and lifetime.
+- Compatibility guarantees.
+- Deprecation policy.
+- Security review status.
+
+Kernel-internal Rust types MUST NOT become a stable ABI merely because they are convenient to expose.
+
+Incompatible changes MUST use explicit version negotiation or a documented transition mechanism. The kernel MUST reject malformed, ambiguous, or unsupported ABI requests safely.
+
+## 54.4 Process and application model
+
+The application model MUST define:
+
+- Executable identity and format.
+- Process creation and termination.
+- Thread creation and synchronization interfaces.
+- Address-space construction.
+- Dynamic linking policy, if supported.
+- Environment and argument passing.
+- Standard input/output and handle inheritance.
+- Signals or equivalent asynchronous process notifications.
+- Child-process policy.
+- Sandboxing and capability acquisition.
+- Resource limits.
+- Crash reporting.
+- Application updates and removal.
+
+Specific executable formats and compatibility targets MUST be recorded as explicit design decisions. Support for a format MUST include validation, loader security, relocation policy, and failure semantics.
+
+## 54.5 Runtime and standard services
+
+The platform SHOULD provide coherent runtime facilities for:
+
+- Memory allocation.
+- Threading and synchronization.
+- Timers and clocks.
+- File and directory access.
+- IPC and event delivery.
+- Asynchronous I/O.
+- Networking.
+- Cryptographic service access.
+- Device and media discovery.
+- Logging and diagnostics.
+- Localization and text handling.
+
+A runtime MUST NOT promise stronger blocking, cancellation, timing, or synchronization semantics than the underlying kernel or service actually provides.
+
+## 54.6 Package and application lifecycle
+
+The package system MUST define:
+
+- Authenticated package metadata.
+- Publisher identity.
+- Package identity and version.
+- Dependency and conflict resolution.
+- Installation permissions.
+- Capability manifest.
+- File ownership and replacement rules.
+- Atomic activation or recoverable installation.
+- Upgrade and downgrade policy.
+- Uninstallation and residual-data policy.
+- Signature and revocation handling.
+- Recovery from interrupted operations.
+
+Package installation MUST NOT execute arbitrary privileged installer logic without a separately specified authority and isolation model.
+
+An update MUST NOT silently broaden an application's capabilities. Newly requested authority requires policy evaluation and, where appropriate, renewed user or administrator approval.
+
+Application removal MUST define what happens to running instances, open handles, persistent data, scheduled tasks, and delegated capabilities.
+
+## 54.7 Compatibility strategy
+
+CIV SHOULD provide compatibility layers where they materially improve software availability. Compatibility MUST be implemented at a documented boundary and MUST NOT be confused with the native ABI.
+
+The compatibility registry MUST distinguish:
+
+- Fully supported behavior.
+- Supported subset.
+- Emulated behavior.
+- Known semantic differences.
+- Unsupported behavior.
+- Security-sensitive behavior requiring additional policy.
+
+A compatibility layer MUST NOT bypass application sandboxing or capability enforcement. Unsupported behavior MUST fail predictably rather than silently producing a different security or data-integrity result.
+
+## 54.8 Developer platform
+
+CIV SHOULD provide a stable developer platform containing:
+
+- SDK and headers.
+- Compiler and linker integration.
+- Debugging interfaces.
+- Profiling and tracing interfaces.
+- Crash-symbol and diagnostic support.
+- API documentation.
+- ABI compatibility testing.
+- Package and signing tools.
+- Application sandbox testing.
+- Virtualized or emulated test profiles where available.
+
+Developer diagnostics MUST be capability-scoped. Debug privileges MUST NOT be granted to production applications by default.
+
+## 54.9 Required invariants
+
+- `USER-001`: User-space APIs cannot grant authority beyond the kernel's capability and policy model.
+- `USER-002`: ABI changes follow the declared version and compatibility policy.
+- `USER-003`: Malformed executable and package metadata cannot cause unchecked privileged memory access.
+- `USER-004`: Application updates cannot silently expand granted authority.
+- `USER-005`: Package installation and activation are recoverable after interruption.
+- `USER-006`: Application removal has defined behavior for active processes and persistent objects.
+- `USER-007`: Compatibility layers preserve mandatory security boundaries.
+
+---
+
+# 55. TRUSTED BUILD, TOOLCHAIN, AND SOFTWARE SUPPLY-CHAIN ASSURANCE
+
+**Component:** `CIV-BUILD-001`  
+**Priority:** Critical  
+**Dependencies:** Source control, compiler and linker toolchain, dependency management, cryptography, secure boot, update infrastructure, release assurance registry.
+
+## 55.1 Purpose
+
+CIV SHALL treat the build and release pipeline as part of its trusted computing base and security architecture.
+
+A runtime security guarantee is insufficient if untrusted source, dependencies, build scripts, compilers, or release artifacts can silently alter the delivered system.
+
+## 55.2 Build provenance
+
+Every release artifact MUST be traceable to:
+
+- Source repository and exact revision.
+- Source-tree state and dirty/untracked-file status.
+- Dependency identities and versions.
+- Compiler, linker, assembler, and relevant tool versions.
+- Build configuration and target profile.
+- Build environment identity.
+- Build scripts and generated inputs.
+- Artifact hashes.
+- Signing identity and signature.
+- Verification and test evidence.
+
+The provenance record MUST distinguish source identity from binary identity.
+
+## 55.3 Reproducible builds
+
+CIV SHOULD provide reproducible builds for the kernel, boot components, privileged services, and release images where technically feasible.
+
+A reproducibility claim MUST identify:
+
+- The artifact covered.
+- The build environment constraints.
+- The number and independence of builds compared.
+- Expected deterministic inputs.
+- Any known nondeterministic fields.
+- The comparison method and result.
+
+A build MUST NOT be labeled reproducible merely because it was rebuilt once or because the source revision matches.
+
+Where bit-for-bit reproducibility is not currently feasible, the release MUST document the nondeterministic inputs and provide an alternative artifact-verification procedure.
+
+## 55.4 Dependency and source integrity
+
+The build system MUST record direct and transitive dependencies.
+
+Dependencies SHOULD be pinned and verified against authenticated source identities or immutable content hashes.
+
+Build scripts, code generators, procedural macros, linker plugins, and other executable build inputs MUST be treated as code execution with supply-chain risk.
+
+Dependency updates MUST have a review and test record. A package name or version string alone MUST NOT be treated as proof of source authenticity.
+
+## 55.5 Build isolation
+
+High-assurance build profiles SHOULD use isolated and reproducible build environments.
+
+The build system SHOULD prevent one build job from modifying unrelated source, credentials, signing keys, or release artifacts.
+
+Signing keys MUST be separated from ordinary compilation where practical. A compromised compilation process MUST NOT automatically gain unrestricted release-signing authority.
+
+## 55.6 Compiler and toolchain trust
+
+The toolchain registry MUST identify:
+
+- Compiler and linker revisions.
+- Target features and ABI configuration.
+- Enabled optimization and hardening flags.
+- Known compiler limitations affecting verified properties.
+- Relevant machine-code inspection results.
+- Toolchain update and rollback policy.
+
+For selected critical components, CIV MAY use independent rebuilds, diverse compilation, or other techniques to reduce dependence on a single toolchain execution. Such techniques MUST state their actual threat model and MUST NOT be presented as eliminating all compiler trust.
+
+## 55.7 Artifact signing and release authorization
+
+Release artifacts MUST be signed under a defined authority hierarchy.
+
+The release system MUST separate:
+
+- Source approval.
+- Build execution.
+- Test and verification approval.
+- Release signing.
+- Deployment authorization.
+
+A single compromised application or runtime-service identity MUST NOT gain authority to sign kernel or boot artifacts.
+
+Revocation of a compromised build or signing identity MUST propagate to the relevant release and update policies.
+
+## 55.8 Software bill of materials and vulnerability response
+
+Each release SHOULD include a machine-readable software bill of materials identifying first-party and third-party components to the extent possible.
+
+The component inventory SHOULD record license, origin, version, known vulnerabilities, and whether the component is privileged or included in the TCB.
+
+The vulnerability-response process MUST define disclosure intake, triage, affected-release identification, patch verification, emergency release, revocation, and user notification.
+
+## 55.9 Required invariants
+
+- `BUILD-001`: Every released artifact has authenticated provenance.
+- `BUILD-002`: Artifact identity is bound to the exact binary hash.
+- `BUILD-003`: Release signing authority is separated from ordinary application and build execution authority.
+- `BUILD-004`: Unapproved dependencies or toolchain inputs cannot silently enter a release.
+- `BUILD-005`: Verification results identify the exact source, binary, compiler, configuration, and hardware profile they cover.
+- `BUILD-006`: Revoked signing identities cannot authorize new releases under the active policy.
+- `BUILD-007`: A reproducibility claim is supported by independent comparison evidence.
+
+---
+
+# 56. RUNTIME EXPLOIT RESISTANCE AND MEMORY-PROTECTION POLICY
+
+**Component:** `CIV-HARDEN-001`  
+**Priority:** Critical  
+**Dependencies:** Memory manager, process manager, Rust unsafe-code registry, CPU feature discovery, kernel protection domains, secure boot, compiler and linker toolchain.
+
+## 56.1 Purpose
+
+This section complements §32, which addresses memory safety and unsafe-code assurance, and §§9-10, which address authority and microarchitectural security.
+
+CIV SHALL define a hardware-profile-driven runtime hardening policy intended to make exploitation of memory-safety failures and control-flow corruption more difficult and more observable.
+
+Mitigations MUST be treated as defense in depth. No individual mitigation proves that memory corruption or arbitrary code execution is impossible.
+
+## 56.2 Memory permission policy
+
+CIV MUST define and enforce write/execute separation for user and kernel memory.
+
+The policy MUST account for:
+
+- Writable and executable mapping permissions.
+- Aliased mappings of the same physical memory.
+- Kernel text and read-only data.
+- Module and driver text, if modules are supported.
+- User executable mappings.
+- Shared-memory mappings.
+- Device and firmware memory.
+- JIT-generated code, if supported.
+- Permission transitions and TLB invalidation.
+
+A mapping MUST NOT become writable and executable through a secondary alias when the policy forbids that combination.
+
+JIT operation MUST use an explicit, authorized write-to-execute transition or another documented mechanism. The transition MUST invalidate writable aliases as required and MUST have defined synchronization with executing threads.
+
+## 56.3 Address-space randomization
+
+CIV SHOULD support address-space randomization for user processes and the kernel where the platform and boot model permit it.
+
+The design MUST specify:
+
+- Randomized regions.
+- Entropy source and initialization state.
+- Alignment and layout constraints.
+- Collision handling.
+- Shared-library and executable interactions.
+- Kernel mapping constraints.
+- Fork or process-clone behavior.
+- Information disclosure considerations.
+
+CIV MUST NOT claim a fixed level of effective entropy without measuring and documenting the supported address-space layout and hardware profile.
+
+Randomization MUST NOT substitute for memory safety, control-flow protection, or access control.
+
+## 56.4 Control-flow and return protection
+
+CIV SHOULD use supported hardware or compiler mechanisms for control-flow and return-address protection, including applicable x86-64 control-flow enforcement features.
+
+The policy MUST define feature discovery, enablement, exception behavior, context-switch handling, signal/exception interaction, and fallback behavior.
+
+A protection MUST NOT be reported active unless the relevant hardware, compiler output, and runtime configuration actually enforce it.
+
+## 56.5 Kernel/user memory access boundaries
+
+CIV MUST define protection against unintended access across privilege boundaries.
+
+Where supported, the hardware-profile policy SHOULD consider supervisor execution and access prevention mechanisms, user/supervisor page permissions, privileged page-table isolation requirements, and safe user-memory access routines.
+
+Every user-memory copy or access path MUST specify validation, fault behavior, and partial-copy semantics. Kernel code MUST NOT rely on a prior user-pointer check as a permanent guarantee that the mapping remains unchanged.
+
+## 56.6 Allocator hardening
+
+The memory allocator SHOULD support development and high-assurance options such as:
+
+- Guard regions and guard pages.
+- Freed-object poisoning.
+- Quarantine for selected object classes.
+- Allocation randomization where beneficial.
+- Metadata integrity checks.
+- Double-free and invalid-free detection.
+- Zeroing of sensitive memory on release.
+- Separation of selected sensitive allocation classes.
+- Per-domain allocation accounting.
+
+The production profile MAY select a lower-overhead subset based on measurements. The selected policy MUST be visible in the active hardware and operating profile.
+
+## 56.7 Executable memory and dynamic code
+
+Executable-memory creation and modification MUST be capability-controlled and policy-mediated.
+
+The design MUST specify whether applications may use JIT compilation, runtime code generation, executable shared memory, or dynamically loaded modules.
+
+Every supported mechanism MUST define:
+
+- Who may request it.
+- Memory permission transitions.
+- Code provenance requirements where applicable.
+- Thread synchronization.
+- Cache coherency requirements.
+- Debugging and audit behavior.
+- Revocation and destruction semantics.
+
+## 56.8 Mitigation profiles
+
+CIV MUST expose the mitigations active for the current hardware and operating profile.
+
+For each mitigation, the registry MUST record:
+
+- Threat addressed.
+- Hardware/compiler requirements.
+- Activation state.
+- Enforcement point.
+- Performance cost.
+- Verification method.
+- Known bypasses and residual risk.
+- Fallback behavior.
+
+An unavailable required mitigation MUST cause profile rejection, explicit downgrade, or a documented risk acceptance. It MUST NOT silently report success.
+
+## 56.9 Required invariants
+
+- `HARDEN-001`: A forbidden writable-executable alias cannot be created.
+- `HARDEN-002`: Executable-memory transitions follow the declared authorization and synchronization protocol.
+- `HARDEN-003`: User pointers cannot be used as trusted kernel pointers without controlled access semantics.
+- `HARDEN-004`: Mitigation status reflects actual hardware and runtime enforcement.
+- `HARDEN-005`: Sensitive memory follows the declared zeroing or destruction policy.
+- `HARDEN-006`: A mitigation claim identifies its threat model and residual risk.
+
+---
+
+# 57. OPERATING PROFILES AND POLICY COMPOSITION
+
+**Component:** `CIV-PROFILE-001`  
+**Priority:** High  
+**Dependencies:** Scheduler, RTIF, power manager, capability authority, memory manager, network manager, GPU manager, security policy, telemetry, hardware discovery.
+
+## 57.1 Purpose
+
+CIV SHALL support explicit operating profiles that select coherent policy bundles for different classes of use.
+
+Profiles MUST NOT create independent operating-system architectures. They select policies and supported guarantees over the same kernel and subsystem interfaces.
+
+## 57.2 Initial profile families
+
+The initial profile set SHOULD include:
+
+| Profile | Intended policy emphasis |
+|---|---|
+| General-purpose | Balanced responsiveness, throughput, security, and compatibility |
+| High-assurance | Conservative isolation, restricted authority, stronger auditing, and reduced attack surface |
+| Low-latency | Admitted deadline workloads, CPU shielding, controlled interrupt placement, and measured interference |
+| High-throughput | Parallel execution, NUMA locality, batching, and measured resource utilization |
+| Mobile/energy-aware | Battery and thermal management, efficient idle states, and reliable suspend/resume |
+
+A profile MAY be unavailable on a hardware platform that cannot satisfy its required controls.
+
+## 57.3 Profile manifest
+
+Each profile MUST define:
+
+- Profile identity and version.
+- Intended workload class.
+- Required hardware features.
+- Required and optional security mitigations.
+- Scheduling and fairness policy parameters.
+- CPU and memory placement policy.
+- Device and GPU policy.
+- Power and thermal policy.
+- Network and storage policy.
+- Audit and telemetry configuration.
+- Resource quotas and admission policy.
+- Unsupported guarantees.
+- Transition rules.
+- Acceptance tests.
+
+A profile MUST be represented as a versioned, validated policy bundle. Independent subsystem settings MUST NOT be assembled into an apparently valid profile without cross-policy consistency checking.
+
+## 57.4 Profile activation and transitions
+
+Profile activation MUST be transactional or have an explicit staged transition model.
+
+The transition MUST identify:
+
+- Required authorization.
+- Preconditions.
+- Active reservations and deadlines.
+- CPU affinity and shielding changes.
+- Memory and device-policy changes.
+- Security mitigation changes.
+- Power-policy changes.
+- In-flight operation behavior.
+- Rollback behavior.
+
+A profile transition MUST NOT silently reduce an active security guarantee or invalidate an admitted real-time contract.
+
+Where a transition cannot preserve an active guarantee, CIV MUST reject it or require the affected workload to complete, cancel, or explicitly accept a documented downgrade before the transition.
+
+## 57.5 Policy precedence
+
+CIV MUST define a consistent precedence order among:
+
+1. Hardware and architectural safety constraints.
+2. Mandatory security policy.
+3. Object and capability authority.
+4. Admitted real-time contracts.
+5. System profile policy.
+6. Per-service and per-application policy.
+7. Best-effort optimization preferences.
+
+Lower-precedence policy MUST NOT override higher-precedence requirements.
+
+A profile MUST NOT grant authority merely by changing performance policy.
+
+## 57.6 Required invariants
+
+- `PROFILE-001`: A profile is activated only when its mandatory hardware and policy requirements are satisfied.
+- `PROFILE-002`: Profile transitions preserve or explicitly terminate affected reservations and operations.
+- `PROFILE-003`: A performance profile cannot weaken mandatory security policy.
+- `PROFILE-004`: An application cannot select a system-wide profile without the required authority.
+- `PROFILE-005`: Reported profile state matches the policies actually enforced.
+- `PROFILE-006`: Unsupported guarantees are visible to applications and administrators where relevant.
+
+---
+
+# 58. COMPOSITIONAL SYSTEM CORRECTNESS AND CROSS-SUBSYSTEM CONTRACTS
+
+**Component:** `CIV-COMPOSE-001`  
+**Priority:** Critical  
+**Dependencies:** Unified operation model, all component registries, proof registry, lifecycle coordinator, resource accounting, capability authority.
+
+## 58.1 Purpose
+
+CIV SHALL establish compositional correctness across subsystem boundaries.
+
+A collection of individually correct components is not sufficient if their interactions violate ownership, authority, progress, timing, data integrity, or recovery guarantees.
+
+This section extends §27 and the existing system-wide proof obligations. It does not introduce a centralized runtime manager. It establishes a shared contract and verification layer for subsystem interactions.
+
+## 58.2 Contract composition
+
+Every cross-subsystem operation MUST identify:
+
+- Initiating component.
+- Participating components.
+- Required preconditions from each participant.
+- State and ownership transferred between participants.
+- Authority checks and policy decisions.
+- Resource reservations and accounting owner.
+- Ordering and synchronization requirements.
+- Completion and cancellation semantics.
+- Failure propagation and containment behavior.
+- Recovery and generation rules.
+- Observable events and evidence references.
+
+A participant MUST NOT assume another component has completed an operation unless the completion contract establishes that fact.
+
+## 58.3 Cross-subsystem invariant registry
+
+The initial registry MUST include at least:
+
+**Memory, DMA, and asynchronous I/O**
+
+- `COMP-001`: Memory cannot be reclaimed while CPU, device, GPU, or asynchronous-I/O references remain valid.
+- `COMP-002`: DMA revocation is complete only after in-flight access is ended or the device is safely contained and required invalidations are complete.
+- `COMP-003`: A late completion cannot revive a destroyed object or revoked capability.
+
+**Capabilities and lifecycle**
+
+- `COMP-004`: Service restart, device reset, process exit, and recovery invalidate the relevant stale object generations.
+- `COMP-005`: Revocation prevents new operations while preserving explicitly defined semantics for already-started operations.
+- `COMP-006`: Recovery cannot restore authority from an obsolete or compromised generation.
+
+**Scheduling, resources, and power**
+
+- `COMP-007`: Resource admission accounts for the actual CPU and hardware capacity assumptions of the active profile.
+- `COMP-008`: Power and thermal transitions cannot silently invalidate admitted deadline assumptions.
+- `COMP-009`: Fair-class service guarantees are evaluated against the declared Deadline-class supply envelope.
+- `COMP-010`: Device and interrupt work remains within its declared bounded or budgeted execution model.
+
+**Storage, update, and recovery**
+
+- `COMP-011`: A durable completion is reported only after the specified persistence ordering has been satisfied.
+- `COMP-012`: An interrupted update cannot expose an unverified partially activated system image.
+- `COMP-013`: Recovery preserves the security epoch and anti-rollback policy, except through an explicitly authorized recovery procedure.
+
+**Networking, information flow, and applications**
+
+- `COMP-014`: Network traffic cannot bypass endpoint authority, namespace policy, or resource accounting.
+- `COMP-015`: Information-flow labels and provenance remain governed through IPC, storage, networking, device transfers, and GPU transfers.
+- `COMP-016`: Application restart or package update cannot silently expand authority.
+
+**GPU, display, audio, and input**
+
+- `COMP-017`: GPU commands cannot access resources after their authorized lifetime ends.
+- `COMP-018`: Display ownership and protected-content policy remain valid across scanout and compositor transitions.
+- `COMP-019`: Audio buffer ownership and clock-domain semantics remain valid across device reset and power transitions.
+- `COMP-020`: Input focus and device revocation take effect according to a defined ordering rule.
+
+**Build, verification, and release**
+
+- `COMP-021`: Release evidence refers to the exact source, compiler, binary, configuration, and hardware profile.
+- `COMP-022`: A change to a component invalidates only the proof and test evidence whose assumptions or dependency graph are affected, but every affected item MUST be identified and rerun or reapproved.
+
+## 58.4 Cross-subsystem operation graph
+
+CIV MUST maintain a machine-readable dependency graph for cross-subsystem contracts.
+
+The graph SHOULD record:
+
+- Component nodes.
+- Requirement nodes.
+- Contract edges.
+- State-machine transitions.
+- Shared invariants.
+- Proof artifacts.
+- Test cases.
+- Performance benchmarks.
+- Hardware assumptions.
+
+The graph MUST support impact analysis. A change to DMA reclamation, for example, must identify affected GPU, network, storage, driver, memory, and asynchronous-I/O contracts where they share the same lifetime semantics.
+
+The graph is an assurance and engineering tool. It MUST NOT become a mandatory runtime traversal on ordinary kernel fast paths.
+
+## 58.5 Inconsistent contract handling
+
+If two subsystem contracts conflict, CIV MUST NOT resolve the conflict through undocumented priority or incidental execution order.
+
+The conflict MUST be recorded with:
+
+- Conflicting requirements.
+- Affected implementations.
+- Security and correctness impact.
+- Performance and compatibility impact.
+- Proposed resolution.
+- Required design approval.
+- Migration and regression plan.
+
+Until resolved, the system MUST select the safest supported behavior for the affected operation or declare the feature unavailable.
+
+## 58.6 Required invariants
+
+- `COMPOSE-001`: Every protected cross-subsystem operation has an explicit contract.
+- `COMPOSE-002`: No participant assumes unproven completion or ownership transfer.
+- `COMPOSE-003`: Cross-subsystem revocation and teardown preserve object lifetime.
+- `COMPOSE-004`: Conflicting subsystem policies are detected before release.
+- `COMPOSE-005`: Changes propagate to affected proof, test, benchmark, and hardware-qualification records.
+- `COMPOSE-006`: Runtime fast paths do not require traversal of the assurance dependency graph.
+
+---
+
+# 59. INTEGRATION VERIFICATION, FAULT INJECTION, AND RELEASE EVIDENCE
+
+**Component:** `CIV-VERIFY-003`  
+**Priority:** Critical  
+**Dependencies:** Existing verification infrastructure, component registry, compositional contract registry, CI/build pipeline, hardware test infrastructure.
+
+## 59.1 Purpose
+
+CIV SHALL verify not only individual components but also representative system configurations and cross-subsystem failure scenarios.
+
+The verification framework MUST preserve the evidence categories established in §43. A model result, source-level proof, machine-code analysis, dynamic test, and physical hardware measurement MUST remain distinct.
+
+## 59.2 Integration model inventory
+
+The initial integration model inventory MUST include:
+
+- Boot with missing or failed optional devices.
+- Boot with a required device unavailable.
+- Concurrent service initialization and dependency failure.
+- Process exit with pending IPC and asynchronous I/O.
+- Service crash with late completions.
+- Device reset during active DMA.
+- Device reset during GPU execution.
+- Capability revocation during an in-flight operation.
+- Memory pressure during DMA and GPU activity.
+- Storage interruption during durable writes.
+- Update interruption at every activation stage.
+- Suspend while services and devices have pending work.
+- Resume after partial device-state loss.
+- Thermal throttling during admitted deadline workloads.
+- Network queue exhaustion and control-plane pressure.
+- Profile transition with active reservations.
+- Restart loops and dependency cycles.
+- Kernel fatal failure during telemetry or crash capture.
+
+## 59.3 Fault injection
+
+CIV SHOULD provide deterministic fault-injection controls in development and test profiles.
+
+Fault injection MAY simulate:
+
+- Allocation failure.
+- Mapping failure.
+- Delayed or duplicated completion.
+- Lost interrupt.
+- Device timeout.
+- IOMMU invalidation failure.
+- Corrupt or malformed firmware/device input.
+- Storage write and flush failure.
+- Power interruption.
+- Service crash.
+- Queue saturation.
+- Clock drift or unavailable clock source.
+- Thermal and power-limit events.
+- Partial initialization failure.
+
+Fault injection MUST be unavailable to untrusted production applications and MUST NOT create a production attack surface.
+
+## 59.4 Reference and differential testing
+
+Where a simple reference model is feasible, optimized implementations SHOULD be tested against it.
+
+This applies to:
+
+- Protocol parsing.
+- Scheduler accounting.
+- Capability validation.
+- Memory-range validation.
+- Filesystem metadata transitions.
+- Queue state machines.
+- Power-state transition logic.
+
+A differential mismatch MUST produce a minimized test case where possible and a recorded disposition.
+
+## 59.5 Hardware qualification
+
+Each supported hardware profile MUST identify tested combinations of:
+
+- CPU family and required features.
+- Firmware and relevant settings.
+- Memory and NUMA topology.
+- IOMMU configuration.
+- Storage devices and controllers.
+- Network devices.
+- GPU and display controller.
+- Audio and input devices.
+- Power and thermal interfaces.
+
+A feature MAY be supported on one hardware profile and unavailable on another. The release manifest MUST represent that distinction precisely.
+
+## 59.6 Evidence freshness
+
+Evidence MUST be bound to the component revision and assumptions it covers.
+
+A change MUST trigger impact analysis. Evidence MUST be rerun when the implementation, compiler, configuration, hardware, or dependency assumptions invalidate its scope.
+
+The system SHOULD support risk-based evidence tiers:
+
+- Tier 0: compile and static checks.
+- Tier 1: unit and property tests.
+- Tier 2: component model and stress tests.
+- Tier 3: cross-subsystem integration and fault injection.
+- Tier 4: hardware qualification and adversarial testing.
+- Tier 5: independent review and high-assurance release evidence.
+
+The tiers are evidence groupings, not substitutes for the specific obligations of a component.
+
+## 59.7 Required invariants
+
+- `VERIFY-001`: Every release requirement maps to current implementation evidence or a documented unsupported status.
+- `VERIFY-002`: Cross-subsystem scenarios are represented in the integration test inventory.
+- `VERIFY-003`: Fault injection cannot silently alter production security policy.
+- `VERIFY-004`: Evidence is invalidated when its assumptions or covered implementation change.
+- `VERIFY-005`: Hardware support claims match the tested hardware profile.
+- `VERIFY-006`: A passing bounded model is never presented as proof beyond its declared bounds.
+
+---
+
+# 60. COMPONENT REGISTRY ADDITIONS
+
+The following identifiers are introduced by this expansion. They do not replace existing components.
+
+| Component ID | Component |
+|---|---|
+| `CIV-LIFE-001` | Whole-System Lifecycle and State Management |
+| `CIV-SVC-001` | Service Supervisor and Process Lifecycle Policy |
+| `CIV-FAULT-001` | Failure Escalation and Containment Coordinator |
+| `CIV-NET-001` | Network Core and Interface Management |
+| `CIV-NET-002` | Network Protocol Stack |
+| `CIV-NET-003` | Network Authority, Isolation, and Policy |
+| `CIV-NET-004` | Network Traffic, Queue, and QoS Management |
+| `CIV-NET-005` | Network Configuration and Diagnostics |
+| `CIV-PWR-001` | Platform Power Manager |
+| `CIV-PWR-002` | Thermal and Performance Policy |
+| `CIV-PWR-003` | Suspend, Resume, and Hibernation Coordinator |
+| `CIV-USER-001` | User-Space Runtime and Service Platform |
+| `CIV-ABI-001` | ABI and Compatibility Registry |
+| `CIV-PKG-001` | Application and Package Lifecycle |
+| `CIV-BUILD-001` | Trusted Build and Supply-Chain Assurance |
+| `CIV-HARDEN-001` | Runtime Exploit-Resistance Policy |
+| `CIV-PROFILE-001` | Operating Profile and Policy Composition Manager |
+| `CIV-COMPOSE-001` | Cross-Subsystem Contract and Correctness Registry |
+| `CIV-VERIFY-003` | Integration Verification and Fault-Injection Framework |
+
+Every component MUST satisfy the CIV component-completeness rule. Its specification MUST identify owner, interfaces, invariants, resource costs, complexity, failure behavior, verification status, and dependencies.
+
+---
+
+# 61. OPEN DESIGN DECISIONS
+
+The following decisions MUST be resolved through documented criteria and implementation evidence. They MUST NOT be silently converted into universal requirements.
+
+| ID | Decision | Required evaluation |
+|---|---|---|
+| 041 | Exact lifecycle state model | Required milestones, failure states, transition ownership |
+| 042 | Boot dependency representation | Static graph, runtime dependencies, parallel initialization |
+| 043 | Shutdown timeout and forced-termination policy | Data integrity, device ownership, worst-case behavior |
+| 044 | Service manifest format | Identity, capabilities, resources, dependencies, versioning |
+| 045 | Service restart and checkpoint model | Idempotency, durable state, stale completion handling |
+| 046 | Driver restart boundary | Enforced isolation, DMA containment, hardware reset support |
+| 047 | Supported network protocol profiles | Required versions, feature coverage, conformance tests |
+| 048 | Network endpoint ABI | Capability representation, compatibility, performance |
+| 049 | Packet-filter architecture | Policy model, attachment points, verification, overhead |
+| 050 | Congestion and queue discipline policy | Fairness, latency, buffer limits, multiqueue hardware |
+| 051 | Network configuration service | Addressing, DNS, routing, roaming, atomic policy changes |
+| 052 | Power abstraction model | ACPI and hardware profiles, device power ownership |
+| 053 | Suspend/resume participant protocol | Quiescence, timeout, rollback, device reinitialization |
+| 054 | Hibernation image protection | Encryption, integrity, freshness, key handling |
+| 055 | Native executable and dynamic-linking model | Format, ABI, relocation, loader security |
+| 056 | Compatibility target | Required APIs, semantic differences, support lifecycle |
+| 057 | Package format and dependency model | Provenance, atomic installation, rollback, capability changes |
+| 058 | Build reproducibility scope | Independent builders, nondeterminism, artifact comparison |
+| 059 | Toolchain trust strategy | Compiler provenance, critical binary analysis, diverse builds |
+| 060 | Runtime hardening baseline | W^X, ASLR, control-flow, CPU mitigations by profile |
+| 061 | Operating profile transition policy | Authorization, active reservations, rollback, downgrade rules |
+| 062 | Cross-subsystem proof granularity | Model boundaries, shared invariants, proof invalidation |
+| 063 | Integration fault-injection framework | Determinism, hardware coverage, production separation |
+
+Every open decision MUST have an owner, decision criteria, dependencies, status, and recorded resolution.
+
+---
+
+# 62. IMPLEMENTATION INTEGRATION AND PHASING
+
+This sequence is a planning baseline. It is not a requirement to suspend existing implementation work or rewrite working subsystems.
+
+## Phase L: Implementation mapping and lifecycle contracts
+
+- Inventory existing implementations and map them to §§49-61.
+- Establish implementation status for each new requirement.
+- Define whole-system lifecycle states and transition ownership.
+- Define boot dependency metadata using existing initialization mechanisms where possible.
+- Define shutdown and emergency-shutdown contracts.
+- Identify existing service supervision and process lifecycle facilities.
+
+**Exit condition:** Existing behavior is mapped, gaps are explicit, and lifecycle requirements have owners and testable transitions.
+
+## Phase M: Service and failure semantics
+
+- Define service manifests and readiness checks.
+- Define restart generations and capability revocation.
+- Define late-completion handling across service restarts.
+- Define bounded restart policies.
+- Integrate the failure escalation model with existing driver trust profiles.
+- Add tests for restart loops, device failure, and service dependency failure.
+
+**Exit condition:** Restart and containment claims correspond to real enforcement boundaries and stale operations cannot affect replacement instances.
+
+## Phase N: Network completion
+
+- Inventory existing network and wireless implementation.
+- Record supported protocol versions and gaps.
+- Define endpoint capability semantics.
+- Define packet parsing and queue resource limits.
+- Integrate traffic accounting with RTIF.
+- Define network configuration, filtering, and diagnostics interfaces.
+
+**Exit condition:** Supported network profiles have explicit behavior, isolation, resource limits, and conformance tests.
+
+## Phase O: Power and lifecycle integration
+
+- Inventory platform and device power support.
+- Define thermal and capacity models.
+- Define suspend participant contracts.
+- Implement or formalize resume revalidation.
+- Define hibernation integrity and confidentiality policy if hibernation is supported.
+- Test partial device-state loss and thermal transitions.
+
+**Exit condition:** Power transitions preserve ownership, storage, scheduling, and security invariants on qualified hardware.
+
+## Phase P: User-space and build integrity
+
+- Inventory current ABI and runtime APIs.
+- Define stability and compatibility commitments.
+- Integrate application/package lifecycle with existing sandbox and update services.
+- Establish source-to-binary provenance.
+- Separate build, test, signing, and deployment authority.
+- Add reproducibility checks for selected artifacts.
+
+**Exit condition:** User-space compatibility claims and release provenance are versioned and testable.
+
+## Phase Q: Hardening and profile qualification
+
+- Inventory existing exploit mitigations.
+- Define hardware-profile activation and fallback.
+- Define operating profile manifests.
+- Implement profile consistency validation.
+- Benchmark profile-specific costs.
+- Test profile transitions under active workload and failure.
+
+**Exit condition:** Reported mitigations and profile guarantees match actual enforcement.
+
+## Phase R: Compositional assurance
+
+- Populate the cross-subsystem contract graph.
+- Prioritize the highest-risk shared invariants.
+- Add integration models and deterministic fault injection.
+- Establish evidence invalidation and impact analysis.
+- Run qualified hardware integration tests.
+
+**Exit condition:** Every release-critical cross-subsystem invariant has current evidence or a documented limitation.
+
+---
+
+# 63. SYSTEM-WIDE ACCEPTANCE REQUIREMENTS
+
+A CIV release claiming support for this expansion MUST demonstrate the applicable requirements below for its declared hardware and operating profiles.
+
+1. Existing implementations have been mapped to the new requirements without assuming that undocumented means unimplemented.
+2. Whole-system lifecycle states and transition contracts are documented.
+3. Boot dependencies and readiness conditions are explicit.
+4. Shutdown and emergency-shutdown behavior have defined timeout and failure semantics.
+5. Service supervision uses authenticated manifests and bounded resource policies.
+6. Service restart invalidates stale capabilities and operation generations.
+7. Driver recovery claims correspond to enforceable isolation and DMA/interrupt containment.
+8. Network protocol support is versioned and tested against its declared profile.
+9. Network endpoints are capability-controlled and resource-accounted.
+10. Packet parsing and queue exhaustion have safe, bounded behavior.
+11. Power and thermal policy report unavailable sensors and controls.
+12. Suspend and resume preserve memory, device, DMA, storage, and capability invariants.
+13. Hibernation, if supported, has defined confidentiality, integrity, freshness, and recovery semantics.
+14. User-space ABI and compatibility guarantees are versioned.
+15. Package installation and removal have recoverable lifecycle semantics.
+16. Application updates cannot silently expand granted authority.
+17. Release artifacts have authenticated provenance.
+18. Compiler, dependency, configuration, and binary identities are bound to release evidence.
+19. Runtime hardening status reflects actual hardware and compiler enforcement.
+20. Operating profiles are validated policy bundles with explicit limitations.
+21. Cross-subsystem contracts cover the critical resource, authority, lifetime, and recovery interactions.
+22. Integration fault-injection tests cover the declared high-risk scenarios.
+23. Evidence is bound to the exact implementation revision and invalidated when its assumptions no longer hold.
+24. No release claims a guarantee beyond its model, implementation, or qualified hardware boundary.
+
+A release MAY support a subset of this expansion. Its manifest MUST identify implemented, partially implemented, unverified, deferred, and unsupported requirements.
+
+---
+
+# 64. FINAL ARCHITECTURAL REQUIREMENT
+
+CIV SHALL preserve its existing implementation and architectural identity while progressively closing the system-level contracts defined by this expansion.
+
+The purpose of this expansion is not to maximize the number of components, introduce unnecessary abstractions, or force a rewrite of working code. Its purpose is to ensure that the operating system's existing components form a coherent system across initialization, operation, failure, recovery, power transitions, software updates, and release.
+
+CIV's system-wide objective remains:
+
+**High useful-work throughput, low end-to-end latency, predictable scheduling, strong isolation, verifiable authority, controlled failure, data integrity, recoverability, and implementation evidence that matches the guarantees being claimed.**
+
+A requirement is complete when its behavior is defined, its implementation status is known, its failure semantics are explicit, and its required evidence is current. Architectural complexity alone is not evidence of quality.
+
