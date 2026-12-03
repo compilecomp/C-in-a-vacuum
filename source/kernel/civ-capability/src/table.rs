@@ -5,7 +5,7 @@
 // CEP:STATUS: complete
 // CEP:FAILURE: Every operation returns a typed error (CapabilityError) instead of panicking; failed operations leave state unchanged; no allocation; no I/O.
 // CEP:ASSUMES: Generation counters are u32 and advance only on revoke; a slot revocated 2^32 times wraps its generation (residual risk recorded in security/threat_model.md TM-3 and crate docs); the table is single-owner, not Sync/Send beyond the backing store's autotraits; revoke_subtree borrows a caller-provided worklist whose length must cover the slot capacity.
-// CEP:COST: alloc/derive O(1) via the intrusive free list (ticket CEP-13, closed at this increment); revoke and lookup O(1); revoke_subtree scans the slot array once per revoked capability (O(revoked * capacity) per cascade), the allocation-free bound documented with the batched single-scan alternative tracked (ticket CEP-16).
+// CEP:COST: alloc/derive O(1) via the intrusive free list (ticket CEP-13, closed at this increment); revoke and lookup O(1) with O(1) intrusive unlink; revoke_subtree O(revoked) via the intrusive parent-to-child index (ticket CEP-16, closed at this increment); all allocation-free.
 // CEP:EVIDENCE: unit tests in source/kernel/civ-capability/tests/capability_tests.rs and tests/cascade_tests.rs; Kani proofs proof_derive_never_escalates, proof_lookup_fail_closed, proof_revoke_closes_access, proof_handle_space_no_panic, proof_invariant_slots_consistent, proof_cascade_closes_descendants, proof_free_list_covers_free_slots.
 // CEP:SECURITY: This is the kernel authority boundary (design.md 9.1, threat model TM-3); handles are untrusted u64 values, derivation refuses escalation over the full input space, revocation closes access permanently for the named handle, and subtree revocation invalidates every capability derived from the revoked root (ticket CIV-5, closed at this increment).
 
@@ -36,6 +36,16 @@ pub struct SlotEntry {
     pub(crate) generation: u32,
     // Packed parent handle recorded at derivation; None for roots.
     pub(crate) parent: Option<u64>,
+    // Intrusive parent-to-child index (ticket CEP-16): the head of the
+    // doubly-linked sibling chain of this slot's live derived children.
+    // Meaningful only while the slot is allocated.
+    pub(crate) child_head: Option<u32>,
+    // Intrusive sibling links inside the parent's child chain; chain-consistent
+    // exactly while the recorded parent is live (crate invariant 6), so a slot
+    // whose parent was revoked carries cleared-else-stale links that no
+    // operation ever follows (every reader validates the parent first).
+    pub(crate) next_sibling: Option<u32>,
+    pub(crate) prev_sibling: Option<u32>,
     // Intrusive free-list link to the next free slot; meaningful only
     // while the slot is unallocated.
     pub(crate) next_free: Option<u32>,
@@ -58,6 +68,9 @@ impl SlotEntry {
             object: 0,
             generation: 0,
             parent: None,
+            child_head: None,
+            next_sibling: None,
+            prev_sibling: None,
             next_free: None,
             allocated: false,
         }
@@ -218,6 +231,12 @@ impl<'a> CapabilityTable<'a> {
         slot.rights = rights;
         slot.object = object;
         slot.parent = None;
+        // The child index is written here as well as cleared at revoke so the
+        // slot-write discipline stays total: every authority-relevant field is
+        // assigned on every allocation, never inherited from prior occupancy.
+        slot.child_head = None;
+        slot.next_sibling = None;
+        slot.prev_sibling = None;
         slot.allocated = true;
         self.allocated += 1;
         Ok(Handle::pack(index, slot.generation))
@@ -246,7 +265,7 @@ impl<'a> CapabilityTable<'a> {
     // CEP:STATUS: complete
     // CEP:FAILURE: Returns ParentInvalid for an unresolvable parent handle, GrantDenied when the parent lacks RIGHT_GRANT, Escalation when the request exceeds the parent's rights, TableFull when no slot is free; every check runs before any mutation, so state is bit-for-bit unchanged on every error path.
     // CEP:ASSUMES: none beyond construction invariants; parent handle is untrusted.
-    // CEP:COST: O(1); three checks, one free-list pop, five field writes, one accounting update.
+    // CEP:COST: O(1); three checks, one free-list pop, eight field writes, one accounting update, one O(1) index insertion.
     // CEP:OPTIMAL: lower-bound optimal
     // CEP:OPTPROOF: derivation requires resolving the parent (bounds, occupancy, generation), two right comparisons, choosing a free slot, and one slot write; the free-list pop makes the choice O(1) (ticket CEP-13, closed at this increment), so the implementation performs exactly the lower-bound work.
     // CEP:SECURITY: Escalation refusal is the mandatory capability-integrity property (design.md 21); the Kani harness proves refusal over the full u64 rights space, not sampled inputs.
@@ -271,13 +290,27 @@ impl<'a> CapabilityTable<'a> {
             return Err(CapabilityError::Escalation);
         }
         let index = self.pop_free()?;
-        let slot = &mut self.slots[index as usize];
-        slot.rights = requested;
-        slot.object = parent_slot.object;
-        slot.parent = Some(parent.as_raw());
-        slot.allocated = true;
+        // Push the child onto the parent's doubly-linked sibling chain first:
+        // O(1) insertion here makes both single-target revocation (O(1) unlink)
+        // and cascading discovery (O(revoked) walk) allocation-free (ticket
+        // CEP-16, closed at this increment).
+        let previous_head = self.slots[slot_index].child_head;
+        {
+            let slot = &mut self.slots[index as usize];
+            slot.rights = requested;
+            slot.object = parent_slot.object;
+            slot.parent = Some(parent.as_raw());
+            slot.child_head = None;
+            slot.next_sibling = previous_head;
+            slot.prev_sibling = None;
+            slot.allocated = true;
+        }
+        if let Some(head) = previous_head {
+            self.slots[head as usize].prev_sibling = Some(index);
+        }
+        self.slots[slot_index].child_head = Some(index);
         self.allocated += 1;
-        Ok(Handle::pack(index, slot.generation))
+        Ok(Handle::pack(index, self.slots[index as usize].generation))
     }
 
     /// Revokes a capability: the named handle never resolves again.
@@ -286,9 +319,9 @@ impl<'a> CapabilityTable<'a> {
     // CEP:STATUS: complete
     // CEP:FAILURE: Returns InvalidSlot for out-of-range indices, SlotEmpty for unallocated slots, StaleHandle for generation mismatches; state is unchanged on error. A slot whose generation counter reaches u32::MAX is freed and its counter wraps per the documented residual risk (threat model TM-3).
     // CEP:ASSUMES: Generation wrap after 2^32 revocations of one slot can alias a pre-wrap handle with generation 0; the residual is recorded in security/threat_model.md TM-3 and the crate invariants, not silently assumed (standards Law 2).
-    // CEP:COST: O(1) after bounds checks; one compare, one generation advance, one flag clear, one free-list push.
+    // CEP:COST: O(1); one compare, one O(1) intrusive unlink guarded by parent liveness, one generation advance, one flag clear, one free-list push.
     // CEP:OPTIMAL: lower-bound optimal
-    // CEP:OPTPROOF: correct revocation requires the same three checks lookup performs plus the writes the contract demands (generation advance, occupancy clear, rights scrub, object scrub, parent scrub) and returning the slot to the free pool; the free-list push is one store and the implementation performs exactly that. Benchmark receipt pending the CIV-4 hardware contract (ticket CEP-91).
+    // CEP:OPTPROOF: correct revocation requires the same three checks lookup performs plus the writes the contract demands (generation advance, occupancy clear, rights scrub, object scrub, parent scrub, child-index scrub) and returning the slot to the free pool; the free-list push and the doubly-linked unlink are one store each (ticket CEP-16, closed at this increment), so the implementation performs exactly that. Benchmark receipt pending the CIV-4 hardware contract (ticket CEP-91).
     // CEP:SECURITY: Revocation-closes-access is a mandatory system proof (design.md 21); the Kani harness proves the property over symbolic handles, and revoking the slot does not clear the free-list chain of any other slot.
     // CEP:EVIDENCE: cargo test -p civ-capability test_revoke_closes_access, test_revoke_state_unchanged_on_error; Kani proofs proof_revoke_closes_access, proof_free_list_covers_free_slots.
     // CEP:ID: CS-a04
@@ -303,12 +336,41 @@ impl<'a> CapabilityTable<'a> {
         if self.slots[slot_index].generation != handle.generation() {
             return Err(CapabilityError::StaleHandle);
         }
+        // Unlink from the recorded parent's sibling chain only while that
+        // parent is live and this slot is a member of its chain (crate
+        // invariant 6); a dead parent's chain died with the parent, so the
+        // guard also keeps stale links from ever being followed. The guard
+        // inherits the documented generational-wrap residual (TM-3): a slot
+        // reoccupied after 2^32 revocations could re-match a recorded raw.
+        // The link copies and the surgery run before the target-slot borrow so
+        // the two index mutations stay disjoint borrows.
+        let parent_raw = self.slots[slot_index].parent;
+        let previous = self.slots[slot_index].prev_sibling;
+        let next = self.slots[slot_index].next_sibling;
+        if let Some(parent_raw) = parent_raw {
+            let parent_index = parent_raw as u32 as usize;
+            if parent_index < self.slots.len()
+                && self.slots[parent_index].allocated
+                && self.slots[parent_index].generation == (parent_raw >> 32) as u32
+            {
+                match previous {
+                    Some(previous) => self.slots[previous as usize].next_sibling = next,
+                    None => self.slots[parent_index].child_head = next,
+                }
+                if let Some(next) = next {
+                    self.slots[next as usize].prev_sibling = previous;
+                }
+            }
+        }
         let slot = &mut self.slots[slot_index];
         slot.generation = slot.generation.wrapping_add(1);
         slot.allocated = false;
         slot.rights = Rights::none();
         slot.object = 0;
         slot.parent = None;
+        slot.child_head = None;
+        slot.next_sibling = None;
+        slot.prev_sibling = None;
         slot.next_free = self.free_head;
         self.free_head = Some(handle.slot_index());
         self.allocated -= 1;
@@ -319,16 +381,16 @@ impl<'a> CapabilityTable<'a> {
     /// it; returns the number of revoked capabilities.
     // CEP:ID: CS-b04
     // CEP:WHAT: Cascading revocation: invalidates the named capability and every direct or transitive derivation of it, using a caller-provided worklist.
-    // CEP:WHY: design.md 9.1 revocation semantics and the capability-integrity system proof (design.md 21) require that revoking a parent closes access through every capability derived from it (ticket CIV-5, closed at this increment); the BFS frontier over the parent links recorded at derivation time makes subtree invalidation fail closed without kernel allocation.
+    // CEP:WHY: design.md 9.1 revocation semantics and the capability-integrity system proof (design.md 21) require that revoking a parent closes access through every capability derived from it (ticket CIV-5, closed at this increment); the intrusive parent-to-child index recorded at derivation time (ticket CEP-16, closed at this increment) makes subtree invalidation fail closed, allocation-free, and linear in the subtree size.
     // CEP:STATUS: complete
-    // CEP:FAILURE: Returns InvalidSlot, SlotEmpty, or StaleHandle for the root handle exactly as revoke classifies, and WorklistTooSmall when the worklist cannot cover the slot capacity; every validation runs before any mutation, so state is bit-for-bit unchanged on every error path. A mid-cascade revoke failure is unreachable within the model (each frontier entry was live when enqueued and the cascade performs no other mutation); the error propagation is retained defense (standards 23.7).
-    // CEP:ASSUMES: The worklist is caller-provided scratch of at least the slot capacity, borrowed exclusively for the call; parent links are recorded by derive and scrubbed by revoke; each slot enters the frontier at most once because each capability records exactly one parent raw value.
-    // CEP:COST: O(1) per frontier pop; one O(capacity) child-discovery scan per revoked capability, so O(revoked * capacity) per cascade with zero allocation; the batched single-scan-per-level variant is tracked as ticket CEP-16.
-    // CEP:OPTIMAL: not-optimal
-    // CEP:OPTPROOF: the cascade must discover every child edge pointing at a revoked capability, and the slot array records only child-to-parent edges, so any allocation-free discovery over this representation must scan the array once per frontier entry; the implementation performs exactly that scan per entry, so the bound matches the representation's lower bound. A parent-to-child index (O(capacity) extra state) or a dynamic worklist (allocation) would break the bound; both are structure changes, tracked as ticket CEP-16.
-    // CEP:OPTNOTE: a batched per-level scan (O(capacity * depth)) or an intrusive child index (O(capacity) extra state) improves the constant and is tracked as ticket CEP-16 pending process-manager workload data. Benchmark receipt pending the CIV-4 hardware contract (ticket CEP-91).
-    // CEP:SECURITY: Subtree closure is the authority-boundary property (design.md 21, threat model TM-3): a derived capability cannot outlive its parent's revocation; the Kani harness proof_cascade_closes_descendants pins closure over the bounded model.
-    // CEP:EVIDENCE: cargo test -p civ-capability test_cascade_invalidates_descendants, test_cascade_siblings_survive; Kani proof proof_cascade_closes_descendants.
+    // CEP:FAILURE: Returns InvalidSlot, SlotEmpty, or StaleHandle for the root handle exactly as revoke classifies, and WorklistTooSmall when the worklist cannot cover the slot capacity; every validation runs before any mutation, so state is bit-for-bit unchanged on every error path. A mid-cascade revoke failure is unreachable within the model (each collected handle was live when collected, the collection pass is read-only, and the cascade performs no other mutation); the error propagation is retained defense (standards 23.7).
+    // CEP:ASSUMES: The worklist is caller-provided scratch of at least the slot capacity, borrowed exclusively for the call; the derivation forest is acyclic (a child's parent was live before the child existed, so parent raw chains strictly decrease in slot birth order and stale-generation links never re-enter a live chain); the intrusive sibling links are chain-consistent exactly while the recorded parent is live (crate invariant 6), which is the only form the collection pass follows.
+    // CEP:COST: O(revoked) per cascade: the collection pass is a read-only walk of the intrusive child index (each slot entered at most twice, once descending and once ascending) and the revocation pass is one O(1) guarded unlink per member; zero allocation, worklist scratch unchanged (ticket CEP-16, closed at this increment).
+    // CEP:OPTIMAL: lower-bound optimal
+    // CEP:OPTPROOF: the cascade must invalidate every member of the derivation subtree exactly once, so any implementation performs at least one unit of work per member; the parent-to-child index (O(capacity) extra state, ticket CEP-16) removes the representation constraint the parent-only links imposed, and the walk plus the per-member unlink perform exactly the per-member work. Benchmark receipt pending the CIV-4 hardware contract (ticket CEP-91).
+    // CEP:OPTNOTE: the pre-index implementation scanned the slot array once per revoked capability (O(revoked * capacity)) because the slot array recorded only child-to-parent edges; the intrusive child index added at derive time closed that gap without allocation and without changing the caller contract.
+    // CEP:SECURITY: Subtree closure is the authority-boundary property (design.md 21, threat model TM-3): a derived capability cannot outlive its parent's revocation; the Kani harness proof_cascade_closes_descendants pins closure over the bounded model and proof_cascade_collects_exactly_subtree pins the collected set against the parent-link definition of the subtree.
+    // CEP:EVIDENCE: cargo test -p civ-capability test_cascade_invalidates_descendants, test_cascade_siblings_survive, and the cascade-index matrix in tests/cascade_index_tests.rs; Kani proofs proof_cascade_closes_descendants, proof_cascade_collects_exactly_subtree, proof_child_index_integrity.
     pub fn revoke_subtree(
         &mut self,
         handle: Handle,
@@ -347,24 +409,65 @@ impl<'a> CapabilityTable<'a> {
         if worklist.len() < self.slots.len() {
             return Err(CapabilityError::WorklistTooSmall);
         }
-        // Frontier of packed handles exactly as they were live when
-        // enqueued; each slot enters at most once (one parent raw per slot).
-        let mut head = 0;
-        let mut tail = 0;
-        worklist[tail] = handle.as_raw();
-        tail += 1;
-        let mut revoked: u64 = 0;
-        while head < tail {
-            let current = Handle::from_raw(worklist[head]);
-            head += 1;
-            self.revoke(current)?;
-            revoked += 1;
-            for (index, child) in self.slots.iter().enumerate() {
-                if child.allocated && child.parent == Some(current.as_raw()) {
-                    worklist[tail] = Handle::pack(index as u32, child.generation).as_raw();
-                    tail += 1;
+        // Pass 1 (read-only): collect the packed handle of every live subtree
+        // member in prefix order by walking the intrusive child index. Each
+        // slot is visited at most twice (descending and ascending), each slot
+        // is collected exactly once, and the walk stays inside the root's live
+        // subtree because it only follows chain links whose parent is live and
+        // stops when the walk returns to the cascade root.
+        let mut count: usize = 0;
+        let mut cursor: Option<usize> = Some(slot_index);
+        let mut ascending = false;
+        while let Some(current) = cursor {
+            let slot = self.slots[current];
+            if !ascending {
+                // Unreachable for an acyclic forest (each slot collected once,
+                // at most `slots.len()` members); retained as fail-closed
+                // defense so a future invariant break cannot overflow scratch.
+                if count >= worklist.len() {
+                    return Err(CapabilityError::WorklistTooSmall);
+                }
+                worklist[count] = Handle::pack(current as u32, slot.generation).as_raw();
+                count += 1;
+                if let Some(child) = slot.child_head {
+                    cursor = Some(child as usize);
+                    continue;
                 }
             }
+            if current == slot_index {
+                // The cascade root's subtree is complete; its own sibling
+                // links belong to the parent's chain outside this subtree
+                // and are never followed.
+                cursor = None;
+            } else if let Some(next) = slot.next_sibling {
+                cursor = Some(next as usize);
+                ascending = false;
+            } else {
+                match slot.parent {
+                    Some(parent_raw) => {
+                        let parent_index = parent_raw as u32 as usize;
+                        let parent_live = parent_index < self.slots.len()
+                            && self.slots[parent_index].allocated
+                            && self.slots[parent_index].generation == (parent_raw >> 32) as u32;
+                        cursor = if parent_live {
+                            Some(parent_index)
+                        } else {
+                            None
+                        };
+                        ascending = true;
+                    }
+                    None => cursor = None,
+                }
+            }
+        }
+        // Pass 2: revoke every collected member through the single-target
+        // revoke path. Prefix order means each member's parent is revoked
+        // first, so the guarded unlink takes the dead-parent path and no
+        // stale link is ever followed.
+        let mut revoked: u64 = 0;
+        for raw in worklist[..count].iter() {
+            self.revoke(Handle::from_raw(*raw))?;
+            revoked += 1;
         }
         Ok(revoked)
     }

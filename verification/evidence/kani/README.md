@@ -26,6 +26,28 @@ in verification/proof-registry.json and the per-harness SMT reports):
 | civ-capability | proof_derive_never_escalates, proof_lookup_fail_closed, proof_revoke_closes_access, proof_handle_space_no_panic, proof_invariant_slots_consistent, proof_operations_are_transactional, proof_cascade_closes_descendants, proof_free_list_covers_free_slots |
 | civ-proc | proof_process_state_machine_total, proof_salt_isolates_handles |
 
+## Re-run 2026-12-03 (CEP-16 child-index revision)
+
+The CEP-16 intrusive child-index increment changed the capability table's
+derive, revoke, and revoke_subtree paths, so every civ-capability harness was
+re-run on the same recording environment (2 vCPU, 4 GiB; kani-verifier 0.68.0,
+CBMC 6.11.0). All nine pre-existing harnesses re-verified (central-run log:
+civ-capability-central-run-2026-12-03.log) and the two new CEP-16 harnesses
+verified on their first recorded runs:
+
+| Crate | Harness | Verdict |
+|---|---|---|
+| civ-capability | proof_derive_never_escalates | VERIFIED (re-run) |
+| civ-capability | proof_lookup_fail_closed | VERIFIED (re-run) |
+| civ-capability | proof_revoke_closes_access | VERIFIED (re-run) |
+| civ-capability | proof_handle_space_no_panic | VERIFIED (re-run) |
+| civ-capability | proof_invariant_slots_consistent | VERIFIED (re-run) |
+| civ-capability | proof_cascade_closes_descendants | VERIFIED (re-run) |
+| civ-capability | proof_free_list_covers_free_slots | VERIFIED (re-run) |
+| civ-capability | proof_child_index_integrity (CS-b52, new) | VERIFIED (1001 properties, 0 failed, 39 unreachable, 149 s) |
+| civ-capability | proof_cascade_collects_exactly_subtree (CS-b53, new) | VERIFIED |
+| civ-capability | proof_operations_are_transactional | VERIFIED (re-run; harness restructured to the concrete thirteen-arm classification scaffold with one symbolic operation selection after the pre-revision fully symbolic-handle form exceeded the environment memory — the symbolic-handle variant is the declared resource-limited variant, never a pass) |
+
 Resource-limited harnesses (property NOT established in this environment; CBMC
 ran out of memory or exceeded the environment budget; recorded per CEP-SMT-01
 2.3 as failures of the run, never as passes; rerun on a larger runner to

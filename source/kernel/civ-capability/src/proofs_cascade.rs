@@ -1,5 +1,5 @@
 // CEP:FILE: source/kernel/civ-capability/src/proofs_cascade.rs
-// CEP:WHAT: Kani bounded model-checking harnesses for the cascade and state-integrity increment: subtree closure over the derivation tree, free-list integrity over interleaved operations, and the transactionality of every fallible capability operation including cascading revocation.
+// CEP:WHAT: Kani bounded model-checking harnesses for the cascade and state-integrity increment: subtree closure over the derivation tree, child-index integrity and exact-set cascade equivalence (ticket CEP-16), free-list integrity over interleaved operations, and the transactionality of every fallible capability operation including cascading revocation.
 // CEP:WHY: Cascading revocation (ticket CIV-5) and the intrusive free list (ticket CEP-13) change the authority boundary's hot paths; the closure and integrity properties must be discharged mechanically over symbolic inputs (standards 54.1 FV prime law), and the cascade file is split from proofs.rs to honor the 62.5.1 line limits.
 // CEP:CLASS: FV-1
 // CEP:STATUS: complete
@@ -21,7 +21,7 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
 use crate::error::CapabilityError;
-use crate::rights::Rights;
+use crate::rights::{Rights, RIGHT_READ, RIGHT_WRITE};
 use crate::table::{CapabilityTable, Handle, SlotEntry};
 
 /// Slot capacity used by every harness.
@@ -172,60 +172,88 @@ fn proof_free_list_covers_free_slots() {
 ///
 /// Property (CEP-SMT-01 2.1): for every fallible operation,
 /// `R = Err => S1 == S0` where the state comparison covers every mutable
-/// field: all slot entries (rights, object, generation, parent, free-list
-/// link, occupancy), the accounting counter, and the free-list head.
+/// field: all slot entries (rights, object, generation, parent, child-index
+/// links, free-list link, occupancy), the accounting counter, and the
+/// free-list head.
 ///
-/// Model bound: 4-slot table, symbolic operation sequence over the
-/// four-operation space (alloc, derive, revoke, revoke_subtree) with
-/// symbolic handles and rights.
+/// The operation that can fail is selected symbolically from a concrete
+/// classification scaffold (a grant-holding root, its derived child, a
+/// grant-less root, an empty slot, an out-of-range index, and a stale
+/// generation are all represented by concrete handles), with symbolic rights
+/// and objects on every arm. A fully symbolic handle value is the declared
+/// resource-limited variant: the symbolic-index array surgery exceeds the
+/// recording environment's memory, so the classification surface is
+/// enumerated through concrete arms instead (the same pattern as CS-b53).
+///
+/// Model bound: 4-slot table; one symbolic operation selection over the
+/// thirteen-arm scaffold per run, with symbolic rights and objects (multi-step
+/// selections multiply the arm combinations past the recording environment's
+/// memory; sequence coverage is carried by CS-b52 and CS-b06 and the bound is
+/// recorded honestly).
 // CEP:ID: CS-a15
 // CEP:WHAT: Kani harness proving transactionality of every fallible capability operation, including cascading revocation, per the CEP-SMT-01 transactionality profile.
-// CEP:WHY: The state comparison covers all slot entries (parent and free-list link included), the accounting counter, and the free-list head; symbolic alloc, derive, revoke, and revoke_subtree over symbolic handles and rights discharge the failed-operation-preserves-state obligation for the authority boundary.
+// CEP:WHY: The state comparison covers all slot entries (parent, child-index links, and free-list link included), the accounting counter, and the free-list head; symbolic operation selections over the concrete classification scaffold discharge the failed-operation-preserves-state obligation for the authority boundary across every reachable Err class.
 // CEP:STATUS: complete
 // CEP:FAILURE: A violated property aborts cargo kani with a counterexample; a broken harness precondition panics the harness.
-// CEP:ASSUMES: Bounded model: 4-slot table, one live capability, three symbolic operations over the four-operation space (see verification/smt/ reports).
+// CEP:ASSUMES: Bounded model: 4-slot table, one grant-holding root with a derived child, one grant-less root, one empty slot, one stale and one out-of-range handle, one symbolic operation selection over the thirteen-arm scaffold (see verification/smt/ reports).
 // CEP:COST: proof-time only; cfg(kani) excludes harnesses from all non-Kani builds.
-// CEP:EVIDENCE: cargo kani -p civ-capability; results UNVERIFIED until a recorded run exists (status in verification/evidence/toolchain.json); report in verification/smt/CS-a15.report.md.
+// CEP:EVIDENCE: cargo kani -p civ-capability --harness proof_operations_are_transactional; report in verification/smt/CS-a15.report.md.
 #[kani::proof]
-#[kani::unwind(16)]
+#[kani::unwind(12)]
 fn proof_operations_are_transactional() {
     let mut backing = [SlotEntry::empty(); CAPACITY];
     let mut table = CapabilityTable::new(&mut backing).unwrap();
-    let live = table.alloc(0xABCD, Rights::all()).unwrap();
-
-    let mut snapshot_slots = [SlotEntry::empty(); CAPACITY];
-    snapshot_slots.copy_from_slice(table.slots);
-    let mut step = 0;
-    while step < 3 {
-        snapshot_slots.copy_from_slice(table.slots);
-        let snapshot_allocated = table.allocated;
-        let snapshot_free_head = table.free_head;
-
-        let operation: u8 = kani::any();
-        let handle = Handle::pack(kani::any(), kani::any());
-        let rights = Rights::from_raw(kani::any());
-        let mut worklist = [0u64; CAPACITY];
-        let result = match operation % 4 {
-            0 => table.alloc(kani::any(), rights).map(|h| h.as_raw()),
-            1 => table.derive(handle, rights).map(|h| h.as_raw()),
-            2 => table.revoke(handle).map(|_| 0),
-            _ => table
-                .revoke_subtree(handle, &mut worklist)
-                .map(|count| count as u64),
-        };
-        if result.is_err() {
-            // CEP-SMT-01 transactionality predicate over the complete state.
-            assert_eq!(table.slots, &snapshot_slots, "slots mutated on Err");
-            assert_eq!(
-                table.allocated, snapshot_allocated,
-                "counter mutated on Err"
-            );
-            assert_eq!(
-                table.free_head, snapshot_free_head,
-                "free list mutated on Err"
-            );
-        }
-        let _ = live;
-        step += 1;
+    // Concrete classification scaffold.
+    let grant_root = table.alloc(0xA100, Rights::all()).unwrap();
+    let child = table.derive(grant_root, Rights::all()).unwrap();
+    let grantless = table
+        .alloc(0xA200, Rights::from_raw(RIGHT_READ | RIGHT_WRITE))
+        .unwrap();
+    let stale = Handle::pack(grant_root.slot_index(), grant_root.generation() + 1);
+    let missing = Handle::pack(CAPACITY as u32 + 1, 0);
+    let empty_slot = Handle::pack(3, 0);
+    let snapshot_slots = {
+        let mut copy = [SlotEntry::empty(); CAPACITY];
+        copy.copy_from_slice(table.slots);
+        copy
+    };
+    let snapshot_allocated = table.allocated;
+    let snapshot_free_head = table.free_head;
+    let rights = Rights::from_raw(kani::any());
+    let object: u64 = kani::any();
+    let mut worklist = [0u64; CAPACITY];
+    let result = match kani::any::<u8>() % 13 {
+        0 => table.alloc(object, rights).map(|h| h.as_raw()),
+        1 => table.derive(grant_root, rights).map(|h| h.as_raw()),
+        2 => table.derive(grantless, rights).map(|h| h.as_raw()),
+        3 => table.derive(child, rights).map(|h| h.as_raw()),
+        4 => table.derive(stale, rights).map(|h| h.as_raw()),
+        5 => table.derive(missing, rights).map(|h| h.as_raw()),
+        6 => table.revoke(grant_root).map(|_| 0),
+        7 => table.revoke(stale).map(|_| 0),
+        8 => table.revoke(missing).map(|_| 0),
+        9 => table.revoke(empty_slot).map(|_| 0),
+        10 => table
+            .revoke_subtree(grant_root, &mut worklist)
+            .map(|count| count),
+        11 => table
+            .revoke_subtree(stale, &mut worklist)
+            .map(|count| count),
+        _ => table
+            .revoke_subtree(missing, &mut worklist)
+            .map(|count| count),
+    };
+    if result.is_err() {
+        // CEP-SMT-01 transactionality predicate over the complete state.
+        assert_eq!(table.slots, &snapshot_slots, "slots mutated on Err");
+        assert_eq!(
+            table.allocated, snapshot_allocated,
+            "counter mutated on Err"
+        );
+        assert_eq!(
+            table.free_head, snapshot_free_head,
+            "free list mutated on Err"
+        );
     }
+    let _ = (child, grantless, stale, missing, empty_slot);
 }

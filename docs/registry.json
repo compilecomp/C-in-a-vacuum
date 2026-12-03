@@ -907,6 +907,16 @@
    "summary": "proof_crash_store_bounded_and_fifo"
   },
   {
+   "id": "CS-b52",
+   "domain": "CS",
+   "summary": "proof_child_index_integrity"
+  },
+  {
+   "id": "CS-b53",
+   "domain": "CS",
+   "summary": "proof_cascade_collects_exactly_subtree"
+  },
+  {
    "id": "CS-c01",
    "domain": "CS",
    "summary": "ProcessState::Display"
@@ -1010,6 +1020,26 @@
    "id": "CS-c111",
    "domain": "CS",
    "summary": "test_pipeline_rate_log_codec"
+  },
+  {
+   "id": "CS-c112",
+   "domain": "CS",
+   "summary": "test_cascade_exactness_matrix"
+  },
+  {
+   "id": "CS-c113",
+   "domain": "CS",
+   "summary": "test_cascade_sibling_surgery_matrix"
+  },
+  {
+   "id": "CS-c114",
+   "domain": "CS",
+   "summary": "test_cascade_reuse_matrix"
+  },
+  {
+   "id": "CS-c115",
+   "domain": "CS",
+   "summary": "test_cascade_contract_matrix"
   },
   {
    "id": "CS-c12",

@@ -1,0 +1,54 @@
+Checking harness proofs::proof_invariant_slots_consistent...
+Starting Bounded Model Checking
+SUMMARY:
+ ** 0 of 671 failed (8 unreachable)
+VERIFICATION:- SUCCESSFUL
+Verification Time: 5.018684s
+Checking harness proofs::proof_handle_space_no_panic...
+Starting Bounded Model Checking
+SUMMARY:
+ ** 0 of 646 failed (8 unreachable)
+VERIFICATION:- SUCCESSFUL
+Verification Time: 2.8319926s
+Checking harness proofs::proof_revoke_closes_access...
+Starting Bounded Model Checking
+SUMMARY:
+ ** 0 of 704 failed (8 unreachable)
+VERIFICATION:- SUCCESSFUL
+Verification Time: 1.2335736s
+Checking harness proofs::proof_lookup_fail_closed...
+Starting Bounded Model Checking
+SUMMARY:
+ ** 0 of 381 failed (2 unreachable)
+VERIFICATION:- SUCCESSFUL
+Verification Time: 0.9829308s
+Checking harness proofs::proof_derive_never_escalates...
+Starting Bounded Model Checking
+SUMMARY:
+ ** 0 of 554 failed (3 unreachable)
+VERIFICATION:- SUCCESSFUL
+Verification Time: 1.3931537s
+Checking harness proofs_cascade::proof_cascade_collects_exactly_subtree...
+Starting Bounded Model Checking
+SUMMARY:
+ ** 0 of 1000 failed (5 unreachable)
+VERIFICATION:- SUCCESSFUL
+Verification Time: 2.211243s
+Checking harness proofs_cascade::proof_operations_are_transactional...
+Starting Bounded Model Checking
+VERIFICATION:- FAILED
+CBMC appears to have run out of memory. You may want to rerun your proof in an environment with additional memory or use stubbing to reduce the size of the code the verifier reasons about.
+Checking harness proofs_cascade::proof_free_list_covers_free_slots...
+Starting Bounded Model Checking
+SUMMARY:
+ ** 0 of 687 failed (8 unreachable)
+VERIFICATION:- SUCCESSFUL
+Verification Time: 176.10785s
+Checking harness proofs_cascade::proof_cascade_closes_descendants...
+Starting Bounded Model Checking
+SUMMARY:
+ ** 0 of 1116 failed (9 unreachable)
+VERIFICATION:- SUCCESSFUL
+Verification Time: 2.9158335s
+Manual Harness Summary:
+Complete - 8 successfully verified harnesses, 1 failures, 9 total.
