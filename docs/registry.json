@@ -917,6 +917,11 @@
    "summary": "proof_cascade_collects_exactly_subtree"
   },
   {
+   "id": "CS-b54",
+   "domain": "CS",
+   "summary": "proof_membership_map_consistency"
+  },
+  {
    "id": "CS-c01",
    "domain": "CS",
    "summary": "ProcessState::Display"
@@ -1040,6 +1045,11 @@
    "id": "CS-c115",
    "domain": "CS",
    "summary": "test_cascade_contract_matrix"
+  },
+  {
+   "id": "CS-c116",
+   "domain": "CS",
+   "summary": "test_membership_map_matrix"
   },
   {
    "id": "CS-c12",
@@ -3023,6 +3033,11 @@
     "Wrapping": "none.",
     "Error codes": "TransitionTableFull asserted on the capacity arm."
    }
+  },
+  {
+   "id": "CS-d336",
+   "domain": "CS",
+   "summary": "RunQueue membership map_remove"
   },
   {
    "id": "CS-d41",

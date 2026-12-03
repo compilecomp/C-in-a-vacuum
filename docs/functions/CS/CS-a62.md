@@ -8,7 +8,7 @@ Adds one thread identifier to a priority level's waiting line. The level must be
 
 ## Tier 2: Silicon Reality
 
-O(1) range and capacity checks, then an O(PRIORITY_LEVELS * CAPACITY_PER_LEVEL) duplicate scan: 1024 slot reads worst case at the shipped constants, in level order, stopping at the first match. The scan is the representation's lower bound for uniqueness without per-thread state; an O(1) membership structure is ticket CEP-93. On success: one ring write at (head + len) mod 64 inside the level's owned region, one saturating runnable increment, one watermark max. Error precedence: LevelOutOfRange, then DuplicateThread, then LevelFull.
+O(1) range and capacity checks, then an O(1)-expected membership probe of the tid-keyed map (one splitmix64 mix and a probe sequence of expected constant length under the 50-percent load-factor ceiling; ticket CEP-93, closed at this increment), then on success one ring write at (head + len) mod 64 inside the level's owned region, one O(1)-expected map insert, one saturating runnable increment, and one watermark max. Error precedence: LevelOutOfRange, then DuplicateThread, then LevelFull; every rejection leaves the queue (map included) byte-identical.
 
 ## Silent Failure Checklist
 

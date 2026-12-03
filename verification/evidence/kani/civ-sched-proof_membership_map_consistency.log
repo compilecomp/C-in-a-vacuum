@@ -1,0 +1,8 @@
+Checking harness proofs_membership::proof_membership_map_consistency...
+Starting Bounded Model Checking
+SUMMARY:
+ ** 0 of 935 failed (67 unreachable)
+VERIFICATION:- SUCCESSFUL
+Verification Time: 35.08478s
+Manual Harness Summary:
+Complete - 1 successfully verified harnesses, 0 failures, 1 total.

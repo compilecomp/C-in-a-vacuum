@@ -8,7 +8,7 @@ Moves one waiting thread one level down, to the back of the lower level's line; 
 
 ## Tier 2: Silicon Reality
 
-O(PRIORITY_LEVELS * CAPACITY_PER_LEVEL) locate scan (1024 slot reads worst case, the same membership scan as the enqueue duplicate check; ticket CEP-93 tracks the O(1) structure), then an O(len) successor shift inside the source level's region (at most CAPACITY_PER_LEVEL - 1 slot moves), then an O(1) ring push at the destination tail. The destination capacity is checked before any mutation; a bottom-level demotion re-enters the same ring, so its capacity cannot change. The runnable counter is untouched (population preserved).
+An O(1)-expected map probe for the source level (ticket CEP-93, closed at this increment), one O(CAPACITY_PER_LEVEL) ring probe inside that single level for the offset, an O(len) successor shift inside the source level's region (at most CAPACITY_PER_LEVEL - 1 slot moves), an O(1) ring push at the destination tail, and an O(1)-expected map level-word update. The destination capacity is checked before any mutation; a bottom-level demotion re-enters the same ring, so its capacity cannot change. The runnable counter is untouched (population preserved); the map entry's level word is the only membership state that changes.
 
 ## Silent Failure Checklist
 

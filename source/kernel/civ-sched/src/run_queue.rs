@@ -1,14 +1,14 @@
 // CEP:FILE: source/kernel/civ-sched/src/run_queue.rs
-// CEP:WHAT: The multilevel feedback run queue over a caller-provided u64 backing store: PRIORITY_LEVELS bounded FIFO rings with strict-priority dequeue, quantum demotion, global anti-starvation boost, O(1) load accounting with a watermark, and a work-stealing entry point.
+// CEP:WHAT: The multilevel feedback run queue over a caller-provided u64 backing store: PRIORITY_LEVELS bounded FIFO rings with strict-priority dequeue, quantum demotion, global anti-starvation boost, a tid-keyed O(1)-membership map over caller-provided backing (ticket CEP-93), O(1) load accounting with a watermark, and a work-stealing entry point.
 // CEP:WHY: design.md 3.4 requires runnable queues, priority management, fair scheduling, preemption support, load balancing, and scheduler statistics; the multilevel feedback queue is the declared candidate whose starvation bound is closed-form over named constants (W = BOOST_INTERVAL + (CAPACITY_PER_LEVEL - 1) * QUANTUM, see the crate docs) and whose final selection must come from measured performance and formal analysis (design.md 3.4 mandate, ticket CEP-95).
 // CEP:CLASS: CEP-1
 // CEP:STATUS: partial
 // CEP:OWNER: civ-maintainer
 // CEP:TICKET: CEP-93
 // CEP:FAILURE: Every fallible operation returns a typed error (SchedError) instead of panicking; failed operations leave the queue state unchanged; dequeue and steal_highest return None on an empty queue; no allocation, no I/O.
-// CEP:ASSUMES: Thread identifiers are opaque u64 values owned by the caller (civ-thread, design.md 3.3, is a declared dependency that does not exist yet); the backing store length is exactly PRIORITY_LEVELS * CAPACITY_PER_LEVEL (validated at construction); the queue is single-owner (the owning CPU) and cross-CPU access needs the design.md 3.5 synchronization increment.
-// CEP:COST: enqueue O(levels * capacity) for the uniqueness scan plus O(1) ring work; dequeue, steal, and demotion source discovery O(levels) to O(levels * capacity); boost O(population); all counters O(1); all allocation-free.
-// CEP:EVIDENCE: adversarial tests in source/kernel/civ-sched/tests/sched_tests.rs; Kani harnesses in source/kernel/civ-sched/src/proofs.rs; entries in verification/proof-registry.json.
+// CEP:ASSUMES: Thread identifiers are opaque u64 values owned by the caller (civ-thread, design.md 3.3, is a declared dependency that does not exist yet); the backing store length is exactly PRIORITY_LEVELS * CAPACITY_PER_LEVEL and the membership backing exactly MEMBERSHIP_BACKING_LEN (both validated at construction); the queue is single-owner (the owning CPU) and cross-CPU access needs the design.md 3.5 synchronization increment.
+// CEP:COST: enqueue O(1) expected membership probe plus O(1) ring work; dequeue and steal O(PRIORITY_LEVELS) occupancy scan plus O(1) expected map removal; demotion source discovery O(1) expected map probe plus O(len) in-ring shift with one one-level ring probe; boost O(population); all counters O(1); all allocation-free (ticket CEP-93, closed at this increment).
+// CEP:EVIDENCE: adversarial tests in source/kernel/civ-sched/tests/sched_tests.rs (including the CEP-93 membership matrix CS-c116); Kani harnesses in source/kernel/civ-sched/src/proofs.rs (including CS-b54); entries in verification/proof-registry.json.
 // CEP:SECURITY: Every level index is bounds-checked before use, every ring index is reduced into the level's owned slot region so corrupted metadata cannot escape it, all counter arithmetic is saturating, and every untrusted input fails closed with a typed error (design.md CIV-REQ-004/005).
 
 //! Multilevel feedback run queue.
@@ -48,6 +48,47 @@ pub const CAPACITY_PER_LEVEL: usize = 64;
 // CEP:EVIDENCE: the bound formula and its premises in the crate docs; boost tests in tests/sched_tests.rs; Kani harness proof_boost_conserves_multiset (RUN RESOURCE-LIMITED in the recorded central run).
 pub const BOOST_INTERVAL: u16 = 64;
 
+/// Slot count of the tid-keyed membership hash table (ticket CEP-93).
+///
+/// Open addressing with linear probing over a power-of-two table; the load
+/// factor never exceeds 50 percent because the queue population is bounded by
+/// `PRIORITY_LEVELS * CAPACITY_PER_LEVEL` (1024), exactly half the table.
+// CEP:WHAT: The membership table's slot count.
+// CEP:WHY: The uniqueness invariant (a thread is queued at most once) must be checkable in O(1) expected time for the enqueue hot path (ticket CEP-93); a power-of-two table sized at twice the queue's total capacity keeps every probe sequence short under the mixing function and makes the mask a compile-time shift.
+// CEP:STATUS: complete
+// CEP:FAILURE: none; constant definition.
+// CEP:ASSUMES: The value 2048 (2 * PRIORITY_LEVELS * CAPACITY_PER_LEVEL) is the declared baseline: at a full queue the load factor is exactly 50 percent, the empirically standard ceiling for linear-probing worst cases; revisable only with the geometry constants it derives from.
+// CEP:COST: compile-time only; sizes the membership backing requirement.
+// CEP:EVIDENCE: pinned by the membership matrix CS-c116 and the Kani harness CS-b54 in src/proofs.rs.
+pub const MEMBERSHIP_TABLE_SLOTS: usize = 2048;
+
+/// Occupancy-bitmap word count of the membership structure (ticket CEP-93).
+///
+/// One bit per table slot; the bitmap, not a sentinel identifier value,
+/// defines occupancy because thread identifiers are opaque and every u64
+/// value (0 included) is a legal identifier.
+// CEP:WHAT: The membership occupancy bitmap's word count.
+// CEP:WHY: A sentinel value would collide with the legal identifier 0 (the queue documents that any u64 including 0 is enqueueable), so occupancy is a separate bit-per-slot bitmap; 2048 bits pack into 32 u64 words.
+// CEP:STATUS: complete
+// CEP:FAILURE: none; constant definition.
+// CEP:ASSUMES: Derived from MEMBERSHIP_TABLE_SLOTS; both change together.
+// CEP:COST: compile-time only.
+// CEP:EVIDENCE: pinned by the membership matrix CS-c116.
+pub const MEMBERSHIP_BITMAP_WORDS: usize = MEMBERSHIP_TABLE_SLOTS / 64;
+
+/// Exact length of the caller-provided membership backing store: one
+/// occupancy bitmap region (`MEMBERSHIP_BITMAP_WORDS` words), one tid region
+/// (`MEMBERSHIP_TABLE_SLOTS` words), and one level region
+/// (`MEMBERSHIP_TABLE_SLOTS` words), in that order.
+// CEP:WHAT: The membership backing store's exact required length.
+// CEP:WHY: Caller-provided backing (standards 25.5) keeps the queue allocation-free; one exact length keeps the validation and the region partition total and mechanical.
+// CEP:STATUS: complete
+// CEP:FAILURE: none; constant definition; `new` returns SchedError::InvalidArgument for any other length.
+// CEP:ASSUMES: Region order is bitmap, then tids, then levels; both change together with the table geometry.
+// CEP:COST: compile-time only.
+// CEP:EVIDENCE: pinned by the backing-validation scenarios in the membership matrix CS-c116.
+pub const MEMBERSHIP_BACKING_LEN: usize = MEMBERSHIP_BITMAP_WORDS + 2 * MEMBERSHIP_TABLE_SLOTS;
+
 /// A per-CPU multilevel feedback run queue over a caller-provided backing store.
 ///
 /// The backing store is one flat u64 slice of exactly
@@ -64,6 +105,28 @@ pub const BOOST_INTERVAL: u16 = 64;
 // CEP:COST: O(1) field access; the metadata is 2 * PRIORITY_LEVELS + 2 u16 counters plus the borrowed slice.
 // CEP:EVIDENCE: adversarial tests in tests/sched_tests.rs; Kani harnesses in src/proofs.rs.
 // CEP:SECURITY: Fields are crate-visible only for the proof harnesses and the state witness; no field is public, so ring metadata cannot be forged outside the crate.
+/// Complete read-only queue witness: (runnable, watermark, heads, lens,
+/// ring slots, membership bitmap, membership tids, membership levels).
+// CEP:WHAT: The state witness tuple type for the transactionality property.
+// CEP:WHY: The witness carries every mutable queue field including the three membership regions (ticket CEP-93); one named type keeps the accessor signature readable and the lint's complexity budget honest.
+// CEP:STATUS: complete
+// CEP:FAILURE: none; plain type alias.
+// CEP:ASSUMES: The regions are read-only borrows of the queue's storage.
+// CEP:COST: compile-time only.
+// CEP:EVIDENCE: the transactionality assertions across the test matrix.
+// CEP:SECURITY: Read-only; exposes internals to the test boundary only as reads.
+pub type QueueWitness<'a> = (
+    u16,
+    u16,
+    [u16; PRIORITY_LEVELS],
+    [u16; PRIORITY_LEVELS],
+    &'a [u64],
+    &'a [u64],
+    &'a [u64],
+    &'a [u64],
+);
+
+/// A per-CPU multilevel feedback run queue over a caller-provided backing store.
 #[derive(Debug)]
 pub struct RunQueue<'a> {
     // Crate-visible for the Kani harnesses and the state witness.
@@ -72,6 +135,13 @@ pub struct RunQueue<'a> {
     pub(crate) lens: [u16; PRIORITY_LEVELS],
     pub(crate) runnable: u16,
     pub(crate) watermark: u16,
+    // Membership map regions (ticket CEP-93): disjoint subslices of one
+    // caller-provided backing, partitioned once at construction. The bitmap
+    // defines occupancy; tid and level words are meaningful only under a set
+    // bit.
+    pub(crate) membership_bitmap: &'a mut [u64],
+    pub(crate) membership_tids: &'a mut [u64],
+    pub(crate) membership_levels: &'a mut [u64],
 }
 
 impl<'a> RunQueue<'a> {
@@ -93,17 +163,25 @@ impl<'a> RunQueue<'a> {
     /// far above the SOLVER-TOOLING loop bound). Validation is identical to
     /// the public constructor.
     #[cfg(kani)]
-    pub(crate) fn from_zeroed(backing: &'a mut [u64]) -> Result<Self, SchedError> {
+    pub(crate) fn from_zeroed(
+        backing: &'a mut [u64],
+        membership: &'a mut [u64],
+    ) -> Result<Self, SchedError> {
         let required = PRIORITY_LEVELS.saturating_mul(CAPACITY_PER_LEVEL);
-        if backing.len() != required {
+        if backing.len() != required || membership.len() != MEMBERSHIP_BACKING_LEN {
             return Err(SchedError::InvalidArgument);
         }
+        let (bitmap, rest) = membership.split_at_mut(MEMBERSHIP_BITMAP_WORDS);
+        let (tids, levels) = rest.split_at_mut(MEMBERSHIP_TABLE_SLOTS);
         Ok(Self {
             slots: backing,
             heads: [0; PRIORITY_LEVELS],
             lens: [0; PRIORITY_LEVELS],
             runnable: 0,
             watermark: 0,
+            membership_bitmap: bitmap,
+            membership_tids: tids,
+            membership_levels: levels,
         })
     }
 
@@ -120,18 +198,24 @@ impl<'a> RunQueue<'a> {
     // CEP:OPTPROOF: a queue over caller-supplied slots cannot guarantee a deterministic fresh state (ring metadata valid, stale identifiers never observable) without writing every slot once; the construction performs exactly that pass plus O(1) validation. Benchmark receipt pending the CIV-4 hardware contract (ticket CEP-91).
     // CEP:EVIDENCE: cargo test -p civ-sched test_fresh_queue_empty_and_backing_validated.
     // CEP:SECURITY: Backing contents are untrusted; after construction no slot can surface a thread identifier the caller did not enqueue.
-    pub fn new(backing: &'a mut [u64]) -> Result<Self, SchedError> {
+    pub fn new(backing: &'a mut [u64], membership: &'a mut [u64]) -> Result<Self, SchedError> {
         let required = PRIORITY_LEVELS.saturating_mul(CAPACITY_PER_LEVEL);
-        if backing.len() != required {
+        if backing.len() != required || membership.len() != MEMBERSHIP_BACKING_LEN {
             return Err(SchedError::InvalidArgument);
         }
         backing.fill(0);
+        membership.fill(0);
+        let (bitmap, rest) = membership.split_at_mut(MEMBERSHIP_BITMAP_WORDS);
+        let (tids, levels) = rest.split_at_mut(MEMBERSHIP_TABLE_SLOTS);
         Ok(Self {
             slots: backing,
             heads: [0; PRIORITY_LEVELS],
             lens: [0; PRIORITY_LEVELS],
             runnable: 0,
             watermark: 0,
+            membership_bitmap: bitmap,
+            membership_tids: tids,
+            membership_levels: levels,
         })
     }
 
@@ -140,29 +224,29 @@ impl<'a> RunQueue<'a> {
     /// Precedence of checks: level range, queue-wide uniqueness, then level
     /// capacity; a rejected enqueue leaves the queue byte-identical.
     // CEP:ID: CS-a62
-    // CEP:WHAT: Enqueues one opaque thread identifier at a level with range, uniqueness, and capacity validation.
-    // CEP:WHY: design.md 3.4 runnable queues; the uniqueness invariant (a thread is queued at most once) is what makes dequeue, demotion, and stealing lossless, so it is enforced at the single entry point instead of assumed by the callers.
+    // CEP:WHAT: Enqueues one opaque thread identifier at a level with range, uniqueness (O(1) expected membership probe, ticket CEP-93), and capacity validation.
+    // CEP:WHY: design.md 3.4 runnable queues; the uniqueness invariant (a thread is queued at most once) is what makes dequeue, demotion, and stealing lossless, so it is enforced at the single entry point through the tid-keyed membership map instead of a full-queue scan.
     // CEP:STATUS: complete
     // CEP:FAILURE: Returns SchedError::LevelOutOfRange when level >= PRIORITY_LEVELS, SchedError::DuplicateThread when the identifier is already queued at any level, and SchedError::LevelFull when the target ring holds CAPACITY_PER_LEVEL threads; each rejection leaves the queue state unchanged.
-    // CEP:ASSUMES: The level argument is untrusted (any u8); the identifier is untrusted (any u64, including a value a previous queue held: only this queue's live entries matter).
-    // CEP:COST: O(1) range and capacity checks; O(PRIORITY_LEVELS * CAPACITY_PER_LEVEL) duplicate scan (1024 slot reads at the shipped constants) before the O(1) ring write; all allocation-free.
-    // CEP:OPTIMAL: not-optimal
-    // CEP:OPTPROOF: the uniqueness invariant over opaque u64 identifiers with no per-thread state requires inspecting every live ring slot of this queue, so the scan is the representation's lower bound; the implementation performs exactly that scan before the write and performs no work after a rejection.
-    // CEP:OPTNOTE: an O(1) membership structure (intrusive per-thread queue links owned by the thread manager, or a generation map keyed by identifier) removes the scan entirely and is tracked as ticket CEP-93 pending the civ-thread integration (design.md 3.3); until then the cost is paid once per enqueue and is independent of the enqueue rate of other queues.
-    // CEP:EVIDENCE: cargo test -p civ-sched test_level_bounds_rejected_transactionally, test_capacity_exhaustion_is_exact, test_duplicate_enqueue_refused; Kani harness proof_enqueue_dequeue_conservation (RUN RESOURCE-LIMITED in the recorded central run).
+    // CEP:ASSUMES: The level argument is untrusted (any u8); the identifier is untrusted (any u64, including a value a previous queue held: only this queue's live entries matter); the membership map satisfies its occupancy invariant (guaranteed by construction and every public operation).
+    // CEP:COST: O(1) range and capacity checks, O(1) expected membership probe and insert (one mixing step plus a probe sequence of expected constant length under the 50-percent load-factor ceiling; the deterministic worst case is a full-table probe, unreachable below the population bound), and the O(1) ring write; all allocation-free (ticket CEP-93, closed at this increment).
+    // CEP:OPTIMAL: lower-bound optimal
+    // CEP:OPTPROOF: enqueue must answer uniqueness and append one entry; the membership map answers uniqueness with one hash probe and one insert, and the ring append is one indexed store, so the implementation performs exactly the constant work the membership representation admits. The pre-map full-queue scan was the previous representation's lower bound; the map (O(capacity) extra caller-provided state) removed it. Benchmark receipt pending the CIV-4 hardware contract (ticket CEP-91).
+    // CEP:EVIDENCE: cargo test -p civ-sched test_level_bounds_rejected_transactionally, test_capacity_exhaustion_is_exact, test_duplicate_enqueue_refused, and the membership matrix CS-c116; Kani harnesses proof_enqueue_dequeue_conservation and proof_membership_map_consistency (CS-b54).
     // CEP:SECURITY: Untrusted level and identifier inputs fail closed with typed errors; the watermark update happens only after the write, so a rejected enqueue can never move the accounting.
     pub fn enqueue(&mut self, level: u8, tid: u64) -> Result<(), SchedError> {
         let level_index = usize::from(level);
         if level_index >= PRIORITY_LEVELS {
             return Err(SchedError::LevelOutOfRange);
         }
-        if self.locate(tid).is_some() {
+        if self.map_contains(tid) {
             return Err(SchedError::DuplicateThread);
         }
         if usize::from(self.lens[level_index]) >= CAPACITY_PER_LEVEL {
             return Err(SchedError::LevelFull);
         }
         self.ring_push(level_index, tid);
+        self.map_insert(tid, level_index);
         self.runnable = self.runnable.saturating_add(1);
         if self.runnable > self.watermark {
             self.watermark = self.runnable;
@@ -191,17 +275,23 @@ impl<'a> RunQueue<'a> {
     /// A bottom-level thread stays at the bottom level and re-enters at its
     /// tail (round-robin at the bottom, matching `Decision::PreemptToNext`).
     // CEP:ID: CS-a65
-    // CEP:WHAT: Demotes one thread by one level, to the destination tail, with membership and destination-capacity validation.
+    // CEP:WHAT: Demotes one thread by one level, to the destination tail, with membership (O(1) expected map probe, ticket CEP-93), one-level ring location, and destination-capacity validation.
     // CEP:WHY: design.md 3.4 multilevel feedback: a thread that consumed its quantum sinks one level so interactive work stays ahead; the source ring's remaining threads keep their relative order, which the FIFO invariant requires.
     // CEP:STATUS: complete
     // CEP:FAILURE: Returns SchedError::NotQueued when the identifier is not queued at any level, and SchedError::LevelFull when the destination level's ring is already at capacity; both rejections leave the queue byte-identical (the capacity check happens before any mutation).
-    // CEP:ASSUMES: The destination of a bottom-level thread is the bottom level itself (len unchanged, so the capacity check is skipped by construction); the identifier is untrusted (any u64).
-    // CEP:COST: O(PRIORITY_LEVELS * CAPACITY_PER_LEVEL) locate scan plus O(len) in-ring shift of the source level plus O(1) push; the total never exceeds one level region of moves; allocation-free.
-    // CEP:EVIDENCE: cargo test -p civ-sched test_demotion_preserves_membership.
+    // CEP:ASSUMES: The destination of a bottom-level thread is the bottom level itself (len unchanged, so the capacity check is skipped by construction); the identifier is untrusted (any u64); the map's level entry for a queued identifier names the level whose ring actually holds it (membership invariant, ticket CEP-93).
+    // CEP:COST: O(1) expected map probe for the source level, one O(CAPACITY_PER_LEVEL) ring probe inside that single level for the offset, O(len - offset) in-ring shift of the source level, O(1) push, and O(1) expected map level update; the pre-map locate scan spanned every level's ring (ticket CEP-93, closed at this increment).
+    // CEP:EVIDENCE: cargo test -p civ-sched test_demotion_preserves_membership and the membership matrix CS-c116.
     // CEP:SECURITY: A missing identifier fails closed; the removal path cannot drop a second thread because the shift moves exactly the successors of the removed offset.
     pub fn demote(&mut self, tid: u64) -> Result<(), SchedError> {
-        let (source, offset) = match self.locate(tid) {
-            Some(found) => found,
+        let source = match self.map_level_of(tid) {
+            Some(source) => source,
+            None => return Err(SchedError::NotQueued),
+        };
+        let offset = match self.level_offset(source, tid) {
+            Some(offset) => offset,
+            // Unreachable while the map and the rings agree (the membership
+            // invariant); retained as fail-closed defense.
             None => return Err(SchedError::NotQueued),
         };
         let destination = if source + 1 >= PRIORITY_LEVELS {
@@ -214,6 +304,7 @@ impl<'a> RunQueue<'a> {
         }
         let moved = self.remove_at(source, offset);
         self.ring_push(destination, moved);
+        self.map_set_level(moved, destination);
         Ok(())
     }
 
@@ -249,6 +340,8 @@ impl<'a> RunQueue<'a> {
                 }
                 let tid = self.ring_pop(source);
                 self.ring_push(cursor, tid);
+                // The moved thread stays a member; only its level changed.
+                self.map_set_level(tid, cursor);
             }
         }
     }
@@ -330,44 +423,41 @@ impl<'a> RunQueue<'a> {
     }
 
     /// Complete read-only state witness for the transactionality property:
-    /// (runnable, watermark, heads, lens, slots).
-    // CEP:WHAT: Returns the complete queue state as a read-only snapshot (counters, ring metadata, slot slice).
-    // CEP:WHY: The transactionality property compares state after a failed operation against state before it, field by field and slot by slot; integration tests sit outside the crate boundary, so one total read-only witness keeps the property checkable without exposing any mutation.
+    /// (runnable, watermark, heads, lens, slots, membership bitmap, tids,
+    /// levels).
+    // CEP:WHAT: Returns the complete queue state as a read-only snapshot (counters, ring metadata, slot slice, membership regions).
+    // CEP:WHY: The transactionality property compares state after a failed operation against state before it, field by field and slot by slot; the membership map is mutable queue state (ticket CEP-93), so the witness carries its three regions and a failed operation can be proven byte-identical over the whole structure.
     // CEP:STATUS: complete
     // CEP:FAILURE: none; total accessor.
     // CEP:ASSUMES: The witness is read-only; callers can compare but not mutate.
-    // CEP:COST: O(1) counters and metadata copy plus one borrowed slice.
-    // CEP:EVIDENCE: cargo test -p civ-sched transactionality assertions across the matrix.
+    // CEP:COST: O(1) counters and metadata copy plus three borrowed slices.
+    // CEP:EVIDENCE: cargo test -p civ-sched transactionality assertions across the matrix including the membership matrix CS-c116.
     // CEP:SECURITY: Exposes queue internals to the test boundary only as a read; no identifier is disclosed that the caller did not enqueue.
     #[inline]
-    pub fn state(
-        &self,
-    ) -> (
-        u16,
-        u16,
-        [u16; PRIORITY_LEVELS],
-        [u16; PRIORITY_LEVELS],
-        &[u64],
-    ) {
+    pub fn state(&self) -> QueueWitness<'_> {
         (
             self.runnable,
             self.watermark,
             self.heads,
             self.lens,
             self.slots,
+            self.membership_bitmap,
+            self.membership_tids,
+            self.membership_levels,
         )
     }
 
     /// Finds a thread's level and offset within that level, or None.
     // CEP:WHAT: Locates a thread identifier in the queue, returning its level and ring offset.
-    // CEP:WHY: The uniqueness check of enqueue and the membership check of demote both need the exact position; one scan serves both so the two invariants cannot disagree.
+    // CEP:WHY: The uniqueness check of enqueue and the membership check of demote both need the exact position; one scan serves both so the two invariants cannot disagree. Superseded by the tid-keyed membership map (ticket CEP-93) for the public paths; retained as the CS-b54 consistency harness's reference walk, compiled only under cfg(kani).
     // CEP:STATUS: complete
     // CEP:FAILURE: none; returns None when the identifier is absent.
     // CEP:ASSUMES: Ring metadata satisfies the head and length invariants (guaranteed by construction and every public operation).
     // CEP:COST: O(PRIORITY_LEVELS * CAPACITY_PER_LEVEL) worst case (one full pass over every live slot, in level order); allocation-free.
-    // CEP:EVIDENCE: cargo test -p civ-sched test_duplicate_enqueue_refused, test_demotion_preserves_membership.
+    // CEP:EVIDENCE: the Kani consistency harness CS-b54 compares this reference against the map.
     // CEP:SECURITY: Reads only; a forged identifier simply misses.
-    fn locate(&self, tid: u64) -> Option<(usize, usize)> {
+    #[cfg(kani)]
+    pub(crate) fn locate(&self, tid: u64) -> Option<(usize, usize)> {
         let mut level = 0;
         while level < PRIORITY_LEVELS {
             if let Some(offset) = self.level_offset(level, tid) {
@@ -387,7 +477,7 @@ impl<'a> RunQueue<'a> {
     // CEP:COST: O(CAPACITY_PER_LEVEL) worst case per level; allocation-free.
     // CEP:EVIDENCE: cargo test -p civ-sched test_duplicate_enqueue_refused, test_demotion_preserves_membership.
     // CEP:SECURITY: Reads only; a forged identifier simply misses.
-    fn level_offset(&self, level: usize, tid: u64) -> Option<usize> {
+    pub(crate) fn level_offset(&self, level: usize, tid: u64) -> Option<usize> {
         let head = usize::from(self.heads[level]);
         let len = usize::from(self.lens[level]);
         let base = level * CAPACITY_PER_LEVEL;
@@ -414,6 +504,12 @@ impl<'a> RunQueue<'a> {
         for level in 0..PRIORITY_LEVELS {
             if self.lens[level] > 0 {
                 let tid = self.ring_pop(level);
+                // The identifier left the queue; the map entry must go with
+                // it. A false return would mean ring/map divergence, which
+                // every mutator maintains away; the result is retained
+                // defense and deliberately not propagated (the pop already
+                // happened and the ring is the order authority).
+                let _ = self.map_remove(tid);
                 self.runnable = self.runnable.saturating_sub(1);
                 return Some(tid);
             }

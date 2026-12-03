@@ -95,8 +95,10 @@
 //!    `SchedError::LevelFull` and leaves the queue unchanged.
 //! 3. Uniqueness: a thread identifier is queued at most once; a duplicate
 //!    enqueue fails with `SchedError::DuplicateThread` and leaves the queue
-//!    unchanged. The check is an O(`PRIORITY_LEVELS * CAPACITY_PER_LEVEL`)
-//!    scan (honest cost, ticket CEP-93).
+//!    unchanged. The check is an O(1)-expected probe of the tid-keyed
+//!    membership map (ticket CEP-93, closed at this increment: caller-provided
+//!    map backing, linear probing with backward-shift deletion, occupancy by
+//!    bitmap bit because identifier 0 is legal).
 //! 4. Priority dominance: dequeue and steal_highest return only the head
 //!    of the lowest-numbered non-empty level; a lower level is never served
 //!    while a higher level is non-empty (pinned by test_drain_is_strict_priority_order
@@ -170,11 +172,18 @@
 
 pub mod decision;
 pub mod error;
+pub mod membership;
 pub mod run_queue;
 
 #[cfg(kani)]
 mod proofs;
 
+#[cfg(kani)]
+mod proofs_membership;
+
 pub use decision::{on_tick, Decision, QUANTUM};
 pub use error::SchedError;
-pub use run_queue::{RunQueue, BOOST_INTERVAL, CAPACITY_PER_LEVEL, PRIORITY_LEVELS};
+pub use run_queue::{
+    RunQueue, BOOST_INTERVAL, CAPACITY_PER_LEVEL, MEMBERSHIP_BACKING_LEN, MEMBERSHIP_BITMAP_WORDS,
+    MEMBERSHIP_TABLE_SLOTS, PRIORITY_LEVELS,
+};

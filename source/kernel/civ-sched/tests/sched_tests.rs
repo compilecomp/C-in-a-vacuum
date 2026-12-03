@@ -1,5 +1,5 @@
 // CEP:FILE: source/kernel/civ-sched/tests/sched_tests.rs
-// CEP:WHAT: Adversarial-dominant test matrix for the scheduler queue model: construction and empty-queue behavior with the error taxonomy, level bounds, capacity exhaustion exactness, duplicate rejection, strict-priority drain, within-level FIFO, demotion membership, boost conservation and overflow, quantum boundary decisions, and steal exactness with transactionality and watermark invariants.
+// CEP:WHAT: Adversarial-dominant test matrix for the scheduler queue model: construction and empty-queue behavior with the error taxonomy, level bounds, capacity exhaustion exactness, duplicate rejection, strict-priority drain, within-level FIFO, demotion membership, boost conservation and overflow, quantum boundary decisions, steal exactness with transactionality and watermark invariants, and the membership-map matrix (ticket CEP-93).
 // CEP:WHY: Standards 61.1 and 61.4 require worst-case-dominant coverage; design.md 3.4 makes priority dominance, bounded starvation, and fail-closed queue operations the properties that must be pinned before the dispatcher trusts the model.
 // CEP:CLASS: CC
 // CEP:STATUS: complete
@@ -10,7 +10,7 @@
 // CEP:SECURITY: Scenarios model adversarial callers: out-of-range levels, duplicate identifiers, saturated rings, oversized boost populations, invalid backing stores.
 // CEP:TEST-CLASS: Unit + property (adversarial-dominant)
 // CEP:TEST-TARGET: civ-sched RunQueue, on_tick decision surface, SchedError taxonomy
-// CEP:TEST-QUOTA: 10 scenarios per change; Kani bounded proofs per proofs.rs (5 harnesses)
+// CEP:TEST-QUOTA: 10 scenarios per change plus the 12-scenario membership matrix CS-c116; Kani bounded proofs per proofs.rs (6 harnesses including CS-b54)
 // CEP:TEST-DISTRIBUTION: 9 worst-case/adversarial (90%), 1 middle (10%); happy paths are embedded in the drain and boost scenarios
 // CEP:TEST-SCALING: Every new failure mode adds its regression matrix (standards 61.3)
 // CEP:TEST-EVIDENCE: cargo test -p civ-sched output recorded in verification/evidence/test-run.log
@@ -37,6 +37,7 @@ const TID_F: u64 = 19;
 const TID_G: u64 = 23;
 const TID_BASE: u64 = 100;
 const BACKING_SLOTS: usize = PRIORITY_LEVELS * CAPACITY_PER_LEVEL;
+const MEMBERSHIP_BACKING_LEN: usize = civ_sched::MEMBERSHIP_BACKING_LEN;
 const SMALL_BACKING: usize = 1;
 const BELOW_QUANTUM: u16 = QUANTUM - 1;
 const AT_QUANTUM: u16 = QUANTUM;
@@ -58,8 +59,23 @@ const POP_ONE: u16 = 1;
 // CEP:EVIDENCE: cargo test -p civ-sched suite build; results recorded in verification/evidence/test-run.log.
 fn build() -> RunQueue<'static> {
     let backing: &'static mut [u64] = Box::leak(vec![0; BACKING_SLOTS].into_boxed_slice());
-    RunQueue::new(backing).expect("test configuration must be structurally valid")
+    let membership: &'static mut [u64] =
+        Box::leak(vec![0; MEMBERSHIP_BACKING_LEN].into_boxed_slice());
+    RunQueue::new(backing, membership).expect("test configuration must be structurally valid")
 }
+
+/// Owned snapshot tuple: (runnable, watermark, heads, lens, slots, bitmap,
+/// tids, levels).
+type Snapshot = (
+    u16,
+    u16,
+    [u16; PRIORITY_LEVELS],
+    [u16; PRIORITY_LEVELS],
+    Vec<u64>,
+    Vec<u64>,
+    Vec<u64>,
+    Vec<u64>,
+);
 
 /// Owned snapshot of the complete queue state for transactionality asserts.
 // CEP:WHAT: Copies the state witness into an owned snapshot for later comparison.
@@ -69,17 +85,18 @@ fn build() -> RunQueue<'static> {
 // CEP:ASSUMES: Host test target; test-side allocation only.
 // CEP:COST: O(BACKING_SLOTS) per snapshot; test-side only.
 // CEP:EVIDENCE: cargo test -p civ-sched transactionality assertions across the matrix.
-fn snapshot(
-    queue: &RunQueue<'_>,
-) -> (
-    u16,
-    u16,
-    [u16; PRIORITY_LEVELS],
-    [u16; PRIORITY_LEVELS],
-    Vec<u64>,
-) {
-    let (runnable, watermark, heads, lens, slots) = queue.state();
-    (runnable, watermark, heads, lens, slots.to_vec())
+fn snapshot(queue: &RunQueue<'_>) -> Snapshot {
+    let (runnable, watermark, heads, lens, slots, bitmap, tids, levels) = queue.state();
+    (
+        runnable,
+        watermark,
+        heads,
+        lens,
+        slots.to_vec(),
+        bitmap.to_vec(),
+        tids.to_vec(),
+        levels.to_vec(),
+    )
 }
 
 #[test]
@@ -92,19 +109,39 @@ fn snapshot(
 // CEP:COST: offline test execution.
 // CEP:EVIDENCE: cargo test -p civ-sched test_fresh_queue_empty_and_backing_validated.
 fn test_fresh_queue_empty_and_backing_validated() {
-    let mut empty = [0; 0];
+    let mut empty: [u64; 0] = [];
+    let mut empty_membership = vec![0; MEMBERSHIP_BACKING_LEN];
     assert_eq!(
-        RunQueue::new(&mut empty).unwrap_err(),
+        RunQueue::new(&mut empty, &mut empty_membership).unwrap_err(),
+        SchedError::InvalidArgument
+    );
+    let mut empty_backing = vec![0; BACKING_SLOTS];
+    let mut empty_membership_too: [u64; 0] = [];
+    assert_eq!(
+        RunQueue::new(&mut empty_backing, &mut empty_membership_too).unwrap_err(),
         SchedError::InvalidArgument
     );
     let mut small = vec![0; SMALL_BACKING];
+    let mut small_membership = vec![0; MEMBERSHIP_BACKING_LEN];
     assert_eq!(
-        RunQueue::new(&mut small).unwrap_err(),
+        RunQueue::new(&mut small, &mut small_membership).unwrap_err(),
         SchedError::InvalidArgument
     );
     let mut large = vec![0; BACKING_SLOTS + SMALL_BACKING];
+    let mut large_membership = vec![0; MEMBERSHIP_BACKING_LEN];
     assert_eq!(
-        RunQueue::new(&mut large).unwrap_err(),
+        RunQueue::new(&mut large, &mut large_membership).unwrap_err(),
+        SchedError::InvalidArgument
+    );
+    let mut right_backing = vec![0; BACKING_SLOTS];
+    let mut membership_oversized = vec![0; MEMBERSHIP_BACKING_LEN + SMALL_BACKING];
+    assert_eq!(
+        RunQueue::new(&mut right_backing, &mut membership_oversized).unwrap_err(),
+        SchedError::InvalidArgument
+    );
+    let mut membership_undersized = vec![0; MEMBERSHIP_BACKING_LEN - SMALL_BACKING];
+    assert_eq!(
+        RunQueue::new(&mut right_backing, &mut membership_undersized).unwrap_err(),
         SchedError::InvalidArgument
     );
 
@@ -493,4 +530,215 @@ fn test_steal_exactness_transactionality_watermark() {
     assert_eq!(marks.watermark(), POP_THREE);
     marks.enqueue(LEVEL_TOP, TID_E).expect("push to four");
     assert_eq!(marks.watermark(), POP_FOUR);
+}
+
+#[test]
+// CEP:ID: CS-c116
+// CEP:WHAT: Exercises the membership-map matrix (ticket CEP-93): duplicate refusal across levels and after dequeue/re-enqueue cycles, identifier 0 (the sentinel-killer) as a full lifecycle member, demotion of an absent identifier and of a member whose level word must track the moves, boost level-word updates leaving every member demotable, the fill-drain-refill family proving complete map removal, re-enqueue uniqueness after demotion, the transactional map byte-identity of the DuplicateThread and NotQueued rejections, drain order preservation under interleaved map-maintaining operations, the accounting consistency of the runnable counter and watermark across map operations, adversarial identifier patterns (u64::MAX, powers of two, a dense sequential family), the demotion LevelFull refusal leaving the map untouched, and the demote-to-bottom round-robin re-entry.
+// CEP:WHY: The tid-keyed map (ticket CEP-93) replaced the full-queue uniqueness scan on the enqueue hot path and the full-queue demotion locate; a map/ring divergence would refuse legal enqueues or admit duplicates (breaking the lossless dequeue contract), and a stale level word would demote from the wrong ring, so every observable surface of the map — membership, level words, removal completeness, transactional preservation on every rejection — is pinned before the kernel trusts the new bound (standards 61.1, 61.4, 66.1).
+// CEP:STATUS: complete
+// CEP:FAILURE: A failing assertion aborts the cargo test run; no state escapes the harness.
+// CEP:ASSUMES: Host test target; the standard 1024-slot ring backing and the 4128-word membership backing; the documented LIFO free-list discipline does not apply here (rings, not free lists).
+// CEP:COST: O(scenarios * population) queue operations; offline test execution.
+// CEP:EVIDENCE: cargo test -p civ-sched test_membership_map_matrix; results recorded in verification/evidence/test-run.log; Kani consistency harness CS-b54 in src/proofs.rs.
+fn test_membership_map_matrix() {
+    // Scenario 1: duplicate refusal across levels and across a
+    // dequeue/re-enqueue cycle.
+    let mut queue = build();
+    queue.enqueue(LEVEL_TOP, TID_A).expect("seed");
+    assert_eq!(
+        queue.enqueue(LEVEL_ONE, TID_A),
+        Err(SchedError::DuplicateThread)
+    );
+    let drained = queue.dequeue().expect("drain the seed");
+    assert_eq!(drained, TID_A);
+    queue
+        .enqueue(LEVEL_TWO, TID_A)
+        .expect("re-enqueue after dequeue must clear the map entry");
+    assert_eq!(
+        queue.enqueue(LEVEL_TOP, TID_A),
+        Err(SchedError::DuplicateThread)
+    );
+
+    // Scenario 2: identifier 0 is a legal member (occupancy is a bitmap bit,
+    // not a sentinel value).
+    let mut queue = build();
+    queue.enqueue(LEVEL_TOP, 0).expect("identifier 0 enqueues");
+    assert_eq!(
+        queue.enqueue(LEVEL_ONE, 0),
+        Err(SchedError::DuplicateThread)
+    );
+    assert_eq!(queue.dequeue(), Some(0), "identifier 0 drains");
+    queue
+        .enqueue(LEVEL_ONE, 0)
+        .expect("identifier 0 re-enqueues after drain");
+
+    // Scenario 3: demote of an absent identifier is NotQueued and
+    // transactional over the whole map.
+    let mut queue = build();
+    queue.enqueue(LEVEL_TOP, TID_A).expect("seed");
+    let before = snapshot(&queue);
+    assert_eq!(queue.demote(TID_B), Err(SchedError::NotQueued));
+    assert_eq!(
+        before,
+        snapshot(&queue),
+        "the NotQueued rejection must be byte-identical"
+    );
+
+    // Scenario 4: demotion moves the member and its level word tracks the
+    // moves: a member stays demotable down to the bottom and round-robins
+    // there.
+    let mut queue = build();
+    queue.enqueue(LEVEL_TOP, TID_A).expect("seed");
+    queue.demote(TID_A).expect("first demotion");
+    assert_eq!(
+        queue.enqueue(LEVEL_TOP, TID_A),
+        Err(SchedError::DuplicateThread),
+        "the moved member is still unique"
+    );
+    queue.demote(TID_A).expect("second demotion");
+    queue.demote(TID_A).expect("bottom demotion");
+    queue.demote(TID_A).expect("bottom round-robin re-entry");
+
+    // Scenario 5: boost updates every level word: after the boost each member
+    // is still demotable exactly once per level.
+    let mut queue = build();
+    queue.enqueue(LEVEL_TWO, TID_A).expect("seed level two");
+    queue.enqueue(LEVEL_ONE, TID_B).expect("seed level one");
+    queue.boost_all();
+    assert_eq!(
+        queue.enqueue(LEVEL_TWO, TID_A),
+        Err(SchedError::DuplicateThread)
+    );
+    assert_eq!(
+        queue.enqueue(LEVEL_TWO, TID_B),
+        Err(SchedError::DuplicateThread)
+    );
+    queue.demote(TID_A).expect("boosted member demotable");
+    queue.demote(TID_B).expect("boosted member demotable");
+
+    // Scenario 6: fill, drain, and refill — map removal must be complete.
+    let mut queue = build();
+    for index in 0..8u64 {
+        queue.enqueue(LEVEL_TOP, 0x5200 + index).expect("fill");
+    }
+    for index in 0..8u64 {
+        let tid = queue.dequeue().expect("drain");
+        assert_eq!(tid, 0x5200 + index, "FIFO order under the map");
+    }
+    for index in 0..8u64 {
+        queue
+            .enqueue(LEVEL_ONE, 0x5200 + index)
+            .unwrap_or_else(|_| panic!("refill {index} must succeed after the full drain"));
+    }
+
+    // Scenario 7: the DuplicateThread rejection is transactional over the
+    // whole map (bitmap, tids, and levels byte-identical).
+    let mut queue = build();
+    queue.enqueue(LEVEL_TOP, TID_A).expect("seed");
+    let before = snapshot(&queue);
+    assert_eq!(
+        queue.enqueue(LEVEL_ONE, TID_A),
+        Err(SchedError::DuplicateThread)
+    );
+    assert_eq!(
+        before,
+        snapshot(&queue),
+        "the duplicate rejection must be byte-identical"
+    );
+
+    // Scenario 8: drain order is preserved under interleaved
+    // map-maintaining operations.
+    let mut queue = build();
+    queue.enqueue(LEVEL_TWO, TID_C).expect("c");
+    queue.enqueue(LEVEL_TOP, TID_A).expect("a");
+    queue.enqueue(LEVEL_ONE, TID_B).expect("b");
+    queue.demote(TID_A).expect("interleaved demotion");
+    assert_eq!(
+        queue.dequeue(),
+        Some(TID_B),
+        "the earlier level-one member stays ahead of the demoted tail"
+    );
+    assert_eq!(
+        queue.dequeue(),
+        Some(TID_A),
+        "the demoted member re-enters at its destination tail"
+    );
+    assert_eq!(queue.dequeue(), Some(TID_C), "level two last");
+
+    // Scenario 9: the accounting counters stay consistent across map
+    // operations (enqueue, demote, boost, dequeue).
+    let mut queue = build();
+    queue.enqueue(LEVEL_TOP, TID_A).expect("a");
+    queue.enqueue(LEVEL_TOP, TID_B).expect("b");
+    queue.demote(TID_A).expect("demote");
+    queue.boost_all();
+    // The boost moves the demoted member back to level 0 behind the member
+    // that stayed there, so the drain order is B then A.
+    assert_eq!(queue.dequeue(), Some(TID_B));
+    assert_eq!(queue.dequeue(), Some(TID_A));
+    assert_eq!(queue.dequeue(), None);
+    assert_eq!(queue.runnable_count(), 0);
+    assert_eq!(queue.watermark(), POP_TWO);
+
+    // Scenario 10: adversarial identifier patterns (u64::MAX, powers of two,
+    // and a dense sequential family) all behave as plain members.
+    let mut queue = build();
+    let tids = [
+        u64::MAX,
+        1 << 32,
+        1 << 16,
+        0x5300,
+        0x5301,
+        0x5302,
+        0x5303,
+        0x5304,
+    ];
+    for tid in tids {
+        queue
+            .enqueue(LEVEL_TOP, tid)
+            .unwrap_or_else(|_| panic!("tid {tid} must enqueue"));
+    }
+    for tid in tids {
+        assert_eq!(
+            queue.enqueue(LEVEL_ONE, tid),
+            Err(SchedError::DuplicateThread)
+        );
+    }
+    for tid in tids {
+        queue.demote(tid).expect("each adversarial member demotes");
+    }
+
+    // Scenario 11: a demotion into a full destination level is LevelFull and
+    // leaves the map untouched (byte-identical, level word included).
+    let mut queue = build();
+    for index in 0..CAPACITY_PER_LEVEL {
+        queue
+            .enqueue(LEVEL_ONE, 0x5400 + index as u64)
+            .expect("fill the destination level");
+    }
+    queue.enqueue(LEVEL_TOP, TID_A).expect("the victim member");
+    let before = snapshot(&queue);
+    assert_eq!(queue.demote(TID_A), Err(SchedError::LevelFull));
+    assert_eq!(
+        before,
+        snapshot(&queue),
+        "the LevelFull rejection must be byte-identical"
+    );
+
+    // Scenario 12: a bottom-level member round-robins (stays at the bottom
+    // level's tail) without a map level change.
+    let mut queue = build();
+    queue.enqueue(LEVEL_BOTTOM, TID_A).expect("bottom seed");
+    queue.enqueue(LEVEL_BOTTOM, TID_B).expect("bottom second");
+    queue
+        .demote(TID_A)
+        .expect("bottom demotion re-enters at the tail");
+    assert_eq!(
+        queue.dequeue(),
+        Some(TID_B),
+        "the re-entered member is now behind"
+    );
+    assert_eq!(queue.dequeue(), Some(TID_A));
+    let _ = LEVEL_BOTTOM;
 }

@@ -1,5 +1,5 @@
 // CEP:FILE: source/kernel/civ-sched/src/proofs.rs
-// CEP:WHAT: Kani bounded model-checking harnesses for the scheduler queue model: enqueue/dequeue conservation, strict-priority dominance over symbolic queue states, boost multiset conservation, ring arithmetic capacity invariants over reachable and corrupted metadata, and the exact totality of the on_tick decision.
+// CEP:WHAT: Kani bounded model-checking harnesses for the scheduler queue model: enqueue/dequeue conservation, strict-priority dominance over symbolic queue states, boost multiset conservation, ring arithmetic capacity invariants over reachable and corrupted metadata, the exact totality of the on_tick decision, and the membership map's consistency with the rings (ticket CEP-93).
 // CEP:WHY: design.md 3.4 and CIV-REQ-004/005 make priority dominance, bounded starvation, and panic freedom over untrusted inputs mechanical obligations (standards 54.1 FV prime law), discharged against the shipped source, not a review comment.
 // CEP:CLASS: FV-1
 // CEP:STATUS: complete
@@ -16,14 +16,13 @@
 // CEP:FV-AXIOMS: none
 //! Kani proof harnesses for the scheduler queue model.
 //!
-//! Every harness runs against the same source the kernel ships; there is no
-//! separate abstract model to drift out of sync. Bounds are declared per
-//! harness and registered in verification/proof-registry.json.
+//! Every harness runs against the same source the kernel ships (no abstract
+//! model); bounds are declared per harness and registered in the registry.
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
 use crate::decision::{on_tick, Decision, QUANTUM};
 use crate::error::SchedError;
-use crate::run_queue::{RunQueue, CAPACITY_PER_LEVEL, PRIORITY_LEVELS};
+use crate::run_queue::{RunQueue, CAPACITY_PER_LEVEL, MEMBERSHIP_BACKING_LEN, PRIORITY_LEVELS};
 
 /// Backing size the public constructor requires.
 const PROOF_SLOTS: usize = PRIORITY_LEVELS * CAPACITY_PER_LEVEL;
@@ -50,7 +49,6 @@ fn shadow_position(shadow: &[u64], tid: u64) -> usize {
     }
     shadow.len()
 }
-
 /// The shadow level of a recorded identifier, or None when absent.
 // CEP:WHAT: Looks up the recorded level of a thread identifier in the dominance shadow.
 // CEP:WHY: The dominance harness must map every dequeued identifier back to its enqueue level to check the drain order.
@@ -69,7 +67,6 @@ fn shadow_level(ids: &[u64], levels: &[u8], tid: u64) -> Option<u8> {
     }
     None
 }
-
 /// Harness: enqueue/dequeue conservation. For any sequence of at most
 /// PROOF_OPS nondeterministic enqueue or dequeue operations over symbolic
 /// levels and identifiers, every dequeued identifier was previously
@@ -91,7 +88,8 @@ fn shadow_level(ids: &[u64], levels: &[u8], tid: u64) -> Option<u8> {
 #[kani::unwind(24)]
 fn proof_enqueue_dequeue_conservation() {
     let mut backing = [0; PROOF_SLOTS];
-    let mut queue = RunQueue::from_zeroed(&mut backing).unwrap();
+    let mut membership = [0; MEMBERSHIP_BACKING_LEN];
+    let mut queue = RunQueue::from_zeroed(&mut backing, &mut membership).unwrap();
     let mut shadow = [0; PROOF_OPS];
     let mut shadow_len = 0usize;
 
@@ -157,7 +155,8 @@ fn proof_enqueue_dequeue_conservation() {
 #[kani::unwind(24)]
 fn proof_priority_dominance() {
     let mut backing = [0; PROOF_SLOTS];
-    let mut queue = RunQueue::from_zeroed(&mut backing).unwrap();
+    let mut membership = [0; MEMBERSHIP_BACKING_LEN];
+    let mut queue = RunQueue::from_zeroed(&mut backing, &mut membership).unwrap();
     let mut ids = [0; PROOF_ENTRIES];
     let mut levels = [0; PROOF_ENTRIES];
     let mut entries = 0usize;
@@ -233,7 +232,8 @@ fn proof_priority_dominance() {
 #[kani::unwind(24)]
 fn proof_boost_conserves_multiset() {
     let mut backing = [0; PROOF_SLOTS];
-    let mut queue = RunQueue::from_zeroed(&mut backing).unwrap();
+    let mut membership = [0; MEMBERSHIP_BACKING_LEN];
+    let mut queue = RunQueue::from_zeroed(&mut backing, &mut membership).unwrap();
     let mut ids = [0; PROOF_ENTRIES];
     let mut entries = 0usize;
 
@@ -315,7 +315,8 @@ fn proof_boost_conserves_multiset() {
 #[kani::unwind(24)]
 fn proof_ring_arithmetic_capacity_invariants() {
     let mut backing = [0; PROOF_SLOTS];
-    let mut queue = RunQueue::from_zeroed(&mut backing).unwrap();
+    let mut membership = [0; MEMBERSHIP_BACKING_LEN];
+    let mut queue = RunQueue::from_zeroed(&mut backing, &mut membership).unwrap();
 
     let level: u8 = kani::any();
     let tid: u64 = kani::any();
