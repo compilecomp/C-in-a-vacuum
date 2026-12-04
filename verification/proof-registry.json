@@ -4140,6 +4140,87 @@
     "memory_limit": "512 MiB"
    },
    "evidence_class": "E0: resource-limited honest non-claim"
+  },
+  {
+   "proof_id": "CS-b55",
+   "requirement_id": "CIV-REQ-014 (design.md 9.4 audited derivation path; ticket CEP-107)",
+   "tool_config": "cargo kani -p civ-rng --harness proof_sha256_split_equivalence; unwind 96",
+   "assumptions": "bounded model: a fixed ten-byte message with a symbolic split point 0..=10; the HMAC part-splitting arm was removed after the recorded first attempt exceeded the CBMC memory budget (the parts contract is host-pinned by the CS-c118 matrix)",
+   "property": "The SHA-256 streaming-partition equivalence: the one-shot digest equals the two-part streaming digest at every symbolic split point, so the buffering and block-boundary logic cannot drift from the one-shot path",
+   "property_id": "P-CS-SHA256-SPLIT-EQUIVALENCE",
+   "result": "RUN RESOURCE-LIMITED (recorded attempt 2026-12-04: CBMC 6.11.0 ran out of memory in the 2 vCPU class recording environment during the solving phase, in both the full two-HMAC form and the reduced SHA-only form; an honest non-claim, never a pass; the CS-c117 partition sweep pins the same property on the host at every split point of a 200-byte message)",
+   "tool_version": "kani-verifier 0.68.0 / CBMC 6.11.0 (recorded attempt 2026-12-04; log in verification/evidence/kani/civ-rng-proof_sha256_split_equivalence.log)",
+   "evidence_class": "E0: resource-limited honest non-claim",
+   "spec_version": "design.md CIV-MASTER-001 rev 1.2",
+   "tool": "Kani",
+   "scope": "bounded model per assumptions",
+   "implementation_revision": "the civ-rng CEP-107 audited-path increment (see git history)",
+   "reviewer": "audited-path increment build (agent W7-1 + orchestrator verification); recorded runs 2026-12-04",
+   "reproduction": "cargo kani -p civ-rng --harness proof_sha256_split_equivalence",
+   "dependencies": [],
+   "artifact_hash": "UNVERIFIED (source sha256 recorded in verification/evidence/toolchain.json at evidence capture; re-associated per commit by CI)",
+   "smt_profile": "BOUNDS + CONTROL_FLOW",
+   "search_budget": {
+    "max_steps": 50,
+    "max_path_conditions": 50,
+    "max_loop_iterations": 16,
+    "solver_timeout_s": 30,
+    "memory_limit": "512 MiB"
+   }
+  },
+  {
+   "proof_id": "CS-b56",
+   "requirement_id": "CIV-REQ-014 (design.md 9.4 audited derivation path; ticket CEP-107 SP 800-90A bounds)",
+   "tool_config": "cargo kani -p civ-rng --harness proof_drbg_ceiling_and_resume_domain; unwind 96",
+   "assumptions": "bounded model: fixed public V and K probe constants and a symbolic u64 reseed counter with no assume bound; both arms are crypto-free state-machine arms (the ceiling refuses at the counter gate before any HMAC); the instantiate-determinism arm was removed after the recorded first attempt exceeded the CBMC memory budget (host-pinned by the CS-c119 differential matrix)",
+   "property": "The resume domain classifies the full symbolic u64 counter space exactly (zero and above-ceiling refuse with InvalidArgument, producible counters accept with V, K, and the counter carried), and the ceiling refuses generate with ReseedRequired, byte-identical working state, and no output write",
+   "property_id": "P-CS-DRBG-CEILING-AND-RESUME-DOMAIN",
+   "result": "VERIFIED (recorded cargo kani run 2026-12-04, recording environment 2 vCPU class; the first attempt with the instantiate-determinism arm hit the CBMC memory budget and the arm was removed, its property host-pinned by the CS-c119 matrix; no counterexample after the reduction)",
+   "tool_version": "kani-verifier 0.68.0 / CBMC 6.11.0 (recorded run 2026-12-04; log in verification/evidence/kani/civ-rng-proof_drbg_ceiling_and_resume_domain.log)",
+   "evidence_class": "E1: verified with recorded run log",
+   "spec_version": "design.md CIV-MASTER-001 rev 1.2",
+   "tool": "Kani",
+   "scope": "bounded model per assumptions",
+   "implementation_revision": "the civ-rng CEP-107 audited-path increment (see git history)",
+   "reviewer": "audited-path increment build (agent W7-1 + orchestrator verification); recorded runs 2026-12-04",
+   "reproduction": "cargo kani -p civ-rng --harness proof_drbg_ceiling_and_resume_domain",
+   "dependencies": [],
+   "artifact_hash": "UNVERIFIED (source sha256 recorded in verification/evidence/toolchain.json at evidence capture; re-associated per commit by CI)",
+   "smt_profile": "BOUNDS + CONTROL_FLOW",
+   "search_budget": {
+    "max_steps": 50,
+    "max_path_conditions": 50,
+    "max_loop_iterations": 16,
+    "solver_timeout_s": 30,
+    "memory_limit": "512 MiB"
+   }
+  },
+  {
+   "proof_id": "CS-b57",
+   "requirement_id": "CIV-REQ-014 (design.md 9.4 audited derivation path; ticket CEP-107 SP 800-108 domain bound)",
+   "tool_config": "cargo kani -p civ-rng --harness proof_kdf_domain_and_determinism; unwind 96",
+   "assumptions": "bounded model: symbolic byte lengths assumed into the boundary pair 536870911/536870912 for the L-domain arm; the empty-key and empty-tag refusals with an eight-byte probe buffer; the symbolic-length determinism arm was removed after the recorded first attempt exceeded the CBMC memory budget (host-pinned by the CS-c121 matrix at seven output lengths)",
+   "property": "The KDF L-domain boundary classifies exactly (the fitting byte length encodes 4294967288 bits, one byte past refuses RequestTooLarge) and the empty-argument refusals leave the output buffer untouched",
+   "property_id": "P-CS-KDF-L-DOMAIN-AND-REFUSALS",
+   "result": "VERIFIED (recorded cargo kani run 2026-12-04, recording environment 2 vCPU class; the first attempt with the symbolic-length determinism arm hit the CBMC memory budget and the arm was removed, its property host-pinned by the CS-c121 matrix; no counterexample after the reduction)",
+   "tool_version": "kani-verifier 0.68.0 / CBMC 6.11.0 (recorded run 2026-12-04; log in verification/evidence/kani/civ-rng-proof_kdf_domain_and_determinism.log)",
+   "evidence_class": "E1: verified with recorded run log",
+   "spec_version": "design.md CIV-MASTER-001 rev 1.2",
+   "tool": "Kani",
+   "scope": "bounded model per assumptions",
+   "implementation_revision": "the civ-rng CEP-107 audited-path increment (see git history)",
+   "reviewer": "audited-path increment build (agent W7-1 + orchestrator verification); recorded runs 2026-12-04",
+   "reproduction": "cargo kani -p civ-rng --harness proof_kdf_domain_and_determinism",
+   "dependencies": [],
+   "artifact_hash": "UNVERIFIED (source sha256 recorded in verification/evidence/toolchain.json at evidence capture; re-associated per commit by CI)",
+   "smt_profile": "BOUNDS + CONTROL_FLOW",
+   "search_budget": {
+    "max_steps": 50,
+    "max_path_conditions": 50,
+    "max_loop_iterations": 16,
+    "solver_timeout_s": 30,
+    "memory_limit": "512 MiB"
+   }
   }
  ]
 }

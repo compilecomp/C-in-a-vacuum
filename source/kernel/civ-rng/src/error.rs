@@ -39,6 +39,19 @@ pub enum RngError {
     /// manager rejects for handle isolation; the caller retries with fresh
     /// seed material.
     ZeroSalt,
+    /// A requested output or message length exceeds its construction's
+    /// domain bound: a SHA-256 message past the 64-bit length field
+    /// (ticket CEP-107), a KDF output past the SP 800-108 counter bound,
+    /// or a DRBG request past the SP 800-90A per-call ceiling.
+    RequestTooLarge,
+    /// The HMAC-DRBG reseed counter reached the SP 800-90A ceiling
+    /// (2^48 generate calls without a reseed); generation is refused
+    /// until the caller reseeds (ticket CEP-107).
+    ReseedRequired,
+    /// The HMAC-DRBG instantiation seed carries fewer entropy bits than
+    /// the requested security strength requires (SP 800-90A 10.1.2
+    /// instantiate discipline; ticket CEP-107).
+    SeedBelowStrength,
 }
 
 impl fmt::Display for RngError {
@@ -57,6 +70,9 @@ impl fmt::Display for RngError {
             RngError::PoolFull => "entropy pool has no free sample slot",
             RngError::NotEnoughEntropy => "entropy pool holds fewer than the minimum seed bits",
             RngError::ZeroSalt => "derived salt is the zero word",
+            RngError::RequestTooLarge => "requested length exceeds the construction domain bound",
+            RngError::ReseedRequired => "DRBG reached the reseed ceiling; reseed before generating",
+            RngError::SeedBelowStrength => "seed carries fewer bits than the requested strength",
         };
         f.write_str(message)
     }

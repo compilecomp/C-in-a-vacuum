@@ -52,109 +52,9 @@
    "summary": "proof_revoke_closes_access"
   },
   {
-   "id": "CS-a100",
-   "domain": "CS",
-   "summary": "DeferredQueue::drain"
-  },
-  {
-   "id": "CS-a101",
-   "domain": "CS",
-   "summary": "civ-exn ExceptionClass::classify"
-  },
-  {
-   "id": "CS-a102",
-   "domain": "CS",
-   "summary": "civ-exn PageFaultCodec::decode"
-  },
-  {
-   "id": "CS-a103",
-   "domain": "CS",
-   "summary": "civ-exn PageFaultCodec::encode"
-  },
-  {
-   "id": "CS-a104",
-   "domain": "CS",
-   "summary": "civ-exn DeliveryPolicy::decide"
-  },
-  {
-   "id": "CS-a105",
-   "domain": "CS",
-   "summary": "civ-exn FaultContext::new"
-  },
-  {
-   "id": "CS-a106",
-   "domain": "CS",
-   "summary": "civ-exn ExceptionCounters::record"
-  },
-  {
-   "id": "CS-a107",
-   "domain": "CS",
-   "summary": "civ-exn ExceptionCounters::reset"
-  },
-  {
-   "id": "CS-a108",
-   "domain": "CS",
-   "summary": "civ-exn PanicRecord::for_fault"
-  },
-  {
-   "id": "CS-a109",
-   "domain": "CS",
-   "summary": "civ-exn ExceptionCounters::new"
-  },
-  {
    "id": "CS-a11",
    "domain": "CS",
    "summary": "proof_handle_space_no_panic"
-  },
-  {
-   "id": "CS-a110",
-   "domain": "CS",
-   "summary": "civ-exn ExnError Display"
-  },
-  {
-   "id": "CS-a111",
-   "domain": "CS",
-   "summary": "MonotonicTime::advance"
-  },
-  {
-   "id": "CS-a112",
-   "domain": "CS",
-   "summary": "MonotonicTime::before"
-  },
-  {
-   "id": "CS-a113",
-   "domain": "CS",
-   "summary": "MonotonicTime::elapsed_since"
-  },
-  {
-   "id": "CS-a114",
-   "domain": "CS",
-   "summary": "TimerWheel::new"
-  },
-  {
-   "id": "CS-a115",
-   "domain": "CS",
-   "summary": "TimerWheel::schedule"
-  },
-  {
-   "id": "CS-a116",
-   "domain": "CS",
-   "summary": "TimerWheel::cancel"
-  },
-  {
-   "id": "CS-a117",
-   "domain": "CS",
-   "summary": "TimerWheel::on_tick"
-  },
-  {
-   "id": "CS-a118",
-   "domain": "CS",
-   "summary": "TimerWheel::next_deadline"
-  },
-  {
-   "id": "CS-a119",
-   "domain": "CS",
-   "summary": "ClockPolicy::deadline_slice_for_prio"
   },
   {
    "id": "CS-a12",
@@ -162,64 +62,9 @@
    "summary": "proof_invariant_slots_consistent"
   },
   {
-   "id": "CS-a120",
-   "domain": "CS",
-   "summary": "ClockPolicy::classify_rearm"
-  },
-  {
-   "id": "CS-a121",
-   "domain": "CS",
-   "summary": "civ-klog KlogError"
-  },
-  {
-   "id": "CS-a122",
-   "domain": "CS",
-   "summary": "LogRecord"
-  },
-  {
-   "id": "CS-a123",
-   "domain": "CS",
-   "summary": "codec::encode"
-  },
-  {
-   "id": "CS-a124",
-   "domain": "CS",
-   "summary": "codec::decode"
-  },
-  {
-   "id": "CS-a125",
-   "domain": "CS",
-   "summary": "KernelLog::new_with_sequence"
-  },
-  {
-   "id": "CS-a126",
-   "domain": "CS",
-   "summary": "KernelLog::log"
-  },
-  {
-   "id": "CS-a127",
-   "domain": "CS",
-   "summary": "KernelLog::pop_oldest"
-  },
-  {
-   "id": "CS-a128",
-   "domain": "CS",
-   "summary": "RateLimiter::permit"
-  },
-  {
-   "id": "CS-a129",
-   "domain": "CS",
-   "summary": "assert::check"
-  },
-  {
    "id": "CS-a13",
    "domain": "CS",
    "summary": "test_derive_full_space_never_escalates"
-  },
-  {
-   "id": "CS-a130",
-   "domain": "CS",
-   "summary": "CrashRecorder::record"
   },
   {
    "id": "CS-a14",
@@ -652,6 +497,231 @@
    "summary": "DeferredQueue::enqueue"
   },
   {
+   "id": "CS-a100",
+   "domain": "CS",
+   "summary": "DeferredQueue::drain"
+  },
+  {
+   "id": "CS-a101",
+   "domain": "CS",
+   "summary": "civ-exn ExceptionClass::classify"
+  },
+  {
+   "id": "CS-a102",
+   "domain": "CS",
+   "summary": "civ-exn PageFaultCodec::decode"
+  },
+  {
+   "id": "CS-a103",
+   "domain": "CS",
+   "summary": "civ-exn PageFaultCodec::encode"
+  },
+  {
+   "id": "CS-a104",
+   "domain": "CS",
+   "summary": "civ-exn DeliveryPolicy::decide"
+  },
+  {
+   "id": "CS-a105",
+   "domain": "CS",
+   "summary": "civ-exn FaultContext::new"
+  },
+  {
+   "id": "CS-a106",
+   "domain": "CS",
+   "summary": "civ-exn ExceptionCounters::record"
+  },
+  {
+   "id": "CS-a107",
+   "domain": "CS",
+   "summary": "civ-exn ExceptionCounters::reset"
+  },
+  {
+   "id": "CS-a108",
+   "domain": "CS",
+   "summary": "civ-exn PanicRecord::for_fault"
+  },
+  {
+   "id": "CS-a109",
+   "domain": "CS",
+   "summary": "civ-exn ExceptionCounters::new"
+  },
+  {
+   "id": "CS-a110",
+   "domain": "CS",
+   "summary": "civ-exn ExnError Display"
+  },
+  {
+   "id": "CS-a111",
+   "domain": "CS",
+   "summary": "MonotonicTime::advance"
+  },
+  {
+   "id": "CS-a112",
+   "domain": "CS",
+   "summary": "MonotonicTime::before"
+  },
+  {
+   "id": "CS-a113",
+   "domain": "CS",
+   "summary": "MonotonicTime::elapsed_since"
+  },
+  {
+   "id": "CS-a114",
+   "domain": "CS",
+   "summary": "TimerWheel::new"
+  },
+  {
+   "id": "CS-a115",
+   "domain": "CS",
+   "summary": "TimerWheel::schedule"
+  },
+  {
+   "id": "CS-a116",
+   "domain": "CS",
+   "summary": "TimerWheel::cancel"
+  },
+  {
+   "id": "CS-a117",
+   "domain": "CS",
+   "summary": "TimerWheel::on_tick"
+  },
+  {
+   "id": "CS-a118",
+   "domain": "CS",
+   "summary": "TimerWheel::next_deadline"
+  },
+  {
+   "id": "CS-a119",
+   "domain": "CS",
+   "summary": "ClockPolicy::deadline_slice_for_prio"
+  },
+  {
+   "id": "CS-a120",
+   "domain": "CS",
+   "summary": "ClockPolicy::classify_rearm"
+  },
+  {
+   "id": "CS-a121",
+   "domain": "CS",
+   "summary": "civ-klog KlogError"
+  },
+  {
+   "id": "CS-a122",
+   "domain": "CS",
+   "summary": "LogRecord"
+  },
+  {
+   "id": "CS-a123",
+   "domain": "CS",
+   "summary": "codec::encode"
+  },
+  {
+   "id": "CS-a124",
+   "domain": "CS",
+   "summary": "codec::decode"
+  },
+  {
+   "id": "CS-a125",
+   "domain": "CS",
+   "summary": "KernelLog::new_with_sequence"
+  },
+  {
+   "id": "CS-a126",
+   "domain": "CS",
+   "summary": "KernelLog::log"
+  },
+  {
+   "id": "CS-a127",
+   "domain": "CS",
+   "summary": "KernelLog::pop_oldest"
+  },
+  {
+   "id": "CS-a128",
+   "domain": "CS",
+   "summary": "RateLimiter::permit"
+  },
+  {
+   "id": "CS-a129",
+   "domain": "CS",
+   "summary": "assert::check"
+  },
+  {
+   "id": "CS-a130",
+   "domain": "CS",
+   "summary": "CrashRecorder::record"
+  },
+  {
+   "id": "CS-a131",
+   "domain": "CS",
+   "summary": "Sha256::new"
+  },
+  {
+   "id": "CS-a132",
+   "domain": "CS",
+   "summary": "Sha256::update"
+  },
+  {
+   "id": "CS-a133",
+   "domain": "CS",
+   "summary": "Sha256::finalize"
+  },
+  {
+   "id": "CS-a134",
+   "domain": "CS",
+   "summary": "sha256::compress"
+  },
+  {
+   "id": "CS-a135",
+   "domain": "CS",
+   "summary": "sha256_digest"
+  },
+  {
+   "id": "CS-a136",
+   "domain": "CS",
+   "summary": "hmac_sha256_parts"
+  },
+  {
+   "id": "CS-a137",
+   "domain": "CS",
+   "summary": "HmacDrbg::instantiate"
+  },
+  {
+   "id": "CS-a138",
+   "domain": "CS",
+   "summary": "HmacDrbg::update"
+  },
+  {
+   "id": "CS-a139",
+   "domain": "CS",
+   "summary": "HmacDrbg::reseed"
+  },
+  {
+   "id": "CS-a140",
+   "domain": "CS",
+   "summary": "HmacDrbg::generate"
+  },
+  {
+   "id": "CS-a141",
+   "domain": "CS",
+   "summary": "HmacDrbg::working_state"
+  },
+  {
+   "id": "CS-a142",
+   "domain": "CS",
+   "summary": "HmacDrbg::resume"
+  },
+  {
+   "id": "CS-a143",
+   "domain": "CS",
+   "summary": "HmacDrbg::reseed_counter"
+  },
+  {
+   "id": "CS-a144",
+   "domain": "CS",
+   "summary": "kdf_counter_mode"
+  },
+  {
    "id": "CS-b01",
    "domain": "CS",
    "summary": "cep_lint count_rule_findings"
@@ -922,6 +992,21 @@
    "summary": "proof_membership_map_consistency"
   },
   {
+   "id": "CS-b55",
+   "domain": "CS",
+   "summary": "proof_sha256_split_equivalence"
+  },
+  {
+   "id": "CS-b56",
+   "domain": "CS",
+   "summary": "proof_drbg_ceiling_and_resume_domain"
+  },
+  {
+   "id": "CS-b57",
+   "domain": "CS",
+   "summary": "proof_kdf_domain_and_determinism"
+  },
+  {
    "id": "CS-c01",
    "domain": "CS",
    "summary": "ProcessState::Display"
@@ -965,91 +1050,6 @@
    "id": "CS-c09",
    "domain": "CS",
    "summary": "ProcessTable::lookup"
-  },
-  {
-   "id": "CS-c100",
-   "domain": "CS",
-   "summary": "test_monotonic_order_and_wrap_safety"
-  },
-  {
-   "id": "CS-c101",
-   "domain": "CS",
-   "summary": "test_clock_policy_decisions"
-  },
-  {
-   "id": "CS-c102",
-   "domain": "CS",
-   "summary": "test_codec_round_trip_fail_closed"
-  },
-  {
-   "id": "CS-c103",
-   "domain": "CS",
-   "summary": "test_ring_eviction_fifo_and_drop_counter"
-  },
-  {
-   "id": "CS-c104",
-   "domain": "CS",
-   "summary": "test_ring_fail_closed_transactional"
-  },
-  {
-   "id": "CS-c105",
-   "domain": "CS",
-   "summary": "test_sequence_monotonic_and_overflow_refusal"
-  },
-  {
-   "id": "CS-c106",
-   "domain": "CS",
-   "summary": "test_rate_limit_window_and_regression"
-  },
-  {
-   "id": "CS-c107",
-   "domain": "CS",
-   "summary": "test_rate_table_full_fail_closed"
-  },
-  {
-   "id": "CS-c108",
-   "domain": "CS",
-   "summary": "test_assertion_decision_totality_and_token"
-  },
-  {
-   "id": "CS-c109",
-   "domain": "CS",
-   "summary": "test_crash_recorder_fifo_and_fail_closed"
-  },
-  {
-   "id": "CS-c110",
-   "domain": "CS",
-   "summary": "test_enum_codecs_total_over_code_space"
-  },
-  {
-   "id": "CS-c111",
-   "domain": "CS",
-   "summary": "test_pipeline_rate_log_codec"
-  },
-  {
-   "id": "CS-c112",
-   "domain": "CS",
-   "summary": "test_cascade_exactness_matrix"
-  },
-  {
-   "id": "CS-c113",
-   "domain": "CS",
-   "summary": "test_cascade_sibling_surgery_matrix"
-  },
-  {
-   "id": "CS-c114",
-   "domain": "CS",
-   "summary": "test_cascade_reuse_matrix"
-  },
-  {
-   "id": "CS-c115",
-   "domain": "CS",
-   "summary": "test_cascade_contract_matrix"
-  },
-  {
-   "id": "CS-c116",
-   "domain": "CS",
-   "summary": "test_membership_map_matrix"
   },
   {
    "id": "CS-c12",
@@ -1462,6 +1462,116 @@
    "summary": "test_capacity_exhaustion_transactional"
   },
   {
+   "id": "CS-c100",
+   "domain": "CS",
+   "summary": "test_monotonic_order_and_wrap_safety"
+  },
+  {
+   "id": "CS-c101",
+   "domain": "CS",
+   "summary": "test_clock_policy_decisions"
+  },
+  {
+   "id": "CS-c102",
+   "domain": "CS",
+   "summary": "test_codec_round_trip_fail_closed"
+  },
+  {
+   "id": "CS-c103",
+   "domain": "CS",
+   "summary": "test_ring_eviction_fifo_and_drop_counter"
+  },
+  {
+   "id": "CS-c104",
+   "domain": "CS",
+   "summary": "test_ring_fail_closed_transactional"
+  },
+  {
+   "id": "CS-c105",
+   "domain": "CS",
+   "summary": "test_sequence_monotonic_and_overflow_refusal"
+  },
+  {
+   "id": "CS-c106",
+   "domain": "CS",
+   "summary": "test_rate_limit_window_and_regression"
+  },
+  {
+   "id": "CS-c107",
+   "domain": "CS",
+   "summary": "test_rate_table_full_fail_closed"
+  },
+  {
+   "id": "CS-c108",
+   "domain": "CS",
+   "summary": "test_assertion_decision_totality_and_token"
+  },
+  {
+   "id": "CS-c109",
+   "domain": "CS",
+   "summary": "test_crash_recorder_fifo_and_fail_closed"
+  },
+  {
+   "id": "CS-c110",
+   "domain": "CS",
+   "summary": "test_enum_codecs_total_over_code_space"
+  },
+  {
+   "id": "CS-c111",
+   "domain": "CS",
+   "summary": "test_pipeline_rate_log_codec"
+  },
+  {
+   "id": "CS-c112",
+   "domain": "CS",
+   "summary": "test_cascade_exactness_matrix"
+  },
+  {
+   "id": "CS-c113",
+   "domain": "CS",
+   "summary": "test_cascade_sibling_surgery_matrix"
+  },
+  {
+   "id": "CS-c114",
+   "domain": "CS",
+   "summary": "test_cascade_reuse_matrix"
+  },
+  {
+   "id": "CS-c115",
+   "domain": "CS",
+   "summary": "test_cascade_contract_matrix"
+  },
+  {
+   "id": "CS-c116",
+   "domain": "CS",
+   "summary": "test_membership_map_matrix"
+  },
+  {
+   "id": "CS-c117",
+   "domain": "CS",
+   "summary": "test_sha256_fips1804_vectors"
+  },
+  {
+   "id": "CS-c118",
+   "domain": "CS",
+   "summary": "test_hmac_rfc4231_vectors"
+  },
+  {
+   "id": "CS-c119",
+   "domain": "CS",
+   "summary": "test_drbg_differential_vectors"
+  },
+  {
+   "id": "CS-c120",
+   "domain": "CS",
+   "summary": "test_drbg_boundary_refusals"
+  },
+  {
+   "id": "CS-c121",
+   "domain": "CS",
+   "summary": "test_kdf_counter_mode_differential_vectors"
+  },
+  {
    "id": "CS-d01",
    "domain": "CS",
    "summary": "civ-boot ElfHeader::parse",
@@ -1618,6 +1728,500 @@
    }
   },
   {
+   "id": "CS-d13",
+   "domain": "CS",
+   "summary": "civ-boot test_relocation_applies_wrapping_delta_in_order",
+   "tier1": "Pins the write itself: an empty batch writes nothing; a delta and addend chosen to wrap the u64 domain must store an exact zero-filled slot; two entries sharing one target must let the later entry win; two distinct targets must both be written with their own addends; and a zero delta must store the addend unchanged.",
+   "tier2": "O(1) test runtime: one image construction, four batch applications, and byte assertions at the slot boundaries; the wrap arm chooses delta and addend so their sum is exactly u64::MAX plus two (wrapping to one, whose low byte is pinned), exercising the wrapping add at the domain top.",
+   "silent": {
+    "Fallbacks": "none; every write is asserted byte-exactly.",
+    "Truncation": "not exercised here (the rejection scenario owns that arm).",
+    "Wrapping": "the wrap arm is the scenario's target: the stored value is the documented wrapping sum.",
+    "Error codes": "none expected; any error fails the scenario."
+   }
+  },
+  {
+   "id": "CS-d14",
+   "domain": "CS",
+   "summary": "civ-boot test_page_plan_rejects_canonical_alignment_wx_and_overlap",
+   "tier1": "Attacks the plan gate one intent at a time: an address in the canonical hole, a range crossing the hole, a range passing the top of the address domain, a misaligned address, length, and physical base, a mapping both writable and executable (with and without read), and two overlapping mappings must each fail with the exact named error, while an empty mapping over the same address as a real one stays valid.",
+   "tier2": "O(1) test runtime: nine intent lists and ten build attempts with exact-equality assertions; the hole-crossing arm starts one page below the hole so only the range-end law can reject it, and the beyond-top arm uses the highest page with a two-page length so the domain-limit comparison is the only failing check.",
+   "silent": {
+    "Fallbacks": "none; a rejected intent list yields no plan.",
+    "Truncation": "not applicable (fields, not bytes).",
+    "Wrapping": "the domain-top arm probes the u128 range-end comparison at the address-space ceiling.",
+    "Error codes": "MapNotCanonical (three classes), MapNotAligned (three classes), WxViolation (two classes), MapOverlap asserted by exact equality."
+   }
+  },
+  {
+   "id": "CS-d15",
+   "domain": "CS",
+   "summary": "civ-boot test_page_plan_accepts_identity_image_layout",
+   "tier1": "Pins the writer's input contract: a code, data, and read-only identity mapping with disjoint pages plans exactly, with declaration-order accessors, an exact mapping count and page sum, and a fail-closed out-of-range accessor; the highest canonical page maps as a full one-page range ending exactly at the domain top; and an empty mapping plans with zero pages.",
+   "tier2": "O(1) test runtime: three intent lists, three builds, and twelve scalar assertions; the top-page arm is the boundary complement of the rejection scenario's beyond-top arm (the same start address with a one-page length must pass), pinning the exclusive-end semantics of the range law.",
+   "silent": {
+    "Fallbacks": "none; counts, order, and sums are asserted exactly.",
+    "Truncation": "not applicable.",
+    "Wrapping": "the page-sum assertions cover the multi-mapping accumulation.",
+    "Error codes": "none expected; any error fails the scenario."
+   }
+  },
+  {
+   "id": "CS-d16",
+   "domain": "CS",
+   "summary": "civ-boot test_boot_info_rejects_empty_entry_overflow_kind_and_usable_overlap",
+   "tier1": "Attacks the handoff gate: an empty region list, a zero entry, a region whose base plus length wraps the address domain, an unclassified tag at the bottom and just past the top of the classified set, two overlapping usable regions, and first-failure ordering probes (overflow before classification, entry before everything) must each produce the exact named error, while a usable region covered by a reserved region stays valid.",
+   "tier2": "O(1) test runtime: nine region lists and ten handoff attempts with exact-equality assertions; the ordering arms deliberately stack two defects so only the documented check order can produce the observed error, and the covering arm pins that only usable-usable overlap is rejected.",
+   "silent": {
+    "Fallbacks": "none; a rejected map yields no handoff.",
+    "Truncation": "the empty list is the scenario's target.",
+    "Wrapping": "the u64-max base probes the checked base-plus-length arithmetic.",
+    "Error codes": "EmptyMemoryMap, ZeroEntry, RegionOverflow, UnknownRegionKind, RegionOverlap asserted by exact equality including the ordering arms."
+   }
+  },
+  {
+   "id": "CS-d17",
+   "domain": "CS",
+   "summary": "civ-boot test_taxonomy_display_pins_every_variant",
+   "tier1": "The one middle scenario: every one of the twenty-seven error variants must render its exact fixed message (the diagnostic surface the boot error handler prints), and the composed happy flow must work end to end, from a minimal one-segment image loading into a small window to a classified disjoint three-region map handing off with exact usable counts, byte sums, per-region kinds, and tag round-trips.",
+   "tier2": "O(1) test runtime: a twenty-seven-pair display table driven by one loop, one image construction, one load, and one handoff with twelve scalar assertions; the table pins the messages against drift (the longest is forty-eight bytes), and the flow covers the entry and top propagation from loader to handoff.",
+   "silent": {
+    "Fallbacks": "none under test; acceptance is asserted, not assumed.",
+    "Truncation": "not exercised here (the rejection scenarios own those arms).",
+    "Wrapping": "none exercised.",
+    "Error codes": "all twenty-seven Display strings asserted by exact equality; any load or handoff error fails the scenario."
+   }
+  },
+  {
+   "id": "CS-d41",
+   "domain": "CS",
+   "summary": "civ-acpi parse_sdt_header",
+   "tier1": "Checks the fixed 36-byte header every ACPI table starts with: the four-character name, the declared total length, the revision, and the checksum that must make the whole table sum to zero. Returns the length and revision, or a named error saying exactly which check failed, in a fixed order: slice too short, wrong name, length below the header, length beyond the bytes actually given, revision zero, checksum mismatch. No table body is trusted until this gate passes.",
+   "tier2": "O(declared length): one comparison chain of six branches plus one linear checksum pass over exactly the declared window; the two length bounds are checked before the checksum slice is taken, so an overlong declared length can never drive an out-of-bounds read. Constant memory, no allocation, one bounds-checked u32 read for the length and two single-byte loads.",
+   "silent": {
+    "Fallbacks": "none; every rejection is a typed error and no default field value is ever returned.",
+    "Truncation": "a slice shorter than the fixed header fails closed as TruncatedHeader before any field is read.",
+    "Wrapping": "none in this function; the checksum pass it calls uses wrapping u8 addition by contract.",
+    "Error codes": "TruncatedHeader, BadSignature, BadLength (twice: minimum and beyond-slice), BadRevision, ChecksumFailed, in that fixed order."
+   }
+  },
+  {
+   "id": "CS-d42",
+   "domain": "CS",
+   "summary": "civ-acpi parse_rsdp",
+   "tier1": "Validates the root pointer structure firmware hands the kernel: the eight-character signature, the revision that selects the old 20-byte form or the newer 36-byte form, the checksum over the selected form, and the physical addresses of the table directories the kernel will walk next. The older form must carry a nonzero RSDT address; the newer form must additionally carry a nonzero XSDT address. The undefined middle revision fails closed, and OEM fields are covered by the checksum but deliberately not interpreted.",
+   "tier2": "O(1): two signature comparisons, one revision dispatch, one checksum window of at most 36 wrapping u8 additions, and three bounds-checked field reads. Branch shape is one two-way revision dispatch with the interim-revision refusal between the arms; constant memory, no allocation. The model applies one checksum per revision (20 or 36 bytes); the real firmware port additionally validates the legacy 20-byte checksum in the newer path (ticket CEP-126).",
+   "silent": {
+    "Fallbacks": "none; a rejected root pointer yields no addresses at all.",
+    "Truncation": "a slice too short for the selected revision form fails closed as TruncatedHeader before the checksum is attempted.",
+    "Wrapping": "the checksum window uses wrapping u8 addition; address fields are consumed verbatim with no masking.",
+    "Error codes": "TruncatedHeader, BadSignature, BadRevision, ChecksumFailed, ZeroAddress (RSDT), MissingXsdtAddress (XSDT), in the documented dispatch order."
+   }
+  },
+  {
+   "id": "CS-d43",
+   "domain": "CS",
+   "summary": "civ-acpi parse_table_dir",
+   "tier1": "Reads the table of contents firmware provides (XSDT or RSDT): the signature picks the entry width, the shared header gate runs, the entry area must be an exact whole multiple of that width, and every listed table address must be nonzero. The exact entry count is returned together with the addresses written into caller-provided storage; nothing is written before the caller backing is proven large enough.",
+   "tier2": "O(declared length) for the header checksum plus O(entry count) extraction with one bounds-checked field read per entry; the entry loop advances a running offset by the entry size (four or eight bytes) so the arithmetic cannot overflow within the validated length. Branch shape: one signature dispatch, one whole-multiple modulo check, one capacity check, one linear loop with a zero-address test per iteration; constant memory beyond the caller's backing.",
+   "silent": {
+    "Fallbacks": "none; a malformed directory returns no entries and the backing is never partially filled beyond validated entries.",
+    "Truncation": "a slice shorter than the header fails closed before the signature is read; a declared length beyond the slice fails in the header gate.",
+    "Wrapping": "the length subtraction uses saturating arithmetic and the offset advance is additive under the validated bound; no wrap is reachable.",
+    "Error codes": "TruncatedHeader, BadSignature, BadLength, BadRevision, ChecksumFailed (from the header gate), ZeroAddress, BackingTooSmall, in fixed order."
+   }
+  },
+  {
+   "id": "CS-d44",
+   "domain": "CS",
+   "summary": "civ-acpi Madt::parse",
+   "tier1": "Validates the fixed front matter of the interrupt-description table: the shared header gate, a declared length that must cover the fixed fields, and a nonzero local-APIC address the kernel will program on every CPU. Returns a handle that later walks the entry stream over the same bytes.",
+   "tier2": "O(declared length) for the checksum plus constant work: one length comparison and two bounds-checked u32 reads. Branch shape is three sequential rejections after the shared gate; the returned handle borrows the caller's slice (zero copies, zero allocation) and stores the validated fixed fields so the walk re-reads nothing.",
+   "silent": {
+    "Fallbacks": "none; a rejected table yields no handle and no field values.",
+    "Truncation": "a declared length below the fixed field area fails closed as BadLength before the fields are read.",
+    "Wrapping": "none; the length is compared, not computed with.",
+    "Error codes": "the shared header arms plus BadLength (fixed area) and ZeroAddress (local-APIC address)."
+   }
+  },
+  {
+   "id": "CS-d45",
+   "domain": "CS",
+   "summary": "civ-acpi Madt::entries",
+   "tier1": "Walks the packed interrupt-structure stream one entry at a time: each entry must declare a length of at least its two-byte header and fit inside the table; the three entry types the kernel consumes (processor local APIC, I/O APIC, interrupt source override) must carry their exact fixed lengths, and the I/O-APIC register address must be word-aligned. Unknown entry types are skipped whole. Decoded entries land in caller-provided storage and the count is returned; the walk ends exactly at the table end or fails with a named error.",
+   "tier2": "O(entry area): one linear pass, constant work per step, at most half the entry area in steps because every step consumes at least the two-byte header; the loop counter strictly increases so termination is structural. Memory pattern is two byte loads per step plus bounds-checked field reads for decoded types and one write into the caller backing; no allocation. On error the backing keeps the prefix decoded so far as diagnostic evidence (documented, not a success state).",
+   "silent": {
+    "Fallbacks": "unknown entry types are skipped (documented tolerance, not a silent fallback); every malformed entry is a typed rejection.",
+    "Truncation": "trailing bytes too few for an entry header fail closed as EntryOverrun; a known type with a short body fails as BadLength before any field read.",
+    "Wrapping": "the remaining-bytes arithmetic is a subtraction under the loop bound; no wrap is reachable.",
+    "Error codes": "BadLength, EntryOverrun, BadAlignment, BackingTooSmall, per the documented check order (header, fit, exact length, alignment, capacity)."
+   }
+  },
+  {
+   "id": "CS-d46",
+   "domain": "CS",
+   "summary": "civ-acpi parse_fadt",
+   "tier1": "Validates the minimum field set the kernel needs from the fixed-feature table: the system-control interrupt number, the two power-management event-block base addresses, and the flags word whose reset-register bit the reboot path trusts. Every field is read only after the declared length proves it exists; the primary event block must be nonzero (the secondary may be absent); and when the flags claim a reset register, the declared length must actually carry it.",
+   "tier2": "O(declared length) for the checksum plus constant work: one length comparison, one nonzero test, one flag-versus-length consistency check, and four bounds-checked field reads (u16 and three u32). Branch shape is three sequential rejections after the shared gate; constant memory, no allocation. The minimal contract is the field set through the flags word, so the older short form fails closed as insufficient (documented; broader per-version coverage is ticket CEP-128).",
+   "silent": {
+    "Fallbacks": "none; a zeroed secondary event block is a documented wire-contract value, not a fabricated default.",
+    "Truncation": "a declared length below the minimal field set fails closed before any field is read; a reset claim without the register bytes fails the consistency check.",
+    "Wrapping": "none; flags are masked, not computed with.",
+    "Error codes": "the shared header arms plus BadLength (minimal set, reset consistency) and ZeroAddress (primary event block)."
+   }
+  },
+  {
+   "id": "CS-d47",
+   "domain": "CS",
+   "summary": "civ-acpi test_rsdp_accepts_both_revisions",
+   "tier1": "The one middle scenario: builds two well-formed root-pointer images, one per revision form, and checks both are accepted with exactly the revision and addresses that were encoded. This pins the known-good baseline the adversarial scenarios mutate.",
+   "tier2": "O(1) test runtime: two checksum-correct image constructions plus two parses and eight scalar assertions; no loops beyond the builders' fixed passes. Test-side Vec allocation only; the code under test allocates nothing.",
+   "silent": {
+    "Fallbacks": "none under test; acceptance is asserted, not assumed.",
+    "Truncation": "not exercised here (the rejection scenarios own that arm).",
+    "Wrapping": "the builders fix checksums through the crate's own negation arithmetic, so the baseline is exactly checksum-correct.",
+    "Error codes": "none expected; any error fails the scenario."
+   }
+  },
+  {
+   "id": "CS-d48",
+   "domain": "CS",
+   "summary": "civ-acpi test_rsdp_rejects_signature_revision_truncation",
+   "tier1": "Mutates a well-formed root pointer one field at a time: a corrupted signature, the undefined interim revision, and two truncation arms (a short old form and a new form cut before the extended header). Each mutation must produce its exact named error, proving the first trust gates classify deterministically.",
+   "tier2": "O(1) test runtime: three image constructions and four parse attempts with equality assertions against the error enum; the signature mutation is a single byte write and the truncations are slice copies. Each mutation isolates exactly one defect so the classification is unambiguous.",
+   "silent": {
+    "Fallbacks": "none; every mutation must classify or the scenario fails.",
+    "Truncation": "both truncation arms are the scenario's target (below the old form, and inside the new form).",
+    "Wrapping": "none exercised.",
+    "Error codes": "BadSignature, BadRevision, TruncatedHeader asserted by exact equality."
+   }
+  },
+  {
+   "id": "CS-d49",
+   "domain": "CS",
+   "summary": "civ-acpi test_rsdp_rejects_checksum_and_address_defects",
+   "tier1": "Corrupts the checksum byte of each revision form and zeroes each address field in turn; every defect must produce its own named error. This pins the integrity gate and the two address defenses (nonzero RSDT always, required XSDT on the newer form).",
+   "tier2": "O(1) test runtime: five image constructions (the zero-address images remain checksum-correct by construction, so each assertion isolates the address arm) and five parses with exact-equality assertions. The checksum corruption is a single wrapping increment of the fixup byte.",
+   "silent": {
+    "Fallbacks": "none; a zeroed address never falls back to another table.",
+    "Truncation": "not exercised here.",
+    "Wrapping": "the checksum corruption uses a wrapping increment so it stays in the byte domain.",
+    "Error codes": "ChecksumFailed, ZeroAddress, MissingXsdtAddress asserted by exact equality."
+   }
+  },
+  {
+   "id": "CS-d50",
+   "domain": "CS",
+   "summary": "civ-acpi test_table_dir_accepts_exact_counts",
+   "tier1": "Builds well-formed table-of-contents images: a two-entry new-form directory, a two-entry old-form directory (checking the narrow entries widen exactly), and a header-only directory with zero entries. The exact entry count and every address must survive the round trip.",
+   "tier2": "O(1) test runtime: three checksum-correct image constructions and three parses with backing assertions; the entry writers loop twice at most. Zero-extension of the old-form entries is asserted by scalar equality against the widened values.",
+   "silent": {
+    "Fallbacks": "none under test; counts and addresses are asserted exactly.",
+    "Truncation": "not exercised here.",
+    "Wrapping": "none exercised.",
+    "Error codes": "none expected; any error fails the scenario."
+   }
+  },
+  {
+   "id": "CS-d51",
+   "domain": "CS",
+   "summary": "civ-acpi test_table_dir_rejects_malformed_lengths",
+   "tier1": "Rewrites the declared length of a well-formed directory to each hostile value (an odd non-multiple, a below-header value, a beyond-slice value) and re-fixes the checksum over the new window so the length arm is the only defect; then breaks the revision, the signature, the checksum, and the slice length in turn. Every mutation must produce its exact named error.",
+   "tier2": "O(1) test runtime: seven table constructions and seven parses; the declared-length helper re-fixes the checksum window so no two arms compete (the below-header and beyond-slice arms fail before the checksum runs, making them order-independent). The signature mutation targets a byte that actually differs from the expected value.",
+   "silent": {
+    "Fallbacks": "none; a hostile length never yields a partial count.",
+    "Truncation": "the below-header, beyond-slice, and short-slice arms are the scenario's targets.",
+    "Wrapping": "the checksum corruption uses a wrapping increment.",
+    "Error codes": "BadLength (three classes), BadRevision, BadSignature, ChecksumFailed, TruncatedHeader asserted by exact equality."
+   }
+  },
+  {
+   "id": "CS-d52",
+   "domain": "CS",
+   "summary": "civ-acpi test_table_dir_rejects_zero_entry_and_small_backing",
+   "tier1": "Places a zero table address at the first and at the second entry position (both must be rejected), and hands a two-entry directory a one-slot output array (which must be refused before anything is written). This pins the null-table defense and the caller-backing contract.",
+   "tier2": "O(1) test runtime: three checksum-correct constructions and three parses; the zero-entry images remain checksum-correct, so each rejection isolates the zero-address or capacity arm exactly.",
+   "silent": {
+    "Fallbacks": "none; a zero entry never silently maps to a null table.",
+    "Truncation": "not exercised here.",
+    "Wrapping": "none exercised.",
+    "Error codes": "ZeroAddress (both positions), BackingTooSmall asserted by exact equality."
+   }
+  },
+  {
+   "id": "CS-d53",
+   "domain": "CS",
+   "summary": "civ-acpi test_madt_walk_decodes_and_skips",
+   "tier1": "Walks a five-entry stream: an enabled processor, an I/O APIC, an interrupt source override, an unknown entry type, and a disabled processor. All four decoded entries must carry exactly the encoded field values, the unknown entry must vanish without an error, and the fixed fields (local-APIC address, compatibility flag) must be exposed.",
+   "tier2": "O(1) test runtime: one checksum-correct construction over packed fixed-width entries, one parse, one walk with a five-slot backing, and structural equality assertions against the decoded enum values. The unknown entry's six-byte body is arbitrary filler, exercising the skip-whole path.",
+   "silent": {
+    "Fallbacks": "the unknown-type skip is a documented tolerance, asserted here rather than assumed silent.",
+    "Truncation": "not exercised here.",
+    "Wrapping": "none exercised.",
+    "Error codes": "none expected; any error fails the scenario."
+   }
+  },
+  {
+   "id": "CS-d54",
+   "domain": "CS",
+   "summary": "civ-acpi test_madt_rejects_entry_defects",
+   "tier1": "Feeds the walk one hostile entry at a time: a length below the two-byte header, a length past the table end, a known type at the wrong exact length, a misaligned I/O-APIC address, and a trailing byte too few for a header; then breaks the fixed fields (zero local-APIC address, short declared length, wrong signature, truncated slice, corrupted checksum, zero revision) and an undersized backing. Every mutation must produce its exact named error.",
+   "tier2": "O(1) test runtime: each entry-defect arm runs through one shared single-entry harness (build, parse, walk) so each assertion is one mutation away from a known-good baseline; the fixed-field arms parse directly. The trailing-byte arm re-fixes the declared length to a non-multiple of the entry header so the walk ends mid-entry.",
+   "silent": {
+    "Fallbacks": "none; a malformed entry never yields a partial decode.",
+    "Truncation": "the trailing-byte and truncated-slice arms are the scenario's targets.",
+    "Wrapping": "the checksum corruption uses a wrapping increment.",
+    "Error codes": "BadLength, EntryOverrun, BadAlignment, BackingTooSmall, ZeroAddress, BadSignature, TruncatedHeader, ChecksumFailed, BadRevision asserted by exact equality."
+   }
+  },
+  {
+   "id": "CS-d55",
+   "domain": "CS",
+   "summary": "civ-acpi test_fadt_validates_minimal_fields",
+   "tier1": "Builds a well-formed feature table with a claimed reset register and checks every field decodes exactly; then exercises each rejection: a zero primary event block, the short old form, a reset claim the declared length cannot carry, a wrong signature, a corrupted checksum, a truncated slice, and a zero revision.",
+   "tier2": "O(1) test runtime: nine image constructions (the extended one resizes to the reset-register end and re-fixes length and checksum) and nine parses with exact-equality assertions. The old-form arm re-fixes the checksum over the shorter window so the insufficiency arm is the only defect.",
+   "silent": {
+    "Fallbacks": "none; an absent secondary event block is asserted as a legitimate zero, not a fallback.",
+    "Truncation": "the short old form, the reset-claim, and the truncated slice are the scenario's targets.",
+    "Wrapping": "the checksum corruption uses a wrapping increment.",
+    "Error codes": "ZeroAddress, BadLength (two classes), BadSignature, ChecksumFailed, TruncatedHeader, BadRevision asserted by exact equality."
+   }
+  },
+  {
+   "id": "CS-d56",
+   "domain": "CS",
+   "summary": "civ-acpi test_checksum_codec_round_trip_and_error_display",
+   "tier1": "Checks the arithmetic kernel on known values (a summing-zero pair, a fixup that completes any sum, the empty slice), the field codecs round-trip every width and reject windows that cross the slice end in both directions, and every one of the ten error variants renders its fixed message.",
+   "tier2": "O(1) test runtime: scalar assertions over fixed byte arrays, one sixteen-byte codec scratch buffer with writes and reads at three non-overlapping offsets plus two out-of-bounds probes, and a ten-pair table-driven display check. Test-side Vec and formatting only; the code under test allocates nothing.",
+   "silent": {
+    "Fallbacks": "the codecs return None at the boundary, asserted rather than silently clamped.",
+    "Truncation": "the out-of-bounds read and write probes are the scenario's targets.",
+    "Wrapping": "the fixup assertion uses wrapping negation, the same arithmetic the kernel uses.",
+    "Error codes": "all ten Display strings asserted by exact equality."
+   }
+  },
+  {
+   "id": "CS-d81",
+   "domain": "CS",
+   "summary": "civ-pci scan_function",
+   "tier1": "Reads one function's identity through the validated read layer: the maker's number, which doubles as the presence test (the all-ones value means nothing is wired at the address, and that is a named rejection before anything else is read); then the model number, the category code, and the header shape with its multi-function flag. The result is one small copyable record the bus walk and the device registry consume; nothing is written and no address-window probing happens here (the write-all-ones probe protocol belongs to the port layer, tickets CEP-129 and CEP-130).",
+   "tier2": "O(1): four seam reads (the vendor and device words, the class dword, the header word) each behind the offset gate, plus one presence classification, one header decode, and one flag extraction; constant memory, no allocation, no state mutation. The absent vendor short-circuits after the first read, so no register of an absent function is ever trusted or stored.",
+   "silent": {
+    "Fallbacks": "none; the absent vendor is a typed rejection, never a zeroed identity record.",
+    "Truncation": "not reachable here: the offset gate bounds every read inside the 256-byte space; short or absent backing is the port layer's concern (ticket CEP-129).",
+    "Wrapping": "none; identity fields are copied verbatim, not computed with.",
+    "Error codes": "VendorAbsent for the all-ones vendor; BadDevice and BadFunction from the address constructor; BadOffset only if a named register offset were invalid (unreachable with the shipped constants)."
+   }
+  },
+  {
+   "id": "CS-d82",
+   "domain": "CS",
+   "summary": "civ-pci bar_size",
+   "tier1": "Turns the address-window size probe's read-back into the window's true size. A device answers the probe with every usable address bit clear, so the size is the complement of that answer plus one. A read-back with no usable bits means size zero (a typed rejection), and an answer whose complement has more than one bit set is not a legal size (another typed rejection). Every window kind (I/O, 32-bit memory, 64-bit memory) goes through the same arithmetic with its own mask.",
+   "tier2": "O(1): one mask per kind (the 64-bit kind shifts and ORs the upper dword first), a nonzero test, a complement, an increment, and a one-bit-set test through size AND (size minus one); the masked-zero test before the complement makes the increment's carry-out unreachable. Pinned exact over the full read-back domain by the Kani harness CS-e12.",
+   "silent": {
+    "Fallbacks": "none; both defect classes are typed rejections and no size value is returned with them.",
+    "Truncation": "the 64-bit kind consumes the paired slot's dword; a missing pair is rejected one layer up in the list decode with the truncated-pair error.",
+    "Wrapping": "the complement-plus-one is carry-out-free by construction (nonzero masked input); the one-bit test uses a wrapping subtraction as a mask, not as arithmetic.",
+    "Error codes": "BarSizeZero, BarNotPowerOfTwo."
+   }
+  },
+  {
+   "id": "CS-d83",
+   "domain": "CS",
+   "summary": "civ-pci decode_bar",
+   "tier1": "Produces one fully validated address window from its register pair and probe pair: the size computation above, the base with its flag bits masked off, and then the window checks in order — a 32-bit memory window must fit below the four-gigabyte space, a 64-bit window's end must be a representable number, and the base must be exactly aligned to the size. The space checks run before the alignment check so a value that is both misaligned and beyond its space is classified by the more fundamental defect. Nothing is constructed on rejection.",
+   "tier2": "O(1): the size computation plus one mask, one shift, and one OR for the base, one comparison (or one checked add) for the space bound, and one modulo for the alignment; constant memory, no allocation. For hardware-legal aligned values the space checks are pure defense in depth (an aligned 32-bit window cannot exceed its space by construction).",
+   "silent": {
+    "Fallbacks": "none; every rejection is typed and no window is returned with it.",
+    "Truncation": "the 64-bit kind's upper dwords arrive from the pairing layer, which rejects a missing pair before this runs.",
+    "Wrapping": "the 64-bit end is a checked add that rejects with the overflow error instead of wrapping; the 32-bit comparison is plain because both operands are representable by construction.",
+    "Error codes": "BarSizeZero and BarNotPowerOfTwo (from the size computation), Bar32BeyondDecode, BarWindowOverflow, MisalignedBar, in that order."
+   }
+  },
+  {
+   "id": "CS-d84",
+   "domain": "CS",
+   "summary": "civ-pci decode_bars",
+   "tier1": "Decodes a whole list of window registers into the function's window set. Each register classifies itself; a 64-bit window consumes the next register as its upper half, and a 64-bit window at the last position is a typed rejection (its upper half would be an unrelated register). A list longer than the header's window area is a caller error. The set is built completely before it is returned, so a rejection leaves nothing behind, and the strict zero-answer policy (an unimplemented window is a rejection here, not a skip) is documented for the caller.",
+   "tier2": "O(slots): at most the type-0 slot count in iterations, each O(1) — classify, pair or not, decode, write into the fixed-size array, advance by one or two slots; memory is one fixed Option array plus a count; no allocation. The count advances only after a decode succeeds, so the set is transactional by construction.",
+   "silent": {
+    "Fallbacks": "none; unimplemented windows are not silently skipped — a zero probe answer is the zero-size rejection by documented strictness, and the caller filters unimplemented windows before probing.",
+    "Truncation": "a 64-bit window at the last slot is the truncated-pair rejection; an over-long list is the offset rejection.",
+    "Wrapping": "the slot advance is additive under the validated list bound; no wrap is reachable.",
+    "Error codes": "BadOffset (over-long list), Bar64Truncated, plus every propagated decode rejection."
+   }
+  },
+  {
+   "id": "CS-d85",
+   "domain": "CS",
+   "summary": "civ-pci validate_bridge_tree",
+   "tier1": "Checks a collected bridge list as a bus tree before anyone programs bus numbers: every parent reference points inside the list, every parent chain ends at a root (a cycle is a typed rejection, never a hang), every child's bus window sits inside its parent's window, and no two bridges outside an ancestor chain have overlapping windows (a parent properly contains its children, so that overlap is the legal shape). All walks are iterative with explicit step bounds, so a cyclic list can neither hang nor recurse.",
+   "tier2": "O(n^2) worst case (a pairwise overlap scan with a bounded ancestry walk per pair), n the list length; the parent-bound, cycle, and containment passes are one linear scan each with an explicit step counter bounded by the list length; no allocation, no recursion, nothing mutated. The ancestry helper's own bound is defense in depth (cycles were already rejected).",
+   "silent": {
+    "Fallbacks": "none; every topology defect is a typed rejection and the list is never rewritten.",
+    "Truncation": "a parent index outside the list is the invalid-window rejection before any dereference.",
+    "Wrapping": "the step counters are compared, not computed with; no wrap is reachable.",
+    "Error codes": "BridgeWindowInvalid (dangling parent, containment violation), BridgeCycleDetected, BridgeOverlap, in the documented pass order."
+   }
+  },
+  {
+   "id": "CS-d86",
+   "domain": "CS",
+   "summary": "civ-pci find_msix",
+   "tier1": "Walks the function's capability list looking for the MSI-X capability: the head register either says there is no list or names the first entry; every followed pointer must be nonzero, past the standard header, and aligned, or the walk fails with a named error. Each entry read carries an identifier and the next pointer; the MSI-X identifier ends the walk with the decoded capability (entry count, masked state, table register), a zero next pointer ends it with nothing found, and exhausting the step bound reports a loop — a forged circular chain can never hang the walk.",
+   "tier2": "O(distinct aligned positions) seam reads worst case, each O(1): one header dword per position, and on a hit one word and one dword read whose capability-relative offsets are computed in u16 and bounds-checked against the space (a table register past the space is the offset rejection). The step bound equals the distinct aligned-position count, so every loop is detected; constant memory, no allocation, no state.",
+   "silent": {
+    "Fallbacks": "none; the no-list terminator and a zero next pointer are documented wire values (nothing found), not silent defaults.",
+    "Truncation": "registers past the 256-byte space are rejected through the offset gate before any backend call.",
+    "Wrapping": "the capability-relative offsets are computed in u16 and compared against the space bound, so no arithmetic can wrap past it.",
+    "Error codes": "BadOffset (head, next, or table register invalid), CapLoopDetected, and nothing-found for every terminating walk without MSI-X."
+   }
+  },
+  {
+   "id": "CS-d87",
+   "domain": "CS",
+   "summary": "civ-pci match_driver",
+   "tier1": "Decides which driver rule binds one device record, deterministically: a first pass scans the rule table in order for the first exact rule (same maker and model, plus the rule's optional category constraint when it names one); a second pass scans in order for the first maker-plus-category rule (model is a wildcard). A rule with neither a model nor a category never matches, so an over-broad rule cannot silently bind every device of a maker. The same record and table always bind the same rule.",
+   "tier2": "O(rules): at most two in-order scans with one or two comparisons and an optional-constraint evaluation per rule; constant memory, no allocation, no state; the two-pass exact-then-class order is the documented determinism, so the binding decision is reproducible and testable.",
+   "silent": {
+    "Fallbacks": "none; no-match is an explicit nothing-found outcome, not a default rule.",
+    "Truncation": "not applicable: the rule table is caller-owned kernel data consumed by value.",
+    "Wrapping": "none; the scan indexes are compared against the table length.",
+    "Error codes": "no typed error; the fail-closed wildcard rule (model and category both absent never matches) is the guard."
+   }
+  },
+  {
+   "id": "CS-d88",
+   "domain": "CS",
+   "summary": "civ-pci test_bdf_and_offset_validation_rejects_out_of_range",
+   "tier1": "The first fail-closed boundary an untrusted caller crosses: an out-of-range device number, an out-of-range function number, and misaligned or out-of-range offsets at both read widths through the typed access layer, plus the fixed human-readable text of those four errors. One legal top-of-range address round-trips its three fields, pinning the accepted edge.",
+   "tier2": "O(1) test runtime: constructor and validator calls with exact-equality assertions on the error enum and the Display strings; the offset probes cover the last legal word and dword offsets and both misalignment classes through the typed read layer itself, so the gate is exercised end to end.",
+   "silent": {
+    "Fallbacks": "none; every rejection is asserted by exact equality.",
+    "Truncation": "the out-of-range offsets are the scenario's targets.",
+    "Wrapping": "none exercised.",
+    "Error codes": "BadDevice, BadFunction, BadOffset, VendorAbsent asserted by exact equality, plus their Display strings."
+   }
+  },
+  {
+   "id": "CS-d89",
+   "domain": "CS",
+   "summary": "civ-pci test_presence_classification_exact_boundary",
+   "tier1": "Pins the presence rule at both sides of the all-ones boundary (the boundary value classifies absent; the value just below it and zero classify present), the header-type dispatch (device, bridge, and the reserved code, plus the multi-function flag bit), the category register's byte order, the absent-function scan rejection, and a full identity scan of a present function — once per multi-function flag state.",
+   "tier2": "O(1) test runtime: pure-function assertions plus two fake-backend scans; the absent function installs only the vendor register (proving the short-circuit reads nothing further), and the present functions install all four registers with the header byte packed in the high half of its word, matching real register packing.",
+   "silent": {
+    "Fallbacks": "none; classification and scan outcomes are asserted exactly.",
+    "Truncation": "the absent function has only its vendor register installed, proving nothing further is read.",
+    "Wrapping": "none exercised.",
+    "Error codes": "VendorAbsent asserted by exact equality."
+   }
+  },
+  {
+   "id": "CS-d90",
+   "domain": "CS",
+   "summary": "civ-pci test_bar_size_rejects_zero_and_non_power_two",
+   "tier1": "Feeds the size decode every defect class at every window kind: a zero answer, a flag-bits-only answer, and garbage answers whose complements are not powers of two (all typed rejections), then the exact accepted sizes including a sixteen-byte I/O window, a four-kilobyte memory window, a four-gigabyte 64-bit window, and a one-megabyte 64-bit window; the kind classifier is pinned at all three type codes.",
+   "tier2": "O(1) test runtime: thirteen decode calls with exact-equality assertions; the 64-bit arms pair a high dword with the low read-back so the shift-and-OR arithmetic is exercised at its extremes (including the all-ones high dword).",
+   "silent": {
+    "Fallbacks": "none; every defect lands in its typed rejection.",
+    "Truncation": "not exercised here (the list-pairing scenario owns that arm).",
+    "Wrapping": "the complement-plus-one arithmetic is pinned at its extremes; the one-bit test's wrapping subtraction is the same arithmetic the decoder uses.",
+    "Error codes": "BarSizeZero, BarNotPowerOfTwo asserted by exact equality."
+   }
+  },
+  {
+   "id": "CS-d91",
+   "domain": "CS",
+   "summary": "civ-pci test_bar_decode_rejects_misaligned_truncated_and_overflow",
+   "tier1": "Feeds the window decode its three defect classes — a base with junk in its low bits, a 32-bit window that crosses the four-gigabyte space, and a 64-bit window whose end is not a representable number — then accepts an aligned one-gigabyte 32-bit window, an aligned 64-bit window, a prefetchable window whose flag bit must stay out of the base, and an I/O window.",
+   "tier2": "O(1) test runtime: seven decode calls with field-level assertions on base, size, end, kind, and the prefetchable flag; the prefetch arm asserts the masked base against the precomputed constant so a flag-bit leak into the address would fail the scenario.",
+   "silent": {
+    "Fallbacks": "none; every defect is its typed rejection and no window is returned with it.",
+    "Truncation": "not exercised here (the list-pairing scenario owns that arm).",
+    "Wrapping": "the 64-bit end arithmetic is pinned at the unrepresentable extreme (the overflow rejection instead of a wrap).",
+    "Error codes": "MisalignedBar, Bar32BeyondDecode, BarWindowOverflow asserted by exact equality."
+   }
+  },
+  {
+   "id": "CS-d92",
+   "domain": "CS",
+   "summary": "civ-pci test_bar_list_pairing_and_slot_limit",
+   "tier1": "The pairing scenario: a 64-bit window spanning two slots decodes once (the upper slot holds no window of its own) while a following 32-bit slot decodes normally; then the three list-level rejections — a 64-bit window at the last slot, a list longer than the header's window area, and a zero probe answer inside a list (the documented strictness: the caller filters unimplemented windows before probing, the decode never skips them).",
+   "tier2": "O(1) test runtime: four list decodes with count, per-slot region, and out-of-range-slot assertions; the seven-slot list exercises the slot bound at its edge and the pair advance is asserted through the count and the empty upper slot.",
+   "silent": {
+    "Fallbacks": "none; the strict zero-answer policy is asserted as a rejection rather than a skip.",
+    "Truncation": "the truncated pair at both positions (first slot and last slot) is the scenario's target.",
+    "Wrapping": "the two-slot advance is asserted through the count and slot occupancy.",
+    "Error codes": "Bar64Truncated, BadOffset, BarSizeZero asserted by exact equality."
+   }
+  },
+  {
+   "id": "CS-d93",
+   "domain": "CS",
+   "summary": "civ-pci test_bridge_windows_decode_granularity_and_triplet",
+   "tier1": "Pins the bus-number rule at its boundaries (legal shapes including a full-span window, and the equal, inverted, and backward triples as rejections), the memory window decode with its one-megabyte granularity and its disabled state, the I/O window decode with its four-kilobyte granularity and its capability gate (a bridge without the 32-bit I/O capability decodes its window closed), the closed-window constructor, and the record constructor's own triple validation.",
+   "tier2": "O(1) test runtime: pure decode assertions with granularity masks (the base aligned and the limit filled) and record-constructor round trips; the disabled arms use a base above the limit so the closed state is decoded from the registers, not defaulted.",
+   "silent": {
+    "Fallbacks": "a window without the capability nibble or with a base above its limit decodes closed — a documented decoded state, asserted here rather than silently defaulted.",
+    "Truncation": "not exercised here.",
+    "Wrapping": "none exercised.",
+    "Error codes": "BridgeWindowInvalid (the triples and the record constructor) asserted by exact equality."
+   }
+  },
+  {
+   "id": "CS-d94",
+   "domain": "CS",
+   "summary": "civ-pci test_bridge_tree_rejects_overlap_containment_and_cycle",
+   "tier1": "Accepts a legal nested tree (a root with a child inside its window — the ancestor overlap is the legal shape), then rejects each topology defect in isolation: two siblings with overlapping windows, a child whose window escapes its parent's, a parent index pointing outside the list, a two-bridge parent cycle, and a self-parent.",
+   "tier2": "O(1) test runtime over two-record lists: five validator calls with exact-equality assertions; each list mutates exactly one property away from the legal baseline, so the classification is unambiguous, and the accessor round trips pin the record fields the validator read.",
+   "silent": {
+    "Fallbacks": "none; every defect is its typed rejection and the records are never rewritten.",
+    "Truncation": "the dangling parent index is the scenario's target.",
+    "Wrapping": "none exercised.",
+    "Error codes": "BridgeOverlap, BridgeWindowInvalid, BridgeCycleDetected asserted by exact equality."
+   }
+  },
+  {
+   "id": "CS-d95",
+   "domain": "CS",
+   "summary": "civ-pci test_msix_walk_terminates_and_detects_loops",
+   "tier1": "Walks the capability chain through every termination and defect class: the bit-31 terminator and the empty head both return nothing found; a two-entry chain finds MSI-X with the decoded control word (entry count, masked state, BAR index, offset); a back-pointing three-entry chain reports the loop; misaligned and below-header next pointers are offset rejections; and an MSI-X entry at the space end whose table register would land past the space is an offset rejection.",
+   "tier2": "O(1) test runtime: seven fake-backend walks whose installed registers encode (identifier, next) pairs and, on the hit, the message-control word and table register; the loop arm installs a chain that revisits a position, so the step bound is what terminates it, and the at-end arm pins the u16 offset arithmetic at the space boundary.",
+   "silent": {
+    "Fallbacks": "the terminators are documented wire values asserted as nothing-found, not silent defaults.",
+    "Truncation": "the table-register-past-space arm is the scenario's target.",
+    "Wrapping": "the capability-relative offset arithmetic is pinned at the space end.",
+    "Error codes": "CapLoopDetected, BadOffset asserted by exact equality; nothing-found for the terminating walks."
+   }
+  },
+  {
+   "id": "CS-d96",
+   "domain": "CS",
+   "summary": "civ-pci test_msix_table_placement_fits_and_rejects",
+   "tier1": "Places the table exactly at a window boundary (a full-window table whose base equals the window base), then rejects the off-by-one fit, a BAR index with no decoded window, and a table whose offset arithmetic overflows; the pure fit predicate is pinned at its boundaries including the overflow arm near the number ceiling.",
+   "tier2": "O(1) test runtime: two window sets (a four-kilobyte 32-bit window and a one-megabyte 64-bit window), five placements, and four direct predicate calls; the overflow arm feeds the maximum offset value so the checked add fails inside the predicate and the wrap attempt classifies as not fitting.",
+   "silent": {
+    "Fallbacks": "none; every rejection is typed and no placement is returned with it.",
+    "Truncation": "the overflow arm is the scenario's target (fails closed, never wraps into the window).",
+    "Wrapping": "the fit predicate's arithmetic is checked throughout; the near-ceiling probe proves the wrap attempt classifies as not fitting.",
+    "Error codes": "MsixOutsideBar (the fit and overflow arms), MsixBadBir asserted by exact equality."
+   }
+  },
+  {
+   "id": "CS-d97",
+   "domain": "CS",
+   "summary": "civ-pci test_registry_insert_duplicate_full_and_driver_match",
+   "tier1": "The registry scenario: three inserts fill a three-slot store (the lookups reflect each), a duplicate address is rejected without changing the length, the fourth insert is the full rejection, out-of-range and unfound lookups return nothing, a record copy can carry a decoded window set — and the driver match is pinned in all its tiers: the exact tier wins regardless of table position, the class tier matches after it, a narrowed exact rule honors its category constraint, a narrowed rule with the wrong category and a wrong-maker table match nothing, and an empty table matches nothing.",
+   "tier2": "O(1) test runtime: one registry lifecycle with transactional length assertions after every rejection, one record-mutation round trip, and six match-table configurations with index-exact assertions; the duplicate insert reuses the first record verbatim so the address is the only variable.",
+   "silent": {
+    "Fallbacks": "none; no-match is asserted as nothing-found and no default rule ever binds.",
+    "Truncation": "the out-of-range slot lookup is the scenario's target (nothing found, never a panic).",
+    "Wrapping": "none exercised.",
+    "Error codes": "DuplicateDevice, RegistryFull asserted by exact equality."
+   }
+  },
+  {
    "id": "CS-d121",
    "domain": "CS",
    "summary": "civ-block BlockRequest::validate",
@@ -1732,19 +2336,6 @@
     "Truncation": "the identifier's high bits are never masked away: an out-of-domain identifier rejects whole (the anti-truncation contract).",
     "Wrapping": "not reachable here; the checks compare values rather than compute with them.",
     "Error codes": "InvalidStatus, UnknownCompletion, StaleCompletion, DuplicateCompletion, BarrierViolation, in the fixed validation order."
-   }
-  },
-  {
-   "id": "CS-d13",
-   "domain": "CS",
-   "summary": "civ-boot test_relocation_applies_wrapping_delta_in_order",
-   "tier1": "Pins the write itself: an empty batch writes nothing; a delta and addend chosen to wrap the u64 domain must store an exact zero-filled slot; two entries sharing one target must let the later entry win; two distinct targets must both be written with their own addends; and a zero delta must store the addend unchanged.",
-   "tier2": "O(1) test runtime: one image construction, four batch applications, and byte assertions at the slot boundaries; the wrap arm chooses delta and addend so their sum is exactly u64::MAX plus two (wrapping to one, whose low byte is pinned), exercising the wrapping add at the domain top.",
-   "silent": {
-    "Fallbacks": "none; every write is asserted byte-exactly.",
-    "Truncation": "not exercised here (the rejection scenario owns that arm).",
-    "Wrapping": "the wrap arm is the scenario's target: the stored value is the documented wrapping sum.",
-    "Error codes": "none expected; any error fails the scenario."
    }
   },
   {
@@ -1878,19 +2469,6 @@
    }
   },
   {
-   "id": "CS-d14",
-   "domain": "CS",
-   "summary": "civ-boot test_page_plan_rejects_canonical_alignment_wx_and_overlap",
-   "tier1": "Attacks the plan gate one intent at a time: an address in the canonical hole, a range crossing the hole, a range passing the top of the address domain, a misaligned address, length, and physical base, a mapping both writable and executable (with and without read), and two overlapping mappings must each fail with the exact named error, while an empty mapping over the same address as a real one stays valid.",
-   "tier2": "O(1) test runtime: nine intent lists and ten build attempts with exact-equality assertions; the hole-crossing arm starts one page below the hole so only the range-end law can reject it, and the beyond-top arm uses the highest page with a two-page length so the domain-limit comparison is the only failing check.",
-   "silent": {
-    "Fallbacks": "none; a rejected intent list yields no plan.",
-    "Truncation": "not applicable (fields, not bytes).",
-    "Wrapping": "the domain-top arm probes the u128 range-end comparison at the address-space ceiling.",
-    "Error codes": "MapNotCanonical (three classes), MapNotAligned (three classes), WxViolation (two classes), MapOverlap asserted by exact equality."
-   }
-  },
-  {
    "id": "CS-d140",
    "domain": "CS",
    "summary": "civ-block test_merge_adjacency_exact_conditions",
@@ -1914,32 +2492,6 @@
     "Truncation": "not applicable (whole words compared).",
     "Wrapping": "not applicable.",
     "Error codes": "InvalidStatus asserted by exact equality, including for the kernel-minted words; the display table pins the remaining arms."
-   }
-  },
-  {
-   "id": "CS-d15",
-   "domain": "CS",
-   "summary": "civ-boot test_page_plan_accepts_identity_image_layout",
-   "tier1": "Pins the writer's input contract: a code, data, and read-only identity mapping with disjoint pages plans exactly, with declaration-order accessors, an exact mapping count and page sum, and a fail-closed out-of-range accessor; the highest canonical page maps as a full one-page range ending exactly at the domain top; and an empty mapping plans with zero pages.",
-   "tier2": "O(1) test runtime: three intent lists, three builds, and twelve scalar assertions; the top-page arm is the boundary complement of the rejection scenario's beyond-top arm (the same start address with a one-page length must pass), pinning the exclusive-end semantics of the range law.",
-   "silent": {
-    "Fallbacks": "none; counts, order, and sums are asserted exactly.",
-    "Truncation": "not applicable.",
-    "Wrapping": "the page-sum assertions cover the multi-mapping accumulation.",
-    "Error codes": "none expected; any error fails the scenario."
-   }
-  },
-  {
-   "id": "CS-d16",
-   "domain": "CS",
-   "summary": "civ-boot test_boot_info_rejects_empty_entry_overflow_kind_and_usable_overlap",
-   "tier1": "Attacks the handoff gate: an empty region list, a zero entry, a region whose base plus length wraps the address domain, an unclassified tag at the bottom and just past the top of the classified set, two overlapping usable regions, and first-failure ordering probes (overflow before classification, entry before everything) must each produce the exact named error, while a usable region covered by a reserved region stays valid.",
-   "tier2": "O(1) test runtime: nine region lists and ten handoff attempts with exact-equality assertions; the ordering arms deliberately stack two defects so only the documented check order can produce the observed error, and the covering arm pins that only usable-usable overlap is rejected.",
-   "silent": {
-    "Fallbacks": "none; a rejected map yields no handoff.",
-    "Truncation": "the empty list is the scenario's target.",
-    "Wrapping": "the u64-max base probes the checked base-plus-length arithmetic.",
-    "Error codes": "EmptyMemoryMap, ZeroEntry, RegionOverflow, UnknownRegionKind, RegionOverlap asserted by exact equality including the ordering arms."
    }
   },
   {
@@ -2018,19 +2570,6 @@
     "Truncation": "none; the hop count is exact on success.",
     "Wrapping": "none; link indices are validated before use.",
     "Error codes": "NodeIndexInvalid, MountEscape, CycleDetected, DepthExceeded, with the recorded residual that a chain whose tail-plus-period exceeds the hop budget reports DepthExceeded rather than CycleDetected (both fail closed and bound the work)."
-   }
-  },
-  {
-   "id": "CS-d17",
-   "domain": "CS",
-   "summary": "civ-boot test_taxonomy_display_pins_every_variant",
-   "tier1": "The one middle scenario: every one of the twenty-seven error variants must render its exact fixed message (the diagnostic surface the boot error handler prints), and the composed happy flow must work end to end, from a minimal one-segment image loading into a small window to a classified disjoint three-region map handing off with exact usable counts, byte sums, per-region kinds, and tag round-trips.",
-   "tier2": "O(1) test runtime: a twenty-seven-pair display table driven by one loop, one image construction, one load, and one handoff with twelve scalar assertions; the table pins the messages against drift (the longest is forty-eight bytes), and the flow covers the entry and top propagation from loader to handoff.",
-   "silent": {
-    "Fallbacks": "none under test; acceptance is asserted, not assumed.",
-    "Truncation": "not exercised here (the rejection scenarios own those arms).",
-    "Wrapping": "none exercised.",
-    "Error codes": "all twenty-seven Display strings asserted by exact equality; any load or handoff error fails the scenario."
    }
   },
   {
@@ -3038,435 +3577,6 @@
    "id": "CS-d336",
    "domain": "CS",
    "summary": "RunQueue membership map_remove"
-  },
-  {
-   "id": "CS-d41",
-   "domain": "CS",
-   "summary": "civ-acpi parse_sdt_header",
-   "tier1": "Checks the fixed 36-byte header every ACPI table starts with: the four-character name, the declared total length, the revision, and the checksum that must make the whole table sum to zero. Returns the length and revision, or a named error saying exactly which check failed, in a fixed order: slice too short, wrong name, length below the header, length beyond the bytes actually given, revision zero, checksum mismatch. No table body is trusted until this gate passes.",
-   "tier2": "O(declared length): one comparison chain of six branches plus one linear checksum pass over exactly the declared window; the two length bounds are checked before the checksum slice is taken, so an overlong declared length can never drive an out-of-bounds read. Constant memory, no allocation, one bounds-checked u32 read for the length and two single-byte loads.",
-   "silent": {
-    "Fallbacks": "none; every rejection is a typed error and no default field value is ever returned.",
-    "Truncation": "a slice shorter than the fixed header fails closed as TruncatedHeader before any field is read.",
-    "Wrapping": "none in this function; the checksum pass it calls uses wrapping u8 addition by contract.",
-    "Error codes": "TruncatedHeader, BadSignature, BadLength (twice: minimum and beyond-slice), BadRevision, ChecksumFailed, in that fixed order."
-   }
-  },
-  {
-   "id": "CS-d42",
-   "domain": "CS",
-   "summary": "civ-acpi parse_rsdp",
-   "tier1": "Validates the root pointer structure firmware hands the kernel: the eight-character signature, the revision that selects the old 20-byte form or the newer 36-byte form, the checksum over the selected form, and the physical addresses of the table directories the kernel will walk next. The older form must carry a nonzero RSDT address; the newer form must additionally carry a nonzero XSDT address. The undefined middle revision fails closed, and OEM fields are covered by the checksum but deliberately not interpreted.",
-   "tier2": "O(1): two signature comparisons, one revision dispatch, one checksum window of at most 36 wrapping u8 additions, and three bounds-checked field reads. Branch shape is one two-way revision dispatch with the interim-revision refusal between the arms; constant memory, no allocation. The model applies one checksum per revision (20 or 36 bytes); the real firmware port additionally validates the legacy 20-byte checksum in the newer path (ticket CEP-126).",
-   "silent": {
-    "Fallbacks": "none; a rejected root pointer yields no addresses at all.",
-    "Truncation": "a slice too short for the selected revision form fails closed as TruncatedHeader before the checksum is attempted.",
-    "Wrapping": "the checksum window uses wrapping u8 addition; address fields are consumed verbatim with no masking.",
-    "Error codes": "TruncatedHeader, BadSignature, BadRevision, ChecksumFailed, ZeroAddress (RSDT), MissingXsdtAddress (XSDT), in the documented dispatch order."
-   }
-  },
-  {
-   "id": "CS-d43",
-   "domain": "CS",
-   "summary": "civ-acpi parse_table_dir",
-   "tier1": "Reads the table of contents firmware provides (XSDT or RSDT): the signature picks the entry width, the shared header gate runs, the entry area must be an exact whole multiple of that width, and every listed table address must be nonzero. The exact entry count is returned together with the addresses written into caller-provided storage; nothing is written before the caller backing is proven large enough.",
-   "tier2": "O(declared length) for the header checksum plus O(entry count) extraction with one bounds-checked field read per entry; the entry loop advances a running offset by the entry size (four or eight bytes) so the arithmetic cannot overflow within the validated length. Branch shape: one signature dispatch, one whole-multiple modulo check, one capacity check, one linear loop with a zero-address test per iteration; constant memory beyond the caller's backing.",
-   "silent": {
-    "Fallbacks": "none; a malformed directory returns no entries and the backing is never partially filled beyond validated entries.",
-    "Truncation": "a slice shorter than the header fails closed before the signature is read; a declared length beyond the slice fails in the header gate.",
-    "Wrapping": "the length subtraction uses saturating arithmetic and the offset advance is additive under the validated bound; no wrap is reachable.",
-    "Error codes": "TruncatedHeader, BadSignature, BadLength, BadRevision, ChecksumFailed (from the header gate), ZeroAddress, BackingTooSmall, in fixed order."
-   }
-  },
-  {
-   "id": "CS-d44",
-   "domain": "CS",
-   "summary": "civ-acpi Madt::parse",
-   "tier1": "Validates the fixed front matter of the interrupt-description table: the shared header gate, a declared length that must cover the fixed fields, and a nonzero local-APIC address the kernel will program on every CPU. Returns a handle that later walks the entry stream over the same bytes.",
-   "tier2": "O(declared length) for the checksum plus constant work: one length comparison and two bounds-checked u32 reads. Branch shape is three sequential rejections after the shared gate; the returned handle borrows the caller's slice (zero copies, zero allocation) and stores the validated fixed fields so the walk re-reads nothing.",
-   "silent": {
-    "Fallbacks": "none; a rejected table yields no handle and no field values.",
-    "Truncation": "a declared length below the fixed field area fails closed as BadLength before the fields are read.",
-    "Wrapping": "none; the length is compared, not computed with.",
-    "Error codes": "the shared header arms plus BadLength (fixed area) and ZeroAddress (local-APIC address)."
-   }
-  },
-  {
-   "id": "CS-d45",
-   "domain": "CS",
-   "summary": "civ-acpi Madt::entries",
-   "tier1": "Walks the packed interrupt-structure stream one entry at a time: each entry must declare a length of at least its two-byte header and fit inside the table; the three entry types the kernel consumes (processor local APIC, I/O APIC, interrupt source override) must carry their exact fixed lengths, and the I/O-APIC register address must be word-aligned. Unknown entry types are skipped whole. Decoded entries land in caller-provided storage and the count is returned; the walk ends exactly at the table end or fails with a named error.",
-   "tier2": "O(entry area): one linear pass, constant work per step, at most half the entry area in steps because every step consumes at least the two-byte header; the loop counter strictly increases so termination is structural. Memory pattern is two byte loads per step plus bounds-checked field reads for decoded types and one write into the caller backing; no allocation. On error the backing keeps the prefix decoded so far as diagnostic evidence (documented, not a success state).",
-   "silent": {
-    "Fallbacks": "unknown entry types are skipped (documented tolerance, not a silent fallback); every malformed entry is a typed rejection.",
-    "Truncation": "trailing bytes too few for an entry header fail closed as EntryOverrun; a known type with a short body fails as BadLength before any field read.",
-    "Wrapping": "the remaining-bytes arithmetic is a subtraction under the loop bound; no wrap is reachable.",
-    "Error codes": "BadLength, EntryOverrun, BadAlignment, BackingTooSmall, per the documented check order (header, fit, exact length, alignment, capacity)."
-   }
-  },
-  {
-   "id": "CS-d46",
-   "domain": "CS",
-   "summary": "civ-acpi parse_fadt",
-   "tier1": "Validates the minimum field set the kernel needs from the fixed-feature table: the system-control interrupt number, the two power-management event-block base addresses, and the flags word whose reset-register bit the reboot path trusts. Every field is read only after the declared length proves it exists; the primary event block must be nonzero (the secondary may be absent); and when the flags claim a reset register, the declared length must actually carry it.",
-   "tier2": "O(declared length) for the checksum plus constant work: one length comparison, one nonzero test, one flag-versus-length consistency check, and four bounds-checked field reads (u16 and three u32). Branch shape is three sequential rejections after the shared gate; constant memory, no allocation. The minimal contract is the field set through the flags word, so the older short form fails closed as insufficient (documented; broader per-version coverage is ticket CEP-128).",
-   "silent": {
-    "Fallbacks": "none; a zeroed secondary event block is a documented wire-contract value, not a fabricated default.",
-    "Truncation": "a declared length below the minimal field set fails closed before any field is read; a reset claim without the register bytes fails the consistency check.",
-    "Wrapping": "none; flags are masked, not computed with.",
-    "Error codes": "the shared header arms plus BadLength (minimal set, reset consistency) and ZeroAddress (primary event block)."
-   }
-  },
-  {
-   "id": "CS-d47",
-   "domain": "CS",
-   "summary": "civ-acpi test_rsdp_accepts_both_revisions",
-   "tier1": "The one middle scenario: builds two well-formed root-pointer images, one per revision form, and checks both are accepted with exactly the revision and addresses that were encoded. This pins the known-good baseline the adversarial scenarios mutate.",
-   "tier2": "O(1) test runtime: two checksum-correct image constructions plus two parses and eight scalar assertions; no loops beyond the builders' fixed passes. Test-side Vec allocation only; the code under test allocates nothing.",
-   "silent": {
-    "Fallbacks": "none under test; acceptance is asserted, not assumed.",
-    "Truncation": "not exercised here (the rejection scenarios own that arm).",
-    "Wrapping": "the builders fix checksums through the crate's own negation arithmetic, so the baseline is exactly checksum-correct.",
-    "Error codes": "none expected; any error fails the scenario."
-   }
-  },
-  {
-   "id": "CS-d48",
-   "domain": "CS",
-   "summary": "civ-acpi test_rsdp_rejects_signature_revision_truncation",
-   "tier1": "Mutates a well-formed root pointer one field at a time: a corrupted signature, the undefined interim revision, and two truncation arms (a short old form and a new form cut before the extended header). Each mutation must produce its exact named error, proving the first trust gates classify deterministically.",
-   "tier2": "O(1) test runtime: three image constructions and four parse attempts with equality assertions against the error enum; the signature mutation is a single byte write and the truncations are slice copies. Each mutation isolates exactly one defect so the classification is unambiguous.",
-   "silent": {
-    "Fallbacks": "none; every mutation must classify or the scenario fails.",
-    "Truncation": "both truncation arms are the scenario's target (below the old form, and inside the new form).",
-    "Wrapping": "none exercised.",
-    "Error codes": "BadSignature, BadRevision, TruncatedHeader asserted by exact equality."
-   }
-  },
-  {
-   "id": "CS-d49",
-   "domain": "CS",
-   "summary": "civ-acpi test_rsdp_rejects_checksum_and_address_defects",
-   "tier1": "Corrupts the checksum byte of each revision form and zeroes each address field in turn; every defect must produce its own named error. This pins the integrity gate and the two address defenses (nonzero RSDT always, required XSDT on the newer form).",
-   "tier2": "O(1) test runtime: five image constructions (the zero-address images remain checksum-correct by construction, so each assertion isolates the address arm) and five parses with exact-equality assertions. The checksum corruption is a single wrapping increment of the fixup byte.",
-   "silent": {
-    "Fallbacks": "none; a zeroed address never falls back to another table.",
-    "Truncation": "not exercised here.",
-    "Wrapping": "the checksum corruption uses a wrapping increment so it stays in the byte domain.",
-    "Error codes": "ChecksumFailed, ZeroAddress, MissingXsdtAddress asserted by exact equality."
-   }
-  },
-  {
-   "id": "CS-d50",
-   "domain": "CS",
-   "summary": "civ-acpi test_table_dir_accepts_exact_counts",
-   "tier1": "Builds well-formed table-of-contents images: a two-entry new-form directory, a two-entry old-form directory (checking the narrow entries widen exactly), and a header-only directory with zero entries. The exact entry count and every address must survive the round trip.",
-   "tier2": "O(1) test runtime: three checksum-correct image constructions and three parses with backing assertions; the entry writers loop twice at most. Zero-extension of the old-form entries is asserted by scalar equality against the widened values.",
-   "silent": {
-    "Fallbacks": "none under test; counts and addresses are asserted exactly.",
-    "Truncation": "not exercised here.",
-    "Wrapping": "none exercised.",
-    "Error codes": "none expected; any error fails the scenario."
-   }
-  },
-  {
-   "id": "CS-d51",
-   "domain": "CS",
-   "summary": "civ-acpi test_table_dir_rejects_malformed_lengths",
-   "tier1": "Rewrites the declared length of a well-formed directory to each hostile value (an odd non-multiple, a below-header value, a beyond-slice value) and re-fixes the checksum over the new window so the length arm is the only defect; then breaks the revision, the signature, the checksum, and the slice length in turn. Every mutation must produce its exact named error.",
-   "tier2": "O(1) test runtime: seven table constructions and seven parses; the declared-length helper re-fixes the checksum window so no two arms compete (the below-header and beyond-slice arms fail before the checksum runs, making them order-independent). The signature mutation targets a byte that actually differs from the expected value.",
-   "silent": {
-    "Fallbacks": "none; a hostile length never yields a partial count.",
-    "Truncation": "the below-header, beyond-slice, and short-slice arms are the scenario's targets.",
-    "Wrapping": "the checksum corruption uses a wrapping increment.",
-    "Error codes": "BadLength (three classes), BadRevision, BadSignature, ChecksumFailed, TruncatedHeader asserted by exact equality."
-   }
-  },
-  {
-   "id": "CS-d52",
-   "domain": "CS",
-   "summary": "civ-acpi test_table_dir_rejects_zero_entry_and_small_backing",
-   "tier1": "Places a zero table address at the first and at the second entry position (both must be rejected), and hands a two-entry directory a one-slot output array (which must be refused before anything is written). This pins the null-table defense and the caller-backing contract.",
-   "tier2": "O(1) test runtime: three checksum-correct constructions and three parses; the zero-entry images remain checksum-correct, so each rejection isolates the zero-address or capacity arm exactly.",
-   "silent": {
-    "Fallbacks": "none; a zero entry never silently maps to a null table.",
-    "Truncation": "not exercised here.",
-    "Wrapping": "none exercised.",
-    "Error codes": "ZeroAddress (both positions), BackingTooSmall asserted by exact equality."
-   }
-  },
-  {
-   "id": "CS-d53",
-   "domain": "CS",
-   "summary": "civ-acpi test_madt_walk_decodes_and_skips",
-   "tier1": "Walks a five-entry stream: an enabled processor, an I/O APIC, an interrupt source override, an unknown entry type, and a disabled processor. All four decoded entries must carry exactly the encoded field values, the unknown entry must vanish without an error, and the fixed fields (local-APIC address, compatibility flag) must be exposed.",
-   "tier2": "O(1) test runtime: one checksum-correct construction over packed fixed-width entries, one parse, one walk with a five-slot backing, and structural equality assertions against the decoded enum values. The unknown entry's six-byte body is arbitrary filler, exercising the skip-whole path.",
-   "silent": {
-    "Fallbacks": "the unknown-type skip is a documented tolerance, asserted here rather than assumed silent.",
-    "Truncation": "not exercised here.",
-    "Wrapping": "none exercised.",
-    "Error codes": "none expected; any error fails the scenario."
-   }
-  },
-  {
-   "id": "CS-d54",
-   "domain": "CS",
-   "summary": "civ-acpi test_madt_rejects_entry_defects",
-   "tier1": "Feeds the walk one hostile entry at a time: a length below the two-byte header, a length past the table end, a known type at the wrong exact length, a misaligned I/O-APIC address, and a trailing byte too few for a header; then breaks the fixed fields (zero local-APIC address, short declared length, wrong signature, truncated slice, corrupted checksum, zero revision) and an undersized backing. Every mutation must produce its exact named error.",
-   "tier2": "O(1) test runtime: each entry-defect arm runs through one shared single-entry harness (build, parse, walk) so each assertion is one mutation away from a known-good baseline; the fixed-field arms parse directly. The trailing-byte arm re-fixes the declared length to a non-multiple of the entry header so the walk ends mid-entry.",
-   "silent": {
-    "Fallbacks": "none; a malformed entry never yields a partial decode.",
-    "Truncation": "the trailing-byte and truncated-slice arms are the scenario's targets.",
-    "Wrapping": "the checksum corruption uses a wrapping increment.",
-    "Error codes": "BadLength, EntryOverrun, BadAlignment, BackingTooSmall, ZeroAddress, BadSignature, TruncatedHeader, ChecksumFailed, BadRevision asserted by exact equality."
-   }
-  },
-  {
-   "id": "CS-d55",
-   "domain": "CS",
-   "summary": "civ-acpi test_fadt_validates_minimal_fields",
-   "tier1": "Builds a well-formed feature table with a claimed reset register and checks every field decodes exactly; then exercises each rejection: a zero primary event block, the short old form, a reset claim the declared length cannot carry, a wrong signature, a corrupted checksum, a truncated slice, and a zero revision.",
-   "tier2": "O(1) test runtime: nine image constructions (the extended one resizes to the reset-register end and re-fixes length and checksum) and nine parses with exact-equality assertions. The old-form arm re-fixes the checksum over the shorter window so the insufficiency arm is the only defect.",
-   "silent": {
-    "Fallbacks": "none; an absent secondary event block is asserted as a legitimate zero, not a fallback.",
-    "Truncation": "the short old form, the reset-claim, and the truncated slice are the scenario's targets.",
-    "Wrapping": "the checksum corruption uses a wrapping increment.",
-    "Error codes": "ZeroAddress, BadLength (two classes), BadSignature, ChecksumFailed, TruncatedHeader, BadRevision asserted by exact equality."
-   }
-  },
-  {
-   "id": "CS-d56",
-   "domain": "CS",
-   "summary": "civ-acpi test_checksum_codec_round_trip_and_error_display",
-   "tier1": "Checks the arithmetic kernel on known values (a summing-zero pair, a fixup that completes any sum, the empty slice), the field codecs round-trip every width and reject windows that cross the slice end in both directions, and every one of the ten error variants renders its fixed message.",
-   "tier2": "O(1) test runtime: scalar assertions over fixed byte arrays, one sixteen-byte codec scratch buffer with writes and reads at three non-overlapping offsets plus two out-of-bounds probes, and a ten-pair table-driven display check. Test-side Vec and formatting only; the code under test allocates nothing.",
-   "silent": {
-    "Fallbacks": "the codecs return None at the boundary, asserted rather than silently clamped.",
-    "Truncation": "the out-of-bounds read and write probes are the scenario's targets.",
-    "Wrapping": "the fixup assertion uses wrapping negation, the same arithmetic the kernel uses.",
-    "Error codes": "all ten Display strings asserted by exact equality."
-   }
-  },
-  {
-   "id": "CS-d81",
-   "domain": "CS",
-   "summary": "civ-pci scan_function",
-   "tier1": "Reads one function's identity through the validated read layer: the maker's number, which doubles as the presence test (the all-ones value means nothing is wired at the address, and that is a named rejection before anything else is read); then the model number, the category code, and the header shape with its multi-function flag. The result is one small copyable record the bus walk and the device registry consume; nothing is written and no address-window probing happens here (the write-all-ones probe protocol belongs to the port layer, tickets CEP-129 and CEP-130).",
-   "tier2": "O(1): four seam reads (the vendor and device words, the class dword, the header word) each behind the offset gate, plus one presence classification, one header decode, and one flag extraction; constant memory, no allocation, no state mutation. The absent vendor short-circuits after the first read, so no register of an absent function is ever trusted or stored.",
-   "silent": {
-    "Fallbacks": "none; the absent vendor is a typed rejection, never a zeroed identity record.",
-    "Truncation": "not reachable here: the offset gate bounds every read inside the 256-byte space; short or absent backing is the port layer's concern (ticket CEP-129).",
-    "Wrapping": "none; identity fields are copied verbatim, not computed with.",
-    "Error codes": "VendorAbsent for the all-ones vendor; BadDevice and BadFunction from the address constructor; BadOffset only if a named register offset were invalid (unreachable with the shipped constants)."
-   }
-  },
-  {
-   "id": "CS-d82",
-   "domain": "CS",
-   "summary": "civ-pci bar_size",
-   "tier1": "Turns the address-window size probe's read-back into the window's true size. A device answers the probe with every usable address bit clear, so the size is the complement of that answer plus one. A read-back with no usable bits means size zero (a typed rejection), and an answer whose complement has more than one bit set is not a legal size (another typed rejection). Every window kind (I/O, 32-bit memory, 64-bit memory) goes through the same arithmetic with its own mask.",
-   "tier2": "O(1): one mask per kind (the 64-bit kind shifts and ORs the upper dword first), a nonzero test, a complement, an increment, and a one-bit-set test through size AND (size minus one); the masked-zero test before the complement makes the increment's carry-out unreachable. Pinned exact over the full read-back domain by the Kani harness CS-e12.",
-   "silent": {
-    "Fallbacks": "none; both defect classes are typed rejections and no size value is returned with them.",
-    "Truncation": "the 64-bit kind consumes the paired slot's dword; a missing pair is rejected one layer up in the list decode with the truncated-pair error.",
-    "Wrapping": "the complement-plus-one is carry-out-free by construction (nonzero masked input); the one-bit test uses a wrapping subtraction as a mask, not as arithmetic.",
-    "Error codes": "BarSizeZero, BarNotPowerOfTwo."
-   }
-  },
-  {
-   "id": "CS-d83",
-   "domain": "CS",
-   "summary": "civ-pci decode_bar",
-   "tier1": "Produces one fully validated address window from its register pair and probe pair: the size computation above, the base with its flag bits masked off, and then the window checks in order — a 32-bit memory window must fit below the four-gigabyte space, a 64-bit window's end must be a representable number, and the base must be exactly aligned to the size. The space checks run before the alignment check so a value that is both misaligned and beyond its space is classified by the more fundamental defect. Nothing is constructed on rejection.",
-   "tier2": "O(1): the size computation plus one mask, one shift, and one OR for the base, one comparison (or one checked add) for the space bound, and one modulo for the alignment; constant memory, no allocation. For hardware-legal aligned values the space checks are pure defense in depth (an aligned 32-bit window cannot exceed its space by construction).",
-   "silent": {
-    "Fallbacks": "none; every rejection is typed and no window is returned with it.",
-    "Truncation": "the 64-bit kind's upper dwords arrive from the pairing layer, which rejects a missing pair before this runs.",
-    "Wrapping": "the 64-bit end is a checked add that rejects with the overflow error instead of wrapping; the 32-bit comparison is plain because both operands are representable by construction.",
-    "Error codes": "BarSizeZero and BarNotPowerOfTwo (from the size computation), Bar32BeyondDecode, BarWindowOverflow, MisalignedBar, in that order."
-   }
-  },
-  {
-   "id": "CS-d84",
-   "domain": "CS",
-   "summary": "civ-pci decode_bars",
-   "tier1": "Decodes a whole list of window registers into the function's window set. Each register classifies itself; a 64-bit window consumes the next register as its upper half, and a 64-bit window at the last position is a typed rejection (its upper half would be an unrelated register). A list longer than the header's window area is a caller error. The set is built completely before it is returned, so a rejection leaves nothing behind, and the strict zero-answer policy (an unimplemented window is a rejection here, not a skip) is documented for the caller.",
-   "tier2": "O(slots): at most the type-0 slot count in iterations, each O(1) — classify, pair or not, decode, write into the fixed-size array, advance by one or two slots; memory is one fixed Option array plus a count; no allocation. The count advances only after a decode succeeds, so the set is transactional by construction.",
-   "silent": {
-    "Fallbacks": "none; unimplemented windows are not silently skipped — a zero probe answer is the zero-size rejection by documented strictness, and the caller filters unimplemented windows before probing.",
-    "Truncation": "a 64-bit window at the last slot is the truncated-pair rejection; an over-long list is the offset rejection.",
-    "Wrapping": "the slot advance is additive under the validated list bound; no wrap is reachable.",
-    "Error codes": "BadOffset (over-long list), Bar64Truncated, plus every propagated decode rejection."
-   }
-  },
-  {
-   "id": "CS-d85",
-   "domain": "CS",
-   "summary": "civ-pci validate_bridge_tree",
-   "tier1": "Checks a collected bridge list as a bus tree before anyone programs bus numbers: every parent reference points inside the list, every parent chain ends at a root (a cycle is a typed rejection, never a hang), every child's bus window sits inside its parent's window, and no two bridges outside an ancestor chain have overlapping windows (a parent properly contains its children, so that overlap is the legal shape). All walks are iterative with explicit step bounds, so a cyclic list can neither hang nor recurse.",
-   "tier2": "O(n^2) worst case (a pairwise overlap scan with a bounded ancestry walk per pair), n the list length; the parent-bound, cycle, and containment passes are one linear scan each with an explicit step counter bounded by the list length; no allocation, no recursion, nothing mutated. The ancestry helper's own bound is defense in depth (cycles were already rejected).",
-   "silent": {
-    "Fallbacks": "none; every topology defect is a typed rejection and the list is never rewritten.",
-    "Truncation": "a parent index outside the list is the invalid-window rejection before any dereference.",
-    "Wrapping": "the step counters are compared, not computed with; no wrap is reachable.",
-    "Error codes": "BridgeWindowInvalid (dangling parent, containment violation), BridgeCycleDetected, BridgeOverlap, in the documented pass order."
-   }
-  },
-  {
-   "id": "CS-d86",
-   "domain": "CS",
-   "summary": "civ-pci find_msix",
-   "tier1": "Walks the function's capability list looking for the MSI-X capability: the head register either says there is no list or names the first entry; every followed pointer must be nonzero, past the standard header, and aligned, or the walk fails with a named error. Each entry read carries an identifier and the next pointer; the MSI-X identifier ends the walk with the decoded capability (entry count, masked state, table register), a zero next pointer ends it with nothing found, and exhausting the step bound reports a loop — a forged circular chain can never hang the walk.",
-   "tier2": "O(distinct aligned positions) seam reads worst case, each O(1): one header dword per position, and on a hit one word and one dword read whose capability-relative offsets are computed in u16 and bounds-checked against the space (a table register past the space is the offset rejection). The step bound equals the distinct aligned-position count, so every loop is detected; constant memory, no allocation, no state.",
-   "silent": {
-    "Fallbacks": "none; the no-list terminator and a zero next pointer are documented wire values (nothing found), not silent defaults.",
-    "Truncation": "registers past the 256-byte space are rejected through the offset gate before any backend call.",
-    "Wrapping": "the capability-relative offsets are computed in u16 and compared against the space bound, so no arithmetic can wrap past it.",
-    "Error codes": "BadOffset (head, next, or table register invalid), CapLoopDetected, and nothing-found for every terminating walk without MSI-X."
-   }
-  },
-  {
-   "id": "CS-d87",
-   "domain": "CS",
-   "summary": "civ-pci match_driver",
-   "tier1": "Decides which driver rule binds one device record, deterministically: a first pass scans the rule table in order for the first exact rule (same maker and model, plus the rule's optional category constraint when it names one); a second pass scans in order for the first maker-plus-category rule (model is a wildcard). A rule with neither a model nor a category never matches, so an over-broad rule cannot silently bind every device of a maker. The same record and table always bind the same rule.",
-   "tier2": "O(rules): at most two in-order scans with one or two comparisons and an optional-constraint evaluation per rule; constant memory, no allocation, no state; the two-pass exact-then-class order is the documented determinism, so the binding decision is reproducible and testable.",
-   "silent": {
-    "Fallbacks": "none; no-match is an explicit nothing-found outcome, not a default rule.",
-    "Truncation": "not applicable: the rule table is caller-owned kernel data consumed by value.",
-    "Wrapping": "none; the scan indexes are compared against the table length.",
-    "Error codes": "no typed error; the fail-closed wildcard rule (model and category both absent never matches) is the guard."
-   }
-  },
-  {
-   "id": "CS-d88",
-   "domain": "CS",
-   "summary": "civ-pci test_bdf_and_offset_validation_rejects_out_of_range",
-   "tier1": "The first fail-closed boundary an untrusted caller crosses: an out-of-range device number, an out-of-range function number, and misaligned or out-of-range offsets at both read widths through the typed access layer, plus the fixed human-readable text of those four errors. One legal top-of-range address round-trips its three fields, pinning the accepted edge.",
-   "tier2": "O(1) test runtime: constructor and validator calls with exact-equality assertions on the error enum and the Display strings; the offset probes cover the last legal word and dword offsets and both misalignment classes through the typed read layer itself, so the gate is exercised end to end.",
-   "silent": {
-    "Fallbacks": "none; every rejection is asserted by exact equality.",
-    "Truncation": "the out-of-range offsets are the scenario's targets.",
-    "Wrapping": "none exercised.",
-    "Error codes": "BadDevice, BadFunction, BadOffset, VendorAbsent asserted by exact equality, plus their Display strings."
-   }
-  },
-  {
-   "id": "CS-d89",
-   "domain": "CS",
-   "summary": "civ-pci test_presence_classification_exact_boundary",
-   "tier1": "Pins the presence rule at both sides of the all-ones boundary (the boundary value classifies absent; the value just below it and zero classify present), the header-type dispatch (device, bridge, and the reserved code, plus the multi-function flag bit), the category register's byte order, the absent-function scan rejection, and a full identity scan of a present function — once per multi-function flag state.",
-   "tier2": "O(1) test runtime: pure-function assertions plus two fake-backend scans; the absent function installs only the vendor register (proving the short-circuit reads nothing further), and the present functions install all four registers with the header byte packed in the high half of its word, matching real register packing.",
-   "silent": {
-    "Fallbacks": "none; classification and scan outcomes are asserted exactly.",
-    "Truncation": "the absent function has only its vendor register installed, proving nothing further is read.",
-    "Wrapping": "none exercised.",
-    "Error codes": "VendorAbsent asserted by exact equality."
-   }
-  },
-  {
-   "id": "CS-d90",
-   "domain": "CS",
-   "summary": "civ-pci test_bar_size_rejects_zero_and_non_power_two",
-   "tier1": "Feeds the size decode every defect class at every window kind: a zero answer, a flag-bits-only answer, and garbage answers whose complements are not powers of two (all typed rejections), then the exact accepted sizes including a sixteen-byte I/O window, a four-kilobyte memory window, a four-gigabyte 64-bit window, and a one-megabyte 64-bit window; the kind classifier is pinned at all three type codes.",
-   "tier2": "O(1) test runtime: thirteen decode calls with exact-equality assertions; the 64-bit arms pair a high dword with the low read-back so the shift-and-OR arithmetic is exercised at its extremes (including the all-ones high dword).",
-   "silent": {
-    "Fallbacks": "none; every defect lands in its typed rejection.",
-    "Truncation": "not exercised here (the list-pairing scenario owns that arm).",
-    "Wrapping": "the complement-plus-one arithmetic is pinned at its extremes; the one-bit test's wrapping subtraction is the same arithmetic the decoder uses.",
-    "Error codes": "BarSizeZero, BarNotPowerOfTwo asserted by exact equality."
-   }
-  },
-  {
-   "id": "CS-d91",
-   "domain": "CS",
-   "summary": "civ-pci test_bar_decode_rejects_misaligned_truncated_and_overflow",
-   "tier1": "Feeds the window decode its three defect classes — a base with junk in its low bits, a 32-bit window that crosses the four-gigabyte space, and a 64-bit window whose end is not a representable number — then accepts an aligned one-gigabyte 32-bit window, an aligned 64-bit window, a prefetchable window whose flag bit must stay out of the base, and an I/O window.",
-   "tier2": "O(1) test runtime: seven decode calls with field-level assertions on base, size, end, kind, and the prefetchable flag; the prefetch arm asserts the masked base against the precomputed constant so a flag-bit leak into the address would fail the scenario.",
-   "silent": {
-    "Fallbacks": "none; every defect is its typed rejection and no window is returned with it.",
-    "Truncation": "not exercised here (the list-pairing scenario owns that arm).",
-    "Wrapping": "the 64-bit end arithmetic is pinned at the unrepresentable extreme (the overflow rejection instead of a wrap).",
-    "Error codes": "MisalignedBar, Bar32BeyondDecode, BarWindowOverflow asserted by exact equality."
-   }
-  },
-  {
-   "id": "CS-d92",
-   "domain": "CS",
-   "summary": "civ-pci test_bar_list_pairing_and_slot_limit",
-   "tier1": "The pairing scenario: a 64-bit window spanning two slots decodes once (the upper slot holds no window of its own) while a following 32-bit slot decodes normally; then the three list-level rejections — a 64-bit window at the last slot, a list longer than the header's window area, and a zero probe answer inside a list (the documented strictness: the caller filters unimplemented windows before probing, the decode never skips them).",
-   "tier2": "O(1) test runtime: four list decodes with count, per-slot region, and out-of-range-slot assertions; the seven-slot list exercises the slot bound at its edge and the pair advance is asserted through the count and the empty upper slot.",
-   "silent": {
-    "Fallbacks": "none; the strict zero-answer policy is asserted as a rejection rather than a skip.",
-    "Truncation": "the truncated pair at both positions (first slot and last slot) is the scenario's target.",
-    "Wrapping": "the two-slot advance is asserted through the count and slot occupancy.",
-    "Error codes": "Bar64Truncated, BadOffset, BarSizeZero asserted by exact equality."
-   }
-  },
-  {
-   "id": "CS-d93",
-   "domain": "CS",
-   "summary": "civ-pci test_bridge_windows_decode_granularity_and_triplet",
-   "tier1": "Pins the bus-number rule at its boundaries (legal shapes including a full-span window, and the equal, inverted, and backward triples as rejections), the memory window decode with its one-megabyte granularity and its disabled state, the I/O window decode with its four-kilobyte granularity and its capability gate (a bridge without the 32-bit I/O capability decodes its window closed), the closed-window constructor, and the record constructor's own triple validation.",
-   "tier2": "O(1) test runtime: pure decode assertions with granularity masks (the base aligned and the limit filled) and record-constructor round trips; the disabled arms use a base above the limit so the closed state is decoded from the registers, not defaulted.",
-   "silent": {
-    "Fallbacks": "a window without the capability nibble or with a base above its limit decodes closed — a documented decoded state, asserted here rather than silently defaulted.",
-    "Truncation": "not exercised here.",
-    "Wrapping": "none exercised.",
-    "Error codes": "BridgeWindowInvalid (the triples and the record constructor) asserted by exact equality."
-   }
-  },
-  {
-   "id": "CS-d94",
-   "domain": "CS",
-   "summary": "civ-pci test_bridge_tree_rejects_overlap_containment_and_cycle",
-   "tier1": "Accepts a legal nested tree (a root with a child inside its window — the ancestor overlap is the legal shape), then rejects each topology defect in isolation: two siblings with overlapping windows, a child whose window escapes its parent's, a parent index pointing outside the list, a two-bridge parent cycle, and a self-parent.",
-   "tier2": "O(1) test runtime over two-record lists: five validator calls with exact-equality assertions; each list mutates exactly one property away from the legal baseline, so the classification is unambiguous, and the accessor round trips pin the record fields the validator read.",
-   "silent": {
-    "Fallbacks": "none; every defect is its typed rejection and the records are never rewritten.",
-    "Truncation": "the dangling parent index is the scenario's target.",
-    "Wrapping": "none exercised.",
-    "Error codes": "BridgeOverlap, BridgeWindowInvalid, BridgeCycleDetected asserted by exact equality."
-   }
-  },
-  {
-   "id": "CS-d95",
-   "domain": "CS",
-   "summary": "civ-pci test_msix_walk_terminates_and_detects_loops",
-   "tier1": "Walks the capability chain through every termination and defect class: the bit-31 terminator and the empty head both return nothing found; a two-entry chain finds MSI-X with the decoded control word (entry count, masked state, BAR index, offset); a back-pointing three-entry chain reports the loop; misaligned and below-header next pointers are offset rejections; and an MSI-X entry at the space end whose table register would land past the space is an offset rejection.",
-   "tier2": "O(1) test runtime: seven fake-backend walks whose installed registers encode (identifier, next) pairs and, on the hit, the message-control word and table register; the loop arm installs a chain that revisits a position, so the step bound is what terminates it, and the at-end arm pins the u16 offset arithmetic at the space boundary.",
-   "silent": {
-    "Fallbacks": "the terminators are documented wire values asserted as nothing-found, not silent defaults.",
-    "Truncation": "the table-register-past-space arm is the scenario's target.",
-    "Wrapping": "the capability-relative offset arithmetic is pinned at the space end.",
-    "Error codes": "CapLoopDetected, BadOffset asserted by exact equality; nothing-found for the terminating walks."
-   }
-  },
-  {
-   "id": "CS-d96",
-   "domain": "CS",
-   "summary": "civ-pci test_msix_table_placement_fits_and_rejects",
-   "tier1": "Places the table exactly at a window boundary (a full-window table whose base equals the window base), then rejects the off-by-one fit, a BAR index with no decoded window, and a table whose offset arithmetic overflows; the pure fit predicate is pinned at its boundaries including the overflow arm near the number ceiling.",
-   "tier2": "O(1) test runtime: two window sets (a four-kilobyte 32-bit window and a one-megabyte 64-bit window), five placements, and four direct predicate calls; the overflow arm feeds the maximum offset value so the checked add fails inside the predicate and the wrap attempt classifies as not fitting.",
-   "silent": {
-    "Fallbacks": "none; every rejection is typed and no placement is returned with it.",
-    "Truncation": "the overflow arm is the scenario's target (fails closed, never wraps into the window).",
-    "Wrapping": "the fit predicate's arithmetic is checked throughout; the near-ceiling probe proves the wrap attempt classifies as not fitting.",
-    "Error codes": "MsixOutsideBar (the fit and overflow arms), MsixBadBir asserted by exact equality."
-   }
-  },
-  {
-   "id": "CS-d97",
-   "domain": "CS",
-   "summary": "civ-pci test_registry_insert_duplicate_full_and_driver_match",
-   "tier1": "The registry scenario: three inserts fill a three-slot store (the lookups reflect each), a duplicate address is rejected without changing the length, the fourth insert is the full rejection, out-of-range and unfound lookups return nothing, a record copy can carry a decoded window set — and the driver match is pinned in all its tiers: the exact tier wins regardless of table position, the class tier matches after it, a narrowed exact rule honors its category constraint, a narrowed rule with the wrong category and a wrong-maker table match nothing, and an empty table matches nothing.",
-   "tier2": "O(1) test runtime: one registry lifecycle with transactional length assertions after every rejection, one record-mutation round trip, and six match-table configurations with index-exact assertions; the duplicate insert reuses the first record verbatim so the address is the only variable.",
-   "silent": {
-    "Fallbacks": "none; no-match is asserted as nothing-found and no default rule ever binds.",
-    "Truncation": "the out-of-range slot lookup is the scenario's target (nothing found, never a panic).",
-    "Wrapping": "none exercised.",
-    "Error codes": "DuplicateDevice, RegistryFull asserted by exact equality."
-   }
   },
   {
    "id": "CS-e01",

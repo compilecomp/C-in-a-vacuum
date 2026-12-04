@@ -1,14 +1,14 @@
 // CEP:FILE: source/kernel/civ-rng/src/lib.rs
-// CEP:WHAT: Crate root for the CIV entropy model (design.md 1.1.26 hardware random-number interface, design.md 9.4 entropy collector/estimator): entropy accounting pool, source health tests, conditioned salt derivation, and the seeding policy, with the honest model boundary declared.
+// CEP:WHAT: Crate root for the CIV entropy model (design.md 1.1.26 hardware random-number interface, design.md 9.4 entropy collector/estimator): entropy accounting pool, source health tests, conditioned salt derivation, the seeding policy, and the audited cryptographic derivation path (ticket CEP-107: SHA-256 per FIPS 180-4, HMAC per FIPS 198-1/RFC 2104, HMAC_DRBG per SP 800-90A 10.1.2, and the SP 800-108 counter-mode KDF with the tag policy and salt-secrecy analysis), with the honest model boundary declared.
 // CEP:WHY: The kernel needs one no_std, proof-backed unit that accounts entropy claims fail-closed, classifies stuck and biased sources, and derives per-process handle salts for the process manager (ticket CIV-3 remaining scope) so that the seeding path has no silent saturation, truncation, or weak-account seeding; design.md 9.4 mandates reviewed cryptographic implementations for the real generator, which this crate deliberately is not, so the boundary is declared here and tracked as CEP-107.
 // CEP:CLASS: CEP-1
 // CEP:STATUS: partial
 // CEP:OWNER: civ-maintainer
 // CEP:TICKET: CEP-107
 // CEP:FAILURE: Every public operation returns a typed error (RngError) instead of panicking; refused operations leave state unchanged; no allocation, no I/O, no globals, no unsafe code.
-// CEP:ASSUMES: Entropy claims are caller-asserted upper bounds (the audited estimator is ticket CEP-108); real hardware sample acquisition (RDRAND/RDSEED) is ticket CEP-109; the audited cryptographic DRBG/KDF that design.md 9.4 requires is ticket CEP-107; kernel wiring into the process manager is ticket CEP-109. Until those land, this crate is a host-testable model: deterministic, total, and honest about what it is not.
+// CEP:ASSUMES: Entropy claims are caller-asserted upper bounds (the audited estimator is ticket CEP-108); real hardware sample acquisition (RDRAND/RDSEED) is ticket CEP-109; kernel wiring into the process manager is ticket CEP-109. The audited cryptographic path (ticket CEP-107) has landed in this crate as model implementations of the reviewed standards, pinned by the standards' own published vectors and differential cross-checks; the external audit review and the constant-time build stay the ticket's named narrow. The audited constructions and the diffuser coexist with exact domain separation (the KDF tag table versus the fold tag), and no secrecy beyond construction correctness is claimed anywhere.
 // CEP:COST: module wiring only; no runtime instructions beyond the referenced modules.
-// CEP:EVIDENCE: cargo test -p civ-rng; cargo kani -p civ-rng; entries in verification/proof-registry.json.
+// CEP:EVIDENCE: cargo test -p civ-rng; cargo kani -p civ-rng; entries in verification/proof-registry.json; registry entries CS-a66..CS-a130 (the entropy model) plus CS-a131..CS-a144, CS-b55..CS-b57, and CS-c117..CS-c121 (the audited path).
 // CEP:SECURITY: This subsystem is the seeding gate for capability handle salts (threat model TM-3) and the accounting boundary for untrusted entropy claims (threat model TM-2); every input is treated as adversarial and fails closed.
 //! CIV entropy model: accounting, health testing, and salt derivation.
 //!
@@ -97,16 +97,35 @@
 )]
 
 pub mod derive;
+pub mod drbg;
 pub mod error;
 pub mod health;
+pub mod hmac;
+pub mod kdf;
 pub mod policy;
 pub mod pool;
+pub mod sha256;
 
 #[cfg(kani)]
 mod proofs;
+#[cfg(kani)]
+mod proofs_drbg;
+#[cfg(kani)]
+mod proofs_kdf;
+#[cfg(kani)]
+mod proofs_sha256;
 
 pub use derive::{derive_salt, mix64};
+pub use drbg::{
+    DrbgWorkingState, HmacDrbg, MAX_GENERATE_BYTES, MAX_RESEED_COUNTER, MIN_NONCE_BYTES,
+    RESEED_INTERVAL, SECURITY_STRENGTH_BYTES,
+};
 pub use error::RngError;
 pub use health::{AdaptiveProportionTest, HealthReason, HealthVerdict, RepetitionCountTest};
+pub use hmac::{hmac_sha256_parts, MAC_LEN};
+pub use kdf::{
+    kdf_counter_mode, length_field_bits, COUNTER_LEN, KDF_MAX_OUTPUT_BYTES, TAG_HANDLE_SALT,
+};
 pub use policy::RngPolicy;
 pub use pool::{EntropyPool, PoolAccounting, SeedMaterial, ENTROPY_CAP_BITS, MIN_SEED_BITS};
+pub use sha256::{sha256_digest, Sha256, BLOCK_LEN, DIGEST_LEN, MAX_MESSAGE_BYTES};
