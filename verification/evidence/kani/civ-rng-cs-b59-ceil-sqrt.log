@@ -1,0 +1,111 @@
+Kani Rust Verifier 0.68.0 (cargo plugin)
+CBMC 6.11.0
+   Compiling civ-rng v0.1.0 (/home/z/my-project/C-in-a-vacuum/source/kernel/civ-rng)
+warning: use of an unstable feature
+ --> <crate attribute>:1:12
+  |
+1 | #![feature(register_tool)]
+  |            ^^^^^^^^^^^^^
+  |
+  = note: requested on the command line with `--force-warn unstable-features`
+
+warning: Found the following unsupported constructs:
+             - caller_location (1)
+             - foreign function (1)
+         
+         Verification will fail if one or more of these constructs is reachable.
+         See https://model-checking.github.io/kani/rust-feature-support.html for more details.
+
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.50s
+Checking harness proofs_estimate::proof_ceil_sqrt_exact...
+CBMC 6.11.0 (cbmc-6.11.0)
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Reading GOTO program from file /home/z/my-project/C-in-a-vacuum/target/kani/x86_64-unknown-linux-gnu/debug/build/civ-rng/43c2754db88003fb/out/civ_rng-43c2754db88003fb__RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate21proof_ceil_sqrt_exact.out
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 16 object bits, 48 offset bits (user-specified)
+Starting Bounded Model Checking
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 1 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 2 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 3 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 4 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 5 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 6 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 7 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 8 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 9 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 10 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 11 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 12 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 13 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 14 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 15 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 16 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 17 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 18 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 19 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 20 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 21 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 22 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 23 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 24 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 25 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 26 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 27 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 28 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 29 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 30 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 31 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 32 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 33 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 34 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 35 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 36 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 37 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 38 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 39 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 40 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 41 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 42 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 43 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 44 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 45 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 46 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 47 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Not unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 48 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs_estimate::proof_ceil_sqrt_exact thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1040 column 15 function core::option::Option::<u64>::unwrap_or thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1040 column 15 function core::option::Option::<u64>::unwrap_or thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/proofs_estimate.rs line 144 column 9 function proofs_estimate::proof_ceil_sqrt_exact thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/proofs_estimate.rs line 141 column 9 function proofs_estimate::proof_ceil_sqrt_exact thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/proofs_estimate.rs line 139 column 9 function proofs_estimate::proof_ceil_sqrt_exact thread 0
+Runtime Symex: 0.190238s
+size of program expression: 8979 steps
+slicing removed 4647 assignments
+Generated 568 VCC(s), 447 remaining after simplification
+Runtime Postprocess Equation: 0.00813288s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.862073s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 7.927e-06s
+Solving with CaDiCaL 3.0.0
+666424 variables, 3681879 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.202882s
+Runtime decision procedure: 1.07622s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+
+CBMC failed with status 15
+VERIFICATION:- FAILED
+
+Manual Harness Summary:
+Verification failed for - proofs_estimate::proof_ceil_sqrt_exact
+Complete - 0 successfully verified harnesses, 1 failures, 1 total.

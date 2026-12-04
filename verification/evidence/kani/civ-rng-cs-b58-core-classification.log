@@ -1,0 +1,1000 @@
+Kani Rust Verifier 0.68.0 (cargo plugin)
+CBMC 6.11.0
+   Compiling civ-rng v0.1.0 (/home/z/my-project/C-in-a-vacuum/source/kernel/civ-rng)
+warning: use of an unstable feature
+ --> <crate attribute>:1:12
+  |
+1 | #![feature(register_tool)]
+  |            ^^^^^^^^^^^^^
+  |
+  = note: requested on the command line with `--force-warn unstable-features`
+
+warning: Found the following unsupported constructs:
+             - caller_location (1)
+             - foreign function (1)
+         
+         Verification will fail if one or more of these constructs is reachable.
+         See https://model-checking.github.io/kani/rust-feature-support.html for more details.
+
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.65s
+Checking harness proofs_estimate::proof_estimate_core_classification...
+CBMC 6.11.0 (cbmc-6.11.0)
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Reading GOTO program from file /home/z/my-project/C-in-a-vacuum/target/kani/x86_64-unknown-linux-gnu/debug/build/civ-rng/e5cc9c254e42a410/out/civ_rng-e5cc9c254e42a410__RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.out
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 16 object bits, 48 offset bits (user-specified)
+Starting Bounded Model Checking
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1334 column 15 function core::option::Option::<u64>::ok_or::<error::RngError> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<u64, error::RngError> as core::ops::Try>::branch thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1334 column 15 function core::option::Option::<u64>::ok_or::<error::RngError> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<u64, error::RngError> as core::ops::Try>::branch thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1334 column 15 function core::option::Option::<u64>::ok_or::<error::RngError> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<u64, error::RngError> as core::ops::Try>::branch thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1334 column 15 function core::option::Option::<u64>::ok_or::<error::RngError> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<u64, error::RngError> as core::ops::Try>::branch thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 1 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 2 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 3 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 4 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 5 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 6 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 7 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 8 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 9 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 10 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 11 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 12 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 13 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 14 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 15 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 16 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 17 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 18 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 19 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 20 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 21 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 22 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 23 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 24 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 25 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 26 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 27 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 28 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 29 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 30 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 31 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 32 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 33 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 34 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 35 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 36 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 37 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 38 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 39 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 40 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 41 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 42 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 43 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 44 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 45 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 46 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 47 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 48 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 49 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 50 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 51 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 52 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 53 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 54 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 55 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 56 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 57 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 58 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 59 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 60 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 61 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 62 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 63 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Not unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 64 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1334 column 15 function core::option::Option::<u64>::ok_or::<error::RngError> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<u64, error::RngError> as core::ops::Try>::branch thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1334 column 15 function core::option::Option::<u64>::ok_or::<error::RngError> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<u64, error::RngError> as core::ops::Try>::branch thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1334 column 15 function core::option::Option::<u64>::ok_or::<error::RngError> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<u64, error::RngError> as core::ops::Try>::branch thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1334 column 15 function core::option::Option::<u64>::ok_or::<error::RngError> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<u64, error::RngError> as core::ops::Try>::branch thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1334 column 15 function core::option::Option::<u64>::ok_or::<error::RngError> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<u64, error::RngError> as core::ops::Try>::branch thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1334 column 15 function core::option::Option::<u64>::ok_or::<error::RngError> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<u64, error::RngError> as core::ops::Try>::branch thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1334 column 15 function core::option::Option::<u64>::ok_or::<error::RngError> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<u64, error::RngError> as core::ops::Try>::branch thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/lib.rs line 0 column 0 function estimate::most_common_value_bits thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 1 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 2 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 3 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 4 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 5 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 6 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 7 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 8 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 9 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 10 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 11 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 12 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 13 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 14 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 15 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 16 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 17 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 18 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 19 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 20 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 21 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 22 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 23 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 24 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 25 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 26 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 27 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 28 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 29 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 30 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 31 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 32 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 33 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 34 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 35 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 36 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 37 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 38 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 39 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 40 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 41 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 42 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 43 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 44 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 45 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 46 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 47 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 48 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 49 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 50 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 51 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 52 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 53 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 54 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 55 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 56 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 57 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 58 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 59 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 60 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 61 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 62 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 63 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/proofs_estimate.rs line 114 column 23 function proofs_estimate::proof_estimate_core_classification thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/proofs_estimate.rs line 109 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u64, u64> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs_estimate::proof_estimate_core_classification thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/proofs_estimate.rs line 97 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/proofs_estimate.rs line 69 column 11 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 1 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 2 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 3 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 4 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 5 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 6 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 7 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 8 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 9 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 10 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 11 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 12 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 13 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 14 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 15 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 16 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 17 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 18 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 19 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 20 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 21 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 22 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 23 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 24 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 25 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 26 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 27 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 28 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 29 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 30 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 31 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 32 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 33 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 34 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 35 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 36 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 37 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 38 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 39 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 40 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 41 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 42 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 43 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 44 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 45 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 46 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 47 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 48 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 49 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 50 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 51 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 52 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 53 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 54 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 55 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 56 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 57 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 58 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 59 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 60 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 61 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 62 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng15proofs_estimate34proof_estimate_core_classification.0 iteration 63 file source/kernel/civ-rng/src/proofs_estimate.rs line 76 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<u8, u8> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs_estimate::proof_estimate_core_classification thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1334 column 15 function core::option::Option::<u64>::ok_or::<error::RngError> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<u64, error::RngError> as core::ops::Try>::branch thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1334 column 15 function core::option::Option::<u64>::ok_or::<error::RngError> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<u64, error::RngError> as core::ops::Try>::branch thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1334 column 15 function core::option::Option::<u64>::ok_or::<error::RngError> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<u64, error::RngError> as core::ops::Try>::branch thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1334 column 15 function core::option::Option::<u64>::ok_or::<error::RngError> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<u64, error::RngError> as core::ops::Try>::branch thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 1 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 2 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 3 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 4 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 5 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 6 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 7 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 8 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 9 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 10 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 11 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 12 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 13 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 14 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 15 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 16 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 17 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 18 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 19 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 20 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 21 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 22 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 23 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 24 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 25 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 26 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 27 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 28 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 29 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 30 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 31 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 32 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 33 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 34 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 35 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 36 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 37 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 38 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 39 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 40 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 41 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 42 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 43 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 44 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 45 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 46 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 47 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 48 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 49 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 50 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 51 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 52 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 53 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 54 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 55 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 56 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 57 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 58 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 59 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 60 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 61 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 62 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 63 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+Not unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate10floor_sqrt.0 iteration 64 file source/kernel/civ-rng/src/estimate.rs line 110 column 5 function estimate::floor_sqrt thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1334 column 15 function core::option::Option::<u64>::ok_or::<error::RngError> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<u64, error::RngError> as core::ops::Try>::branch thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1334 column 15 function core::option::Option::<u64>::ok_or::<error::RngError> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<u64, error::RngError> as core::ops::Try>::branch thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1334 column 15 function core::option::Option::<u64>::ok_or::<error::RngError> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<u64, error::RngError> as core::ops::Try>::branch thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1334 column 15 function core::option::Option::<u64>::ok_or::<error::RngError> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<u64, error::RngError> as core::ops::Try>::branch thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1334 column 15 function core::option::Option::<u64>::ok_or::<error::RngError> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<u64, error::RngError> as core::ops::Try>::branch thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1334 column 15 function core::option::Option::<u64>::ok_or::<error::RngError> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<u64, error::RngError> as core::ops::Try>::branch thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 1334 column 15 function core::option::Option::<u64>::ok_or::<error::RngError> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<u64, error::RngError> as core::ops::Try>::branch thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/lib.rs line 0 column 0 function estimate::most_common_value_bits thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 1 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 2 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 3 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 4 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 5 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 6 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 7 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 8 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 9 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 10 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 11 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 12 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 13 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 14 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 15 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 16 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 17 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 18 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 19 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 20 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 21 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 22 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 23 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 24 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 25 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 26 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 27 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 28 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 29 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 30 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 31 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 32 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 33 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 34 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 35 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 36 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 37 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 38 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 39 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 40 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 41 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 42 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 43 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 44 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 45 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 46 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 47 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 48 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 49 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 50 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 51 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 52 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 53 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 54 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 55 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 56 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 57 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 58 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 59 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 60 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 61 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 62 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+Unwinding loop _RNvNtCscgC3mA9t3D0_7civ_rng8estimate16ratio_floor_log2.0 iteration 63 file source/kernel/civ-rng/src/estimate.rs line 165 column 5 function estimate::ratio_floor_log2 thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 714 column 15 function core::result::Result::<u8, error::RngError>::ok thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs line 2439 column 15 function <core::option::Option<u8> as core::cmp::PartialEq>::eq thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 447 column 23 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 452 column 17 function core::panicking::assert_failed_inner thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs line 407 column 5 function core::panicking::assert_failed::<core::option::Option<u8>, core::option::Option<u8>> thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs line 65 column 21 function proofs_estimate::proof_estimate_core_classification thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/proofs_estimate.rs line 83 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/proofs_estimate.rs line 72 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+aborting path on assume(false) at file source/kernel/civ-rng/src/proofs_estimate.rs line 71 column 13 function proofs_estimate::proof_estimate_core_classification thread 0
+Runtime Symex: 2.96361s
+size of program expression: 106566 steps
+slicing removed 84349 assignments
+Generated 3654 VCC(s), 1615 remaining after simplification
+Runtime Postprocess Equation: 0.0928747s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 2.50827s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 8.286e-06s
+Solving with CaDiCaL 3.0.0
+1844195 variables, 10074319 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 19.4344s
+Runtime decision procedure: 21.9865s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+1844196 variables, 10074320 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 3.12564s
+Runtime decision procedure: 3.16377s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+1844197 variables, 10074321 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 2.76241s
+Runtime decision procedure: 2.80172s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+1844198 variables, 10074322 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 12.0864s
+Runtime decision procedure: 12.1255s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+1844199 variables, 10074323 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 2.01439s
+Runtime decision procedure: 2.11629s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+1844200 variables, 10074324 clauses
+SAT checker: instance is UNSATISFIABLE
+Runtime Solver: 30.4568s
+Runtime decision procedure: 30.4839s
+
+RESULTS:
+Check 1: core::panicking::panic_nounwind_fmt::runtime.unsupported_construct.1
+	 - Status: SUCCESS
+	 - Description: "call to foreign "Rust" function `_RNvCskSgPeDzUGbv_7___rustc17rust_begin_unwind` is not currently supported by Kani. Please post your example at https://github.com/model-checking/kani/issues/new/choose"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:110:17 in function core::panicking::panic_nounwind_fmt::runtime
+
+Check 2: <core::option::Option<u8> as core::cmp::PartialEq>::eq.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u8> as core::cmp::PartialEq>::eq
+
+Check 3: core::panic::Location::<'_>::caller.unsupported_construct.1
+	 - Status: SUCCESS
+	 - Description: "caller_location is not currently supported by Kani. Please post your example at https://github.com/model-checking/kani/issues/374"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panic/location.rs:181:9 in function core::panic::Location::<'_>::caller
+
+Check 4: estimate::ceil_sqrt.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to multiply with overflow"
+	 - Location: source/kernel/civ-rng/src/estimate.rs:141:8 in function estimate::ceil_sqrt
+
+Check 5: estimate::ceil_sqrt.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-rng/src/estimate.rs:144:9 in function estimate::ceil_sqrt
+
+Check 6: core::result::Result::<u8, error::RngError>::ok.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:714:15 in function core::result::Result::<u8, error::RngError>::ok
+
+Check 7: <core::result::Result<u8, error::RngError> as core::ops::FromResidual<core::result::Result<core::convert::Infallible, error::RngError>>>::from_residual.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:2192:15 in function <core::result::Result<u8, error::RngError> as core::ops::FromResidual<core::result::Result<core::convert::Infallible, error::RngError>>>::from_residual
+
+Check 8: core::num::<impl u64>::unchecked_shl.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to shift by excessive shift distance"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/uint_macros.rs:2096:17 in function core::num::<impl u64>::unchecked_shl
+
+Check 9: proofs_estimate::proof_estimate_core_classification.assertion.1
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-rng/src/proofs_estimate.rs:114:23 in function proofs_estimate::proof_estimate_core_classification
+
+Check 10: proofs_estimate::proof_estimate_core_classification.assertion.2
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-rng/src/proofs_estimate.rs:109:13 in function proofs_estimate::proof_estimate_core_classification
+
+Check 11: proofs_estimate::proof_estimate_core_classification.assertion.3
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-rng/src/proofs_estimate.rs:97:13 in function proofs_estimate::proof_estimate_core_classification
+
+Check 12: proofs_estimate::proof_estimate_core_classification.assertion.4
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-rng/src/proofs_estimate.rs:77:45 in function proofs_estimate::proof_estimate_core_classification
+
+Check 13: proofs_estimate::proof_estimate_core_classification.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-rng/src/proofs_estimate.rs:69:11 in function proofs_estimate::proof_estimate_core_classification
+
+Check 14: proofs_estimate::proof_estimate_core_classification.assertion.5
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-rng/src/proofs_estimate.rs:79:50 in function proofs_estimate::proof_estimate_core_classification
+
+Check 15: proofs_estimate::proof_estimate_core_classification.assertion.6
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-rng/src/proofs_estimate.rs:83:13 in function proofs_estimate::proof_estimate_core_classification
+
+Check 16: proofs_estimate::proof_estimate_core_classification.assertion.7
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-rng/src/proofs_estimate.rs:72:13 in function proofs_estimate::proof_estimate_core_classification
+
+Check 17: proofs_estimate::proof_estimate_core_classification.assertion.8
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: source/kernel/civ-rng/src/proofs_estimate.rs:71:13 in function proofs_estimate::proof_estimate_core_classification
+
+Check 18: core::panicking::assert_failed_inner.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-rng/src/lib.rs:0:0 in function core::panicking::assert_failed_inner
+
+Check 19: core::panicking::assert_failed_inner.assertion.1
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:447:23 in function core::panicking::assert_failed_inner
+
+Check 20: core::panicking::assert_failed_inner.assertion.2
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:452:17 in function core::panicking::assert_failed_inner
+
+Check 21: core::option::Option::<u64>::ok_or::<error::RngError>.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:1334:15 in function core::option::Option::<u64>::ok_or::<error::RngError>
+
+Check 22: core::num::<impl u64>::checked_add.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to compute `unchecked_add` which would overflow"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/uint_macros.rs:942:31 in function core::num::<impl u64>::checked_add
+
+Check 23: estimate::most_common_value_bits.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to subtract with overflow"
+	 - Location: source/kernel/civ-rng/src/estimate.rs:255:28 in function estimate::most_common_value_bits
+
+Check 24: estimate::most_common_value_bits.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to subtract with overflow"
+	 - Location: source/kernel/civ-rng/src/estimate.rs:256:48 in function estimate::most_common_value_bits
+
+Check 25: estimate::most_common_value_bits.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-rng/src/lib.rs:0:0 in function estimate::most_common_value_bits
+
+Check 26: core::num::<impl u64>::unchecked_shr.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to shift by excessive shift distance"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/uint_macros.rs:2281:17 in function core::num::<impl u64>::unchecked_shr
+
+Check 27: <core::result::Result<u64, error::RngError> as core::ops::Try>::branch.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:2177:15 in function <core::result::Result<u64, error::RngError> as core::ops::Try>::branch
+
+Check 28: estimate::ratio_floor_log2.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-rng/src/estimate.rs:166:31 in function estimate::ratio_floor_log2
+
+Check 29: estimate::ratio_floor_log2.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-rng/src/estimate.rs:163:1 in function estimate::ratio_floor_log2
+
+Check 30: estimate::ratio_floor_log2.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-rng/src/estimate.rs:167:48 in function estimate::ratio_floor_log2
+
+Check 31: estimate::floor_sqrt.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to subtract with overflow"
+	 - Location: source/kernel/civ-rng/src/estimate.rs:111:24 in function estimate::floor_sqrt
+
+Check 32: estimate::floor_sqrt.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to divide by zero"
+	 - Location: source/kernel/civ-rng/src/estimate.rs:111:24 in function estimate::floor_sqrt
+
+Check 33: estimate::floor_sqrt.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to divide by zero"
+	 - Location: source/kernel/civ-rng/src/estimate.rs:111:24 in function estimate::floor_sqrt
+
+Check 34: estimate::floor_sqrt.assertion.3
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-rng/src/estimate.rs:111:19 in function estimate::floor_sqrt
+
+Check 35: estimate::floor_sqrt.assertion.4
+	 - Status: SUCCESS
+	 - Description: "attempt to multiply with overflow"
+	 - Location: source/kernel/civ-rng/src/estimate.rs:112:12 in function estimate::floor_sqrt
+
+Check 36: estimate::floor_sqrt.assertion.5
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-rng/src/estimate.rs:113:18 in function estimate::floor_sqrt
+
+Check 37: estimate::floor_sqrt.assertion.6
+	 - Status: SUCCESS
+	 - Description: "attempt to subtract with overflow"
+	 - Location: source/kernel/civ-rng/src/estimate.rs:118:5 in function estimate::floor_sqrt
+
+Check 38: core::fmt::Arguments::<'_>::from_str.assertion.1
+	 - Status: UNREACHABLE
+	 - Description: "attempt to shift left with overflow"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/fmt/mod.rs:820:38 in function core::fmt::Arguments::<'_>::from_str
+
+Check 39: core::panicking::assert_failed_inner.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs:446:11 in function core::panicking::assert_failed_inner
+
+Check 40: proofs_estimate::proof_estimate_core_classification.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs_estimate::proof_estimate_core_classification
+
+Check 41: proofs_estimate::proof_estimate_core_classification.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs_estimate::proof_estimate_core_classification
+
+Check 42: proofs_estimate::proof_estimate_core_classification.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs_estimate::proof_estimate_core_classification
+
+Check 43: proofs_estimate::proof_estimate_core_classification.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs_estimate::proof_estimate_core_classification
+
+Check 44: proofs_estimate::proof_estimate_core_classification.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs_estimate::proof_estimate_core_classification
+
+Check 45: proofs_estimate::proof_estimate_core_classification.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs_estimate::proof_estimate_core_classification
+
+Check 46: proofs_estimate::proof_estimate_core_classification.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs_estimate::proof_estimate_core_classification
+
+Check 47: proofs_estimate::proof_estimate_core_classification.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs_estimate::proof_estimate_core_classification
+
+Check 48: proofs_estimate::proof_estimate_core_classification.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs_estimate::proof_estimate_core_classification
+
+Check 49: proofs_estimate::proof_estimate_core_classification.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs_estimate::proof_estimate_core_classification
+
+Check 50: proofs_estimate::proof_estimate_core_classification.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs_estimate::proof_estimate_core_classification
+
+Check 51: proofs_estimate::proof_estimate_core_classification.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs_estimate::proof_estimate_core_classification
+
+Check 52: proofs_estimate::proof_estimate_core_classification.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/proofs_estimate.rs:79:36 in function proofs_estimate::proof_estimate_core_classification
+
+Check 53: proofs_estimate::proof_estimate_core_classification.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/proofs_estimate.rs:79:36 in function proofs_estimate::proof_estimate_core_classification
+
+Check 54: proofs_estimate::proof_estimate_core_classification.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/proofs_estimate.rs:79:36 in function proofs_estimate::proof_estimate_core_classification
+
+Check 55: proofs_estimate::proof_estimate_core_classification.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/proofs_estimate.rs:79:36 in function proofs_estimate::proof_estimate_core_classification
+
+Check 56: proofs_estimate::proof_estimate_core_classification.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/proofs_estimate.rs:79:36 in function proofs_estimate::proof_estimate_core_classification
+
+Check 57: proofs_estimate::proof_estimate_core_classification.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/proofs_estimate.rs:79:36 in function proofs_estimate::proof_estimate_core_classification
+
+Check 58: proofs_estimate::proof_estimate_core_classification.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs_estimate::proof_estimate_core_classification
+
+Check 59: proofs_estimate::proof_estimate_core_classification.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs_estimate::proof_estimate_core_classification
+
+Check 60: proofs_estimate::proof_estimate_core_classification.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs_estimate::proof_estimate_core_classification
+
+Check 61: proofs_estimate::proof_estimate_core_classification.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs_estimate::proof_estimate_core_classification
+
+Check 62: proofs_estimate::proof_estimate_core_classification.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs_estimate::proof_estimate_core_classification
+
+Check 63: proofs_estimate::proof_estimate_core_classification.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:22 in function proofs_estimate::proof_estimate_core_classification
+
+Check 64: proofs_estimate::proof_estimate_core_classification.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs_estimate::proof_estimate_core_classification
+
+Check 65: proofs_estimate::proof_estimate_core_classification.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs_estimate::proof_estimate_core_classification
+
+Check 66: proofs_estimate::proof_estimate_core_classification.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs_estimate::proof_estimate_core_classification
+
+Check 67: proofs_estimate::proof_estimate_core_classification.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs_estimate::proof_estimate_core_classification
+
+Check 68: proofs_estimate::proof_estimate_core_classification.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs_estimate::proof_estimate_core_classification
+
+Check 69: proofs_estimate::proof_estimate_core_classification.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs:60:35 in function proofs_estimate::proof_estimate_core_classification
+
+Check 70: estimate::ratio_floor_log2.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-rng/src/estimate.rs:167:30 in function estimate::ratio_floor_log2
+
+Check 71: estimate::ratio_floor_log2.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-rng/src/estimate.rs:167:30 in function estimate::ratio_floor_log2
+
+Check 72: estimate::ratio_floor_log2.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-rng/src/estimate.rs:167:30 in function estimate::ratio_floor_log2
+
+Check 73: estimate::ratio_floor_log2.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-rng/src/estimate.rs:167:30 in function estimate::ratio_floor_log2
+
+Check 74: estimate::ratio_floor_log2.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-rng/src/estimate.rs:167:30 in function estimate::ratio_floor_log2
+
+Check 75: estimate::ratio_floor_log2.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-rng/src/estimate.rs:167:30 in function estimate::ratio_floor_log2
+
+Check 76: <core::option::Option<u8> as core::cmp::PartialEq>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u8> as core::cmp::PartialEq>::eq
+
+Check 77: <core::option::Option<u8> as core::cmp::PartialEq>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u8> as core::cmp::PartialEq>::eq
+
+Check 78: <core::option::Option<u8> as core::cmp::PartialEq>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u8> as core::cmp::PartialEq>::eq
+
+Check 79: <core::option::Option<u8> as core::cmp::PartialEq>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u8> as core::cmp::PartialEq>::eq
+
+Check 80: <core::option::Option<u8> as core::cmp::PartialEq>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u8> as core::cmp::PartialEq>::eq
+
+Check 81: <core::option::Option<u8> as core::cmp::PartialEq>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u8> as core::cmp::PartialEq>::eq
+
+Check 82: <core::option::Option<u8> as core::cmp::PartialEq>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u8> as core::cmp::PartialEq>::eq
+
+Check 83: <core::option::Option<u8> as core::cmp::PartialEq>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u8> as core::cmp::PartialEq>::eq
+
+Check 84: <core::option::Option<u8> as core::cmp::PartialEq>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u8> as core::cmp::PartialEq>::eq
+
+Check 85: <core::option::Option<u8> as core::cmp::PartialEq>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u8> as core::cmp::PartialEq>::eq
+
+Check 86: <core::option::Option<u8> as core::cmp::PartialEq>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u8> as core::cmp::PartialEq>::eq
+
+Check 87: <core::option::Option<u8> as core::cmp::PartialEq>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u8> as core::cmp::PartialEq>::eq
+
+Check 88: <core::option::Option<u8> as core::cmp::PartialEq>::eq.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u8> as core::cmp::PartialEq>::eq
+
+Check 89: <core::option::Option<u8> as core::cmp::PartialEq>::eq.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u8> as core::cmp::PartialEq>::eq
+
+Check 90: <core::option::Option<u8> as core::cmp::PartialEq>::eq.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u8> as core::cmp::PartialEq>::eq
+
+Check 91: <core::option::Option<u8> as core::cmp::PartialEq>::eq.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u8> as core::cmp::PartialEq>::eq
+
+Check 92: <core::option::Option<u8> as core::cmp::PartialEq>::eq.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u8> as core::cmp::PartialEq>::eq
+
+Check 93: <core::option::Option<u8> as core::cmp::PartialEq>::eq.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/option.rs:2439:15 in function <core::option::Option<u8> as core::cmp::PartialEq>::eq
+
+Check 94: core::cmp::impls::<impl core::cmp::PartialEq for u8>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u8>::eq
+
+Check 95: core::cmp::impls::<impl core::cmp::PartialEq for u8>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u8>::eq
+
+Check 96: core::cmp::impls::<impl core::cmp::PartialEq for u8>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u8>::eq
+
+Check 97: core::cmp::impls::<impl core::cmp::PartialEq for u8>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u8>::eq
+
+Check 98: core::cmp::impls::<impl core::cmp::PartialEq for u8>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u8>::eq
+
+Check 99: core::cmp::impls::<impl core::cmp::PartialEq for u8>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u8>::eq
+
+Check 100: core::cmp::impls::<impl core::cmp::PartialEq for u8>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u8>::eq
+
+Check 101: core::cmp::impls::<impl core::cmp::PartialEq for u8>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u8>::eq
+
+Check 102: core::cmp::impls::<impl core::cmp::PartialEq for u8>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u8>::eq
+
+Check 103: core::cmp::impls::<impl core::cmp::PartialEq for u8>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u8>::eq
+
+Check 104: core::cmp::impls::<impl core::cmp::PartialEq for u8>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u8>::eq
+
+Check 105: core::cmp::impls::<impl core::cmp::PartialEq for u8>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u8>::eq
+
+Check 106: estimate::floor_sqrt.unwind.0
+	 - Status: SUCCESS
+	 - Description: "unwinding assertion loop 0"
+	 - Location: source/kernel/civ-rng/src/estimate.rs:110:5 in function estimate::floor_sqrt
+
+
+SUMMARY:
+ ** 0 of 106 failed (1 unreachable)
+
+VERIFICATION:- SUCCESSFUL
+Verification Time: 78.699165s
+
+Manual Harness Summary:
+Complete - 1 successfully verified harnesses, 0 failures, 1 total.

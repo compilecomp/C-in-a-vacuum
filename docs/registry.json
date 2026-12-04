@@ -5477,6 +5477,66 @@
     "Wrapping": "the checksum identities are asserted in the one's-complement domain where the two-zeros corner is handled by construction.",
     "Error codes": "no typed errors; both parses must succeed on the well-formed shapes and every transform assertion is exact."
    }
+  },
+  {
+   "id": "CS-a145",
+   "domain": "CS",
+   "summary": "civ-rng most_common_value_bits"
+  },
+  {
+   "id": "CS-a146",
+   "domain": "CS",
+   "summary": "civ-rng estimate_most_common_value"
+  },
+  {
+   "id": "CS-a147",
+   "domain": "CS",
+   "summary": "civ-rng EntropyPool::accumulate_measured"
+  },
+  {
+   "id": "CS-b58",
+   "domain": "CS",
+   "summary": "civ-rng proof_estimate_core_classification"
+  },
+  {
+   "id": "CS-b59",
+   "domain": "CS",
+   "summary": "civ-rng proof_ceil_sqrt_exact"
+  },
+  {
+   "id": "CS-b60",
+   "domain": "CS",
+   "summary": "civ-rng proof_estimate_pool_wiring"
+  },
+  {
+   "id": "CS-c122",
+   "domain": "CS",
+   "summary": "civ-rng test_estimator_kat_exact_vectors"
+  },
+  {
+   "id": "CS-c123",
+   "domain": "CS",
+   "summary": "civ-rng test_estimator_refusal_taxonomy_and_transactionality"
+  },
+  {
+   "id": "CS-c124",
+   "domain": "CS",
+   "summary": "civ-rng test_estimator_conservative_direction_probes"
+  },
+  {
+   "id": "CS-c125",
+   "domain": "CS",
+   "summary": "civ-rng test_estimator_window_counting_and_boundaries"
+  },
+  {
+   "id": "CS-c126",
+   "domain": "CS",
+   "summary": "civ-rng test_estimator_pool_wiring"
+  },
+  {
+   "id": "CS-c127",
+   "domain": "CS",
+   "summary": "civ-rng test_estimator_determinism_and_permutation_invariance"
   }
  ]
 }

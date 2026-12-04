@@ -40,8 +40,10 @@
 //! What is NOT claimed: secrecy is conditional, not proven — the derived
 //! material is secret only if (i) the KDF key is secret (the caller's
 //! burden; in the seeding path it is DRBG output or pool seed material,
-//! whose claimed entropy is caller-asserted until tickets CEP-108 and
-//! CEP-109 land), and (ii) HMAC-SHA-256 behaves as a PRF (a standard
+//! whose claimed entropy is measured by the 800-90B 6.3.1 estimator on
+//! the accumulate_measured surface (ticket CEP-108, landed) or
+//! caller-asserted on the accumulate surface, and whose hardware source
+//! is ticket CEP-109), and (ii) HMAC-SHA-256 behaves as a PRF (a standard
 //! assumption, not a theorem this model discharges). The per-process u64
 //! handle salt consumed by the process manager keeps its own documented
 //! path: `derive_salt` (the diffuser) with exact domain separation and NO

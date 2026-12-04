@@ -4221,6 +4221,87 @@
     "solver_timeout_s": 30,
     "memory_limit": "512 MiB"
    }
+  },
+  {
+   "proof_id": "CS-b58",
+   "requirement_id": "CIV-REQ-009 (design.md 9.4 entropy estimator; ticket CEP-108 NIST SP 800-90B 6.3.1)",
+   "tool_config": "cargo kani -p civ-rng --harness proof_estimate_core_classification; unwind 64",
+   "assumptions": "bounded model: symbolic (c_max, sample_count) with c_max <= 8 and sample_count <= 9 via kani::assume (every refusal class except the over-bound arm is reachable in that space; the over-bound RequestTooLarge arm is host-pinned by the CS-c123 matrix at 4096/4097); the conservative-low reference (the plain floor of -log2(c/n) by checked shifts) is recomputed independently inside the harness",
+   "property": "The estimator core classifies the bounded (c_max, sample_count) space exactly into its refusal arms, returns a claim at or below the independent plain floor (conservative-low: the 2.576 correction and the ceil rounding can only lower the claim, never raise it above the uncorrected floor), clamps the constant window to zero bits, and is deterministic",
+   "property_id": "P-CS-MCV-CORE-CLASSIFICATION-AND-CONSERVATIVE-LOW",
+   "result": "VERIFIED (recorded cargo kani run 2026-12-04, 81 s, recording environment 2 vCPU class; no counterexample over the bounded count space; log in verification/evidence/kani/civ-rng-cs-b58-core-classification.log)",
+   "tool_version": "kani-verifier 0.68.0 / CBMC 6.11.0 (recorded run 2026-12-04; log in verification/evidence/kani/civ-rng-cs-b58-core-classification.log)",
+   "evidence_class": "E1: verified with recorded run log",
+   "spec_version": "design.md CIV-MASTER-001 rev 1.2",
+   "tool": "Kani",
+   "scope": "bounded model per assumptions",
+   "implementation_revision": "the civ-rng CEP-108 estimator increment (see git history)",
+   "reviewer": "estimator increment build (agent W7b code + orchestrator direct completion after the agent context-deadline; KAT vectors independently re-derived by the orchestrator)",
+   "reproduction": "cargo kani -p civ-rng --harness proof_estimate_core_classification",
+   "dependencies": [],
+   "artifact_hash": "UNVERIFIED (source sha256 recorded in verification/evidence/toolchain.json at evidence capture; re-associated per commit by CI)",
+   "smt_profile": "BOUNDS + CONTROL_FLOW",
+   "search_budget": {
+    "max_steps": 50,
+    "max_path_conditions": 50,
+    "max_loop_iterations": 32,
+    "solver_timeout_s": 30,
+    "memory_limit": "512 MiB"
+   }
+  },
+  {
+   "proof_id": "CS-b59",
+   "requirement_id": "CIV-REQ-009 (design.md 9.4 entropy estimator; ticket CEP-108 NIST SP 800-90B 6.3.1)",
+   "tool_config": "cargo kani -p civ-rng --harness proof_ceil_sqrt_exact; unwind 48",
+   "assumptions": "bounded model: symbolic x < 2^58 via kani::assume (the estimator's proven t = m*den0 product bound from the estimate.rs CEP:ASSUMES derivation; floor_sqrt itself is total over the full u64 domain)",
+   "property": "ceil_sqrt is the exact ceiling square root on the bounded domain: k*k >= x, (k-1)*(k-1) < x for x >= 1, k == 0 iff x == 0, with no panic and no overflow (k <= 2^29 in-domain, so the squares are exact)",
+   "property_id": "P-CS-MCV-CEIL-SQRT-EXACT",
+   "result": "RUN RESOURCE-LIMITED (honest non-claim, never a pass): two recorded 2026-12-04 attempts in the 2 vCPU class recording environment both ended without a verdict — the 900 s-bounded attempt was killed in CBMC's propositional-reduction phase, and the unbounded attempt (38 min CPU) was killed during the counterexample-extraction re-solve that follows a sliced-formula SATISFIABLE report (CBMC's --slice-formula first solve is an unsound-accept filter: a SAT result triggers the unsliced re-solve, which exceeded the environment's memory/time budget; no property failure was identified and none is claimed); the ceiling-exactness property is host-pinned by the CS-c122 KAT matrix (74 exact vectors) and the estimate.rs CEP:ASSUMES bound derivation, and the harness stays registered for the central re-run",
+   "tool_version": "kani-verifier 0.68.0 / CBMC 6.11.0 (recorded attempts 2026-12-04; log in verification/evidence/kani/civ-rng-cs-b59-ceil-sqrt.log, killed mid-extraction)",
+   "evidence_class": "E2: registered with recorded resource-limited run (host-pinned property)",
+   "spec_version": "design.md CIV-MASTER-001 rev 1.2",
+   "tool": "Kani",
+   "scope": "bounded model per assumptions",
+   "implementation_revision": "the civ-rng CEP-108 estimator increment (see git history)",
+   "reviewer": "estimator increment build (agent W7b code + orchestrator direct completion after the agent context-deadline; KAT vectors independently re-derived by the orchestrator; the two resource-limited attempts were recorded honestly with the sliced-SAT disclosure)",
+   "reproduction": "cargo kani -p civ-rng --harness proof_ceil_sqrt_exact",
+   "dependencies": [],
+   "artifact_hash": "UNVERIFIED (source sha256 recorded in verification/evidence/toolchain.json at evidence capture; re-associated per commit by CI)",
+   "smt_profile": "BOUNDS",
+   "search_budget": {
+    "max_steps": 50,
+    "max_path_conditions": 50,
+    "max_loop_iterations": 32,
+    "solver_timeout_s": 30,
+    "memory_limit": "512 MiB"
+   }
+  },
+  {
+   "proof_id": "CS-b60",
+   "requirement_id": "CIV-REQ-009 (design.md 9.4 entropy estimator wiring; ticket CEP-108)",
+   "tool_config": "cargo kani -p civ-rng -Z stubbing --harness proof_estimate_pool_wiring; unwind 64; kani::stub(crate::estimate::estimate_most_common_value, stub_estimate_conforming)",
+   "assumptions": "bounded model: symbolic window of at most 8 full-u64 samples into a 16-slot pool pre-filled with one symbolic sample via kani::assume, with the estimator dependency estimate_most_common_value STUBBED to its documented contract via kani::stub (refusal classification identical to the real front end; return shape samples == window length, c_max == 1, bits == 1 — a valid in-domain estimate whose nonzero claim exercises the accounting path the real estimator only produces at larger windows); accumulate_measured itself is exercised real and unmodified; the estimator's own correctness is discharged by CS-b58 (VERIFIED) and the host counting matrices CS-c122/CS-c125 (full-u64 windows); the over-bound arm, cap, PoolFull, and windows longer than 8 are host-pinned by CS-c123/CS-c126; restructure history: the three OOM-killed un-stubbed forms (1.1M steps/168942 VCCs; 822626 steps/30384 VCCs; third OOM at the 8-bit alphabet) are preserved as logs and are the declared resource-limited family, never passes",
+   "property": "accumulate_measured is transactional and exact on the bounded model: Ok advances the sample count by the window length and the bit account by window-length times the measured claim, stores the window's samples in ring order behind the pre-filled slot, returns the estimate with the independently recomputed c_max, and every refusal leaves the accounting and backing byte-identical; no panic over the full u64 sample space",
+   "property_id": "P-CS-MCV-POOL-WIRING-TRANSACTIONAL-EXACT",
+   "result": "VERIFIED (recorded cargo kani run 2026-12-04, 76 s, recording environment 2 vCPU class, with the estimator dependency stubbed to its documented contract via -Z stubbing after three OOM-killed un-stubbed forms — the restructure history and soundness argument are in the harness CEP:ASSUMES; no counterexample over the bounded model; log in verification/evidence/kani/civ-rng-cs-b60-pool-wiring.log, the OOM logs of the earlier forms preserved alongside)",
+   "tool_version": "kani-verifier 0.68.0 / CBMC 6.11.0 (recorded run 2026-12-04; log in verification/evidence/kani/civ-rng-cs-b60-pool-wiring.log)",
+   "evidence_class": "E1: verified with recorded run log (dependency stubbed, restructure disclosed)",
+   "spec_version": "design.md CIV-MASTER-001 rev 1.2",
+   "tool": "Kani",
+   "scope": "bounded model per assumptions",
+   "implementation_revision": "the civ-rng CEP-108 estimator increment (see git history)",
+   "reviewer": "estimator increment build (agent W7b code + orchestrator direct completion after the agent context-deadline; KAT vectors independently re-derived by the orchestrator)",
+   "reproduction": "cargo kani -p civ-rng --harness proof_estimate_pool_wiring",
+   "dependencies": [],
+   "artifact_hash": "UNVERIFIED (source sha256 recorded in verification/evidence/toolchain.json at evidence capture; re-associated per commit by CI)",
+   "smt_profile": "BOUNDS + CONTROL_FLOW",
+   "search_budget": {
+    "max_steps": 50,
+    "max_path_conditions": 50,
+    "max_loop_iterations": 8,
+    "solver_timeout_s": 30,
+    "memory_limit": "512 MiB"
+   }
   }
  ]
 }

@@ -2,11 +2,11 @@
 // CEP:WHAT: The entropy source health tests: a repetition-count test and a tumbling-window adaptive-proportion test over caller-maintained state, each returning a Healthy or Unhealthy verdict with a per-test reason code.
 // CEP:WHY: design.md 9.4 entropy collector/estimator and 1.1.26 require source health monitoring before entropy is trusted; a stuck or heavily biased source must be classified Unhealthy with a nameable reason so the seeding policy (RngPolicy) fails closed, rather than the failure surfacing as silently weak salts.
 // CEP:CLASS: CEP-1
-// CEP:STATUS: partial
+// CEP:STATUS: complete
 // CEP:OWNER: civ-maintainer
 // CEP:TICKET: CEP-108
 // CEP:FAILURE: observe is total: any u64 sample produces a verdict, never a panic; the tests keep no secrets and allocate nothing.
-// CEP:ASSUMES: The engineering basis is the repetition-count and adaptive-proportion test families of NIST SP 800-90B sections 4.4.1 and 4.4.2; the cutoff and window constants are named and derivable, but this is a model implementation, not a certified 800-90B conformance build (Known Limitation, ticket CEP-108). Verdicts are per-observation predicates on the maintained state; stickiness across observations is the caller's policy decision.
+// CEP:ASSUMES: The engineering basis is the repetition-count and adaptive-proportion test families of NIST SP 800-90B sections 4.4.1 and 4.4.2; the cutoff and window constants are named and derivable, but this is a model implementation, not a certified 800-90B conformance build (Known Limitation, the residual recorded in the closed CEP-108 ledger row; the 6.3.1 estimator itself has landed as the audited port in estimate.rs). Verdicts are per-observation predicates on the maintained state; stickiness across observations is the caller's policy decision (the continuous-testing policy is the kernel wiring scope, ticket CEP-109).
 // CEP:COST: observe is O(1) in both tests; state is three words (repetition) or four words (proportion); no allocation.
 // CEP:EVIDENCE: unit tests in source/kernel/civ-rng/tests/rng_tests.rs; Kani harnesses proof_repetition_count_verdict_total, proof_adaptive_proportion_verdict_total; entries in verification/proof-registry.json.
 // CEP:SECURITY: Samples are untrusted u64 values (threat model TM-2); the state machines are total over the full u64 sample space, so a malicious source cannot panic the monitor, and verdicts leak only the classification the caller already requested.
@@ -31,8 +31,9 @@ pub const ADAPTIVE_WINDOW: u32 = 1024;
 /// Binomial(1024, 1/64) with mean 16 and standard deviation about 3.97, so
 /// P(count >= 35) is approximately 2.3e-5 (about 2^-15.4, roughly 24 times
 /// the 800-90B 2^-20 significance target). The constant is the model's
-/// declared operating point, not a certified 800-90B cutoff; the audited
-/// port owns the certified operating point (ticket CEP-108).
+/// declared operating point, not a certified 800-90B cutoff; the certified
+/// conformance build owns the certified operating point (the residual
+/// recorded in the closed CEP-108 ledger row).
 pub const ADAPTIVE_PROPORTION_CUTOFF: u32 = 34;
 
 /// Per-test reason code carried by an Unhealthy verdict.
