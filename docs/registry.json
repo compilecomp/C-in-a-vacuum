@@ -5537,6 +5537,246 @@
    "id": "CS-c127",
    "domain": "CS",
    "summary": "civ-rng test_estimator_determinism_and_permutation_invariance"
+  },
+  {
+   "id": "CS-a148",
+   "domain": "CS",
+   "summary": "civ-sync Barrier::wait"
+  },
+  {
+   "id": "CS-a149",
+   "domain": "CS",
+   "summary": "civ-sync BlockSet::park"
+  },
+  {
+   "id": "CS-a150",
+   "domain": "CS",
+   "summary": "civ-sync BlockSet::unpark"
+  },
+  {
+   "id": "CS-a151",
+   "domain": "CS",
+   "summary": "civ-sync Futex::wait"
+  },
+  {
+   "id": "CS-a152",
+   "domain": "CS",
+   "summary": "civ-sync Futex::wake_one"
+  },
+  {
+   "id": "CS-a153",
+   "domain": "CS",
+   "summary": "civ-sync Futex::wake_all"
+  },
+  {
+   "id": "CS-a154",
+   "domain": "CS",
+   "summary": "civ-sync LockDep::record_acquire"
+  },
+  {
+   "id": "CS-a155",
+   "domain": "CS",
+   "summary": "civ-sync LockDep::record_release"
+  },
+  {
+   "id": "CS-a156",
+   "domain": "CS",
+   "summary": "civ-sync PerCpuLock::acquire"
+  },
+  {
+   "id": "CS-a157",
+   "domain": "CS",
+   "summary": "civ-sync PerCpuLock::release"
+  },
+  {
+   "id": "CS-a158",
+   "domain": "CS",
+   "summary": "civ-sync Rcu::read_lock"
+  },
+  {
+   "id": "CS-a159",
+   "domain": "CS",
+   "summary": "civ-sync Rcu::read_unlock"
+  },
+  {
+   "id": "CS-a160",
+   "domain": "CS",
+   "summary": "civ-sync Rcu::synchronize"
+  },
+  {
+   "id": "CS-a161",
+   "domain": "CS",
+   "summary": "civ-sync Rcu::defer"
+  },
+  {
+   "id": "CS-a162",
+   "domain": "CS",
+   "summary": "civ-sync Rcu::reclaim"
+  },
+  {
+   "id": "CS-a163",
+   "domain": "CS",
+   "summary": "civ-sync RwLock::read_lock"
+  },
+  {
+   "id": "CS-a164",
+   "domain": "CS",
+   "summary": "civ-sync RwLock::write_lock"
+  },
+  {
+   "id": "CS-a165",
+   "domain": "CS",
+   "summary": "civ-sync RwLock::write_unlock"
+  },
+  {
+   "id": "CS-a166",
+   "domain": "CS",
+   "summary": "civ-sync RwLock::read_unlock"
+  },
+  {
+   "id": "CS-b61",
+   "domain": "CS",
+   "summary": "civ-sync proof_rwlock_mode_classification"
+  },
+  {
+   "id": "CS-b62",
+   "domain": "CS",
+   "summary": "civ-sync proof_barrier_generation_conservation"
+  },
+  {
+   "id": "CS-b63",
+   "domain": "CS",
+   "summary": "civ-sync proof_lockdep_cycle_exactness"
+  },
+  {
+   "id": "CS-c128",
+   "domain": "CS",
+   "summary": "civ-sync test_barrier_rendezvous_and_leader_uniqueness"
+  },
+  {
+   "id": "CS-c129",
+   "domain": "CS",
+   "summary": "civ-sync test_blocking_duplicate_park_and_capacity"
+  },
+  {
+   "id": "CS-c130",
+   "domain": "CS",
+   "summary": "civ-sync test_futex_compare_and_sleep_contract"
+  },
+  {
+   "id": "CS-c131",
+   "domain": "CS",
+   "summary": "civ-sync test_lockdep_construction_geometry"
+  },
+  {
+   "id": "CS-c132",
+   "domain": "CS",
+   "summary": "civ-sync test_percpu_bounds_refusals_and_locality"
+  },
+  {
+   "id": "CS-c133",
+   "domain": "CS",
+   "summary": "civ-sync test_rcu_nesting_bound"
+  },
+  {
+   "id": "CS-c134",
+   "domain": "CS",
+   "summary": "civ-sync test_rwlock_reader_writer_exclusion"
+  },
+  {
+   "id": "CS-a167",
+   "domain": "CS",
+   "summary": "civ-sync LockDep::new"
+  },
+  {
+   "id": "CS-a168",
+   "domain": "CS",
+   "summary": "civ-sync LockDep::walk_to_held"
+  },
+  {
+   "id": "CS-a169",
+   "domain": "CS",
+   "summary": "civ-sync proofs_lockdep::acyclic"
+  },
+  {
+   "id": "CS-c135",
+   "domain": "CS",
+   "summary": "civ-sync test_barrier_reuse_across_generations"
+  },
+  {
+   "id": "CS-c136",
+   "domain": "CS",
+   "summary": "civ-sync test_barrier_refusal_domain"
+  },
+  {
+   "id": "CS-c137",
+   "domain": "CS",
+   "summary": "civ-sync test_blocking_unpark_order_and_not_held"
+  },
+  {
+   "id": "CS-c138",
+   "domain": "CS",
+   "summary": "civ-sync test_blocking_semaphore_integration_protocol"
+  },
+  {
+   "id": "CS-c139",
+   "domain": "CS",
+   "summary": "civ-sync test_blocking_transactionality"
+  },
+  {
+   "id": "CS-c140",
+   "domain": "CS",
+   "summary": "civ-sync test_futex_wake_order_and_bounds"
+  },
+  {
+   "id": "CS-c141",
+   "domain": "CS",
+   "summary": "civ-sync test_lockdep_lifo_release_discipline"
+  },
+  {
+   "id": "CS-c142",
+   "domain": "CS",
+   "summary": "civ-sync test_lockdep_cycle_detection_and_exact_path"
+  },
+  {
+   "id": "CS-c143",
+   "domain": "CS",
+   "summary": "civ-sync test_lockdep_transactionality"
+  },
+  {
+   "id": "CS-c144",
+   "domain": "CS",
+   "summary": "civ-sync test_percpu_ceiling_and_state_machine"
+  },
+  {
+   "id": "CS-c145",
+   "domain": "CS",
+   "summary": "civ-sync test_rcu_grace_and_deferred_reclaim"
+  },
+  {
+   "id": "CS-c146",
+   "domain": "CS",
+   "summary": "civ-sync test_rcu_prefix_invariant_and_wrap"
+  },
+  {
+   "id": "CS-c147",
+   "domain": "CS",
+   "summary": "civ-sync test_rcu_transactionality"
+  },
+  {
+   "id": "CS-c148",
+   "domain": "CS",
+   "summary": "civ-sync test_rwlock_writer_preference_and_handoff"
+  },
+  {
+   "id": "CS-c149",
+   "domain": "CS",
+   "summary": "civ-sync test_rwlock_transactionality_and_unlock_mismatch"
+  },
+  {
+   "id": "CS-c150",
+   "domain": "CS",
+   "summary": "civ-sync test_rwlock_try_variants_and_no_queue_side_effect"
   }
  ]
 }

@@ -4302,6 +4302,87 @@
     "solver_timeout_s": 30,
     "memory_limit": "512 MiB"
    }
+  },
+  {
+   "proof_id": "CS-b61",
+   "requirement_id": "CIV-REQ-016 (design.md 3.5.5 read-write locks; ticket CEP-98)",
+   "tool_config": "cargo kani -p civ-sync --harness proof_rwlock_mode_classification; unwind 16",
+   "assumptions": "bounded model: 3 classes of rwlock state over symbolic operation sequences within the declared bounds (see the harness CEP:ASSUMES); the writer-pending policy, the direct handoff, and the unlock-mismatch taxonomy are asserted on their exact arms",
+   "property": "The rwlock mode classification is exact over the bounded model: read/write acquisitions, both unlock paths, the writer-preference refusal, the handoff to the FIFO-front writer, the queued-implies-held and no-floating-owner invariants, and byte-identity on every refusal",
+   "property_id": "P-CS-RWLOCK-MODE-CLASSIFICATION",
+   "result": "VERIFIED (recorded cargo kani run 2026-12-04, 11 s, recording environment 2 vCPU class; no counterexample)",
+   "tool_version": "kani-verifier 0.68.0 / CBMC 6.11.0 (recorded run 2026-12-04; log in verification/evidence/kani/civ-sync-cs-b61-rwlock.log)",
+   "evidence_class": "E1: verified with recorded run log",
+   "spec_version": "design.md CIV-MASTER-001 rev 1.2",
+   "tool": "Kani",
+   "scope": "bounded model per assumptions",
+   "implementation_revision": "the civ-sync CEP-98 increment (see git history)",
+   "reviewer": "CEP-98 increment build (agent W8 code + orchestrator direct completion after the agent context-deadline; the four missing test matrices, the 48 Rosetta docs, and the registry entries completed by the orchestrator)",
+   "reproduction": "cargo kani -p civ-sync --harness proof_rwlock_mode_classification",
+   "dependencies": [],
+   "artifact_hash": "UNVERIFIED (source sha256 recorded in verification/evidence/toolchain.json at evidence capture; re-associated per commit by CI)",
+   "smt_profile": "CONTROL_FLOW",
+   "search_budget": {
+    "max_steps": 50,
+    "max_path_conditions": 50,
+    "max_loop_iterations": 16,
+    "solver_timeout_s": 30,
+    "memory_limit": "512 MiB"
+   }
+  },
+  {
+   "proof_id": "CS-b62",
+   "requirement_id": "CIV-REQ-016 (design.md 3.5 barriers; ticket CEP-98)",
+   "tool_config": "cargo kani -p civ-sync --harness proof_barrier_generation_conservation; unwind 16",
+   "assumptions": "bounded model: 3-party barrier over symbolic arrival sequences within the declared bounds (see the harness CEP:ASSUMES)",
+   "property": "The barrier generation advances by exactly one per leader release, the leader is exactly the completing arrival, the wake set is the full FIFO, and every refusal leaves arrivals and generation byte-identical",
+   "property_id": "P-CS-BARRIER-GENERATION-CONSERVATION",
+   "result": "VERIFIED (recorded cargo kani run 2026-12-04, 29 s, recording environment 2 vCPU class; no counterexample)",
+   "tool_version": "kani-verifier 0.68.0 / CBMC 6.11.0 (recorded run 2026-12-04; log in verification/evidence/kani/civ-sync-cs-b62-barrier.log)",
+   "evidence_class": "E1: verified with recorded run log",
+   "spec_version": "design.md CIV-MASTER-001 rev 1.2",
+   "tool": "Kani",
+   "scope": "bounded model per assumptions",
+   "implementation_revision": "the civ-sync CEP-98 increment (see git history)",
+   "reviewer": "CEP-98 increment build (agent W8 code + orchestrator direct completion after the agent context-deadline)",
+   "reproduction": "cargo kani -p civ-sync --harness proof_barrier_generation_conservation",
+   "dependencies": [],
+   "artifact_hash": "UNVERIFIED (source sha256 recorded in verification/evidence/toolchain.json at evidence capture; re-associated per commit by CI)",
+   "smt_profile": "CONTROL_FLOW",
+   "search_budget": {
+    "max_steps": 50,
+    "max_path_conditions": 50,
+    "max_loop_iterations": 16,
+    "solver_timeout_s": 30,
+    "memory_limit": "512 MiB"
+   }
+  },
+  {
+   "proof_id": "CS-b63",
+   "requirement_id": "CIV-REQ-016 (design.md 3.5.5 lock dependency tracking, 3.5.7 no-deadlock; ticket CEP-98)",
+   "tool_config": "cargo kani -p civ-sync --harness proof_lockdep_cycle_exactness; unwind 16 (DEP_OPS 5 then 3)",
+   "assumptions": "bounded model: 3 lock classes, 3-deep held stack, symbolic class ids over 0..=3, 3-step operation sequences (reduced from 5); the acyclicity oracle is the Warshall transitive closure recomputed in the harness, independent of the tracker's DFS",
+   "property": "record_acquire refuses exactly when a walk from the acquired class reaches a held class, the reported path's consecutive pairs are real matrix edges with the final node held, acyclicity is preserved on every path, and refused records leave the matrix and stack byte-identical",
+   "property_id": "P-CS-LOCKDEP-CYCLE-EXACTNESS",
+   "result": "RUN RESOURCE-LIMITED (honest non-claim, never a pass): both the 5-step and the reduced 3-step forms were OOM-killed in the 2 vCPU class recording environment on 2026-12-04 (logs preserved — the 3-step form reached 1.72 million program steps and 439183 VCCs, the DFS unwind grid dominating the model size); the properties are host-pinned by the exact-cycle matrices CS-c131/CS-c141/CS-c142/CS-c143 and the harness stays registered for the central re-run",
+   "tool_version": "kani-verifier 0.68.0 / CBMC 6.11.0 (recorded attempts 2026-12-04; logs in verification/evidence/kani/civ-sync-cs-b63-lockdep-oom-5step.log and civ-sync-cs-b63-lockdep-oom-3step.log)",
+   "evidence_class": "E2: registered with recorded resource-limited run (host-pinned property)",
+   "spec_version": "design.md CIV-MASTER-001 rev 1.2",
+   "tool": "Kani",
+   "scope": "bounded model per assumptions",
+   "implementation_revision": "the civ-sync CEP-98 increment (see git history)",
+   "reviewer": "CEP-98 increment build (agent W8 code + orchestrator direct completion after the agent context-deadline; the resource-limited attempts recorded honestly)",
+   "reproduction": "cargo kani -p civ-sync --harness proof_lockdep_cycle_exactness",
+   "dependencies": [],
+   "artifact_hash": "UNVERIFIED (source sha256 recorded in verification/evidence/toolchain.json at evidence capture; re-associated per commit by CI)",
+   "smt_profile": "BOUNDS + CONTROL_FLOW",
+   "search_budget": {
+    "max_steps": 50,
+    "max_path_conditions": 50,
+    "max_loop_iterations": 16,
+    "solver_timeout_s": 30,
+    "memory_limit": "512 MiB"
+   }
   }
  ]
 }

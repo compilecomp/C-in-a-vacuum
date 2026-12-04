@@ -1,6 +1,6 @@
 // CEP:FILE: source/kernel/civ-sync/src/wait_queue.rs
-// CEP:WHAT: The FIFO wait queue model (design.md 3.5 wait queues): a bounded ring of opaque u64 thread ids over caller-provided backing, with duplicate-refusing push, FIFO pop, bounded wake_n, and transactional capacity failure.
-// CEP:WHY: design.md 3.5 requires wait queues as the blocking backbone of mutexes, condition variables, and semaphores; modeling the queue semantics deterministically (single owner, no atomics of its own) lets the FIFO and capacity contracts be proved before the kernel port embeds the queue inside real critical sections (ticket CEP-96 scope).
+// CEP:WHAT: The FIFO wait queue model (design.md 3.5 wait queues): a bounded ring of opaque u64 thread ids over caller-provided backing, with duplicate-refusing push, FIFO pop, live-ring membership, bounded wake_n, and transactional capacity failure.
+// CEP:WHY: design.md 3.5 requires wait queues as the blocking backbone of mutexes, condition variables, semaphores, and the CEP-98 barrier's arrival accounting; modeling the queue semantics deterministically (single owner, no atomics of its own) lets the FIFO and capacity contracts be proved before the kernel port embeds the queue inside real critical sections (ticket CEP-96 scope).
 // CEP:CLASS: CEP-1
 // CEP:STATUS: complete
 // CEP:FAILURE: push returns DuplicateWaiter for an id already queued and QueueFull when the backing is exhausted; wake_n returns InvalidArgument when the caller buffer cannot hold the requested count; pop_front returns None when empty; all failures leave the queue unchanged; no panic on any input.
@@ -164,6 +164,24 @@ impl<'a> WaitQueue<'a> {
             index += 1;
         }
         Ok(index)
+    }
+
+    /// True when the id is currently queued in the live ring.
+    ///
+    /// Membership over the live ring only: vacated slots never alias, so
+    /// the answer is exactly "this id is one of the waiters a future pop
+    /// or wake will return".
+    // CEP:WHAT: Reports whether one id is queued in the live ring.
+    // CEP:WHY: The barrier (ticket CEP-98) needs arrival membership to refuse a re-arriving id before it can double-count toward the party threshold; delegating to the private scan keeps the ring's live-window semantics single-sourced.
+    // CEP:STATUS: complete
+    // CEP:FAILURE: none; total predicate (false when the queue is empty).
+    // CEP:ASSUMES: The live ring is exactly [head, head+count) modulo capacity; head and count are only mutated by the checked operations.
+    // CEP:COST: O(count); one modulo and one comparison per step.
+    // CEP:EVIDENCE: cargo test -p civ-sync test_barrier_rendezvous_and_leader_uniqueness.
+    // CEP:SECURITY: Only the live ring is scanned; a caller learns nothing about vacated entries.
+    #[inline]
+    pub fn contains(&self, id: u64) -> bool {
+        self.contains_id(id)
     }
 
     /// The number of queued waiters.

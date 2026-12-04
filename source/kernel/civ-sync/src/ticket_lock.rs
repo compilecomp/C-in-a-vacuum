@@ -54,6 +54,19 @@ impl Ticket {
     pub const fn value(self) -> u64 {
         self.0
     }
+
+    // CEP:WHAT: Constructs a ticket from a raw service-order value for the per-CPU slot's allocation path (crate-internal).
+    // CEP:WHY: The per-CPU lock (ticket CEP-98) applies the same ticket semantics per slot, so it issues the same opaque token type from its own counters; keeping the constructor crate-private preserves the public invariant that tickets originate only from a lock's checked allocation path.
+    // CEP:STATUS: complete
+    // CEP:FAILURE: none; total function over u64.
+    // CEP:ASSUMES: Called only by the per-CPU acquire path with its slot's pre-increment allocation counter.
+    // CEP:COST: O(1).
+    // CEP:EVIDENCE: cargo test -p civ-sync test_percpu_ceiling_and_state_machine.
+    // CEP:SECURITY: Crate-private: a caller cannot forge a ticket out of band.
+    #[inline]
+    pub(crate) const fn from_raw(value: u64) -> Self {
+        Self(value)
+    }
 }
 
 /// The ticket spinlock state machine: `next_ticket` (allocation counter)

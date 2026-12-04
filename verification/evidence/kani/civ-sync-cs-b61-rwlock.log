@@ -1,0 +1,2434 @@
+Kani Rust Verifier 0.68.0 (cargo plugin)
+CBMC 6.11.0
+   Compiling civ-sync v0.1.0 (/home/z/my-project/C-in-a-vacuum/source/kernel/civ-sync)
+warning: use of an unstable feature
+ --> <crate attribute>:1:12
+  |
+1 | #![feature(register_tool)]
+  |            ^^^^^^^^^^^^^
+  |
+  = note: requested on the command line with `--force-warn unstable-features`
+
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.27s
+Checking harness proofs_rwlock::proof_rwlock_mode_classification...
+CBMC 6.11.0 (cbmc-6.11.0)
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Reading GOTO program from file /home/z/my-project/C-in-a-vacuum/target/kani/x86_64-unknown-linux-gnu/debug/build/civ-sync/d13801c4fab1d746/out/civ_sync-d13801c4fab1d746__RNvNtCs8t5XBQdv209_8civ_sync13proofs_rwlock32proof_rwlock_mode_classification.out
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 16 object bits, 48 offset bits (user-specified)
+Starting Bounded Model Checking
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 403 column 15 function rwlock::RwLock::<'_>::readers thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync13proofs_rwlock32proof_rwlock_mode_classification.0 iteration 1 file source/kernel/civ-sync/src/proofs_rwlock.rs line 59 column 5 function proofs_rwlock::proof_rwlock_mode_classification thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 200 column 15 function rwlock::RwLock::<'_>::read_lock thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 29 column 30 function <rwlock::RwLockMode as core::cmp::PartialEq>::eq thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/lib.rs line 0 column 0 function rwlock::RwLock::<'_>::write_lock thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 29 column 30 function <rwlock::RwLockMode as core::cmp::PartialEq>::eq thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 29 column 30 function <rwlock::RwLockMode as core::cmp::PartialEq>::eq thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 403 column 15 function rwlock::RwLock::<'_>::readers thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 365 column 15 function rwlock::RwLock::<'_>::read_unlock thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 29 column 30 function <rwlock::RwLockMode as core::cmp::PartialEq>::eq thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 29 column 30 function <rwlock::RwLockMode as core::cmp::PartialEq>::eq thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 403 column 15 function rwlock::RwLock::<'_>::readers thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 332 column 15 function rwlock::RwLock::<'_>::write_unlock thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 29 column 30 function <rwlock::RwLockMode as core::cmp::PartialEq>::eq thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 29 column 30 function <rwlock::RwLockMode as core::cmp::PartialEq>::eq thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 29 column 30 function <rwlock::RwLockMode as core::cmp::PartialEq>::eq thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 403 column 15 function rwlock::RwLock::<'_>::readers thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/lib.rs line 0 column 0 function proofs_rwlock::proof_rwlock_mode_classification thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync13proofs_rwlock32proof_rwlock_mode_classification.0 iteration 2 file source/kernel/civ-sync/src/proofs_rwlock.rs line 59 column 5 function proofs_rwlock::proof_rwlock_mode_classification thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 200 column 15 function rwlock::RwLock::<'_>::read_lock thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 29 column 30 function <rwlock::RwLockMode as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 1 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 2 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 3 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 4 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 5 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 6 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 7 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 8 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 9 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 10 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 11 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 12 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 13 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 14 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 15 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Not unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 16 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<(), error::SyncError> as core::ops::Try>::branch thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 1 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 2 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 3 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 4 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 5 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 6 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 7 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 8 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 9 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 10 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 11 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 12 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 13 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 14 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 15 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Not unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 16 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<(), error::SyncError> as core::ops::Try>::branch thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/lib.rs line 0 column 0 function rwlock::RwLock::<'_>::write_lock thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 29 column 30 function <rwlock::RwLockMode as core::cmp::PartialEq>::eq thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 29 column 30 function <rwlock::RwLockMode as core::cmp::PartialEq>::eq thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 403 column 15 function rwlock::RwLock::<'_>::readers thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 365 column 15 function rwlock::RwLock::<'_>::read_unlock thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 447 column 15 function rwlock::RwLock::<'_>::promote_or_release thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 29 column 30 function <rwlock::RwLockMode as core::cmp::PartialEq>::eq thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 29 column 30 function <rwlock::RwLockMode as core::cmp::PartialEq>::eq thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 403 column 15 function rwlock::RwLock::<'_>::readers thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 332 column 15 function rwlock::RwLock::<'_>::write_unlock thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 447 column 15 function rwlock::RwLock::<'_>::promote_or_release thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 29 column 30 function <rwlock::RwLockMode as core::cmp::PartialEq>::eq thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 29 column 30 function <rwlock::RwLockMode as core::cmp::PartialEq>::eq thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 29 column 30 function <rwlock::RwLockMode as core::cmp::PartialEq>::eq thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 403 column 15 function rwlock::RwLock::<'_>::readers thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/lib.rs line 0 column 0 function proofs_rwlock::proof_rwlock_mode_classification thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync13proofs_rwlock32proof_rwlock_mode_classification.0 iteration 3 file source/kernel/civ-sync/src/proofs_rwlock.rs line 59 column 5 function proofs_rwlock::proof_rwlock_mode_classification thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 200 column 15 function rwlock::RwLock::<'_>::read_lock thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 29 column 30 function <rwlock::RwLockMode as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 1 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 2 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 3 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 4 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 5 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 6 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 7 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 8 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 9 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 10 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 11 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 12 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 13 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 14 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 15 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Not unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 16 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<(), error::SyncError> as core::ops::Try>::branch thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 1 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 2 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 3 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 4 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 5 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 6 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 7 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 8 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 9 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 10 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 11 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 12 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 13 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 14 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 15 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Not unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 16 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<(), error::SyncError> as core::ops::Try>::branch thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/lib.rs line 0 column 0 function rwlock::RwLock::<'_>::write_lock thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 29 column 30 function <rwlock::RwLockMode as core::cmp::PartialEq>::eq thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 29 column 30 function <rwlock::RwLockMode as core::cmp::PartialEq>::eq thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 403 column 15 function rwlock::RwLock::<'_>::readers thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 365 column 15 function rwlock::RwLock::<'_>::read_unlock thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 447 column 15 function rwlock::RwLock::<'_>::promote_or_release thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 29 column 30 function <rwlock::RwLockMode as core::cmp::PartialEq>::eq thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 29 column 30 function <rwlock::RwLockMode as core::cmp::PartialEq>::eq thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 403 column 15 function rwlock::RwLock::<'_>::readers thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 332 column 15 function rwlock::RwLock::<'_>::write_unlock thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 447 column 15 function rwlock::RwLock::<'_>::promote_or_release thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 29 column 30 function <rwlock::RwLockMode as core::cmp::PartialEq>::eq thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 29 column 30 function <rwlock::RwLockMode as core::cmp::PartialEq>::eq thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 29 column 30 function <rwlock::RwLockMode as core::cmp::PartialEq>::eq thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 403 column 15 function rwlock::RwLock::<'_>::readers thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/lib.rs line 0 column 0 function proofs_rwlock::proof_rwlock_mode_classification thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync13proofs_rwlock32proof_rwlock_mode_classification.0 iteration 4 file source/kernel/civ-sync/src/proofs_rwlock.rs line 59 column 5 function proofs_rwlock::proof_rwlock_mode_classification thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 200 column 15 function rwlock::RwLock::<'_>::read_lock thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 29 column 30 function <rwlock::RwLockMode as core::cmp::PartialEq>::eq thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 1 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 2 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 3 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 4 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 5 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 6 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 7 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 8 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 9 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 10 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 11 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 12 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 13 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 14 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 15 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Not unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 16 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<(), error::SyncError> as core::ops::Try>::branch thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 1 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 2 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 3 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 4 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 5 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 6 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 7 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 8 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 9 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 10 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 11 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 12 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 13 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 14 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 15 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+Not unwinding loop _RNvMNtCs8t5XBQdv209_8civ_sync10wait_queueNtB2_9WaitQueue11contains_id.0 iteration 16 file source/kernel/civ-sync/src/wait_queue.rs line 235 column 9 function wait_queue::WaitQueue::<'_>::contains_id thread 0
+aborting path on assume(false) at file /home/runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs line 2177 column 15 function <core::result::Result<(), error::SyncError> as core::ops::Try>::branch thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/lib.rs line 0 column 0 function rwlock::RwLock::<'_>::write_lock thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 29 column 30 function <rwlock::RwLockMode as core::cmp::PartialEq>::eq thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 29 column 30 function <rwlock::RwLockMode as core::cmp::PartialEq>::eq thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 403 column 15 function rwlock::RwLock::<'_>::readers thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 365 column 15 function rwlock::RwLock::<'_>::read_unlock thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 447 column 15 function rwlock::RwLock::<'_>::promote_or_release thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 29 column 30 function <rwlock::RwLockMode as core::cmp::PartialEq>::eq thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 29 column 30 function <rwlock::RwLockMode as core::cmp::PartialEq>::eq thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 403 column 15 function rwlock::RwLock::<'_>::readers thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 332 column 15 function rwlock::RwLock::<'_>::write_unlock thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 447 column 15 function rwlock::RwLock::<'_>::promote_or_release thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 29 column 30 function <rwlock::RwLockMode as core::cmp::PartialEq>::eq thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 29 column 30 function <rwlock::RwLockMode as core::cmp::PartialEq>::eq thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 29 column 30 function <rwlock::RwLockMode as core::cmp::PartialEq>::eq thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/rwlock.rs line 403 column 15 function rwlock::RwLock::<'_>::readers thread 0
+aborting path on assume(false) at file source/kernel/civ-sync/src/lib.rs line 0 column 0 function proofs_rwlock::proof_rwlock_mode_classification thread 0
+Unwinding loop _RNvNtCs8t5XBQdv209_8civ_sync13proofs_rwlock32proof_rwlock_mode_classification.0 iteration 5 file source/kernel/civ-sync/src/proofs_rwlock.rs line 59 column 5 function proofs_rwlock::proof_rwlock_mode_classification thread 0
+Runtime Symex: 3.11869s
+size of program expression: 61201 steps
+slicing removed 48196 assignments
+Generated 9131 VCC(s), 1254 remaining after simplification
+Runtime Postprocess Equation: 0.108437s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.275155s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 8.898e-06s
+Solving with CaDiCaL 3.0.0
+176922 variables, 635089 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 1.23252s
+Runtime decision procedure: 1.51648s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+176923 variables, 635090 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.132379s
+Runtime decision procedure: 0.136197s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+176924 variables, 635091 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.00849904s
+Runtime decision procedure: 0.0120366s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+176925 variables, 635092 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.00882119s
+Runtime decision procedure: 0.0116475s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+176926 variables, 635093 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.00889377s
+Runtime decision procedure: 0.0118338s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+176927 variables, 635094 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.282751s
+Runtime decision procedure: 0.285805s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+176928 variables, 635095 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.0935685s
+Runtime decision procedure: 0.0972319s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+176929 variables, 635096 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.148321s
+Runtime decision procedure: 0.15197s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+176930 variables, 635097 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.0291113s
+Runtime decision procedure: 0.0328981s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+176931 variables, 635098 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.120449s
+Runtime decision procedure: 0.123975s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+176932 variables, 635099 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 1.44848s
+Runtime decision procedure: 1.45272s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+176933 variables, 635100 clauses
+SAT checker: instance is UNSATISFIABLE
+Runtime Solver: 0.664212s
+Runtime decision procedure: 0.664749s
+
+RESULTS:
+Check 1: <core::result::Result<(), error::SyncError> as core::ops::Try>::branch.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:2177:15 in function <core::result::Result<(), error::SyncError> as core::ops::Try>::branch
+
+Check 2: wait_queue::WaitQueue::<'_>::contains_id.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:24 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 3: wait_queue::WaitQueue::<'_>::contains_id.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:24 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 4: wait_queue::WaitQueue::<'_>::contains_id.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:24 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 5: wait_queue::WaitQueue::<'_>::contains_id.assertion.3
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:237:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 6: wait_queue::WaitQueue::<'_>::contains_id.assertion.4
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:240:13 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 7: <rwlock::RwLockMode as core::cmp::PartialEq>::eq.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:29:30 in function <rwlock::RwLockMode as core::cmp::PartialEq>::eq
+
+Check 8: rwlock::RwLock::<'_>::read_lock.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:200:15 in function rwlock::RwLock::<'_>::read_lock
+
+Check 9: rwlock::RwLock::<'_>::read_lock.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:210:30 in function rwlock::RwLock::<'_>::read_lock
+
+Check 10: rwlock::RwLock::<'_>::readers.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:403:15 in function rwlock::RwLock::<'_>::readers
+
+Check 11: rwlock::RwLock::<'_>::write_lock.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-sync/src/lib.rs:0:0 in function rwlock::RwLock::<'_>::write_lock
+
+Check 12: wait_queue::WaitQueue::<'_>::push.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:20 in function wait_queue::WaitQueue::<'_>::push
+
+Check 13: wait_queue::WaitQueue::<'_>::push.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:20 in function wait_queue::WaitQueue::<'_>::push
+
+Check 14: wait_queue::WaitQueue::<'_>::push.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:20 in function wait_queue::WaitQueue::<'_>::push
+
+Check 15: wait_queue::WaitQueue::<'_>::push.assertion.3
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 16: wait_queue::WaitQueue::<'_>::push.assertion.4
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:118:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 17: rwlock::RwLock::<'_>::promote_or_release.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:447:15 in function rwlock::RwLock::<'_>::promote_or_release
+
+Check 18: proofs_rwlock::proof_rwlock_mode_classification.assertion.1
+	 - Status: SUCCESS
+	 - Description: "assertion failed: matches!(class, SyncError::RwLockHeld | SyncError::WriterPending |
+SyncError::ReaderLimit)"
+	 - Location: source/kernel/civ-sync/src/proofs_rwlock.rs:75:21 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 19: proofs_rwlock::proof_rwlock_mode_classification.assertion.2
+	 - Status: SUCCESS
+	 - Description: ""refusal is transactional""
+	 - Location: source/kernel/civ-sync/src/proofs_rwlock.rs:81:21 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 20: proofs_rwlock::proof_rwlock_mode_classification.assertion.3
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/proofs_rwlock.rs:68:21 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 21: proofs_rwlock::proof_rwlock_mode_classification.assertion.4
+	 - Status: SUCCESS
+	 - Description: "assertion failed: matches!(lock.mode(), RwLockMode::ReadHeld { .. })"
+	 - Location: source/kernel/civ-sync/src/proofs_rwlock.rs:69:21 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 22: proofs_rwlock::proof_rwlock_mode_classification.assertion.5
+	 - Status: SUCCESS
+	 - Description: "assertion failed: matches!(class, SyncError::RwLockHeld | SyncError::DuplicateWaiter |
+SyncError::QueueFull)"
+	 - Location: source/kernel/civ-sync/src/proofs_rwlock.rs:102:21 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 23: proofs_rwlock::proof_rwlock_mode_classification.assertion.6
+	 - Status: SUCCESS
+	 - Description: ""refusal is transactional""
+	 - Location: source/kernel/civ-sync/src/proofs_rwlock.rs:106:21 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 24: proofs_rwlock::proof_rwlock_mode_classification.assertion.7
+	 - Status: SUCCESS
+	 - Description: "assertion failed: lock.mode() == RwLockMode::WriteHeld { owner: id }"
+	 - Location: source/kernel/civ-sync/src/proofs_rwlock.rs:87:21 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 25: proofs_rwlock::proof_rwlock_mode_classification.assertion.8
+	 - Status: SUCCESS
+	 - Description: "assertion failed: lock.writers_pending() == before_pending"
+	 - Location: source/kernel/civ-sync/src/proofs_rwlock.rs:88:21 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 26: proofs_rwlock::proof_rwlock_mode_classification.assertion.9
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/proofs_rwlock.rs:91:21 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 27: proofs_rwlock::proof_rwlock_mode_classification.assertion.10
+	 - Status: SUCCESS
+	 - Description: ""queueing happens only behind a held mode""
+	 - Location: source/kernel/civ-sync/src/proofs_rwlock.rs:92:21 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 28: proofs_rwlock::proof_rwlock_mode_classification.assertion.11
+	 - Status: SUCCESS
+	 - Description: "assertion failed: lock.readers() == mirror_readers"
+	 - Location: source/kernel/civ-sync/src/proofs_rwlock.rs:99:21 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 29: proofs_rwlock::proof_rwlock_mode_classification.assertion.12
+	 - Status: SUCCESS
+	 - Description: "assertion failed: matches!(class, SyncError::NotHeld | SyncError::ModeMismatch)"
+	 - Location: source/kernel/civ-sync/src/proofs_rwlock.rs:124:21 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 30: proofs_rwlock::proof_rwlock_mode_classification.assertion.13
+	 - Status: SUCCESS
+	 - Description: ""refusal is transactional""
+	 - Location: source/kernel/civ-sync/src/proofs_rwlock.rs:128:21 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 31: proofs_rwlock::proof_rwlock_mode_classification.assertion.14
+	 - Status: SUCCESS
+	 - Description: ""handoff only at the last reader""
+	 - Location: source/kernel/civ-sync/src/proofs_rwlock.rs:117:21 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 32: proofs_rwlock::proof_rwlock_mode_classification.assertion.15
+	 - Status: SUCCESS
+	 - Description: "assertion failed: lock.mode() == RwLockMode::WriteHeld { owner: writer }"
+	 - Location: source/kernel/civ-sync/src/proofs_rwlock.rs:119:21 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 33: proofs_rwlock::proof_rwlock_mode_classification.assertion.16
+	 - Status: SUCCESS
+	 - Description: "attempt to subtract with overflow"
+	 - Location: source/kernel/civ-sync/src/proofs_rwlock.rs:120:56 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 34: proofs_rwlock::proof_rwlock_mode_classification.assertion.17
+	 - Status: SUCCESS
+	 - Description: "assertion failed: lock.writers_pending() == mirror_pending - 1"
+	 - Location: source/kernel/civ-sync/src/proofs_rwlock.rs:120:21 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 35: proofs_rwlock::proof_rwlock_mode_classification.assertion.18
+	 - Status: SUCCESS
+	 - Description: "attempt to subtract with overflow"
+	 - Location: source/kernel/civ-sync/src/proofs_rwlock.rs:121:21 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 36: proofs_rwlock::proof_rwlock_mode_classification.assertion.19
+	 - Status: SUCCESS
+	 - Description: ""a read unlock needs a read hold""
+	 - Location: source/kernel/civ-sync/src/proofs_rwlock.rs:112:21 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 37: proofs_rwlock::proof_rwlock_mode_classification.assertion.20
+	 - Status: SUCCESS
+	 - Description: "attempt to subtract with overflow"
+	 - Location: source/kernel/civ-sync/src/proofs_rwlock.rs:113:21 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 38: proofs_rwlock::proof_rwlock_mode_classification.assertion.21
+	 - Status: SUCCESS
+	 - Description: "assertion failed: lock.readers() == mirror_readers"
+	 - Location: source/kernel/civ-sync/src/proofs_rwlock.rs:114:21 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 39: proofs_rwlock::proof_rwlock_mode_classification.assertion.22
+	 - Status: SUCCESS
+	 - Description: "assertion failed: matches!(class, SyncError::NotHeld | SyncError::ModeMismatch |
+SyncError::NotOwner)"
+	 - Location: source/kernel/civ-sync/src/proofs_rwlock.rs:144:21 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 40: proofs_rwlock::proof_rwlock_mode_classification.assertion.23
+	 - Status: SUCCESS
+	 - Description: ""refusal is transactional""
+	 - Location: source/kernel/civ-sync/src/proofs_rwlock.rs:148:21 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 41: proofs_rwlock::proof_rwlock_mode_classification.assertion.24
+	 - Status: SUCCESS
+	 - Description: "assertion failed: lock.mode() == RwLockMode::WriteHeld { owner: writer }"
+	 - Location: source/kernel/civ-sync/src/proofs_rwlock.rs:139:21 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 42: proofs_rwlock::proof_rwlock_mode_classification.assertion.25
+	 - Status: SUCCESS
+	 - Description: "attempt to subtract with overflow"
+	 - Location: source/kernel/civ-sync/src/proofs_rwlock.rs:140:56 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 43: proofs_rwlock::proof_rwlock_mode_classification.assertion.26
+	 - Status: SUCCESS
+	 - Description: "assertion failed: lock.writers_pending() == mirror_pending - 1"
+	 - Location: source/kernel/civ-sync/src/proofs_rwlock.rs:140:21 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 44: proofs_rwlock::proof_rwlock_mode_classification.assertion.27
+	 - Status: SUCCESS
+	 - Description: "attempt to subtract with overflow"
+	 - Location: source/kernel/civ-sync/src/proofs_rwlock.rs:141:21 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 45: proofs_rwlock::proof_rwlock_mode_classification.assertion.28
+	 - Status: SUCCESS
+	 - Description: "assertion failed: lock.mode() == RwLockMode::Unlocked"
+	 - Location: source/kernel/civ-sync/src/proofs_rwlock.rs:134:21 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 46: proofs_rwlock::proof_rwlock_mode_classification.assertion.29
+	 - Status: SUCCESS
+	 - Description: "assertion failed: lock.writers_pending() == before_pending"
+	 - Location: source/kernel/civ-sync/src/proofs_rwlock.rs:135:21 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 47: proofs_rwlock::proof_rwlock_mode_classification.assertion.30
+	 - Status: SUCCESS
+	 - Description: "assertion failed: mirror_pending == before_pending"
+	 - Location: source/kernel/civ-sync/src/proofs_rwlock.rs:136:21 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 48: proofs_rwlock::proof_rwlock_mode_classification.assertion.31
+	 - Status: SUCCESS
+	 - Description: ""the reader count is the sole authority""
+	 - Location: source/kernel/civ-sync/src/proofs_rwlock.rs:152:9 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 49: proofs_rwlock::proof_rwlock_mode_classification.assertion.32
+	 - Status: SUCCESS
+	 - Description: ""the pending count is the sole authority""
+	 - Location: source/kernel/civ-sync/src/proofs_rwlock.rs:156:9 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 50: proofs_rwlock::proof_rwlock_mode_classification.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-sync/src/lib.rs:0:0 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 51: proofs_rwlock::proof_rwlock_mode_classification.assertion.33
+	 - Status: SUCCESS
+	 - Description: ""queued writers imply a held mode""
+	 - Location: source/kernel/civ-sync/src/proofs_rwlock.rs:161:13 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 52: proofs_rwlock::proof_rwlock_mode_classification.assertion.34
+	 - Status: SUCCESS
+	 - Description: ""ReadHeld implies a positive count""
+	 - Location: source/kernel/civ-sync/src/proofs_rwlock.rs:167:13 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 53: proofs_rwlock::proof_rwlock_mode_classification.assertion.35
+	 - Status: SUCCESS
+	 - Description: ""backing bound""
+	 - Location: source/kernel/civ-sync/src/proofs_rwlock.rs:169:9 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 54: proofs_rwlock::proof_rwlock_mode_classification.assertion.36
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/proofs_rwlock.rs:170:9 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 55: <core::result::Result<bool, error::SyncError> as core::ops::FromResidual<core::result::Result<core::convert::Infallible, error::SyncError>>>::from_residual.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:2192:15 in function <core::result::Result<bool, error::SyncError> as core::ops::FromResidual<core::result::Result<core::convert::Infallible, error::SyncError>>>::from_residual
+
+Check 56: wait_queue::WaitQueue::<'_>::take_front.assertion.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:253:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 57: wait_queue::WaitQueue::<'_>::take_front.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to add with overflow"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:254:21 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 58: wait_queue::WaitQueue::<'_>::take_front.assertion.3
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:254:21 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 59: wait_queue::WaitQueue::<'_>::take_front.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:254:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 60: wait_queue::WaitQueue::<'_>::take_front.assertion.4
+	 - Status: SUCCESS
+	 - Description: "attempt to subtract with overflow"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:255:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 61: rwlock::RwLock::<'_>::read_unlock.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:365:15 in function rwlock::RwLock::<'_>::read_unlock
+
+Check 62: rwlock::RwLock::<'_>::read_unlock.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to subtract with overflow"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:371:34 in function rwlock::RwLock::<'_>::read_unlock
+
+Check 63: rwlock::RwLock::<'_>::write_unlock.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:332:15 in function rwlock::RwLock::<'_>::write_unlock
+
+Check 64: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:253:31 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 65: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:253:31 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 66: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:253:31 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 67: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:253:31 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 68: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:253:31 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 69: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:253:31 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 70: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:253:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 71: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:253:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 72: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:253:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 73: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:253:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 74: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:253:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 75: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:253:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 76: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:253:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 77: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:253:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 78: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:253:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 79: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:253:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 80: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:253:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 81: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:253:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 82: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:253:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 83: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:253:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 84: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:253:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 85: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:253:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 86: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:253:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 87: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:253:18 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 88: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:254:22 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 89: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:254:22 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 90: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:254:22 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 91: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:254:22 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 92: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:254:22 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 93: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:254:22 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 94: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.31
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:254:39 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 95: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.32
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:254:39 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 96: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.33
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:254:39 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 97: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.34
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:254:39 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 98: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.35
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:254:39 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 99: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.36
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:254:39 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 100: wait_queue::WaitQueue::<'_>::take_front.division-by-zero.1
+	 - Status: SUCCESS
+	 - Description: "division by zero"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:254:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 101: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.37
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:254:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 102: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.38
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:254:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 103: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.39
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:254:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 104: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.40
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:254:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 105: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.41
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:254:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 106: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.42
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:254:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 107: pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+
+Check 108: pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+
+Check 109: pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+
+Check 110: pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+
+Check 111: pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+
+Check 112: pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+
+Check 113: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.43
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:255:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 114: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.44
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:255:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 115: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.45
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:255:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 116: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.46
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:255:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 117: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.47
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:255:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 118: wait_queue::WaitQueue::<'_>::take_front.pointer_dereference.48
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:255:9 in function wait_queue::WaitQueue::<'_>::take_front
+
+Check 119: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:23 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 120: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:23 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 121: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:23 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 122: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:23 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 123: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:23 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 124: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:23 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 125: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:25 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 126: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:25 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 127: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:25 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 128: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:25 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 129: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:25 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 130: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:25 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 131: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:46 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 132: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:46 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 133: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:46 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 134: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:46 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 135: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:46 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 136: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:46 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 137: wait_queue::WaitQueue::<'_>::contains_id.division-by-zero.1
+	 - Status: SUCCESS
+	 - Description: "division by zero"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:236:24 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 138: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:237:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 139: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:237:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 140: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:237:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 141: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:237:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 142: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:237:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 143: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:237:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 144: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:237:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 145: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:237:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 146: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:237:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 147: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:237:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 148: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:237:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 149: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:237:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 150: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.31
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:237:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 151: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.32
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:237:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 152: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.33
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:237:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 153: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.34
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:237:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 154: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.35
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:237:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 155: wait_queue::WaitQueue::<'_>::contains_id.pointer_dereference.36
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:237:16 in function wait_queue::WaitQueue::<'_>::contains_id
+
+Check 156: wait_queue::WaitQueue::<'_>::len.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:197:9 in function wait_queue::WaitQueue::<'_>::len
+
+Check 157: wait_queue::WaitQueue::<'_>::len.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:197:9 in function wait_queue::WaitQueue::<'_>::len
+
+Check 158: wait_queue::WaitQueue::<'_>::len.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:197:9 in function wait_queue::WaitQueue::<'_>::len
+
+Check 159: wait_queue::WaitQueue::<'_>::len.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:197:9 in function wait_queue::WaitQueue::<'_>::len
+
+Check 160: wait_queue::WaitQueue::<'_>::len.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:197:9 in function wait_queue::WaitQueue::<'_>::len
+
+Check 161: wait_queue::WaitQueue::<'_>::len.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:197:9 in function wait_queue::WaitQueue::<'_>::len
+
+Check 162: wait_queue::WaitQueue::<'_>::push.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:113:12 in function wait_queue::WaitQueue::<'_>::push
+
+Check 163: wait_queue::WaitQueue::<'_>::push.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:113:12 in function wait_queue::WaitQueue::<'_>::push
+
+Check 164: wait_queue::WaitQueue::<'_>::push.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:113:12 in function wait_queue::WaitQueue::<'_>::push
+
+Check 165: wait_queue::WaitQueue::<'_>::push.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:113:12 in function wait_queue::WaitQueue::<'_>::push
+
+Check 166: wait_queue::WaitQueue::<'_>::push.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:113:12 in function wait_queue::WaitQueue::<'_>::push
+
+Check 167: wait_queue::WaitQueue::<'_>::push.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:113:12 in function wait_queue::WaitQueue::<'_>::push
+
+Check 168: wait_queue::WaitQueue::<'_>::push.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:113:26 in function wait_queue::WaitQueue::<'_>::push
+
+Check 169: wait_queue::WaitQueue::<'_>::push.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:113:26 in function wait_queue::WaitQueue::<'_>::push
+
+Check 170: wait_queue::WaitQueue::<'_>::push.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:113:26 in function wait_queue::WaitQueue::<'_>::push
+
+Check 171: wait_queue::WaitQueue::<'_>::push.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:113:26 in function wait_queue::WaitQueue::<'_>::push
+
+Check 172: wait_queue::WaitQueue::<'_>::push.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:113:26 in function wait_queue::WaitQueue::<'_>::push
+
+Check 173: wait_queue::WaitQueue::<'_>::push.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:113:26 in function wait_queue::WaitQueue::<'_>::push
+
+Check 174: wait_queue::WaitQueue::<'_>::push.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:21 in function wait_queue::WaitQueue::<'_>::push
+
+Check 175: wait_queue::WaitQueue::<'_>::push.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:21 in function wait_queue::WaitQueue::<'_>::push
+
+Check 176: wait_queue::WaitQueue::<'_>::push.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:21 in function wait_queue::WaitQueue::<'_>::push
+
+Check 177: wait_queue::WaitQueue::<'_>::push.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:21 in function wait_queue::WaitQueue::<'_>::push
+
+Check 178: wait_queue::WaitQueue::<'_>::push.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:21 in function wait_queue::WaitQueue::<'_>::push
+
+Check 179: wait_queue::WaitQueue::<'_>::push.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:21 in function wait_queue::WaitQueue::<'_>::push
+
+Check 180: wait_queue::WaitQueue::<'_>::push.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:33 in function wait_queue::WaitQueue::<'_>::push
+
+Check 181: wait_queue::WaitQueue::<'_>::push.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:33 in function wait_queue::WaitQueue::<'_>::push
+
+Check 182: wait_queue::WaitQueue::<'_>::push.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:33 in function wait_queue::WaitQueue::<'_>::push
+
+Check 183: wait_queue::WaitQueue::<'_>::push.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:33 in function wait_queue::WaitQueue::<'_>::push
+
+Check 184: wait_queue::WaitQueue::<'_>::push.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:33 in function wait_queue::WaitQueue::<'_>::push
+
+Check 185: wait_queue::WaitQueue::<'_>::push.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:33 in function wait_queue::WaitQueue::<'_>::push
+
+Check 186: wait_queue::WaitQueue::<'_>::push.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:47 in function wait_queue::WaitQueue::<'_>::push
+
+Check 187: wait_queue::WaitQueue::<'_>::push.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:47 in function wait_queue::WaitQueue::<'_>::push
+
+Check 188: wait_queue::WaitQueue::<'_>::push.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:47 in function wait_queue::WaitQueue::<'_>::push
+
+Check 189: wait_queue::WaitQueue::<'_>::push.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:47 in function wait_queue::WaitQueue::<'_>::push
+
+Check 190: wait_queue::WaitQueue::<'_>::push.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:47 in function wait_queue::WaitQueue::<'_>::push
+
+Check 191: wait_queue::WaitQueue::<'_>::push.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:47 in function wait_queue::WaitQueue::<'_>::push
+
+Check 192: wait_queue::WaitQueue::<'_>::push.division-by-zero.1
+	 - Status: SUCCESS
+	 - Description: "division by zero"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:116:20 in function wait_queue::WaitQueue::<'_>::push
+
+Check 193: wait_queue::WaitQueue::<'_>::push.pointer_dereference.31
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 194: wait_queue::WaitQueue::<'_>::push.pointer_dereference.32
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 195: wait_queue::WaitQueue::<'_>::push.pointer_dereference.33
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 196: wait_queue::WaitQueue::<'_>::push.pointer_dereference.34
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 197: wait_queue::WaitQueue::<'_>::push.pointer_dereference.35
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 198: wait_queue::WaitQueue::<'_>::push.pointer_dereference.36
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 199: wait_queue::WaitQueue::<'_>::push.pointer_dereference.37
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 200: wait_queue::WaitQueue::<'_>::push.pointer_dereference.38
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 201: wait_queue::WaitQueue::<'_>::push.pointer_dereference.39
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 202: wait_queue::WaitQueue::<'_>::push.pointer_dereference.40
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 203: wait_queue::WaitQueue::<'_>::push.pointer_dereference.41
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 204: wait_queue::WaitQueue::<'_>::push.pointer_dereference.42
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 205: wait_queue::WaitQueue::<'_>::push.pointer_dereference.43
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 206: wait_queue::WaitQueue::<'_>::push.pointer_dereference.44
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 207: wait_queue::WaitQueue::<'_>::push.pointer_dereference.45
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 208: wait_queue::WaitQueue::<'_>::push.pointer_dereference.46
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 209: wait_queue::WaitQueue::<'_>::push.pointer_dereference.47
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 210: wait_queue::WaitQueue::<'_>::push.pointer_dereference.48
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:117:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 211: pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+
+Check 212: pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+
+Check 213: pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+
+Check 214: pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+
+Check 215: pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+
+Check 216: pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+
+Check 217: wait_queue::WaitQueue::<'_>::push.pointer_dereference.49
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:118:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 218: wait_queue::WaitQueue::<'_>::push.pointer_dereference.50
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:118:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 219: wait_queue::WaitQueue::<'_>::push.pointer_dereference.51
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:118:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 220: wait_queue::WaitQueue::<'_>::push.pointer_dereference.52
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:118:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 221: wait_queue::WaitQueue::<'_>::push.pointer_dereference.53
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:118:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 222: wait_queue::WaitQueue::<'_>::push.pointer_dereference.54
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:118:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 223: wait_queue::WaitQueue::<'_>::push.pointer_dereference.55
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:119:9 in function wait_queue::WaitQueue::<'_>::push
+
+Check 224: wait_queue::WaitQueue::<'_>::is_empty.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:210:9 in function wait_queue::WaitQueue::<'_>::is_empty
+
+Check 225: wait_queue::WaitQueue::<'_>::is_empty.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:210:9 in function wait_queue::WaitQueue::<'_>::is_empty
+
+Check 226: wait_queue::WaitQueue::<'_>::is_empty.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:210:9 in function wait_queue::WaitQueue::<'_>::is_empty
+
+Check 227: wait_queue::WaitQueue::<'_>::is_empty.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:210:9 in function wait_queue::WaitQueue::<'_>::is_empty
+
+Check 228: wait_queue::WaitQueue::<'_>::is_empty.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:210:9 in function wait_queue::WaitQueue::<'_>::is_empty
+
+Check 229: wait_queue::WaitQueue::<'_>::is_empty.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:210:9 in function wait_queue::WaitQueue::<'_>::is_empty
+
+Check 230: wait_queue::WaitQueue::<'_>::pop_front.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:133:12 in function wait_queue::WaitQueue::<'_>::pop_front
+
+Check 231: wait_queue::WaitQueue::<'_>::pop_front.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:133:12 in function wait_queue::WaitQueue::<'_>::pop_front
+
+Check 232: wait_queue::WaitQueue::<'_>::pop_front.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:133:12 in function wait_queue::WaitQueue::<'_>::pop_front
+
+Check 233: wait_queue::WaitQueue::<'_>::pop_front.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:133:12 in function wait_queue::WaitQueue::<'_>::pop_front
+
+Check 234: wait_queue::WaitQueue::<'_>::pop_front.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:133:12 in function wait_queue::WaitQueue::<'_>::pop_front
+
+Check 235: wait_queue::WaitQueue::<'_>::pop_front.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:133:12 in function wait_queue::WaitQueue::<'_>::pop_front
+
+Check 236: rwlock::RwLock::<'_>::write_lock.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:266:15 in function rwlock::RwLock::<'_>::write_lock
+
+Check 237: rwlock::RwLock::<'_>::write_lock.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:266:15 in function rwlock::RwLock::<'_>::write_lock
+
+Check 238: rwlock::RwLock::<'_>::write_lock.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:266:15 in function rwlock::RwLock::<'_>::write_lock
+
+Check 239: rwlock::RwLock::<'_>::write_lock.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:266:15 in function rwlock::RwLock::<'_>::write_lock
+
+Check 240: rwlock::RwLock::<'_>::write_lock.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:266:15 in function rwlock::RwLock::<'_>::write_lock
+
+Check 241: rwlock::RwLock::<'_>::write_lock.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:266:15 in function rwlock::RwLock::<'_>::write_lock
+
+Check 242: rwlock::RwLock::<'_>::write_lock.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:271:37 in function rwlock::RwLock::<'_>::write_lock
+
+Check 243: rwlock::RwLock::<'_>::write_lock.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:271:37 in function rwlock::RwLock::<'_>::write_lock
+
+Check 244: rwlock::RwLock::<'_>::write_lock.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:271:37 in function rwlock::RwLock::<'_>::write_lock
+
+Check 245: rwlock::RwLock::<'_>::write_lock.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:271:37 in function rwlock::RwLock::<'_>::write_lock
+
+Check 246: rwlock::RwLock::<'_>::write_lock.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:271:37 in function rwlock::RwLock::<'_>::write_lock
+
+Check 247: rwlock::RwLock::<'_>::write_lock.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:271:37 in function rwlock::RwLock::<'_>::write_lock
+
+Check 248: rwlock::RwLock::<'_>::write_lock.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:275:17 in function rwlock::RwLock::<'_>::write_lock
+
+Check 249: rwlock::RwLock::<'_>::write_lock.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:279:17 in function rwlock::RwLock::<'_>::write_lock
+
+Check 250: rwlock::RwLock::<'_>::write_lock.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:268:17 in function rwlock::RwLock::<'_>::write_lock
+
+Check 251: rwlock::RwLock::<'_>::write_lock.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:268:17 in function rwlock::RwLock::<'_>::write_lock
+
+Check 252: rwlock::RwLock::<'_>::write_lock.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:268:17 in function rwlock::RwLock::<'_>::write_lock
+
+Check 253: rwlock::RwLock::<'_>::write_lock.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:268:17 in function rwlock::RwLock::<'_>::write_lock
+
+Check 254: rwlock::RwLock::<'_>::write_lock.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:268:17 in function rwlock::RwLock::<'_>::write_lock
+
+Check 255: rwlock::RwLock::<'_>::write_lock.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:268:17 in function rwlock::RwLock::<'_>::write_lock
+
+Check 256: rwlock::RwLock::<'_>::read_unlock.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:365:15 in function rwlock::RwLock::<'_>::read_unlock
+
+Check 257: rwlock::RwLock::<'_>::read_unlock.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:365:15 in function rwlock::RwLock::<'_>::read_unlock
+
+Check 258: rwlock::RwLock::<'_>::read_unlock.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:365:15 in function rwlock::RwLock::<'_>::read_unlock
+
+Check 259: rwlock::RwLock::<'_>::read_unlock.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:365:15 in function rwlock::RwLock::<'_>::read_unlock
+
+Check 260: rwlock::RwLock::<'_>::read_unlock.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:365:15 in function rwlock::RwLock::<'_>::read_unlock
+
+Check 261: rwlock::RwLock::<'_>::read_unlock.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:365:15 in function rwlock::RwLock::<'_>::read_unlock
+
+Check 262: rwlock::RwLock::<'_>::read_unlock.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:367:45 in function rwlock::RwLock::<'_>::read_unlock
+
+Check 263: rwlock::RwLock::<'_>::read_unlock.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:368:36 in function rwlock::RwLock::<'_>::read_unlock
+
+Check 264: rwlock::RwLock::<'_>::read_unlock.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:368:36 in function rwlock::RwLock::<'_>::read_unlock
+
+Check 265: rwlock::RwLock::<'_>::read_unlock.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:368:36 in function rwlock::RwLock::<'_>::read_unlock
+
+Check 266: rwlock::RwLock::<'_>::read_unlock.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:368:36 in function rwlock::RwLock::<'_>::read_unlock
+
+Check 267: rwlock::RwLock::<'_>::read_unlock.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:368:36 in function rwlock::RwLock::<'_>::read_unlock
+
+Check 268: rwlock::RwLock::<'_>::read_unlock.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:368:36 in function rwlock::RwLock::<'_>::read_unlock
+
+Check 269: rwlock::RwLock::<'_>::read_unlock.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:370:21 in function rwlock::RwLock::<'_>::read_unlock
+
+Check 270: rwlock::RwLock::<'_>::read_unlock.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:370:21 in function rwlock::RwLock::<'_>::read_unlock
+
+Check 271: rwlock::RwLock::<'_>::read_unlock.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:370:21 in function rwlock::RwLock::<'_>::read_unlock
+
+Check 272: rwlock::RwLock::<'_>::read_unlock.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:370:21 in function rwlock::RwLock::<'_>::read_unlock
+
+Check 273: rwlock::RwLock::<'_>::read_unlock.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:370:21 in function rwlock::RwLock::<'_>::read_unlock
+
+Check 274: rwlock::RwLock::<'_>::read_unlock.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:370:21 in function rwlock::RwLock::<'_>::read_unlock
+
+Check 275: rwlock::RwLock::<'_>::read_unlock.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:366:37 in function rwlock::RwLock::<'_>::read_unlock
+
+Check 276: rwlock::RwLock::<'_>::write_unlock.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:332:15 in function rwlock::RwLock::<'_>::write_unlock
+
+Check 277: rwlock::RwLock::<'_>::write_unlock.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:332:15 in function rwlock::RwLock::<'_>::write_unlock
+
+Check 278: rwlock::RwLock::<'_>::write_unlock.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:332:15 in function rwlock::RwLock::<'_>::write_unlock
+
+Check 279: rwlock::RwLock::<'_>::write_unlock.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:332:15 in function rwlock::RwLock::<'_>::write_unlock
+
+Check 280: rwlock::RwLock::<'_>::write_unlock.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:332:15 in function rwlock::RwLock::<'_>::write_unlock
+
+Check 281: rwlock::RwLock::<'_>::write_unlock.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:332:15 in function rwlock::RwLock::<'_>::write_unlock
+
+Check 282: rwlock::RwLock::<'_>::write_unlock.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:335:44 in function rwlock::RwLock::<'_>::write_unlock
+
+Check 283: rwlock::RwLock::<'_>::write_unlock.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:335:44 in function rwlock::RwLock::<'_>::write_unlock
+
+Check 284: rwlock::RwLock::<'_>::write_unlock.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:335:44 in function rwlock::RwLock::<'_>::write_unlock
+
+Check 285: rwlock::RwLock::<'_>::write_unlock.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:335:44 in function rwlock::RwLock::<'_>::write_unlock
+
+Check 286: rwlock::RwLock::<'_>::write_unlock.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:335:44 in function rwlock::RwLock::<'_>::write_unlock
+
+Check 287: rwlock::RwLock::<'_>::write_unlock.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:335:44 in function rwlock::RwLock::<'_>::write_unlock
+
+Check 288: rwlock::RwLock::<'_>::write_unlock.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:337:28 in function rwlock::RwLock::<'_>::write_unlock
+
+Check 289: rwlock::RwLock::<'_>::write_unlock.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:334:44 in function rwlock::RwLock::<'_>::write_unlock
+
+Check 290: rwlock::RwLock::<'_>::write_unlock.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:333:37 in function rwlock::RwLock::<'_>::write_unlock
+
+Check 291: rwlock::RwLock::<'_>::promote_or_release.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:449:17 in function rwlock::RwLock::<'_>::promote_or_release
+
+Check 292: rwlock::RwLock::<'_>::promote_or_release.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:449:17 in function rwlock::RwLock::<'_>::promote_or_release
+
+Check 293: rwlock::RwLock::<'_>::promote_or_release.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:449:17 in function rwlock::RwLock::<'_>::promote_or_release
+
+Check 294: rwlock::RwLock::<'_>::promote_or_release.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:449:17 in function rwlock::RwLock::<'_>::promote_or_release
+
+Check 295: rwlock::RwLock::<'_>::promote_or_release.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:449:17 in function rwlock::RwLock::<'_>::promote_or_release
+
+Check 296: rwlock::RwLock::<'_>::promote_or_release.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:449:17 in function rwlock::RwLock::<'_>::promote_or_release
+
+Check 297: rwlock::RwLock::<'_>::promote_or_release.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:453:17 in function rwlock::RwLock::<'_>::promote_or_release
+
+Check 298: rwlock::RwLock::<'_>::promote_or_release.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:453:17 in function rwlock::RwLock::<'_>::promote_or_release
+
+Check 299: rwlock::RwLock::<'_>::promote_or_release.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:453:17 in function rwlock::RwLock::<'_>::promote_or_release
+
+Check 300: rwlock::RwLock::<'_>::promote_or_release.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:453:17 in function rwlock::RwLock::<'_>::promote_or_release
+
+Check 301: rwlock::RwLock::<'_>::promote_or_release.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:453:17 in function rwlock::RwLock::<'_>::promote_or_release
+
+Check 302: rwlock::RwLock::<'_>::promote_or_release.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:453:17 in function rwlock::RwLock::<'_>::promote_or_release
+
+Check 303: rwlock::RwLock::<'_>::mode.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:390:9 in function rwlock::RwLock::<'_>::mode
+
+Check 304: rwlock::RwLock::<'_>::mode.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:390:9 in function rwlock::RwLock::<'_>::mode
+
+Check 305: rwlock::RwLock::<'_>::mode.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:390:9 in function rwlock::RwLock::<'_>::mode
+
+Check 306: rwlock::RwLock::<'_>::mode.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:390:9 in function rwlock::RwLock::<'_>::mode
+
+Check 307: rwlock::RwLock::<'_>::mode.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:390:9 in function rwlock::RwLock::<'_>::mode
+
+Check 308: rwlock::RwLock::<'_>::mode.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:390:9 in function rwlock::RwLock::<'_>::mode
+
+Check 309: rwlock::RwLock::<'_>::readers.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:403:15 in function rwlock::RwLock::<'_>::readers
+
+Check 310: rwlock::RwLock::<'_>::readers.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:403:15 in function rwlock::RwLock::<'_>::readers
+
+Check 311: rwlock::RwLock::<'_>::readers.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:403:15 in function rwlock::RwLock::<'_>::readers
+
+Check 312: rwlock::RwLock::<'_>::readers.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:403:15 in function rwlock::RwLock::<'_>::readers
+
+Check 313: rwlock::RwLock::<'_>::readers.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:403:15 in function rwlock::RwLock::<'_>::readers
+
+Check 314: rwlock::RwLock::<'_>::readers.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:403:15 in function rwlock::RwLock::<'_>::readers
+
+Check 315: rwlock::RwLock::<'_>::readers.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:404:36 in function rwlock::RwLock::<'_>::readers
+
+Check 316: rwlock::RwLock::<'_>::readers.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:404:36 in function rwlock::RwLock::<'_>::readers
+
+Check 317: rwlock::RwLock::<'_>::readers.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:404:36 in function rwlock::RwLock::<'_>::readers
+
+Check 318: rwlock::RwLock::<'_>::readers.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:404:36 in function rwlock::RwLock::<'_>::readers
+
+Check 319: rwlock::RwLock::<'_>::readers.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:404:36 in function rwlock::RwLock::<'_>::readers
+
+Check 320: rwlock::RwLock::<'_>::readers.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:404:36 in function rwlock::RwLock::<'_>::readers
+
+Check 321: rwlock::RwLock::<'_>::read_lock.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:200:15 in function rwlock::RwLock::<'_>::read_lock
+
+Check 322: rwlock::RwLock::<'_>::read_lock.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:200:15 in function rwlock::RwLock::<'_>::read_lock
+
+Check 323: rwlock::RwLock::<'_>::read_lock.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:200:15 in function rwlock::RwLock::<'_>::read_lock
+
+Check 324: rwlock::RwLock::<'_>::read_lock.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:200:15 in function rwlock::RwLock::<'_>::read_lock
+
+Check 325: rwlock::RwLock::<'_>::read_lock.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:200:15 in function rwlock::RwLock::<'_>::read_lock
+
+Check 326: rwlock::RwLock::<'_>::read_lock.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:200:15 in function rwlock::RwLock::<'_>::read_lock
+
+Check 327: rwlock::RwLock::<'_>::read_lock.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:202:36 in function rwlock::RwLock::<'_>::read_lock
+
+Check 328: rwlock::RwLock::<'_>::read_lock.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:202:36 in function rwlock::RwLock::<'_>::read_lock
+
+Check 329: rwlock::RwLock::<'_>::read_lock.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:202:36 in function rwlock::RwLock::<'_>::read_lock
+
+Check 330: rwlock::RwLock::<'_>::read_lock.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:202:36 in function rwlock::RwLock::<'_>::read_lock
+
+Check 331: rwlock::RwLock::<'_>::read_lock.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:202:36 in function rwlock::RwLock::<'_>::read_lock
+
+Check 332: rwlock::RwLock::<'_>::read_lock.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:202:36 in function rwlock::RwLock::<'_>::read_lock
+
+Check 333: rwlock::RwLock::<'_>::read_lock.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:209:17 in function rwlock::RwLock::<'_>::read_lock
+
+Check 334: rwlock::RwLock::<'_>::read_lock.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:209:17 in function rwlock::RwLock::<'_>::read_lock
+
+Check 335: rwlock::RwLock::<'_>::read_lock.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:209:17 in function rwlock::RwLock::<'_>::read_lock
+
+Check 336: rwlock::RwLock::<'_>::read_lock.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:209:17 in function rwlock::RwLock::<'_>::read_lock
+
+Check 337: rwlock::RwLock::<'_>::read_lock.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:209:17 in function rwlock::RwLock::<'_>::read_lock
+
+Check 338: rwlock::RwLock::<'_>::read_lock.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:209:17 in function rwlock::RwLock::<'_>::read_lock
+
+Check 339: rwlock::RwLock::<'_>::read_lock.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:212:17 in function rwlock::RwLock::<'_>::read_lock
+
+Check 340: rwlock::RwLock::<'_>::read_lock.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:218:17 in function rwlock::RwLock::<'_>::read_lock
+
+Check 341: rwlock::RwLock::<'_>::read_lock.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:218:17 in function rwlock::RwLock::<'_>::read_lock
+
+Check 342: rwlock::RwLock::<'_>::read_lock.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:218:17 in function rwlock::RwLock::<'_>::read_lock
+
+Check 343: rwlock::RwLock::<'_>::read_lock.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:218:17 in function rwlock::RwLock::<'_>::read_lock
+
+Check 344: rwlock::RwLock::<'_>::read_lock.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:218:17 in function rwlock::RwLock::<'_>::read_lock
+
+Check 345: rwlock::RwLock::<'_>::read_lock.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:218:17 in function rwlock::RwLock::<'_>::read_lock
+
+Check 346: rwlock::RwLock::<'_>::read_lock.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:219:17 in function rwlock::RwLock::<'_>::read_lock
+
+Check 347: proofs_rwlock::proof_rwlock_mode_classification.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/proofs_rwlock.rs:66:19 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 348: proofs_rwlock::proof_rwlock_mode_classification.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/proofs_rwlock.rs:110:19 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 349: proofs_rwlock::proof_rwlock_mode_classification.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/proofs_rwlock.rs:132:19 in function proofs_rwlock::proof_rwlock_mode_classification
+
+Check 350: <rwlock::RwLockMode as core::cmp::PartialEq>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:29:30 in function <rwlock::RwLockMode as core::cmp::PartialEq>::eq
+
+Check 351: <rwlock::RwLockMode as core::cmp::PartialEq>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:29:30 in function <rwlock::RwLockMode as core::cmp::PartialEq>::eq
+
+Check 352: <rwlock::RwLockMode as core::cmp::PartialEq>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:29:30 in function <rwlock::RwLockMode as core::cmp::PartialEq>::eq
+
+Check 353: <rwlock::RwLockMode as core::cmp::PartialEq>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:29:30 in function <rwlock::RwLockMode as core::cmp::PartialEq>::eq
+
+Check 354: <rwlock::RwLockMode as core::cmp::PartialEq>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:29:30 in function <rwlock::RwLockMode as core::cmp::PartialEq>::eq
+
+Check 355: <rwlock::RwLockMode as core::cmp::PartialEq>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:29:30 in function <rwlock::RwLockMode as core::cmp::PartialEq>::eq
+
+Check 356: <rwlock::RwLockMode as core::cmp::PartialEq>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:29:30 in function <rwlock::RwLockMode as core::cmp::PartialEq>::eq
+
+Check 357: <rwlock::RwLockMode as core::cmp::PartialEq>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:29:30 in function <rwlock::RwLockMode as core::cmp::PartialEq>::eq
+
+Check 358: <rwlock::RwLockMode as core::cmp::PartialEq>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:29:30 in function <rwlock::RwLockMode as core::cmp::PartialEq>::eq
+
+Check 359: <rwlock::RwLockMode as core::cmp::PartialEq>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:29:30 in function <rwlock::RwLockMode as core::cmp::PartialEq>::eq
+
+Check 360: <rwlock::RwLockMode as core::cmp::PartialEq>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:29:30 in function <rwlock::RwLockMode as core::cmp::PartialEq>::eq
+
+Check 361: <rwlock::RwLockMode as core::cmp::PartialEq>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:29:30 in function <rwlock::RwLockMode as core::cmp::PartialEq>::eq
+
+Check 362: <rwlock::RwLockMode as core::cmp::PartialEq>::eq.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:29:30 in function <rwlock::RwLockMode as core::cmp::PartialEq>::eq
+
+Check 363: <rwlock::RwLockMode as core::cmp::PartialEq>::eq.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:29:30 in function <rwlock::RwLockMode as core::cmp::PartialEq>::eq
+
+Check 364: <rwlock::RwLockMode as core::cmp::PartialEq>::eq.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:29:30 in function <rwlock::RwLockMode as core::cmp::PartialEq>::eq
+
+Check 365: <rwlock::RwLockMode as core::cmp::PartialEq>::eq.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:29:30 in function <rwlock::RwLockMode as core::cmp::PartialEq>::eq
+
+Check 366: <rwlock::RwLockMode as core::cmp::PartialEq>::eq.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:29:30 in function <rwlock::RwLockMode as core::cmp::PartialEq>::eq
+
+Check 367: <rwlock::RwLockMode as core::cmp::PartialEq>::eq.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:29:30 in function <rwlock::RwLockMode as core::cmp::PartialEq>::eq
+
+Check 368: <rwlock::RwLockMode as core::cmp::PartialEq>::eq.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:29:30 in function <rwlock::RwLockMode as core::cmp::PartialEq>::eq
+
+Check 369: <rwlock::RwLockMode as core::cmp::PartialEq>::eq.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:29:30 in function <rwlock::RwLockMode as core::cmp::PartialEq>::eq
+
+Check 370: <rwlock::RwLockMode as core::cmp::PartialEq>::eq.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:29:30 in function <rwlock::RwLockMode as core::cmp::PartialEq>::eq
+
+Check 371: <rwlock::RwLockMode as core::cmp::PartialEq>::eq.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:29:30 in function <rwlock::RwLockMode as core::cmp::PartialEq>::eq
+
+Check 372: <rwlock::RwLockMode as core::cmp::PartialEq>::eq.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:29:30 in function <rwlock::RwLockMode as core::cmp::PartialEq>::eq
+
+Check 373: <rwlock::RwLockMode as core::cmp::PartialEq>::eq.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:29:30 in function <rwlock::RwLockMode as core::cmp::PartialEq>::eq
+
+Check 374: <rwlock::RwLockMode as core::cmp::PartialEq>::eq.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:29:30 in function <rwlock::RwLockMode as core::cmp::PartialEq>::eq
+
+Check 375: <rwlock::RwLockMode as core::cmp::PartialEq>::eq.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:29:30 in function <rwlock::RwLockMode as core::cmp::PartialEq>::eq
+
+Check 376: <rwlock::RwLockMode as core::cmp::PartialEq>::eq.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:29:30 in function <rwlock::RwLockMode as core::cmp::PartialEq>::eq
+
+Check 377: <rwlock::RwLockMode as core::cmp::PartialEq>::eq.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:29:30 in function <rwlock::RwLockMode as core::cmp::PartialEq>::eq
+
+Check 378: <rwlock::RwLockMode as core::cmp::PartialEq>::eq.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:29:30 in function <rwlock::RwLockMode as core::cmp::PartialEq>::eq
+
+Check 379: <rwlock::RwLockMode as core::cmp::PartialEq>::eq.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: source/kernel/civ-sync/src/rwlock.rs:29:30 in function <rwlock::RwLockMode as core::cmp::PartialEq>::eq
+
+Check 380: core::cmp::impls::<impl core::cmp::PartialEq for &u32>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &u32>::eq
+
+Check 381: core::cmp::impls::<impl core::cmp::PartialEq for &u32>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &u32>::eq
+
+Check 382: core::cmp::impls::<impl core::cmp::PartialEq for &u32>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &u32>::eq
+
+Check 383: core::cmp::impls::<impl core::cmp::PartialEq for &u32>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &u32>::eq
+
+Check 384: core::cmp::impls::<impl core::cmp::PartialEq for &u32>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &u32>::eq
+
+Check 385: core::cmp::impls::<impl core::cmp::PartialEq for &u32>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &u32>::eq
+
+Check 386: core::cmp::impls::<impl core::cmp::PartialEq for &u32>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &u32>::eq
+
+Check 387: core::cmp::impls::<impl core::cmp::PartialEq for &u32>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &u32>::eq
+
+Check 388: core::cmp::impls::<impl core::cmp::PartialEq for &u32>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &u32>::eq
+
+Check 389: core::cmp::impls::<impl core::cmp::PartialEq for &u32>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &u32>::eq
+
+Check 390: core::cmp::impls::<impl core::cmp::PartialEq for &u32>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &u32>::eq
+
+Check 391: core::cmp::impls::<impl core::cmp::PartialEq for &u32>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &u32>::eq
+
+Check 392: core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq
+
+Check 393: core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq
+
+Check 394: core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq
+
+Check 395: core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq
+
+Check 396: core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq
+
+Check 397: core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:27 in function core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq
+
+Check 398: core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq
+
+Check 399: core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq
+
+Check 400: core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq
+
+Check 401: core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq
+
+Check 402: core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq
+
+Check 403: core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2399:34 in function core::cmp::impls::<impl core::cmp::PartialEq for &u64>::eq
+
+Check 404: core::cmp::impls::<impl core::cmp::PartialEq for u32>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u32>::eq
+
+Check 405: core::cmp::impls::<impl core::cmp::PartialEq for u32>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u32>::eq
+
+Check 406: core::cmp::impls::<impl core::cmp::PartialEq for u32>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u32>::eq
+
+Check 407: core::cmp::impls::<impl core::cmp::PartialEq for u32>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u32>::eq
+
+Check 408: core::cmp::impls::<impl core::cmp::PartialEq for u32>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u32>::eq
+
+Check 409: core::cmp::impls::<impl core::cmp::PartialEq for u32>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u32>::eq
+
+Check 410: core::cmp::impls::<impl core::cmp::PartialEq for u32>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u32>::eq
+
+Check 411: core::cmp::impls::<impl core::cmp::PartialEq for u32>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u32>::eq
+
+Check 412: core::cmp::impls::<impl core::cmp::PartialEq for u32>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u32>::eq
+
+Check 413: core::cmp::impls::<impl core::cmp::PartialEq for u32>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u32>::eq
+
+Check 414: core::cmp::impls::<impl core::cmp::PartialEq for u32>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u32>::eq
+
+Check 415: core::cmp::impls::<impl core::cmp::PartialEq for u32>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u32>::eq
+
+Check 416: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 417: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 418: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 419: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 420: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 421: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:54 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 422: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 423: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 424: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 425: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 426: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 427: core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2153:63 in function core::cmp::impls::<impl core::cmp::PartialEq for u64>::eq
+
+Check 428: <core::result::Result<(), error::SyncError> as core::ops::Try>::branch.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:2177:15 in function <core::result::Result<(), error::SyncError> as core::ops::Try>::branch
+
+Check 429: <core::result::Result<(), error::SyncError> as core::ops::Try>::branch.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../runner/.rustup/toolchains/nightly-2026-08-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:2178:22 in function <core::result::Result<(), error::SyncError> as core::ops::Try>::branch
+
+Check 430: wait_queue::WaitQueue::<'_>::contains_id.unwind.0
+	 - Status: SUCCESS
+	 - Description: "unwinding assertion loop 0"
+	 - Location: source/kernel/civ-sync/src/wait_queue.rs:235:9 in function wait_queue::WaitQueue::<'_>::contains_id
+
+
+SUMMARY:
+ ** 0 of 430 failed
+
+VERIFICATION:- SUCCESSFUL
+Verification Time: 10.433943s
+
+Manual Harness Summary:
+Complete - 1 successfully verified harnesses, 0 failures, 1 total.

@@ -720,6 +720,16 @@ fn test_sync_error_display() {
         SyncError::QueueFull,
         SyncError::SequenceOverflow,
         SyncError::SemaphoreMax,
+        SyncError::RwLockHeld,
+        SyncError::WriterPending,
+        SyncError::ReaderLimit,
+        SyncError::ModeMismatch,
+        SyncError::GenerationOverflow,
+        SyncError::CpuIdOutOfRange,
+        SyncError::CycleDetected,
+        SyncError::StackFull,
+        SyncError::EpochOverflow,
+        SyncError::DeferredFull,
     ];
     let mut index = 0;
     while index < variants.len() {
