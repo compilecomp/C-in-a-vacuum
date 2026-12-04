@@ -3,7 +3,7 @@ name = "civ-thread"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "CIV thread manager: thread table state machine, generational identifiers, stack validation, register-context token model, bounded TLS model (design.md 3.3)"
+description = "CIV thread manager: thread table state machine, generational identifiers, stack validation, fixed-layout register-context model, bounded TLS model (design.md 3.3)"
 
 [lints.rust]
 unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }

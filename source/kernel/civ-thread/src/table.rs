@@ -1,20 +1,18 @@
 // CEP:FILE: source/kernel/civ-thread/src/table.rs
-// CEP:WHAT: The thread table state machine over a caller-provided backing store: generational thread identifiers, an intrusive free list, the six-state lifecycle transitions, cancellation, destruction, reaping, stack and ownership recording, and the read-only state witness.
+// CEP:WHAT: The thread table state machine over a caller-provided backing store: generational thread identifiers, an intrusive free list, the six-state lifecycle transitions, cancellation, destruction, reaping, stack and ownership recording, the deschedule-edge context discipline (a saved register context is required to preempt or block and is consumed by dispatch), and the read-only state witness.
 // CEP:WHY: design.md 3.3 requires a thread object, thread identifier allocator, thread creation, destruction, blocking, waking, cancellation, and accounting; centralizing the lifecycle in one checked state machine makes the thread boundary single-gated and provable, and the reaper's generation advance makes every outstanding identifier for a reaped slot fail closed exactly like the process manager's destruction semantics.
 // CEP:CLASS: CEP-1
-// CEP:STATUS: partial
-// CEP:OWNER: civ-maintainer
-// CEP:TICKET: CEP-92
+// CEP:STATUS: complete
 // CEP:FAILURE: Every operation returns a typed error (ThreadError) instead of panicking; failed operations leave the table state unchanged; no allocation; no I/O.
-// CEP:ASSUMES: Generation counters are u64 masked to the 48 identifier bits and advance only on reap (after 2^48 reaps of one slot the generation wraps and a pre-wrap identifier with generation zero can alias; residual declared in the crate docs, threat class TM-3); the table is single-owner, not Sync/Send beyond the backing store's autotraits; the register-context token is the model stand-in per ticket CEP-92.
+// CEP:ASSUMES: Generation counters are u64 masked to the 48 identifier bits and advance only on reap (after 2^48 reaps of one slot the generation wraps and a pre-wrap identifier with generation zero can alias; residual declared in the crate docs, threat class TM-3); the table is single-owner, not Sync/Send beyond the backing store's autotraits; the context-generation counter is table-global, monotonic, and never re-issues, so no frame from an earlier save or another thread ever validates (the context model's generational discipline, src/context.rs).
 // CEP:COST: spawn, reap, and every lifecycle transition O(1) via the intrusive free list; construction O(capacity); all allocation-free.
-// CEP:EVIDENCE: unit tests in source/kernel/civ-thread/tests/thread_lifecycle_tests.rs and tests/thread_resource_tests.rs; Kani harnesses in source/kernel/civ-thread/src/proofs.rs; registry entries CS-a51 through CS-a60, CS-b12 through CS-b16.
+// CEP:EVIDENCE: unit tests in source/kernel/civ-thread/tests/thread_lifecycle_tests.rs, tests/thread_resource_tests.rs, and tests/thread_context_tests.rs; Kani harnesses in source/kernel/civ-thread/src/proofs.rs and src/proofs/context.rs; registry entries CS-a51 through CS-a59 and CS-a170 through CS-a175.
 // CEP:SECURITY: This is the thread boundary of the execution model (design.md 3.3): thread identifiers are untrusted u64 values, every lifecycle transition is predicate-checked, terminal states refuse cancellation, migration, and accounting, and a reaped slot's outstanding identifiers fail closed.
 
 //! Thread table state machine.
 
 use crate::block::BlockReason;
-use crate::context::ContextToken;
+use crate::context::RegisterContext;
 use crate::entry::ThreadEntry;
 use crate::error::ThreadError;
 use crate::id::{ThreadId, GENERATION_MASK, MAX_TABLE_CAPACITY};
@@ -36,14 +34,12 @@ pub const CANCELLED_EXIT_CODE: u64 = u64::MAX;
 /// The thread table over a caller-provided backing store.
 // CEP:WHAT: The thread table state machine: identifier allocation, lifecycle transitions, cancellation, destruction, reaping, and the state witness.
 // CEP:WHY: Centralizing the lifecycle in one checked state machine makes the thread boundary single-gated and provable (design.md 3.3); the reaper's generation advance makes identifier reuse fail closed for every outstanding copy of an old identifier.
-// CEP:STATUS: partial
-// CEP:OWNER: civ-maintainer
-// CEP:TICKET: CEP-92
+// CEP:STATUS: complete
 // CEP:FAILURE: Every operation returns a typed error instead of panicking; failed operations leave state unchanged.
-// CEP:ASSUMES: Single-owner access; capacity within the identifier-encoding ceiling (validated at construction); the register-context token is the model stand-in per ticket CEP-92.
+// CEP:ASSUMES: Single-owner access; capacity within the identifier-encoding ceiling (validated at construction); the context-generation counter issues the table-global monotonic generations the context model validates frames against.
 // CEP:COST: spawn, reap, and every lifecycle transition O(1) via the intrusive free list; construction O(capacity); all allocation-free.
-// CEP:EVIDENCE: unit tests in tests/thread_lifecycle_tests.rs and tests/thread_resource_tests.rs; Kani harnesses in src/proofs.rs; registry entries CS-a51 through CS-a59.
-// CEP:SECURITY: The thread boundary of the execution model (design.md 3.3); the scheduler (design.md 3.4) and real register contexts (ticket CEP-92) are UNDEFINED at this increment and are declared in the crate docs.
+// CEP:EVIDENCE: unit tests in tests/thread_lifecycle_tests.rs, tests/thread_resource_tests.rs, and tests/thread_context_tests.rs; Kani harnesses in src/proofs.rs and src/proofs/context.rs; registry entries CS-a51 through CS-a59 and CS-a170 through CS-a175.
+// CEP:SECURITY: The thread boundary of the execution model (design.md 3.3); the scheduler (design.md 3.4) and the real register access behind the context model (ticket CEP-92's port residual) are declared in the crate docs.
 #[derive(Debug)]
 pub struct ThreadTable<'a> {
     // Crate-visible for the CEP-SMT-01 transactionality state witness, the
@@ -112,7 +108,7 @@ impl<'a> ThreadTable<'a> {
         slot.state = ThreadState::Embryo;
         slot.owner = owner;
         slot.stack = Some(stack);
-        slot.context = ContextToken::INVALID;
+        slot.context = RegisterContext::none();
         slot.tls = TlsStore::empty();
         slot.affinity = affinity;
         slot.cpu_tokens = 0;
@@ -174,15 +170,15 @@ impl<'a> ThreadTable<'a> {
         Ok(())
     }
 
-    /// Dispatches a ready thread: Ready to Running; the saved context
-    /// token, if any, is consumed.
-    // CEP:WHAT: Applies the dispatch transition (Ready to Running) and invalidates the context token.
-    // CEP:WHY: design.md 3.3 thread waking and the context model meet at dispatch: a running thread holds no saved register context, so the token is invalidated with the state change as one mutation.
+    /// Dispatches a ready thread: Ready to Running; the saved register
+    /// context, if any, is consumed (the registers are on-CPU from here).
+    // CEP:WHAT: Applies the dispatch transition (Ready to Running) and consumes the saved register context.
+    // CEP:WHY: design.md 3.3 thread waking and the context model meet at dispatch: a running thread holds no saved register context, so the record is cleared with the state change as one mutation; the port reloads the registers through restore_context before this edge (fresh threads carry the port-installed initial context).
     // CEP:STATUS: complete
     // CEP:FAILURE: Inherits transition's classification exactly.
-    // CEP:ASSUMES: The register-context model is the token stand-in (ticket CEP-92).
-    // CEP:COST: O(1); transition checks plus one token write.
-    // CEP:EVIDENCE: cargo test -p civ-thread test_full_lifecycle_walk, test_migration_tls_and_context.
+    // CEP:ASSUMES: The port reads the saved context before dispatch (restore_context is non-consuming); a fresh thread's first dispatch consumes no context because none was saved (the initial context is the port's makecontext step, recorded as the ticket CEP-92 port residual).
+    // CEP:COST: O(1); transition checks plus one context-record write.
+    // CEP:EVIDENCE: cargo test -p civ-thread test_full_lifecycle_walk, test_migration_tls_and_context, test_context_lifecycle_discipline.
     pub fn dispatch(&mut self, tid: ThreadId) -> Result<(), ThreadError> {
         let index = self.resolve(tid)?;
         if !self.slots[index].state.can_transition(ThreadState::Running) {
@@ -190,41 +186,43 @@ impl<'a> ThreadTable<'a> {
         }
         let slot = &mut self.slots[index];
         slot.state = ThreadState::Running;
-        slot.context = ContextToken::INVALID;
+        slot.context = RegisterContext::none();
         Ok(())
     }
 
-    /// Preempts a running thread: Running to Ready; a fresh context token
-    /// is issued for the descheduled thread.
-    // CEP:WHAT: Applies the preemption transition (Running to Ready) and captures a context token.
-    // CEP:WHY: design.md 3.3 blocking and waking both deschedule a running thread; the preemption edge carries the same context capture so every descheduled thread holds a validity token, and the named operation pins exactly one machine edge (the predicate defines the legal edge set; this operation performs only the preemption edge), so preempting a non-running thread is refused.
+    /// Preempts a running thread: Running to Ready; the thread must hold a
+    /// saved register context (the capture the port recorded with
+    /// save_context), and that context stays saved for the next dispatch.
+    // CEP:WHAT: Applies the preemption transition (Running to Ready), refusing the deschedule until the thread holds a saved register context.
+    // CEP:WHY: design.md 3.3 blocking and waking both deschedule a running thread, and a descheduled thread must hold its saved registers — a preemption without a recorded capture would silently lose the thread's execution state (standards 66.1 silence is a defect), so the refusal makes the missing capture loud; the named operation pins exactly one machine edge (the predicate defines the legal edge set; this operation performs only the preemption edge), so preempting a non-running thread is refused.
     // CEP:STATUS: complete
-    // CEP:FAILURE: Inherits transition's classification exactly, plus AccountingOverflow when the table's context counter exhausts u64 (declared bound); state is unchanged on every error path because the capture precedes the state write.
-    // CEP:ASSUMES: The register-context model is the token stand-in (ticket CEP-92).
-    // CEP:COST: O(1); one discriminant check, one checked add, one state write, one token write.
-    // CEP:EVIDENCE: cargo test -p civ-thread test_full_lifecycle_walk, test_migration_tls_and_context.
+    // CEP:FAILURE: Returns the identifier classification (InvalidTid, TidEmpty, or StaleTid), IllegalTransition when the thread is not Running, ContextMissing when the thread holds no saved register context; state is unchanged on every error path.
+    // CEP:ASSUMES: The port captured the registers and recorded them through save_context while the thread was Running (the interrupt-entry capture; the real register access is the ticket CEP-92 port residual); the saved context stays recorded through Ready and Blocked until dispatch consumes it.
+    // CEP:COST: O(1); one discriminant check, one context predicate, one state write.
+    // CEP:EVIDENCE: cargo test -p civ-thread test_full_lifecycle_walk, test_context_lifecycle_discipline, test_context_transactionality.
     pub fn preempt(&mut self, tid: ThreadId) -> Result<(), ThreadError> {
         let index = self.resolve(tid)?;
         if self.slots[index].state != ThreadState::Running {
             return Err(ThreadError::IllegalTransition);
         }
-        let token = self.capture_context()?;
-        let slot = &mut self.slots[index];
-        slot.state = ThreadState::Ready;
-        slot.context = token;
+        if !self.slots[index].context.is_saved() {
+            return Err(ThreadError::ContextMissing);
+        }
+        self.slots[index].state = ThreadState::Ready;
         Ok(())
     }
 
     /// Blocks a running thread on a wait reason: Running to Blocked{reason};
-    /// a context token is captured and the block count is incremented.
+    /// the thread must hold a saved register context (the capture the port
+    /// recorded with save_context), and the block count is incremented.
     // CEP:ID: CS-a54
-    // CEP:WHAT: Applies the block transition (Running to Blocked with the wait reason), captures a context token, and increments the block count.
-    // CEP:WHY: design.md 3.3 thread blocking; the reason travels inside the state so the blocked cause is part of the lifecycle fact, and the block count makes the accounting witness exact.
+    // CEP:WHAT: Applies the block transition (Running to Blocked with the wait reason), refusing the deschedule until the thread holds a saved register context, and increments the block count.
+    // CEP:WHY: design.md 3.3 thread blocking; the reason travels inside the state so the blocked cause is part of the lifecycle fact, the block count makes the accounting witness exact, and a descheduled thread must hold its saved registers — blocking without a recorded capture would silently lose the thread's execution state (standards 66.1 silence is a defect), so the refusal makes the missing capture loud.
     // CEP:STATUS: complete
-    // CEP:FAILURE: Returns InvalidTid, TidEmpty, or StaleTid for unresolvable identifiers, IllegalTransition when the thread is not Running, AccountingOverflow when the context counter exhausts u64; state is unchanged on every error path.
-    // CEP:ASSUMES: The wait class is the closed BlockReason set; which wait object the thread waits on is synchronization state, UNDEFINED at this increment.
-    // CEP:COST: O(1); transition checks, one checked add, one saturating add, two field writes.
-    // CEP:EVIDENCE: cargo test -p civ-thread test_full_lifecycle_walk, test_migration_tls_and_context.
+    // CEP:FAILURE: Returns InvalidTid, TidEmpty, or StaleTid for unresolvable identifiers, IllegalTransition when the thread is not Running, ContextMissing when the thread holds no saved register context; state is unchanged on every error path.
+    // CEP:ASSUMES: The port captured the registers and recorded them through save_context while the thread was Running; the wait class is the closed BlockReason set, and which wait object the thread waits on is synchronization state, UNDEFINED at this increment; the saved context stays recorded through Blocked until dispatch consumes it.
+    // CEP:COST: O(1); transition checks, one context predicate, one saturating add, one field write.
+    // CEP:EVIDENCE: cargo test -p civ-thread test_full_lifecycle_walk, test_migration_tls_and_context, test_context_lifecycle_discipline.
     // CEP:SECURITY: The reason is classification data; it grants no authority over the wait object.
     pub fn block(&mut self, tid: ThreadId, reason: BlockReason) -> Result<(), ThreadError> {
         let index = self.resolve(tid)?;
@@ -232,10 +230,11 @@ impl<'a> ThreadTable<'a> {
         if !self.slots[index].state.can_transition(target) {
             return Err(ThreadError::IllegalTransition);
         }
-        let token = self.capture_context()?;
+        if !self.slots[index].context.is_saved() {
+            return Err(ThreadError::ContextMissing);
+        }
         let slot = &mut self.slots[index];
         slot.state = target;
-        slot.context = token;
         slot.block_count = slot.block_count.saturating_add(1);
         Ok(())
     }
@@ -262,16 +261,16 @@ impl<'a> ThreadTable<'a> {
     }
 
     /// Terminates a thread from any non-terminal state and records the exit
-    /// code; the context token is invalidated.
+    /// code; the saved register context is scrubbed.
     // CEP:ID: CS-a56
-    // CEP:WHAT: Resolves a thread identifier, applies the exit transition from a non-terminal state, records the exit code, and invalidates the context token.
-    // CEP:WHY: design.md 3.3 thread destruction begins with termination; recording the code atomically with the state change keeps the final state and its reason one mutation (standards 66.7 forgotten cleanup).
+    // CEP:WHAT: Resolves a thread identifier, applies the exit transition from a non-terminal state, records the exit code, and clears the saved register context.
+    // CEP:WHY: design.md 3.3 thread destruction begins with termination; recording the code atomically with the state change keeps the final state and its reason one mutation (standards 66.7 forgotten cleanup), and the context scrub guarantees no terminated thread's register image survives into the slot's next use.
     // CEP:STATUS: complete
     // CEP:FAILURE: Returns InvalidTid, TidEmpty, or StaleTid for unresolvable identifiers, IllegalTransition when the thread is already terminal (Exited or Reaped); state is unchanged on every error path.
-    // CEP:ASSUMES: The exit code is unstructured kernel data; interpreting it is the caller's concern. The reserved CANCELLED_EXIT_CODE value is documented in this file.
+    // CEP:ASSUMES: The exit code is unstructured kernel data; interpreting it is the caller's concern. The reserved CANCELLED_EXIT_CODE value is documented in this file. The saved context's frame (caller-owned memory) may physically survive, but its generation no longer validates at restore.
     // CEP:COST: O(1); transition checks, two field writes.
-    // CEP:EVIDENCE: cargo test -p civ-thread test_full_lifecycle_walk, test_cancel_semantics_and_refusals.
-    // CEP:SECURITY: The exit code is readable only while the thread is Exited; destroy discards it.
+    // CEP:EVIDENCE: cargo test -p civ-thread test_full_lifecycle_walk, test_cancel_semantics_and_refusals, test_context_lifecycle_discipline.
+    // CEP:SECURITY: The exit code is readable only while the thread is Exited; destroy discards it, and the context scrub prevents register-image reuse across the slot's lifetime (design.md CIV-REQ-009).
     pub fn exit(&mut self, tid: ThreadId, code: u64) -> Result<(), ThreadError> {
         let index = self.resolve(tid)?;
         let target = ThreadState::Exited { code };
@@ -280,7 +279,7 @@ impl<'a> ThreadTable<'a> {
         }
         let slot = &mut self.slots[index];
         slot.state = target;
-        slot.context = ContextToken::INVALID;
+        slot.context = RegisterContext::none();
         Ok(())
     }
 
@@ -300,16 +299,16 @@ impl<'a> ThreadTable<'a> {
     }
 
     /// Destroys an exited thread's object: Exited to Reaped, scrubbing the
-    /// stack, context, TLS, affinity, owner, and accounting.
+    /// stack, saved register context, TLS, affinity, owner, and accounting.
     // CEP:ID: CS-a58
-    // CEP:WHAT: Frees the thread object's resources (stack, context, TLS, affinity, owner, accounting) by transitioning Exited to Reaped; the slot stays allocated for the reaper.
+    // CEP:WHAT: Frees the thread object's resources (stack, saved register context, TLS, affinity, owner, accounting) by transitioning Exited to Reaped; the slot stays allocated for the reaper.
     // CEP:WHY: design.md 3.3 thread destruction; separating object destruction from slot reaping keeps the exit code readable until destroy and makes the destruction scrub a single atomic mutation, so a reused slot can never observe a destroyed thread's resources.
     // CEP:STATUS: complete
     // CEP:FAILURE: Returns InvalidTid, TidEmpty, or StaleTid for unresolvable identifiers, IllegalTransition when the thread is not Exited (destroying a live thread requires exit or cancel first, by design); state is unchanged on every error path.
-    // CEP:ASSUMES: The exit code is discarded at destroy (it is readable only in the Exited state); the reaper (reap) is the next and final step.
+    // CEP:ASSUMES: The exit code is discarded at destroy (it is readable only in the Exited state); the reaper (reap) is the next and final step; the saved register image is zeroed with the none record, so no register contents survive into slot reuse.
     // CEP:COST: O(1); transition checks plus O(TLS_PAIR_CAPACITY) scrub.
     // CEP:EVIDENCE: cargo test -p civ-thread test_full_lifecycle_walk, test_migration_tls_and_context, test_reap_closes_tid_and_reuse.
-    // CEP:SECURITY: The scrub prevents information reuse across slot reuse (design.md CIV-REQ-009): no stack, context, TLS, or accounting data survives destruction.
+    // CEP:SECURITY: The scrub prevents information reuse across slot reuse (design.md CIV-REQ-009): no stack, register image, TLS, or accounting data survives destruction.
     pub fn destroy(&mut self, tid: ThreadId) -> Result<(), ThreadError> {
         let index = self.resolve(tid)?;
         if !self.slots[index].state.can_transition(ThreadState::Reaped) {
@@ -319,7 +318,7 @@ impl<'a> ThreadTable<'a> {
         slot.state = ThreadState::Reaped;
         slot.owner = 0;
         slot.stack = None;
-        slot.context = ContextToken::INVALID;
+        slot.context = RegisterContext::none();
         slot.tls.clear();
         slot.affinity = 0;
         slot.cpu_tokens = 0;

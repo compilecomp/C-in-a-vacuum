@@ -18,8 +18,9 @@
 //! Adversarial resource tests for the thread manager.
 
 use civ_thread::{
-    BlockReason, ThreadEntry, ThreadError, ThreadId, ThreadStack, ThreadState, ThreadTable,
-    MAX_SLOT_INDEX, STACK_ALIGNMENT_BYTES, STACK_PAGE_BYTES,
+    BlockReason, RegisterFile, ThreadEntry, ThreadError, ThreadId, ThreadStack, ThreadState,
+    ThreadTable, FRAME_BYTES, MAX_SLOT_INDEX, STACK_ALIGNMENT_BYTES, STACK_PAGE_BYTES,
+    XSAVE_REGION_BYTES,
 };
 
 /// Slots used by every small-table scenario.
@@ -62,6 +63,38 @@ const TLS_VALUE_B: u64 = 0xC3C3_C3C3_C3C3_C3C3;
 const JUST_OUT_OF_RANGE: u16 = SLOTS as u16;
 /// An unallocated slot index inside a SLOTS-sized table.
 const EMPTY_SLOT_INDEX: u16 = 1;
+/// A capture entry point (RIP): the interrupt-return address stand-in.
+const CAPTURE_RIP: u64 = 0x3000_0100;
+/// A capture stack top (RSP).
+const CAPTURE_RSP: u64 = 0x2000_1000;
+/// A captured frame pointer (RBP).
+const CAPTURE_RBP: u64 = 0x1100;
+/// A captured base register (RBX).
+const CAPTURE_RBX: u64 = 0x2200;
+/// A captured callee-saved register twelve (R12).
+const CAPTURE_R12: u64 = 0x1212;
+/// A captured callee-saved register thirteen (R13).
+const CAPTURE_R13: u64 = 0x1313;
+/// A captured callee-saved register fourteen (R14).
+const CAPTURE_R14: u64 = 0x1414;
+/// A captured callee-saved register fifteen (R15).
+const CAPTURE_R15: u64 = 0x1515;
+/// A captured accumulator (RAX).
+const CAPTURE_RAX: u64 = 0xAA00;
+/// A captured counter register (RCX).
+const CAPTURE_RCX: u64 = 0xCC00;
+/// A captured data register (RDX).
+const CAPTURE_RDX: u64 = 0xDD00;
+/// A captured source index (RSI).
+const CAPTURE_RSI: u64 = 0xEE00;
+/// A captured destination index (RDI).
+const CAPTURE_RDI: u64 = 0xFF00;
+/// A captured flags word: bit 1 fixed one and bit 9 IF (module bit map).
+const CAPTURE_RFLAGS: u64 = 0x202;
+/// The XSAVE-region fill byte for test captures (never interpreted).
+const XSAVE_FILL: u8 = 0x5A;
+/// A second XSAVE fill byte, distinct from the first.
+const XSAVE_FILL_B: u8 = 0xC3;
 
 /// Builds a table over `slots` fresh slots.
 // CEP:WHAT: Builds a fresh thread table over a leaked backing store of the requested size.
@@ -100,6 +133,95 @@ fn snapshot(table: &ThreadTable<'_>) -> (u64, Option<u16>, Vec<ThreadEntry>) {
 // CEP:EVIDENCE: cargo test -p civ-thread --test thread_resource_tests suite.
 fn valid_stack() -> ThreadStack {
     ThreadStack::new(STACK_BASE, STACK_SIZE).expect("test stack must be valid")
+}
+
+/// A capture register image (the port's interrupt-entry stand-in).
+// CEP:WHAT: Builds the shared capture register image from the named constants.
+// CEP:WHY: The deschedule edges require a recorded capture, so every block and preempt scenario needs one image built the same way; the constants keep each register's value named (MAGIC-NUMBER discipline).
+// CEP:STATUS: complete
+// CEP:FAILURE: A failing assertion aborts the cargo test run.
+// CEP:ASSUMES: The values are arbitrary legal register images (no interpretation, src/context.rs).
+// CEP:COST: offline test execution.
+// CEP:EVIDENCE: cargo test -p civ-thread --test thread_resource_tests suite.
+fn capture_file(rip: u64) -> RegisterFile {
+    RegisterFile::new(
+        rip,
+        CAPTURE_RSP,
+        CAPTURE_RBP,
+        CAPTURE_RBX,
+        CAPTURE_R12,
+        CAPTURE_R13,
+        CAPTURE_R14,
+        CAPTURE_R15,
+        CAPTURE_RAX,
+        CAPTURE_RCX,
+        CAPTURE_RDX,
+        CAPTURE_RSI,
+        CAPTURE_RDI,
+        CAPTURE_RFLAGS,
+    )
+}
+
+/// A capture XSAVE region (the port's XSAVE stand-in, never interpreted).
+// CEP:WHAT: Builds an XSAVE-region buffer filled with one byte.
+// CEP:WHY: Save scenarios need caller-provided FPU/SSE bytes; the fill byte parameter keeps the two distinct buffers comparable.
+// CEP:STATUS: complete
+// CEP:FAILURE: A failing assertion aborts the cargo test run.
+// CEP:ASSUMES: The bytes are inert (the model never interprets them).
+// CEP:COST: offline test execution.
+// CEP:EVIDENCE: cargo test -p civ-thread --test thread_resource_tests suite.
+fn xsave_fill(fill: u8) -> [u8; XSAVE_REGION_BYTES] {
+    [fill; XSAVE_REGION_BYTES]
+}
+
+/// A caller-provided frame buffer, 16-byte aligned (the host stand-in for
+/// the port's aligned context-frame storage).
+// CEP:WHAT: Builds the shared aligned frame buffer for save scenarios.
+// CEP:WHY: The save surface models the FXSAVE/XSAVE destination alignment contract, so the test scaffolding must provide genuinely 16-byte-aligned frames exactly like the port's aligned context-frame storage; a plain u8 array carries no alignment guarantee in Rust.
+// CEP:STATUS: complete
+// CEP:FAILURE: A failing assertion aborts the cargo test run.
+// CEP:ASSUMES: The align(16) representation provides the alignment the model checks.
+// CEP:COST: offline test execution.
+// CEP:EVIDENCE: cargo test -p civ-thread --test thread_resource_tests suite.
+#[repr(C, align(16))]
+struct AlignedFrame([u8; FRAME_BYTES]);
+
+impl AlignedFrame {
+    /// The frame as a mutable slice.
+    // CEP:WHAT: Borrows the frame bytes mutably.
+    // CEP:WHY: Save writes the frame; one accessor keeps the wrapper's field private.
+    // CEP:STATUS: complete
+    // CEP:FAILURE: A failing assertion aborts the cargo test run.
+    // CEP:ASSUMES: none.
+    // CEP:COST: O(1).
+    // CEP:EVIDENCE: cargo test -p civ-thread --test thread_resource_tests suite.
+    fn as_mut_slice(&mut self) -> &mut [u8] {
+        &mut self.0
+    }
+
+    /// The frame as an immutable slice.
+    // CEP:WHAT: Borrows the frame bytes immutably.
+    // CEP:WHY: Restore reads the frame; one accessor keeps the wrapper's field private.
+    // CEP:STATUS: complete
+    // CEP:FAILURE: A failing assertion aborts the cargo test run.
+    // CEP:ASSUMES: none.
+    // CEP:COST: O(1).
+    // CEP:EVIDENCE: cargo test -p civ-thread --test thread_resource_tests suite.
+    fn as_slice(&self) -> &[u8] {
+        &self.0
+    }
+}
+
+/// A caller-provided aligned frame buffer.
+// CEP:WHAT: Builds the shared zeroed aligned frame buffer.
+// CEP:WHY: One zeroed aligned buffer keeps the frame lifecycle single-sourced across scenarios.
+// CEP:STATUS: complete
+// CEP:FAILURE: A failing assertion aborts the cargo test run.
+// CEP:ASSUMES: The align(16) representation provides the alignment the model checks.
+// CEP:COST: offline test execution.
+// CEP:EVIDENCE: cargo test -p civ-thread --test thread_resource_tests suite.
+fn frame_buffer() -> AlignedFrame {
+    AlignedFrame([0u8; FRAME_BYTES])
 }
 
 /// True when the result is exactly a forged-identifier classification.
@@ -322,16 +444,32 @@ fn test_migration_tls_and_context() {
         .expect("reuse freed slot");
     assert_eq!(table.tls_get(tid, TLS_KEY_E).expect("tls get"), TLS_VALUE_A);
 
-    // Context-token validity across the lifecycle edges.
-    assert!(!table.context_token(tid).expect("context").is_valid());
+    // The register-context model across the lifecycle edges (ticket CEP-92).
+    assert!(!table.saved_context(tid).expect("context").is_saved());
     table.admit(tid).expect("admit");
     table.dispatch(tid).expect("dispatch");
-    assert!(!table.context_token(tid).expect("context").is_valid());
+    assert!(!table.saved_context(tid).expect("context").is_saved());
+    let capture = capture_file(CAPTURE_RIP);
+    let xsave = xsave_fill(XSAVE_FILL);
+    let mut xsave_out = xsave_fill(XSAVE_FILL_B);
+    let mut frame = frame_buffer();
+    let generation = table
+        .save_context(tid, &capture, &xsave, frame.as_mut_slice())
+        .expect("record the capture");
+    let record = table.saved_context(tid).expect("context");
+    assert!(record.is_saved(), "a recorded capture is a saved context");
+    assert_eq!(record.generation(), generation);
+    assert_eq!(record.registers(), capture, "the slot records the image");
     table.block(tid, BlockReason::Io).expect("block");
-    assert!(table.context_token(tid).expect("context").is_valid());
+    assert!(table.saved_context(tid).expect("context").is_saved());
+    let reloaded = table
+        .restore_context(tid, frame.as_slice(), &mut xsave_out)
+        .expect("restore");
+    assert_eq!(reloaded, capture, "the frame restores the exact image");
+    assert_eq!(xsave_out, xsave, "the XSAVE region round-trips verbatim");
     table.unblock(tid).expect("wake");
     table.dispatch(tid).expect("dispatch");
-    assert!(!table.context_token(tid).expect("context").is_valid());
+    assert!(!table.saved_context(tid).expect("context").is_saved());
 
     // Terminal states refuse migration and TLS writes.
     table.exit(tid, EXIT_CODE_A).expect("exit");
@@ -362,7 +500,7 @@ fn test_migration_tls_and_context() {
         ThreadError::TlsKeyAbsent,
         "destruction scrubs the TLS"
     );
-    assert!(!table.context_token(tid).expect("context").is_valid());
+    assert!(!table.saved_context(tid).expect("context").is_saved());
     let outcome = table.accounting(tid).expect("accounting");
     assert_eq!(outcome, (0, 0, 0), "destruction scrubs the accounting");
 }
@@ -415,6 +553,14 @@ fn test_accounting_and_error_display() {
         "the counter must hold the exact ceiling"
     );
 
+    table
+        .save_context(
+            tid,
+            &capture_file(CAPTURE_RIP),
+            &xsave_fill(XSAVE_FILL),
+            frame_buffer().as_mut_slice(),
+        )
+        .expect("record the first capture");
     table.block(tid, BlockReason::WaitQueue).expect("block");
     let outcome = table.charge_cpu_tokens(tid, TOKENS_A).unwrap_err();
     assert_eq!(
@@ -424,6 +570,14 @@ fn test_accounting_and_error_display() {
     );
     table.unblock(tid).expect("wake");
     table.dispatch(tid).expect("dispatch");
+    table
+        .save_context(
+            tid,
+            &capture_file(CAPTURE_RIP),
+            &xsave_fill(XSAVE_FILL),
+            frame_buffer().as_mut_slice(),
+        )
+        .expect("record the second capture");
     table.block(tid, BlockReason::CondVar).expect("block");
     table.unblock(tid).expect("wake");
     let outcome = table.accounting(tid).expect("accounting");
